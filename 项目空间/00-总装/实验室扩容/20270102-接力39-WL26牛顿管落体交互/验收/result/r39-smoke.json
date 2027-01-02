@@ -1,0 +1,442 @@
+{
+  "suites": {
+    "narrow": {
+      "metrics": {
+        "evac": "0%",
+        "p": "101.3 kPa",
+        "rho": "1.20 kg·m⁻³",
+        "metal": "0.50 s",
+        "feather": "0.96 s",
+        "paper": "0.87 s",
+        "first": "金属片 先落",
+        "spread": "0.463 s",
+        "label": "纸片 t",
+        "pill": "空气中 · 抽气 0%",
+        "caption": "空气中：p = 101.3 kPa，ρ = 1.20 kg·m⁻³；金属片 0.50 s、羽毛 0.96 s、纸片 0.87 s；金属片先落地，羽毛最慢（时间差 0.46 s）",
+        "count": "0 组",
+        "rows": 1,
+        "msg": "",
+        "run": "▶ 释放落体",
+        "getState": {
+          "evac": 0,
+          "paperMode": "sheet",
+          "animT": 0,
+          "trials": 0,
+          "visible": true,
+          "running": false
+        }
+      },
+      "layout": {
+        "clientWidth": 380,
+        "scrollWidth": 380,
+        "bodyScrollWidth": 380,
+        "canvas": {
+          "w": 308,
+          "h": 520,
+          "top": 2073
+        },
+        "section": {
+          "w": 344
+        },
+        "cssH": "520px"
+      }
+    },
+    "reduce": {
+      "afterRun": {
+        "evac": "0%",
+        "p": "101.3 kPa",
+        "rho": "1.20 kg·m⁻³",
+        "metal": "0.50 s",
+        "feather": "0.96 s",
+        "paper": "0.87 s",
+        "first": "金属片 先落",
+        "spread": "0.463 s",
+        "label": "纸片 t",
+        "pill": "空气中 · 抽气 0%",
+        "caption": "空气中：p = 101.3 kPa，ρ = 1.20 kg·m⁻³；金属片 0.50 s、羽毛 0.96 s、纸片 0.87 s；金属片先落地，羽毛最慢（时间差 0.46 s）",
+        "count": "0 组",
+        "rows": 1,
+        "msg": "",
+        "run": "↻ 重新释放",
+        "getState": {
+          "evac": 0,
+          "paperMode": "sheet",
+          "animT": 0.9591917026256098,
+          "trials": 0,
+          "visible": true,
+          "running": false
+        }
+      },
+      "rafN": 0,
+      "btn": "↻ 重新释放"
+    },
+    "l3030": {
+      "spanTag": "SPAN",
+      "btnTag": "BUTTON",
+      "spanPrevented": true,
+      "btnPrevented": false,
+      "viewDisp": "block",
+      "viewInline": "",
+      "modelViewDisp": "block",
+      "modelViewInline": "",
+      "viewOn": "view on",
+      "hash": "#h2o",
+      "hasCanvas": true
+    },
+    "initial": {
+      "tab": {
+        "on": "newton-tube",
+        "hash": "#newton-tube",
+        "display": "block",
+        "model": "1.0.0",
+        "view": true,
+        "canvas": true
+      },
+      "metrics": {
+        "evac": "0%",
+        "p": "101.3 kPa",
+        "rho": "1.20 kg·m⁻³",
+        "metal": "0.50 s",
+        "feather": "0.96 s",
+        "paper": "0.87 s",
+        "first": "金属片 先落",
+        "spread": "0.463 s",
+        "label": "纸片 t",
+        "pill": "空气中 · 抽气 0%",
+        "caption": "空气中：p = 101.3 kPa，ρ = 1.20 kg·m⁻³；金属片 0.50 s、羽毛 0.96 s、纸片 0.87 s；金属片先落地，羽毛最慢（时间差 0.46 s）",
+        "count": "0 组",
+        "rows": 1,
+        "msg": "",
+        "run": "▶ 释放落体",
+        "getState": {
+          "evac": 0,
+          "paperMode": "sheet",
+          "animT": 0,
+          "trials": 0,
+          "visible": true,
+          "running": false
+        }
+      },
+      "flowText": "1 检查气密性，三物体置于管顶 2 空气中同时释放并观察快慢 3 纸片揉成团重复释放比较 4 逐级抽气至接近真空观察 5 记录数据，导出 CSV 并保存",
+      "sticky": {
+        "parentIsBody": true,
+        "position": "fixed",
+        "w": 89,
+        "h": 30,
+        "left": 1326,
+        "top": 1087,
+        "cls": "lab-sticky collapsed",
+        "aria": "实验便签"
+      }
+    },
+    "states": {
+      "half": {
+        "evac": "50%",
+        "p": "50.6 kPa",
+        "rho": "0.60 kg·m⁻³",
+        "metal": "0.50 s",
+        "feather": "0.75 s",
+        "paper": "0.69 s",
+        "first": "金属片 先落",
+        "spread": "0.252 s",
+        "label": "纸片 t",
+        "pill": "部分抽气 · 抽气 50%",
+        "caption": "部分抽气：p = 50.6 kPa，ρ = 0.60 kg·m⁻³；金属片 0.50 s、羽毛 0.75 s、纸片 0.69 s；金属片先落地，羽毛最慢（时间差 0.25 s）",
+        "count": "0 组",
+        "rows": 1,
+        "msg": "",
+        "run": "▶ 释放落体",
+        "getState": {
+          "evac": 50,
+          "paperMode": "sheet",
+          "animT": 0,
+          "trials": 0,
+          "visible": true,
+          "running": false
+        }
+      },
+      "ball": {
+        "evac": "0%",
+        "p": "101.3 kPa",
+        "rho": "1.20 kg·m⁻³",
+        "metal": "0.50 s",
+        "feather": "0.96 s",
+        "paper": "0.51 s",
+        "first": "金属片 先落",
+        "spread": "0.463 s",
+        "label": "纸团 t",
+        "pill": "空气中 · 抽气 0%",
+        "caption": "空气中：p = 101.3 kPa，ρ = 1.20 kg·m⁻³；金属片 0.50 s、羽毛 0.96 s、纸团 0.51 s；金属片先落地，羽毛最慢（时间差 0.46 s）",
+        "count": "0 组",
+        "rows": 1,
+        "msg": "",
+        "run": "▶ 释放落体",
+        "getState": {
+          "evac": 0,
+          "paperMode": "ball",
+          "animT": 0,
+          "trials": 0,
+          "visible": true,
+          "running": false
+        }
+      },
+      "vacuum": {
+        "evac": "100%",
+        "p": "0.0 kPa",
+        "rho": "0.00 kg·m⁻³",
+        "metal": "0.49 s",
+        "feather": "0.49 s",
+        "paper": "0.49 s",
+        "first": "几乎同时",
+        "spread": "0.000 s",
+        "label": "纸片 t",
+        "pill": "接近真空 · 抽气 100%",
+        "caption": "接近真空：p = 0.0 kPa，ρ = 0.00 kg·m⁻³；金属片 0.49 s、羽毛 0.49 s、纸片 0.49 s；三者几乎同时落地（时间差 0.000 s）",
+        "count": "0 组",
+        "rows": 1,
+        "msg": "",
+        "run": "▶ 释放落体",
+        "getState": {
+          "evac": 100,
+          "paperMode": "sheet",
+          "animT": 0,
+          "trials": 0,
+          "visible": true,
+          "running": false
+        }
+      },
+      "runA": {
+        "evac": "0%",
+        "p": "101.3 kPa",
+        "rho": "1.20 kg·m⁻³",
+        "metal": "0.50 s",
+        "feather": "0.96 s",
+        "paper": "0.87 s",
+        "first": "金属片 先落",
+        "spread": "0.463 s",
+        "label": "纸片 t",
+        "pill": "空气中 · 抽气 0%",
+        "caption": "空气中：p = 101.3 kPa，ρ = 1.20 kg·m⁻³；金属片 0.50 s、羽毛 0.96 s、纸片 0.87 s；金属片先落地，羽毛最慢（时间差 0.46 s）",
+        "count": "0 组",
+        "rows": 1,
+        "msg": "",
+        "run": "⏸ 暂停落体",
+        "getState": {
+          "evac": 0,
+          "paperMode": "sheet",
+          "animT": 0.29940000000000055,
+          "trials": 0,
+          "visible": true,
+          "running": true
+        }
+      },
+      "runB": {
+        "evac": "0%",
+        "p": "101.3 kPa",
+        "rho": "1.20 kg·m⁻³",
+        "metal": "0.50 s",
+        "feather": "0.96 s",
+        "paper": "0.87 s",
+        "first": "金属片 先落",
+        "spread": "0.463 s",
+        "label": "纸片 t",
+        "pill": "空气中 · 抽气 0%",
+        "caption": "空气中：p = 101.3 kPa，ρ = 1.20 kg·m⁻³；金属片 0.50 s、羽毛 0.96 s、纸片 0.87 s；金属片先落地，羽毛最慢（时间差 0.46 s）",
+        "count": "0 组",
+        "rows": 1,
+        "msg": "",
+        "run": "⏸ 暂停落体",
+        "getState": {
+          "evac": 0,
+          "paperMode": "sheet",
+          "animT": 0.6161000000000004,
+          "trials": 0,
+          "visible": true,
+          "running": true
+        }
+      },
+      "runEnd": {
+        "running": false,
+        "animT": 0.9591917026256098,
+        "btn": "↻ 重新释放",
+        "pressed": "false"
+      },
+      "keys": {
+        "evac": "0%",
+        "p": "101.3 kPa",
+        "rho": "1.20 kg·m⁻³",
+        "metal": "0.50 s",
+        "feather": "0.96 s",
+        "paper": "0.51 s",
+        "first": "金属片 先落",
+        "spread": "0.463 s",
+        "label": "纸团 t",
+        "pill": "空气中 · 抽气 0%",
+        "caption": "空气中：p = 101.3 kPa，ρ = 1.20 kg·m⁻³；金属片 0.50 s、羽毛 0.96 s、纸团 0.51 s；金属片先落地，羽毛最慢（时间差 0.46 s）",
+        "count": "0 组",
+        "rows": 1,
+        "msg": "",
+        "run": "▶ 释放落体",
+        "getState": {
+          "evac": 0,
+          "paperMode": "ball",
+          "animT": 0,
+          "trials": 0,
+          "visible": true,
+          "running": false
+        }
+      },
+      "keyStep": {
+        "evac": "16%",
+        "p": "85.1 kPa",
+        "rho": "1.01 kg·m⁻³",
+        "metal": "0.50 s",
+        "feather": "0.90 s",
+        "paper": "0.50 s",
+        "first": "金属片 先落",
+        "spread": "0.400 s",
+        "label": "纸团 t",
+        "pill": "部分抽气 · 抽气 16%",
+        "caption": "部分抽气：p = 85.1 kPa，ρ = 1.01 kg·m⁻³；金属片 0.50 s、羽毛 0.90 s、纸团 0.50 s；金属片先落地，羽毛最慢（时间差 0.40 s）",
+        "count": "0 组",
+        "rows": 1,
+        "msg": "",
+        "run": "▶ 释放落体",
+        "getState": {
+          "evac": 16,
+          "paperMode": "ball",
+          "animT": 0,
+          "trials": 0,
+          "visible": true,
+          "running": false
+        }
+      },
+      "dragged": {
+        "evac": "70%",
+        "p": "30.4 kPa",
+        "rho": "0.36 kg·m⁻³",
+        "metal": "0.50 s",
+        "feather": "0.65 s",
+        "paper": "0.50 s",
+        "first": "金属片 先落",
+        "spread": "0.154 s",
+        "label": "纸团 t",
+        "pill": "部分抽气 · 抽气 70%",
+        "caption": "部分抽气：p = 30.4 kPa，ρ = 0.36 kg·m⁻³；金属片 0.50 s、羽毛 0.65 s、纸团 0.50 s；金属片先落地，羽毛最慢（时间差 0.15 s）",
+        "count": "0 组",
+        "rows": 1,
+        "msg": "",
+        "run": "▶ 释放落体",
+        "getState": {
+          "evac": 70,
+          "paperMode": "ball",
+          "animT": 0,
+          "trials": 0,
+          "visible": true,
+          "running": false
+        }
+      },
+      "recorded": {
+        "evac": "100%",
+        "p": "0.0 kPa",
+        "rho": "0.00 kg·m⁻³",
+        "metal": "0.49 s",
+        "feather": "0.49 s",
+        "paper": "0.49 s",
+        "first": "几乎同时",
+        "spread": "0.000 s",
+        "label": "纸团 t",
+        "pill": "接近真空 · 抽气 100%",
+        "caption": "接近真空：p = 0.0 kPa，ρ = 0.00 kg·m⁻³；金属片 0.49 s、羽毛 0.49 s、纸团 0.49 s；三者几乎同时落地（时间差 0.000 s）",
+        "count": "3 组",
+        "rows": 3,
+        "msg": "",
+        "run": "▶ 释放落体",
+        "getState": {
+          "evac": 100,
+          "paperMode": "ball",
+          "animT": 0,
+          "trials": 3,
+          "visible": true,
+          "running": false
+        }
+      },
+      "tableText": "1\t0\t101.3\t1.20\t0.50\t0.96\t纸片 0.87\t金属片\t时间差 0.46 s\n2\t0\t101.3\t1.20\t0.50\t0.96\t纸团 0.51\t金属片\t时间差 0.46 s\n3\t100\t0.0\t0.00\t0.49\t0.49\t纸团 0.49\t几乎同时\t几乎同时落地",
+      "csv": {
+        "hasBlob": true,
+        "size": 732,
+        "text": "次数,抽气程度/%,管内压强/kPa,空气密度/(kg·m^-3),金属片时间/s,羽毛时间/s,纸片或纸团时间/s,先落者,说明\r\n1,0,101.3,1.20,0.50,0.96,0.87,金属片,空气中：p = 101.3 kPa，ρ = 1.20 kg·m⁻³；金属片 0.50 s、羽毛 0.96 s、纸片 0.87 s；金属片先落地，羽毛最慢（时间差 0.46 s）\r\n2,0,101.3,1.20,0.50,0.96,0.51,金属片,空气中：p = 101.3 kPa，ρ = 1.20 kg·m⁻³；金属片 0.50 s、羽毛 0.96 s、纸团 0.51 s；金属片先落地，羽毛最慢（时间差 0.46 s）\r\n3,100,0.0,0.00,0.49,0.49,0.49,几乎同时,接近真空：p = 0.0 kPa，ρ = 0.00 kg·m⁻³；金属片 0.49 s、羽毛 0.49 s、纸团 0.49 s；三者几乎同时落地（时间差 0.000 s）",
+        "msg": "已导出 CSV：3 组数据。"
+      },
+      "saved": {
+        "nbCount": 1,
+        "nbLast": {
+          "time": "2027/1/2 18:56:59",
+          "lab": "物理",
+          "experiment": "轻重不同的物体下落快慢的研究",
+          "summary": "抽气 100%（p=0.0 kPa，ρ=0.00 kg·m⁻³）；金属片 0.49 s、羽毛 0.49 s、纸团 0.49 s；先落者 几乎同时，时间差 0.000 s；记录 3 组"
+        },
+        "brCount": 1,
+        "brLast": {
+          "time": "2027-01-02T10:56:59.538Z",
+          "source": "phy-newton-tube",
+          "subject": "phy",
+          "stationId": "mech",
+          "experiment": "轻重不同的物体下落快慢的研究",
+          "summary": "抽气 100%（p=0.0 kPa，ρ=0.00 kg·m⁻³）；金属片 0.49 s、羽毛 0.49 s、纸团 0.49 s；先落者 几乎同时，时间差 0.000 s；记录 3 组"
+        },
+        "msg": "已保存：记录 3 组 · 记录本✓ · 全真数据桥✓（来源「牛顿管落体」· 力学实验区）。",
+        "count": "3 组"
+      },
+      "reset": {
+        "evac": "0%",
+        "p": "101.3 kPa",
+        "rho": "1.20 kg·m⁻³",
+        "metal": "0.50 s",
+        "feather": "0.96 s",
+        "paper": "0.87 s",
+        "first": "金属片 先落",
+        "spread": "0.463 s",
+        "label": "纸片 t",
+        "pill": "空气中 · 抽气 0%",
+        "caption": "空气中：p = 101.3 kPa，ρ = 1.20 kg·m⁻³；金属片 0.50 s、羽毛 0.96 s、纸片 0.87 s；金属片先落地，羽毛最慢（时间差 0.46 s）",
+        "count": "3 组",
+        "rows": 3,
+        "msg": "",
+        "run": "▶ 释放落体",
+        "getState": {
+          "evac": 0,
+          "paperMode": "sheet",
+          "animT": 0,
+          "trials": 3,
+          "visible": true,
+          "running": false
+        }
+      }
+    },
+    "aliases": {
+      "#phy-exam@wl26": {
+        "tab": "newton-tube",
+        "exam": "wl11"
+      },
+      "#phy-exam@wl28": {
+        "tab": "friction",
+        "exam": "wl11"
+      },
+      "#phy-exam@wl29": {
+        "tab": "newton3",
+        "exam": "wl11"
+      },
+      "#phy-exam@wl25": {
+        "tab": "phy-exam",
+        "exam": "wl01"
+      }
+    }
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pass": true
+}

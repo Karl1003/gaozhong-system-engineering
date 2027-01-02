@@ -195,7 +195,7 @@ test('物理页接线：页签/面板/控件/指标/速查/深链/脚本顺序/C
   return 'tab + canvas + 4 模式 + 5 滑杆 + 8 指标 + 5 步流程 + 5 行速查 + 深链 + 课本书签 + CSS 作用域';
 });
 
-test('流程拆分与课代表：物理 21 流程、谐振 5 步、四页加载顺序、LABS 登记', () => {
+test('流程拆分与课代表：物理 22 流程、谐振 5 步、四页加载顺序、LABS 登记', () => {
   const mainFile = fs.readFileSync(path.join(LAB, 'lab-procedures.js'), 'utf8');
   const phyFile = fs.readFileSync(path.join(LAB, 'lab-procedures-phy.js'), 'utf8');
   const ctx = { window: {} };
@@ -203,7 +203,7 @@ test('流程拆分与课代表：物理 21 流程、谐振 5 步、四页加载�
   vm.runInNewContext(phyFile, ctx);
   const P = ctx.window.LabProcedures;
   const phyKeys = Object.keys(P).filter((k) => k.indexOf('phy:') === 0);
-  assert.strictEqual(phyKeys.length, 23);
+  assert.strictEqual(phyKeys.length, 24);
   const s = P['phy:resonance'];
   assert(s && s.steps.length === 5 && s.source.includes('交变电流'));
   assert(s.steps.every((x) => x.t && x.do && x.why && x.trap));
@@ -219,7 +219,7 @@ test('流程拆分与课代表：物理 21 流程、谐振 5 步、四页加载�
     assert(h.includes('src="lab-procedures.js"') && h.includes('src="lab-procedures-phy.js"'), f);
     assert(h.indexOf('src="lab-procedures.js"') < h.indexOf('src="lab-procedures-phy.js"'), f);
   });
-  return '物理 21 流程（谐振 5 步）· 四页顺序加载 · LABS 已登记';
+  return '物理 22 流程（谐振 5 步）· 四页顺序加载 · LABS 已登记';
 });
 
 test('联动登记：数据桥 / 单位配方 / 视图路由 / 契约 support+suite / 行数 ≤800 与零注释', () => {
@@ -236,10 +236,10 @@ test('联动登记：数据桥 / 单位配方 / 视图路由 / 契约 support+su
   assert.strictEqual(sup.suite, 'lab-phy-resonance'); assert.strictEqual(supD.suite, 'lab-phy-resonance');
   assert.strictEqual(contract.suites[sup.suite], 'scripts/check-phy-resonance.cjs');
   assert(bridge.includes("'phy-resonance': '阻抗与谐振'") && bridge.includes("'phy-resonance': '#a78bfa'") && bridge.includes('物理演示.html#resonance'));
-  assert(bridge.includes("var VERSION = '1.23.0'"));
-  assert.strictEqual(units.version, '1.18.0');
-  assert.strictEqual(units.unitsOf('phy').length,  50);
-  assert.strictEqual(units.recipesOf('phy').length, 21);
+  assert(bridge.includes("var VERSION = '1.24.0'"));
+  assert.strictEqual(units.version, '1.19.0');
+  assert.strictEqual(units.unitsOf('phy').length,  52);
+  assert.strictEqual(units.recipesOf('phy').length, 22);
   const u1 = units.unitById('phy-resistor'), u2 = units.unitById('phy-inductor'), u3 = units.unitById('phy-capacitor'), u4 = units.unitById('phy-ac-source');
   assert(u1 && u2 && u3 && u4);
   assert(u1.name === '定值电阻' && u2.name === '电感线圈' && u3.name === '电容器' && u4.name === '交流电源');

@@ -2038,7 +2038,7 @@
     document.addEventListener('keydown',function(e){
       var tg=e.target&&e.target.tagName?e.target.tagName:''; if(e.ctrlKey||e.metaKey||e.altKey) return;
       if(/INPUT|TEXTAREA|SELECT/.test(tg)) return;
-      if(/BUTTON|A/.test(tg) && !(e.key>='1' && e.key<='5')) return;
+      if(/^(BUTTON|A)$/.test(tg) && !(e.key>='1' && e.key<='5')) return;
       if($('#view-model').style.display==='none' || $('#modelView').style.display==='none') return;
       var mk=models[model.key], step=0.09, handled=true;
       if((e.key==='v'||e.key==='V') && scopeModelInfo()){ cycleScope(); e.preventDefault(); return; }

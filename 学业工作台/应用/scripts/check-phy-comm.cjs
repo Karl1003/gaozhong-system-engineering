@@ -220,10 +220,10 @@ test('联动登记：数据桥 / 单位配方 / 视图路由 / 契约 support+su
   assert(sup && sup.api === 'PhyComm' && sup.source === 'phy-comm.js' && sup.style === 'phy-comm.css' && sup.kind === 'support');
   assert.strictEqual(contract.suites[sup.suite], 'scripts/check-phy-comm.cjs');
   assert(bridge.includes("'phy-comm': '无线电发射与接收'") && bridge.includes("'phy-comm': '#84cc16'") && bridge.includes('物理演示.html#comm'));
-  assert(bridge.includes("var VERSION = '1.23.0'"));
-  assert.strictEqual(units.version, '1.18.0');
-  assert.strictEqual(units.unitsOf('phy').length,  50);
-  assert.strictEqual(units.recipesOf('phy').length, 21);
+  assert(bridge.includes("var VERSION = '1.24.0'"));
+  assert.strictEqual(units.version, '1.19.0');
+  assert.strictEqual(units.unitsOf('phy').length,  52);
+  assert.strictEqual(units.recipesOf('phy').length, 22);
   ['phy-microphone', 'phy-modulator', 'phy-antenna', 'phy-tuner', 'phy-speaker'].forEach((id) => assert(units.unitById(id), id));
   const recipe = units.recipeById('phy-comm');
   assert(recipe && recipe.linkTab === 'comm' && recipe.name.includes('无线电波'));

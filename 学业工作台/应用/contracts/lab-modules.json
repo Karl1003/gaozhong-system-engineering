@@ -53,7 +53,8 @@
     "lab-phy-wave-link": "scripts/check-lab-wave-link.cjs",
     "lab-phy-particle-link": "scripts/check-lab-particle-link.cjs",
     "lab-phy-friction": "scripts/check-phy-friction.cjs",
-    "lab-phy-newton3": "scripts/check-phy-newton3.cjs"
+    "lab-phy-newton3": "scripts/check-phy-newton3.cjs",
+    "lab-phy-newton-tube": "scripts/check-phy-newton-tube.cjs"
   },
   "tokenSources": [
     "lab-bases.css",
@@ -2708,6 +2709,29 @@
       "kind": "support",
       "source": "phy-newton3-view.js",
       "suite": "lab-phy-newton3",
+      "pages": [
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "phy-newton-tube",
+      "title": "探究轻重不同的物体下落快慢交互实验模型（牛顿管中金属片、羽毛、纸片或纸团：空气阻力与抽气程度、落地时间、终末速度、真空同时落地与 CSV）",
+      "api": "PhyNewtonTubeModel",
+      "kind": "support",
+      "source": "phy-newton-tube.js",
+      "style": "phy-newton-tube.css",
+      "suite": "lab-phy-newton-tube",
+      "pages": [
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "phy-newton-tube-view",
+      "title": "牛顿管落体视图（画布牛顿管与抽气泵、三物体释放动画、纸片形态切换、抽气滑轨拖动与键盘、预测读数、测量表/CSV、记录本与全真力学平台互通）",
+      "api": "PhyNewtonTube",
+      "kind": "support",
+      "source": "phy-newton-tube-view.js",
+      "suite": "lab-phy-newton-tube",
       "pages": [
         "物理演示.html"
       ]

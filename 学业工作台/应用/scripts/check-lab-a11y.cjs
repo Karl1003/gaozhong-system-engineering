@@ -189,7 +189,7 @@ test('L3-011 周期表 roving tabindex：单格 tabindex=0，方向键/Home/End 
 
 test('L3-016 数学演示接 LabDataBridge：source=math-lab 标签/配色/学科，func 保存写 3D 记录', () => {
   const bridge = read('lab-data-bridge.js');
-  assert(bridge.includes("var VERSION = '1.23.0'"), '数据桥版本应 1.23.0');
+  assert(bridge.includes("var VERSION = '1.24.0'"), '数据桥版本应 1.24.0');
   assert(bridge.includes("'math-lab': '数学演示'"), '缺 math-lab 中文来源标签');
   assert(bridge.includes("'math-lab': '#2dd4bf'"), '缺 math-lab 配色');
   assert(bridge.includes("math: '数学'"), 'SUBJECT_LABELS 缺 math');

@@ -158,12 +158,12 @@ test('视图 DOM 契约、键盘/拖动/三状态/减少动态与数据去向', 
   return 'DOM id ' + new Set(ids).size + ' 项全命中 · 键盘 1/2/3 · 拖拽/reduce/rAF 门控/记录本+数据桥+CSV 均在';
 });
 
-test('共享登记链：数据桥 1.23、单位 1.18（50 单位/21 配方）、流程 5 步、教练题与 host', () => {
-  assert.strictEqual(B.VERSION, '1.23.0');
+test('共享登记链：数据桥 1.23、单位 1.18（52 单位/22 配方）、流程 5 步、教练题与 host', () => {
+  assert.strictEqual(B.VERSION, '1.24.0');
   assert.strictEqual(B.sourceLabel('phy-newton3'), '作用力与反作用力');
   assert.strictEqual(B.SOURCE_COLORS['phy-newton3'], '#c084fc');
-  assert.strictEqual(U.version, '1.18.0');
-  assert.strictEqual(U.unitsOf('phy').length, 50); assert.strictEqual(U.recipesOf('phy').length, 21);
+  assert.strictEqual(U.version, '1.19.0');
+  assert.strictEqual(U.unitsOf('phy').length, 52); assert.strictEqual(U.recipesOf('phy').length, 22);
   const r = U.recipesOf('phy').find(x => x.id === 'phy-newton3');
   assert(r && r.linkTab === 'newton3' && r.name.includes('作用力') && r.name.includes('反作用力'));
   assert.strictEqual(U.match('phy-newton3', { 'phy-spring-scale': 2 }).ok, true);
@@ -185,7 +185,7 @@ test('共享登记链：数据桥 1.23、单位 1.18（50 单位/21 配方）、
   assert(uview.includes("recipe.linkTab==='newton3') return 'mech'"));
   const bridge = fs.readFileSync(path.join(LAB, 'lab-data-bridge.js'), 'utf8');
   assert(bridge.includes("'phy-newton3': { href: '物理演示.html#newton3', label: '物理演示 #newton3' }"));
-  return 'Bridge 1.23.0 / Units 1.18.0（50/21）/ 流程 5 步 / PREDICT 4 选 1 / 工位 mech / 回跳 #newton3';
+  return 'Bridge 1.24.0 / Units 1.19.0（52/22）/ 流程 5 步 / PREDICT 4 选 1 / 工位 mech / 回跳 #newton3';
 });
 
 console.log('\ncheck-phy-newton3: ' + pass + ' pass' + (process.exitCode ? ', FAIL' : ', ALL PASS'));

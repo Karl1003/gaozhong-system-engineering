@@ -139,7 +139,7 @@ test('物理页接线：页签/面板/控件/指标/速查/深链/脚本顺序/C
   return 'tab + canvas + 2 模式 + 6 波段 + 4 预置 + 6 指标 + 5 步流程 + 6 行速查 + 深链 + CSS 作用域';
 });
 
-test('流程拆分与课代表：物理 21 流程、电磁波谱 5 步、四页加载顺序、LABS 登记', () => {
+test('流程拆分与课代表：物理 22 流程、电磁波谱 5 步、四页加载顺序、LABS 登记', () => {
   const mainFile = fs.readFileSync(path.join(LAB, 'lab-procedures.js'), 'utf8');
   const phyFile = fs.readFileSync(path.join(LAB, 'lab-procedures-phy.js'), 'utf8');
   const ctx = { window: {} };
@@ -147,7 +147,7 @@ test('流程拆分与课代表：物理 21 流程、电磁波谱 5 步、四页�
   vm.runInNewContext(phyFile, ctx);
   const P = ctx.window.LabProcedures;
   const phyKeys = Object.keys(P).filter((k) => k.indexOf('phy:') === 0);
-  assert.strictEqual(phyKeys.length, 23);
+  assert.strictEqual(phyKeys.length, 24);
   const s = P['phy:spectrum'];
   assert(s && s.steps.length === 5 && s.source.includes('电磁波谱'));
   assert(s.steps.every((x) => x.t && x.do && x.why && x.trap));
@@ -163,7 +163,7 @@ test('流程拆分与课代表：物理 21 流程、电磁波谱 5 步、四页�
     assert(h.includes('src="lab-procedures.js"') && h.includes('src="lab-procedures-phy.js"'), f);
     assert(h.indexOf('src="lab-procedures.js"') < h.indexOf('src="lab-procedures-phy.js"'), f);
   });
-  return '物理 21 流程（电磁波谱 5 步）· 四页顺序加载 · LABS 已登记';
+  return '物理 22 流程（电磁波谱 5 步）· 四页顺序加载 · LABS 已登记';
 });
 
 test('联动登记：数据桥 / 单位配方 / 视图路由 / 契约 support+suite / 行数 ≤800 与零注释', () => {
@@ -180,8 +180,8 @@ test('联动登记：数据桥 / 单位配方 / 视图路由 / 契约 support+su
   assert.strictEqual(sup.suite, 'lab-phy-spectrum'); assert.strictEqual(supD.suite, 'lab-phy-spectrum'); assert.strictEqual(supV.suite, 'lab-phy-spectrum');
   assert.strictEqual(contract.suites[sup.suite], 'scripts/check-phy-spectrum.cjs');
   assert(bridge.includes("'phy-spectrum': '电磁波谱'") && bridge.includes("'phy-spectrum': '#ec4899'") && bridge.includes('物理演示.html#spectrum'));
-  assert(bridge.includes("var VERSION = '1.23.0'"));
-  assert.strictEqual(units.version, '1.18.0'); assert.strictEqual(units.unitsOf('phy').length, 50); assert.strictEqual(units.recipesOf('phy').length, 21); assert.strictEqual(units.comparesOf('phy').length, 3);
+  assert(bridge.includes("var VERSION = '1.24.0'"));
+  assert.strictEqual(units.version, '1.19.0'); assert.strictEqual(units.unitsOf('phy').length, 52); assert.strictEqual(units.recipesOf('phy').length, 22); assert.strictEqual(units.comparesOf('phy').length, 3);
   const prism = units.unitById('phy-prism'); assert(prism && prism.name === '三棱镜' && prism.note.includes('紫光偏折最大') && prism.note.includes('红光偏折最小'));
   ['phy-source', 'phy-prism', 'phy-screen', 'phy-antenna'].forEach((id) => assert(units.unitById(id), id));
   const recipe = units.recipeById('phy-spectrum');

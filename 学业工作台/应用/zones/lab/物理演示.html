@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="phy-pendulum.css">
     <link rel="stylesheet" href="phy-friction.css">
     <link rel="stylesheet" href="phy-newton3.css">
+    <link rel="stylesheet" href="phy-newton-tube.css">
 <link rel="stylesheet" href="phy-equilibrium.css">
 <link rel="stylesheet" href="phy-lens.css">
 <link rel="stylesheet" href="phy-em.css">
@@ -74,6 +75,7 @@
         <button class="subtab" data-phy="spring" role="tab" aria-selected="false">探究弹簧形变</button>
         <button class="subtab" data-phy="friction" role="tab" aria-selected="false">静摩擦力随拉力变化</button>
         <button class="subtab" data-phy="newton3" role="tab" aria-selected="false">作用力与反作用力 · 测力计对拉</button>
+        <button class="subtab" data-phy="newton-tube" role="tab" aria-selected="false">轻重物体下落快慢 · 牛顿管</button>
         <button class="subtab" data-phy="projectile" role="tab" aria-selected="false">探究平抛运动</button>
         <button class="subtab" data-phy="circuit" role="tab" aria-selected="false">电路 · 欧姆定律</button>
         <button class="subtab" data-phy="pendulum" role="tab" aria-selected="false">单摆测重力加速度</button>
@@ -529,6 +531,80 @@
         </div>
       </div>
       <p class="footer-note">模型说明：两只轻质弹簧测力计挂钩相连水平对拉，忽略测力计质量；A 拉 B 与 B 拉 A 等大、反向、共线，分别作用在两个测力计上，同时产生、同时消失，性质都是弹力。静止、匀速、加速三种状态下两示数始终相等；实际测力计有质量，极快加速时两示数会有极微小差异，高中阶段按理想轻质测力计处理。F = 0 时两示数同时为 0，说明作用力与反作用力同时消失。</p>
+    </div>
+    <div id="phy-newton-tube" style="display:none">
+      <div class="workflow" id="ntFlow" aria-label="轻重不同的物体下落快慢的研究实验流程">
+        <span class="flow-step on"><b>1</b>检查气密性，三物体置于管顶</span>
+        <span class="flow-step"><b>2</b>空气中同时释放并观察快慢</span>
+        <span class="flow-step"><b>3</b>纸片揉成团重复释放比较</span>
+        <span class="flow-step"><b>4</b>逐级抽气至接近真空观察</span>
+        <span class="flow-step"><b>5</b>记录数据，导出 CSV 并保存</span>
+      </div>
+      <div class="apparatus-bar" aria-label="轻重不同的物体下落快慢的研究实验器材">
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="12" y="3" width="16" height="19" rx="4"/><path d="M8 3 L32 3 M10 22 L30 22"/></svg><b>牛顿管</b>·玻璃管 1.2 m</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="8" y="10" width="18" height="10" rx="2"/><circle cx="13" cy="15" r="2.4"/><path d="M26 14 C32 12 34 16 38 16"/></svg><b>抽气机</b>·0～100%</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="6" y="9" width="10" height="6" rx="1"/><path d="M22 6 C26 10 26 14 22 18 M28 7 C33 11 33 13 28 17"/></svg><b>金属片·羽毛</b></span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="8" y="5" width="10" height="13" rx="1"/><circle cx="28" cy="12" r="5"/></svg><b>纸片 / 纸团</b>·形态可换</span>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <div class="canvas-wrap nt-canvas-wrap">
+            <canvas id="ntCanvas" width="760" height="390" tabindex="0" aria-label="轻重不同的物体下落快慢的研究交互实验：玻璃牛顿管竖直放置，管内从下到上刻度 0 至 1.2 米，管顶释放金属片、羽毛和纸片或纸团，管底连接抽气泵；右侧显示三者预测落地时间，下方有 0 到 100% 抽气程度滑轨；可点击空气、抽气 50%、接近真空预设，切换平展纸片与揉成纸团，在画布上左右拖动改变抽气程度，聚焦画布后用方向键微调、空格释放或暂停、P 切换纸片形态、1/2/3 选预设，并记录数据、导出 CSV"></canvas>
+            <div class="legend" style="margin-top:8px">
+              <span style="color:#cbd5e1">● 金属片 20 g</span>
+              <span style="color:#f472b6">● 羽毛 0.5 g</span>
+              <span style="color:#60a5fa">● 纸片 / 纸团 4 g</span>
+              <span>管长 H = 1.20 m · g = 9.8 m·s⁻²</span>
+            </div>
+          </div>
+          <p class="sci-figcaption"><b>图 1 · 牛顿管中轻重物体的下落对比</b><span id="ntCaption">—</span></p>
+          <div class="metrics nt-metrics">
+            <div class="metric"><span>抽气程度</span><b id="ntMEvac">0%</b></div>
+            <div class="metric"><span>管内压强 p</span><b id="ntMP">101.3 kPa</b></div>
+            <div class="metric"><span>空气密度 ρ</span><b id="ntMRho">1.20 kg·m⁻³</b></div>
+            <div class="metric"><span>金属片落地时间</span><b id="ntMMetal">0.50 s</b></div>
+            <div class="metric"><span>羽毛落地时间</span><b id="ntMFeather">0.96 s</b></div>
+            <div class="metric"><span id="ntPaperLbl">纸片 t</span><b id="ntMPaper">0.87 s</b></div>
+            <div class="metric"><span>先落者</span><b id="ntMFirst">金属片 先落</b></div>
+            <div class="metric"><span>落地时间差 Δt</span><b id="ntMSpread">0.463 s</b></div>
+          </div>
+          <div class="nt-actions">
+            <button class="btn primary" id="ntRun" type="button" aria-pressed="false">▶ 释放落体</button>
+            <button class="btn" id="ntReset" type="button">复位</button>
+            <button class="btn" id="ntRecord" type="button">记录一组数据</button>
+            <button class="btn small" id="ntCsv" type="button">导出 CSV</button>
+            <button class="btn small" id="ntSave" type="button">保存到记录本</button>
+            <a class="btn small" id="ntFullLink" href="全真实验室.html#station-mech">去全真实验室看记录</a>
+          </div>
+          <p class="note" id="ntSaveMsg" role="status">保存后同时写入实验记录本与全真数据桥（来源「牛顿管落体」· 力学实验区）。</p>
+          <div class="card soft nt-trials">
+            <div class="nt-trials-head"><h3>测量记录</h3><span class="pill" id="ntCount">0 组</span></div>
+            <div class="table-wrap">
+              <table class="nt-trial-table">
+                <thead><tr><th>次数</th><th>抽气 / %</th><th>压强 / kPa</th><th>密度 / (kg·m⁻³)</th><th>金属片 / s</th><th>羽毛 / s</th><th>纸片或纸团 / s</th><th>先落者</th><th>说明</th></tr></thead>
+                <tbody id="ntRows"><tr><td colspan="9" class="note">先在空气中释放一次，再把纸片揉成团或抽气到接近真空，分别点击“记录一组数据”，比较三种物体的落地时间。</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>抽气程度与纸片形态</h2><span class="pill" id="ntState">空气中 · 抽气 0%</span></div>
+          <div class="nt-presets" role="group" aria-label="抽气程度预设">
+            <button class="btn on" type="button" data-nt-preset="0" aria-pressed="true">空气 0%</button>
+            <button class="btn" type="button" data-nt-preset="50" aria-pressed="false">抽气 50%</button>
+            <button class="btn" type="button" data-nt-preset="100" aria-pressed="false">接近真空 100%</button>
+          </div>
+          <div class="control"><label><span>抽气程度（0% 空气 — 100% 接近真空）</span><b id="ntEvacVal">0%</b></label><input type="range" id="ntEvac" min="0" max="100" step="1" value="0" aria-label="抽气程度百分比"></div>
+          <div class="nt-paper" role="group" aria-label="纸片形态">
+            <button class="btn on" type="button" data-nt-paper="sheet" aria-pressed="true">平展纸片</button>
+            <button class="btn" type="button" data-nt-paper="ball" aria-pressed="false">揉成纸团</button>
+          </div>
+          <p class="note nt-hint" id="ntHint">牛顿管竖直放置，管顶同时释放金属片、羽毛和纸片；在空气中观察下落快慢，再把纸片揉成团比较迎风面积的影响，逐级抽气到接近真空观察三者是否同时落地。可在画布上左右拖动改变抽气程度，聚焦画布后用 ←/→ 步进 5%、↑/↓ 步进 1%，空格释放或暂停，P 切换纸片形态，1/2/3 切换空气、50%、100%。</p>
+          <div class="card soft nt-formula-card"><h3 style="margin:0 0 6px">实时计算</h3><p class="note nt-formula" id="ntFormula">—</p></div>
+          <div class="card soft nt-conc-card"><h3 style="margin:0 0 6px">实验结论</h3><p class="note" id="ntConclusion">—</p></div>
+        </div>
+      </div>
+      <p class="footer-note">模型说明：牛顿管长 H = 1.20 m，g 取 9.8 m·s⁻²，管内空气密度按 ρ = 1.20×(1 − 抽气程度/100) kg·m⁻³ 计算（100% 时视为真空、完全忽略阻力），忽略物体间相互影响与气流。有空气时按 a = g − (ρC_dA/2m)v² 积分得落地时间，物体参数为教学估算：金属片 20 g、C_dA = 4.4×10⁻⁴ m²，羽毛 0.5 g、C_dA = 4.2×10⁻³ m²，平展纸片 4 g、C_dA = 0.026 m²，纸团 4 g、C_dA = 7.2×10⁻⁴ m²；数值为模型示意，真实数据随形状、姿态与气流变化。</p>
     </div>
   <div id="phy-projectile" style="display:none">
       <div class="workflow" id="projFlow" aria-label="平抛运动实验流程">
@@ -2313,6 +2389,8 @@
 <script src="phy-friction-view.js"></script>
 <script src="phy-newton3.js"></script>
 <script src="phy-newton3-view.js"></script>
+<script src="phy-newton-tube.js"></script>
+<script src="phy-newton-tube-view.js"></script>
 <script src="phy-basics.js"></script>
 <script src="lab-boot.js"></script>
 <script src="phy-projectile.js"></script>

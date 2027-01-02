@@ -376,7 +376,7 @@ test('流程拆分与课代表：物理流程键（契约投影逐键存在 + �
   });
   const coach = fs.readFileSync(path.join(LAB, 'lab-coach-data.js'), 'utf8');
   assert(coach.includes("'phy:sensor':{name:'传感器 · 光敏电阻、热敏电阻与霍尔元件',host:'#phy-sensor .canvas-wrap'}"));
-  return '化学/生物 12 流程 + 物理 21 流程（传感器 5 步含双曲线与整定）· 四页顺序加载 · LABS 已登记';
+  return '化学/生物 12 流程 + 物理 22 流程（传感器 5 步含双曲线与整定）· 四页顺序加载 · LABS 已登记';
 });
 
 test('联动登记：数据桥 / 单位配方 / 视图路由 / 契约 support+suite / 行数 ≤800 与零注释', () => {
@@ -393,8 +393,8 @@ test('联动登记：数据桥 / 单位配方 / 视图路由 / 契约 support+su
   assert.strictEqual(sup.suite, 'lab-phy-sensor'); assert.strictEqual(supD.suite, 'lab-phy-sensor');
   assert.strictEqual(contract.suites[sup.suite], 'scripts/check-phy-sensor.cjs');
   assert(bridge.includes("'phy-sensor': '传感器'") && bridge.includes("'phy-sensor': '#facc15'") && bridge.includes('物理演示.html#sensor'));
-  assert(bridge.includes("var VERSION = '1.23.0'"));
-  assert.strictEqual(units.version, '1.18.0');
+  assert(bridge.includes("var VERSION = '1.24.0'"));
+  assert.strictEqual(units.version, '1.19.0');
   assert(units.recipeById('phy-sensor'), 'sensor 配方存在（units 总数断言单点收敛于 check-lab-units.cjs；单位存在性由下方 u1-u5 断言覆盖）');
   const u1 = units.unitById('phy-ldr'), u2 = units.unitById('phy-ntc'), u3 = units.unitById('phy-hall'), u4 = units.unitById('phy-relay'), u5 = units.unitById('phy-magnet-wheel');
   assert(u1 && u2 && u3 && u4 && u5);

@@ -474,6 +474,7 @@
         $('#phy-spring').style.display=which==='spring'?'':'none';
         if($('#phy-friction')) $('#phy-friction').style.display=which==='friction'?'':'none';
         if($('#phy-newton3')) $('#phy-newton3').style.display=which==='newton3'?'':'none';
+        if($('#phy-newton-tube')) $('#phy-newton-tube').style.display=which==='newton-tube'?'':'none';
         if($('#phy-projectile')) $('#phy-projectile').style.display=which==='projectile'?'':'none';
         if($('#phy-circuit')) $('#phy-circuit').style.display=which==='circuit'?'':'none';
         if($('#phy-pendulum')) $('#phy-pendulum').style.display=which==='pendulum'?'':'none';
@@ -505,6 +506,7 @@ if($('#phy-wl-b4')) $('#phy-wl-b4').style.display=which==='wl-b4'?'':'none';
         if(which!=='problem' && window.PhyProblem && window.PhyProblem.onHide) window.PhyProblem.onHide();
         if(which!=='friction' && window.PhyFriction && window.PhyFriction.onHide) window.PhyFriction.onHide();
         if(which!=='newton3' && window.PhyNewton3 && window.PhyNewton3.onHide) window.PhyNewton3.onHide();
+        if(which!=='newton-tube' && window.PhyNewtonTube && window.PhyNewtonTube.onHide) window.PhyNewtonTube.onHide();
         if(which!=='lens' && window.PhyLens && window.PhyLens.onHide) window.PhyLens.onHide();
         if(which!=='em' && window.PhyEM && window.PhyEM.onHide) window.PhyEM.onHide();
         if(which!=='lenz' && window.PhyLenz && window.PhyLenz.onHide) window.PhyLenz.onHide();
@@ -523,6 +525,7 @@ if($('#phy-wl-b4')) $('#phy-wl-b4').style.display=which==='wl-b4'?'':'none';
         else if(which==='spring'){ drawSpring(); drawSpringGraph(); }
         else if(which==='friction' && window.PhyFriction){ window.PhyFriction.onShow(); }
         else if(which==='newton3' && window.PhyNewton3){ window.PhyNewton3.onShow(); }
+        else if(which==='newton-tube' && window.PhyNewtonTube){ window.PhyNewtonTube.onShow(); }
         else if(which==='projectile' && window.PhyProjectile){ window.PhyProjectile.draw(); }
         else if(which==='circuit' && window.PhyCircuit){ window.PhyCircuit.onShow(); }
         else if(which==='pendulum' && window.PhyPendulum){ window.PhyPendulum.onShow(); }
@@ -554,7 +557,18 @@ if($('#phy-wl-b4')) $('#phy-wl-b4').style.display=which==='wl-b4'?'':'none';
         var aliases={'phy-circuit':'circuit','phy-incline':'incline','phy-spring':'spring','wl-incline':'incline','wl-spring':'spring'};
         return aliases[k]||k;
       }
-      function activatePhyHash(){ var k=normalizePhyHash(location.hash); var b=document.querySelector('.subtab[data-phy="'+k+'"]'); if(b) b.click(); }
+      function activatePhyHash(){
+        var raw=String(location.hash||'').replace(/^#/,''), parts=raw.split('@'), k=parts[0], p=parts[1]||'', examMode='';
+        if(k==='phy-exam'){
+          if(/^wl26/.test(p)) k='newton-tube';
+          else if(/^wl28/.test(p)) k='friction';
+          else if(/^wl29/.test(p)) k='newton3';
+          else if(/^wl25/.test(p)){ k='phy-exam'; examMode='wl01'; }
+        }
+        k=normalizePhyHash(k);
+        var b=document.querySelector('.subtab[data-phy="'+k+'"]');
+        if(b){ b.click(); if(examMode){ var applyExam=function(){ if(window.PhyExam && window.PhyExam.setMode){ window.PhyExam.setMode(examMode,false); return true; } return false; }; if(!applyExam()){ var tries=0, timer=setInterval(function(){ if(applyExam() || ++tries>25) clearInterval(timer); }, 30); } } }
+      }
       window.addEventListener('hashchange',activatePhyHash); activatePhyHash();
     })();
     if($('#phySave')) $('#phySave').addEventListener('click',function(){

@@ -1,0 +1,142 @@
+[
+  {
+    "rel": "学业工作台/应用/contracts/lab-modules.json",
+    "hash": "5262f4d894a0054e6e326a42859202c83f163aa0",
+    "lines": 2741
+  },
+  {
+    "rel": "学业工作台/应用/zones/lab/lab-data-bridge.js",
+    "hash": "9d8f0d493841fa00d8f4bb3c907302fb305590e3",
+    "lines": 704
+  },
+  {
+    "rel": "学业工作台/应用/zones/lab/lab-units.js",
+    "hash": "23853fa14e16154ef265ec2f626938e0e2e11c91",
+    "lines": 591
+  },
+  {
+    "rel": "学业工作台/应用/zones/lab/lab-units-view.js",
+    "hash": "aa7bd9bcab989d57dd646f6934f8ce898f94d652",
+    "lines": 393
+  },
+  {
+    "rel": "学业工作台/应用/zones/lab/phy-basics.js",
+    "hash": "e1045354bc786f47963830d59e95a74370eae593",
+    "lines": 586
+  },
+  {
+    "rel": "学业工作台/应用/zones/lab/lab-app.js",
+    "hash": "95ef1ee17853b7bac93bcd3327e8c3e2dde3ea12",
+    "lines": 2248
+  },
+  {
+    "rel": "学业工作台/应用/zones/lab/物理演示.html",
+    "hash": "59d28bed9043592a2c04c46d4d9074dc7bf70a9c",
+    "lines": 2474
+  },
+  {
+    "rel": "学业工作台/应用/zones/lab/lab-procedures-phy.js",
+    "hash": "75ea4d4c635ce7dcc93d8c1f8a91ee0f51eae192",
+    "lines": 377
+  },
+  {
+    "rel": "学业工作台/应用/zones/lab/lab-coach-data.js",
+    "hash": "bd1bc9741120db43a6656e31caf0323facde5bc3",
+    "lines": 303
+  },
+  {
+    "rel": "学业工作台/应用/zones/lab/plugin.json",
+    "hash": "659bfb4904fe07b42662f01b4c1257fb47b58e03",
+    "lines": 1584
+  },
+  {
+    "rel": "学业工作台/应用/scripts/check-lab-a11y.cjs",
+    "hash": "9a7aadc87ce36b4cc0750c389a8a835ed1d0e5e2",
+    "lines": 272
+  },
+  {
+    "rel": "学业工作台/应用/scripts/check-lab-data-bridge.cjs",
+    "hash": "e010849f743938ae681c5f926d12c03ab5dcb019",
+    "lines": 425
+  },
+  {
+    "rel": "学业工作台/应用/scripts/check-lab-units.cjs",
+    "hash": "a1ef355a36a693162275ead043506d41a44d1254",
+    "lines": 237
+  },
+  {
+    "rel": "学业工作台/应用/scripts/check-phy-ampere.cjs",
+    "hash": "e4999844c25444be266408b0a7094b43c156031a",
+    "lines": 256
+  },
+  {
+    "rel": "学业工作台/应用/scripts/check-phy-comm.cjs",
+    "hash": "129350221fc2bb23419dccddca7c9f2ba59849c9",
+    "lines": 239
+  },
+  {
+    "rel": "学业工作台/应用/scripts/check-phy-cyclo.cjs",
+    "hash": "f064a949b2f470de81a1906286180dc3e24d4cf9",
+    "lines": 255
+  },
+  {
+    "rel": "学业工作台/应用/scripts/check-phy-friction.cjs",
+    "hash": "adb058affed3e91265bf0ebdd333430b48289235",
+    "lines": 203
+  },
+  {
+    "rel": "学业工作台/应用/scripts/check-phy-mass.cjs",
+    "hash": "acd0f9fc4627a4f8a79d5eb608b7f67a2a4d5e01",
+    "lines": 266
+  },
+  {
+    "rel": "学业工作台/应用/scripts/check-phy-newton3.cjs",
+    "hash": "e4a96be497906ae0feae524a24cb5aa3a7da13f0",
+    "lines": 192
+  },
+  {
+    "rel": "学业工作台/应用/scripts/check-phy-osc.cjs",
+    "hash": "2bdea9ea40be127440ec7f5fec8f9bb13ea2ca27",
+    "lines": 208
+  },
+  {
+    "rel": "学业工作台/应用/scripts/check-phy-resonance.cjs",
+    "hash": "a2ab5977295772b495a1164f30464ba3fffa542d",
+    "lines": 269
+  },
+  {
+    "rel": "学业工作台/应用/scripts/check-phy-selector.cjs",
+    "hash": "433fd0152a285e0724181a89aff95688e6059cdb",
+    "lines": 270
+  },
+  {
+    "rel": "学业工作台/应用/scripts/check-phy-sensor.cjs",
+    "hash": "cf2f753d4045ed92f8f68bf6bba544b41b9c7bba",
+    "lines": 425
+  },
+  {
+    "rel": "学业工作台/应用/scripts/check-phy-spectrum.cjs",
+    "hash": "4baaf00076649a616257dfc21834403b4db3ea94",
+    "lines": 225
+  },
+  {
+    "rel": "学业工作台/应用/zones/lab/phy-newton-tube.js",
+    "hash": "f41317d1579b39bd328181062ce5733212c5d906",
+    "lines": 207
+  },
+  {
+    "rel": "学业工作台/应用/zones/lab/phy-newton-tube-view.js",
+    "hash": "d03e7ba248e0aef1bb8b1522b82661861bd25c50",
+    "lines": 568
+  },
+  {
+    "rel": "学业工作台/应用/zones/lab/phy-newton-tube.css",
+    "hash": "2eb07d0db2d45ee9f95a5fc269fc11c25c793d98",
+    "lines": 45
+  },
+  {
+    "rel": "学业工作台/应用/scripts/check-phy-newton-tube.cjs",
+    "hash": "18f5b1882c5d51c93c54eec2c41d1e6f1bd19004",
+    "lines": 247
+  }
+]

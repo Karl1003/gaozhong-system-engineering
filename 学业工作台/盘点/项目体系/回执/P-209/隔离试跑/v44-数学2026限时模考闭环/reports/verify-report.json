@@ -1,0 +1,2154 @@
+{
+  "schema": "p209/exam-verify-report/v1",
+  "ok": true,
+  "tool": "verify.mjs (v44-验收草案 C 组)",
+  "version": "v44-shuxue2026-exam-v1",
+  "checkedAt": "2027-01-02T10:40:35.021Z",
+  "pkg": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v44-数学2026限时模考闭环",
+  "assertions": 218,
+  "assertionsPassed": 218,
+  "failed": [],
+  "items": [
+    {
+      "name": "【G1】前置文件全部存在（index/model/build-report/题库/MD/KaTeX/题图）",
+      "ok": true,
+      "observed": []
+    },
+    {
+      "name": "【G1】scripts/build.mjs 存在（集成时与 verify.mjs 同目录）",
+      "ok": true,
+      "observed": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v44-数学2026限时模考闭环\\scripts\\build.mjs"
+    },
+    {
+      "name": "【G1】build 第一次运行 exit 0",
+      "ok": true,
+      "observed": "P209_V44_SHUXUE_EXAM_BUILD OK\ndata    E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v44-数学2026限时模考闭环\\data\\exam-model-v1.json 76623 b6692c9fcbce90ae\nhtml    E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v44-数学2026限时模考闭环\\index.html 2421212 008e383a229bb17f\nassets  1 files / 98952 bytes\nkatex   1298 formula segments; fignotes 0 ; figures 1 ; displayMath 0\ncounts  {\"questions\":19,\"single\":8,\"multi\":3,\"fill\":3,\"subjective\":5,\"choice\":11,\"selfScore\":8,\"scoreTotal\":150,\"objectiveScore\":58,\"subjectiveScore\":92,\"durationMinutes\":120,\"figures\":1,\"figureFiles\":1,\"figureQuestions\":1,\"fignotes\":0,\"katexRendered\":1298,\"katexErrors\":0,\"displayMath\":0,\"stemCharsMin\":16,\"stemCharsMax\":406,\"stemCharsMinQuestion\":9,\"stemCharsMaxQuestion\":19}\nassertions 103\n"
+    },
+    {
+      "name": "【G1】build 第二次运行 exit 0",
+      "ok": true,
+      "observed": "P209_V44_SHUXUE_EXAM_BUILD OK\ndata    E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v44-数学2026限时模考闭环\\data\\exam-model-v1.json 76623 b6692c9fcbce90ae\nhtml    E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v44-数学2026限时模考闭环\\index.html 2421212 008e383a229bb17f\nassets  1 files / 98952 bytes\nkatex   1298 formula segments; fignotes 0 ; figures 1 ; displayMath 0\ncounts  {\"questions\":19,\"single\":8,\"multi\":3,\"fill\":3,\"subjective\":5,\"choice\":11,\"selfScore\":8,\"scoreTotal\":150,\"objectiveScore\":58,\"subjectiveScore\":92,\"durationMinutes\":120,\"figures\":1,\"figureFiles\":1,\"figureQuestions\":1,\"fignotes\":0,\"katexRendered\":1298,\"katexErrors\":0,\"displayMath\":0,\"stemCharsMin\":16,\"stemCharsMax\":406,\"stemCharsMinQuestion\":9,\"stemCharsMaxQuestion\":19}\nassertions 103\n"
+    },
+    {
+      "name": "【G1】两次构建 data 哈希一致（确定性）",
+      "ok": true,
+      "observed": "b6692c9fcbce90ae2e7d7160d5f87816df308170cade11686efbf40993272ff2"
+    },
+    {
+      "name": "【G1】两次构建 index.html 哈希一致（确定性）",
+      "ok": true,
+      "observed": "008e383a229bb17f97c3766b2047335a9bfc1b19351e41d8484464da2dd22c48"
+    },
+    {
+      "name": "【G1】两次构建 build-report 哈希一致（确定性）",
+      "ok": true,
+      "observed": "f00f6e9d6562d740406622e2aa8ee3d61e732bb1e69d26314b8eb024a5713f58"
+    },
+    {
+      "name": "【G1】题库 JSON 字节数 pin（58230）",
+      "ok": true,
+      "observed": {
+        "bytes": 58230
+      }
+    },
+    {
+      "name": "【G1】题库 JSON sha256 pin",
+      "ok": true,
+      "observed": "4bbca92f6456417e8c00b8f79f0189f9211ce942dea6b9a4a2cf55acd1b28a89"
+    },
+    {
+      "name": "【G1】HB-001 源 MD 字节数 pin（67521）",
+      "ok": true,
+      "observed": {
+        "bytes": 67521
+      }
+    },
+    {
+      "name": "【G1】HB-001 源 MD sha256 pin",
+      "ok": true,
+      "observed": "a0a52ca66eff521c7d9f7bbc51b67b49b6d11fa2c866b9da76b0615d3e411a2d"
+    },
+    {
+      "name": "【G1】doc-0115.png 字节数 pin（98952）",
+      "ok": true,
+      "observed": {
+        "bytes": 98952
+      }
+    },
+    {
+      "name": "【G1】doc-0115.png sha256 pin（13c4acad…5315a5）",
+      "ok": true,
+      "observed": "13c4acaddbd21c1253e72357ab2b5ea1fd10ea6ab818e72296844350456315a5"
+    },
+    {
+      "name": "【G1】katex.min.js 字节/sha pin（275414）",
+      "ok": true,
+      "observed": {
+        "bytes": 275414,
+        "sha": "e6bfe5deebd4c7ccd272055bab63bd3ab2c73b907b6e6a22d352740a81381fd4"
+      }
+    },
+    {
+      "name": "【G1】katex.min.css 字节/sha pin（23335）",
+      "ok": true,
+      "observed": {
+        "bytes": 23335,
+        "sha": "717bc9ae7853b61f0f76455dddf0ecd4f527a783f42de2ac24684899c1c46258"
+      }
+    },
+    {
+      "name": "【G1】vendor woff2 20 个合计 259792 B",
+      "ok": true,
+      "observed": {
+        "count": 20,
+        "bytes": 259792
+      }
+    },
+    {
+      "name": "【G1】源 MD 四大题行位与原句（单选 L39 / 多选 L73 / 填空 L91 / 解答 L99）",
+      "ok": true,
+      "observed": {
+        "L39": "一,选择题：本题共8小题,每小题5分,共40分．在每小题给出的四个选项中,只有一项是符合题目要求的．",
+        "L73": "二,选择题：本题共3小题,每小题6分,共18分．在每小题给出的四个选项中,有多项符合题目要求．全部选对的得6分,部分选对的得部分分,有选错的得0分．",
+        "L91": "三,填空题：本题共3小题,每小题5分,共15分．",
+        "L99": "四,解答题：本题共5小题,共77分．解答应写出文字说明,证明过程或演算步骤．"
+      }
+    },
+    {
+      "name": "【G2】bank.schema=quiz-bank/v1，source=gk2026-hb，count=19，sourceTitle 正确",
+      "ok": true,
+      "observed": {
+        "schema": "quiz-bank/v1",
+        "source": "gk2026-hb",
+        "count": 19,
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）"
+      }
+    },
+    {
+      "name": "【G2】items.length=19 且 n=1..19 不重不漏",
+      "ok": true,
+      "observed": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19"
+    },
+    {
+      "name": "【G2】分值序列 [5×8,6×3,5×3,13,15,15,17,17]",
+      "ok": true,
+      "observed": "5 分|5 分|5 分|5 分|5 分|5 分|5 分|5 分|6 分|6 分|6 分|5 分|5 分|5 分|13 分|15 分|15 分|17 分|17 分"
+    },
+    {
+      "name": "【G2】分值合计 150",
+      "ok": true,
+      "observed": 150
+    },
+    {
+      "name": "【G2】kind 序列 choice×8/multi×3/fill×3/subjective×5",
+      "ok": true,
+      "observed": "choice,choice,choice,choice,choice,choice,choice,choice,multi,multi,multi,fill,fill,fill,subjective,subjective,subjective,subjective,subjective"
+    },
+    {
+      "name": "【G2】type 序列 单选×8/多选×3/填空×3/解答×5",
+      "ok": true,
+      "observed": "单选题|单选题|单选题|单选题|单选题|单选题|单选题|单选题|多选题|多选题|多选题|填空题|填空题|填空题|解答题|解答题|解答题|解答题|解答题"
+    },
+    {
+      "name": "【G2】单选答案 B,A,C,D,D,B,B,A",
+      "ok": true,
+      "observed": "B,A,C,D,D,B,B,A"
+    },
+    {
+      "name": "【G2】多选答案 ACD,BC,BCD",
+      "ok": true,
+      "observed": "ACD,BC,BCD"
+    },
+    {
+      "name": "【G2】Q12—Q14 填空答案为 LaTeX 文本且非空（含 $ 公式）",
+      "ok": true,
+      "observed": [
+        "$\\dfrac{\\sqrt{66}}{6}$",
+        "① $\\dfrac{3\\pi}{2}$　② 1",
+        "$\\dfrac{\\sqrt[3]{12}}{2}$"
+      ]
+    },
+    {
+      "name": "【G2】Q15—Q19 解答参考答案非空（参考解答文本）",
+      "ok": true,
+      "observed": [
+        169,
+        34,
+        132,
+        90,
+        73
+      ]
+    },
+    {
+      "name": "【G2】quality 19/19=真题原卷解析版；ocr 19/19=false",
+      "ok": true,
+      "observed": {
+        "quality": [
+          "真题原卷解析版"
+        ],
+        "ocr": [
+          false
+        ]
+      }
+    },
+    {
+      "name": "【G2】hasAnswer/hasSolution 19/19=true，answer/solution 非空",
+      "ok": true,
+      "observed": [
+        {
+          "q": 1,
+          "ha": true,
+          "hs": true,
+          "a": 1,
+          "s": 66
+        },
+        {
+          "q": 2,
+          "ha": true,
+          "hs": true,
+          "a": 1,
+          "s": 154
+        },
+        {
+          "q": 3,
+          "ha": true,
+          "hs": true,
+          "a": 1,
+          "s": 435
+        },
+        {
+          "q": 4,
+          "ha": true,
+          "hs": true,
+          "a": 1,
+          "s": 136
+        },
+        {
+          "q": 5,
+          "ha": true,
+          "hs": true,
+          "a": 1,
+          "s": 568
+        },
+        {
+          "q": 6,
+          "ha": true,
+          "hs": true,
+          "a": 1,
+          "s": 2036
+        },
+        {
+          "q": 7,
+          "ha": true,
+          "hs": true,
+          "a": 1,
+          "s": 595
+        },
+        {
+          "q": 8,
+          "ha": true,
+          "hs": true,
+          "a": 1,
+          "s": 1120
+        },
+        {
+          "q": 9,
+          "ha": true,
+          "hs": true,
+          "a": 3,
+          "s": 462
+        },
+        {
+          "q": 10,
+          "ha": true,
+          "hs": true,
+          "a": 2,
+          "s": 1407
+        },
+        {
+          "q": 11,
+          "ha": true,
+          "hs": true,
+          "a": 3,
+          "s": 2522
+        },
+        {
+          "q": 12,
+          "ha": true,
+          "hs": true,
+          "a": 22,
+          "s": 416
+        },
+        {
+          "q": 13,
+          "ha": true,
+          "hs": true,
+          "a": 23,
+          "s": 2451
+        },
+        {
+          "q": 14,
+          "ha": true,
+          "hs": true,
+          "a": 25,
+          "s": 825
+        },
+        {
+          "q": 15,
+          "ha": true,
+          "hs": true,
+          "a": 169,
+          "s": 1795
+        },
+        {
+          "q": 16,
+          "ha": true,
+          "hs": true,
+          "a": 34,
+          "s": 1406
+        },
+        {
+          "q": 17,
+          "ha": true,
+          "hs": true,
+          "a": 132,
+          "s": 1075
+        },
+        {
+          "q": 18,
+          "ha": true,
+          "hs": true,
+          "a": 90,
+          "s": 4151
+        },
+        {
+          "q": 19,
+          "ha": true,
+          "hs": true,
+          "a": 73,
+          "s": 4413
+        }
+      ]
+    },
+    {
+      "name": "【G2】Q1—Q11 选项 A—D 齐备且非空",
+      "ok": true,
+      "observed": []
+    },
+    {
+      "name": "【G2】Q12—Q19 fill/subjective 无 options 字段或为空数组",
+      "ok": true,
+      "observed": []
+    },
+    {
+      "name": "【G2】选择答案合法（单选唯一；多选不重复升序且⊆ABCD）",
+      "ok": true,
+      "observed": []
+    },
+    {
+      "name": "【G2】19 题 knowledge/page 齐全",
+      "ok": true,
+      "observed": []
+    },
+    {
+      "name": "【G2】题库 LaTeX 片段 1298 段（同一口径 \\$\\$?([^$\\n]+?)\\$）",
+      "ok": true,
+      "observed": 1298
+    },
+    {
+      "name": "【G2】题库文本无残留裸 $（2596 个 = 1298×2）",
+      "ok": true,
+      "observed": 2596
+    },
+    {
+      "name": "【G2】题干字数区间 16—406（最小 Q9=16，最大 Q19=406；主对话勘误）",
+      "ok": true,
+      "observed": {
+        "min": 16,
+        "max": 406,
+        "byQ": [
+          29,
+          76,
+          155,
+          39,
+          103,
+          49,
+          290,
+          225,
+          16,
+          99,
+          174,
+          32,
+          177,
+          177,
+          346,
+          179,
+          275,
+          297,
+          406
+        ]
+      }
+    },
+    {
+      "name": "【G3】model.schema=p209/exam-model/v1",
+      "ok": true,
+      "observed": "p209/exam-model/v1"
+    },
+    {
+      "name": "【G3】model.version=v44-shuxue2026-exam-v1",
+      "ok": true,
+      "observed": {
+        "top": "v44-shuxue2026-exam-v1",
+        "exam": "v44-shuxue2026-exam-v1"
+      }
+    },
+    {
+      "name": "【G3】model.builtAt=2027-01-02（固定日期，无时间戳）",
+      "ok": true,
+      "observed": "2027-01-02"
+    },
+    {
+      "name": "【G3】exam.id=HB-001-2026-shuxue",
+      "ok": true,
+      "observed": "HB-001-2026-shuxue"
+    },
+    {
+      "name": "【G3】exam.storageKey=p209-v44-shuxue2026-exam-v1",
+      "ok": true,
+      "observed": "p209-v44-shuxue2026-exam-v1"
+    },
+    {
+      "name": "【G3】durationMinutes=120 / durationMs=7200000",
+      "ok": true,
+      "observed": {
+        "m": 120,
+        "ms": 7200000
+      }
+    },
+    {
+      "name": "【G3】totalScore=150 / objectiveScore=58 / subjectiveScore=92",
+      "ok": true,
+      "observed": {
+        "total": 150,
+        "obj": 58,
+        "subj": 92
+      }
+    },
+    {
+      "name": "【G3】58+92=150 守恒",
+      "ok": true,
+      "observed": {
+        "o": 58,
+        "s": 92
+      }
+    },
+    {
+      "name": "【G3】题量计数 11 客观 / 8 单选 / 3 多选 / 3 填空 / 5 解答 / 8 自评",
+      "ok": true,
+      "observed": {
+        "objectiveCount": 11,
+        "single": 8,
+        "multi": 3,
+        "fill": 3,
+        "subjective": 5,
+        "self": 8
+      }
+    },
+    {
+      "name": "【G3】singleFullScore=5 / multiFullScore=6",
+      "ok": true,
+      "observed": {
+        "s": 5,
+        "m": 6
+      }
+    },
+    {
+      "name": "【G3】multiPartialRule 含「6×选对个数÷正确项数」比例折算口径",
+      "ok": true,
+      "observed": "多选部分分 = 6 × 选对个数 ÷ 正确选项总数（所选须为正确项的非空真子集；含错选或空选得 0 分；按 6×选对个数÷正确项数 折算，待核官方评分细则 U-Multi）"
+    },
+    {
+      "name": "【G3】exam.answerKey 精确 = B,A,C,D,D,B,B,A | ACD,BC,BCD",
+      "ok": true,
+      "observed": "B,A,C,D,D,B,B,A | ACD,BC,BCD"
+    },
+    {
+      "name": "【G3】scoringNote 含源 MD L73 原句「部分选对的得部分分」",
+      "ok": true,
+      "observed": "源 MD L39 为单选规则（8 小题×5 分共 40 分）；L73 原句：「二,选择题：本题共3小题,每小题6分,共18分．在每小题给出的四个选项中,有多项符合题目要求．全部选对的得6分,部分选对的得部分分,有选错的得0分．」其中“部分选对的得部分分”的具体折算比例源卷未写明；本包按 6×选对个数÷正确项数 折算（如 Q9 ACD 选 AC 得 4 分、选 A 得 2 分；Q10 BC 选 B 得 3 分；Q11 BCD 选 BC 得 4 分、选 B 得 2 分），待核官方评分细则（U-Multi）。"
+    },
+    {
+      "name": "【G3】durationNote 如实标注「源 MD 未载时长 + 120 分钟设定 + 待核 U-Time」，不得伪称源卷引文",
+      "ok": true,
+      "observed": "源 MD 未载考试时长（全文“分钟”0 次）；按 2026 新课标Ⅰ卷数学科目 120 分钟设定（待核 U-Time，D 项），非源卷引文。"
+    },
+    {
+      "name": "【G3】paper 身份 HB-001/数学/2026/湖北，19 题 150 分 120 分钟",
+      "ok": true,
+      "observed": {
+        "id": "HB-001",
+        "subject": "数学",
+        "year": 2026,
+        "region": "湖北",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "questionCount": 19,
+        "singleCount": 8,
+        "multiCount": 3,
+        "fillCount": 3,
+        "subjectiveCount": 5,
+        "choiceCount": 11,
+        "selfScoreCount": 8,
+        "totalScore": 150,
+        "scoreBreakdown": "单选 8×5=40；多选 3×6=18（全对 6 / 部分按 6×选对个数÷正确项数 / 错选 0）；填空 Q12—Q14 3×5=15；解答 Q15 13、Q16 15、Q17 15、Q18 17、Q19 17 共 77；自评 8 题合计 92",
+        "durationMinutes": 120,
+        "durationNote": "源 MD 未载考试时长（全文“分钟”0 次）；按 2026 新课标Ⅰ卷数学科目 120 分钟设定（待核 U-Time，D 项），非源卷引文。",
+        "scoringNote": "源 MD 规则行：单选 L39（8×5=40）、多选 L73：「二,选择题：本题共3小题,每小题6分,共18分．在每小题给出的四个选项中,有多项符合题目要求．全部选对的得6分,部分选对的得部分分,有选错的得0分．」（比例折算 6k/n 为 U-Multi 待裁细则）；填空节 L91、解答节 L99。",
+        "figureQuestionCount": 1,
+        "figureReferenceCount": 1,
+        "figureFileCount": 1,
+        "fignoteCount": 0
+      }
+    },
+    {
+      "name": "【G3】paper 图计数 1/1/1/0（question/reference/file/fignote）",
+      "ok": true,
+      "observed": {
+        "q": 1,
+        "ref": 1,
+        "file": 1,
+        "note": 0
+      }
+    },
+    {
+      "name": "【G3】figures[0]=doc-0115.png/Q15/98952/sha 前缀 13c4acad/placement after-stem",
+      "ok": true,
+      "observed": [
+        {
+          "file": "doc-0115.png",
+          "question": 15,
+          "bytes": 98952,
+          "sha256": "13c4acaddbd21c1253e72357ab2b5ea1fd10ea6ab818e72296844350456315a5",
+          "placement": "after-stem"
+        }
+      ]
+    },
+    {
+      "name": "【G3】source 块 pins/quality/ocr/katex/font 齐全",
+      "ok": true,
+      "observed": {
+        "bankPath": "学业工作台/content/quiz/banks/gk2026-hb-SX.json",
+        "bankBytes": 58230,
+        "bankSha256": "4bbca92f6456417e8c00b8f79f0189f9211ce942dea6b9a4a2cf55acd1b28a89",
+        "mdPath": "数据收集/题库与真题/真题Markdown库-2026-12-20/papers/HB/HB-001_2026年全国1卷数学高考真题含详解.md",
+        "mdBytes": 67521,
+        "mdSha256": "a0a52ca66eff521c7d9f7bbc51b67b49b6d11fa2c866b9da76b0615d3e411a2d",
+        "quality": "真题原卷解析版",
+        "ocr": false,
+        "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html",
+        "schema": "quiz-bank/v1",
+        "katexVersion": "0.16.11",
+        "katexJsSha256": "e6bfe5deebd4c7ccd272055bab63bd3ab2c73b907b6e6a22d352740a81381fd4",
+        "katexCssSha256": "717bc9ae7853b61f0f76455dddf0ecd4f527a783f42de2ac24684899c1c46258",
+        "fontCount": 20,
+        "fontBytes": 259792
+      }
+    },
+    {
+      "name": "【G3】questions.length=19 且 n=1..19",
+      "ok": true,
+      "observed": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19"
+    },
+    {
+      "name": "【G3】model 分值序列与合计 150",
+      "ok": true,
+      "observed": "5,5,5,5,5,5,5,5,6,6,6,5,5,5,13,15,15,17,17"
+    },
+    {
+      "name": "【G3】model kind 序列 choice×8/multi×3/fill×3/subjective×5",
+      "ok": true,
+      "observed": "choice:choice|choice:choice|choice:choice|choice:choice|choice:choice|choice:choice|choice:choice|choice:choice|multi:multi|multi:multi|multi:multi|fill:fill|fill:fill|fill:fill|subjective:subjective|subjective:subjective|subjective:subjective|subjective:subjective|subjective:subjective"
+    },
+    {
+      "name": "【G3】model answerKind 归一 single-choice×8/multi-choice×3/fill-in×3/reference-answer×5",
+      "ok": true,
+      "observed": "single-choice,single-choice,single-choice,single-choice,single-choice,single-choice,single-choice,single-choice,multi-choice,multi-choice,multi-choice,fill-in,fill-in,fill-in,reference-answer,reference-answer,reference-answer,reference-answer,reference-answer"
+    },
+    {
+      "name": "【G3】model 单选/多选答案与 answerKey 一致",
+      "ok": true,
+      "observed": {
+        "single": [
+          "B",
+          "A",
+          "C",
+          "D",
+          "D",
+          "B",
+          "B",
+          "A"
+        ],
+        "multi": [
+          "ACD",
+          "BC",
+          "BCD"
+        ]
+      }
+    },
+    {
+      "name": "【G3】每题含 SPEC §7 全部字段（含 stemBlocks/answerBlocks/analysisBlocks）",
+      "ok": true,
+      "observed": []
+    },
+    {
+      "name": "【G3】Q12—Q19 model.options 为 []（fill/subjective 无选项）",
+      "ok": true,
+      "observed": []
+    },
+    {
+      "name": "【G3】build-report ok=true",
+      "ok": true,
+      "observed": {
+        "ok": true
+      }
+    },
+    {
+      "name": "【G3】build-report version=v44-shuxue2026-exam-v1",
+      "ok": true,
+      "observed": "v44-shuxue2026-exam-v1"
+    },
+    {
+      "name": "【G3】build-report counts 十五项守恒（19/8/3/3/5/150/58/92/120/1/1/1/0/1298/0）",
+      "ok": true,
+      "observed": {
+        "counts": {
+          "questions": 19,
+          "single": 8,
+          "multi": 3,
+          "fill": 3,
+          "subjective": 5,
+          "choice": 11,
+          "selfScore": 8,
+          "scoreTotal": 150,
+          "objectiveScore": 58,
+          "subjectiveScore": 92,
+          "durationMinutes": 120,
+          "figures": 1,
+          "figureFiles": 1,
+          "figureQuestions": 1,
+          "fignotes": 0,
+          "katexRendered": 1298,
+          "katexErrors": 0,
+          "displayMath": 0,
+          "stemCharsMin": 16,
+          "stemCharsMax": 406,
+          "stemCharsMinQuestion": 9,
+          "stemCharsMaxQuestion": 19
+        },
+        "mismatch": []
+      }
+    },
+    {
+      "name": "【G3】build-report files 哈希与磁盘一致（data/html）",
+      "ok": true,
+      "observed": {
+        "reportData": "b6692c9fcbce90ae2e7d7160d5f87816df308170cade11686efbf40993272ff2",
+        "reportHtml": "008e383a229bb17f97c3766b2047335a9bfc1b19351e41d8484464da2dd22c48",
+        "diskData": "b6692c9fcbce90ae2e7d7160d5f87816df308170cade11686efbf40993272ff2",
+        "diskHtml": "008e383a229bb17f97c3766b2047335a9bfc1b19351e41d8484464da2dd22c48"
+      }
+    },
+    {
+      "name": "【G3】HTML 内嵌 #exam-data application/json model 副本",
+      "ok": true,
+      "observed": "missing exam-data"
+    },
+    {
+      "name": "【G3】内嵌 model 题数=19 且 answerKey 正确",
+      "ok": true,
+      "observed": {
+        "len": 19,
+        "key": "B,A,C,D,D,B,B,A | ACD,BC,BCD"
+      }
+    },
+    {
+      "name": "【G4】assets/ 恰好 1 个文件",
+      "ok": true,
+      "observed": [
+        "doc-0115.png"
+      ]
+    },
+    {
+      "name": "【G4】assets 唯一文件=doc-0115.png",
+      "ok": true,
+      "observed": [
+        "doc-0115.png"
+      ]
+    },
+    {
+      "name": "【G4】doc-0115.png 字节=98952 且 sha256 全匹配",
+      "ok": true,
+      "observed": {
+        "bytes": 98952,
+        "sha": "13c4acaddbd21c1253e72357ab2b5ea1fd10ea6ab818e72296844350456315a5"
+      }
+    },
+    {
+      "name": "【G4】assets 图与源 MD 引用图源逐字节一致",
+      "ok": true,
+      "observed": "E:\\高中系统工程\\数据收集\\题库与真题\\真题Markdown库-2026-12-20\\images\\HB-001\\doc-0115.png"
+    },
+    {
+      "name": "【G4】assets 恰好 1 个 .png（无多余图/无 jpg/jpeg）",
+      "ok": true,
+      "observed": [
+        "doc-0115.png"
+      ]
+    },
+    {
+      "name": "【G5】19 张作答卡（section.q-card 或 article.exam-card）",
+      "ok": true,
+      "observed": 19
+    },
+    {
+      "name": "【G5】作答卡 data-q=1..19",
+      "ok": true,
+      "observed": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19"
+    },
+    {
+      "name": "【G5】19 张结果卡 .result-card",
+      "ok": true,
+      "observed": 19
+    },
+    {
+      "name": "【G5】结果卡 data-q=1..19",
+      "ok": true,
+      "observed": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19"
+    },
+    {
+      "name": "【G5】19 个导航按钮（.nav-btn[data-q] 或 .qnav-btn[data-goto]）",
+      "ok": true,
+      "observed": 19
+    },
+    {
+      "name": "【G5】导航题号=1..19",
+      "ok": true,
+      "observed": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19"
+    },
+    {
+      "name": "【G5】32 个单选 radio（8×4）",
+      "ok": true,
+      "observed": 32
+    },
+    {
+      "name": "【G5】12 个多选 checkbox（3×4）",
+      "ok": true,
+      "observed": 12
+    },
+    {
+      "name": "【G5】12 个 checkbox 全部带 multi-input 类",
+      "ok": true,
+      "observed": "choice-input multi-input|choice-input multi-input|choice-input multi-input|choice-input multi-input|choice-input multi-input|choice-input multi-input|choice-input multi-input|choice-input multi-input|choice-input multi-input|choice-input multi-input|choice-input multi-input|choice-input multi-input"
+    },
+    {
+      "name": "【G5】Q1—Q8 radio name=q{n} 且各 4 项 A—D",
+      "ok": true,
+      "observed": []
+    },
+    {
+      "name": "【G5】Q9—Q11 checkbox name=q{n} 且各 4 项 A—D",
+      "ok": true,
+      "observed": []
+    },
+    {
+      "name": "【G5】8 个 textarea.ans-text（Q12—Q19）",
+      "ok": true,
+      "observed": 8
+    },
+    {
+      "name": "【G5】textarea data-q=12..19 且 name/id 含 ans{n}",
+      "ok": true,
+      "observed": [
+        {
+          "q": "12",
+          "name": "ans12",
+          "id": "ans-q12"
+        },
+        {
+          "q": "13",
+          "name": "ans13",
+          "id": "ans-q13"
+        },
+        {
+          "q": "14",
+          "name": "ans14",
+          "id": "ans-q14"
+        },
+        {
+          "q": "15",
+          "name": "ans15",
+          "id": "ans-q15"
+        },
+        {
+          "q": "16",
+          "name": "ans16",
+          "id": "ans-q16"
+        },
+        {
+          "q": "17",
+          "name": "ans17",
+          "id": "ans-q17"
+        },
+        {
+          "q": "18",
+          "name": "ans18",
+          "id": "ans-q18"
+        },
+        {
+          "q": "19",
+          "name": "ans19",
+          "id": "ans-q19"
+        }
+      ]
+    },
+    {
+      "name": "【G5】8 个 input.self-score[type=number]",
+      "ok": true,
+      "observed": 8
+    },
+    {
+      "name": "【G5】8 个自评框 min=0，max=5/5/5/13/15/15/17/17",
+      "ok": true,
+      "observed": []
+    },
+    {
+      "name": "【G5】11 个 select.reason-select（仅客观题 Q1—Q11）",
+      "ok": true,
+      "observed": 11
+    },
+    {
+      "name": "【G5】reason-select data-q=1..11",
+      "ok": true,
+      "observed": "1,2,3,4,5,6,7,8,9,10,11"
+    },
+    {
+      "name": "【G5】每个 reason-select 含 6 个错因 code（reading/concept/calc/method/careless/time）",
+      "ok": true,
+      "observed": [
+        "reading",
+        "concept",
+        "calc",
+        "method",
+        "careless",
+        "time"
+      ]
+    },
+    {
+      "name": "【G5】恰好 1 个 figure.fig",
+      "ok": true,
+      "observed": 1
+    },
+    {
+      "name": "【G5】恰好 1 个 img.fig-img[src$=\"doc-0115.png\"]",
+      "ok": true,
+      "observed": [
+        {
+          "class": "fig-img",
+          "src": "assets/doc-0115.png",
+          "alt": "第15题图",
+          "loading": "lazy"
+        }
+      ]
+    },
+    {
+      "name": "【G5】0 个 p.fignote（v44 无文字图注）",
+      "ok": true,
+      "observed": 0
+    },
+    {
+      "name": "【G5】#view-entry/exam/result 三容器均存在",
+      "ok": true,
+      "observed": {
+        "entry": "section#view-entry",
+        "exam": "section#view-exam",
+        "result": "section#view-result"
+      }
+    },
+    {
+      "name": "【G5】初始仅 #view-entry 可见（exam/result hidden）",
+      "ok": true,
+      "observed": {
+        "entry": false,
+        "exam": true,
+        "result": true
+      }
+    },
+    {
+      "name": "【G5】body data-view=\"entry\"",
+      "ok": true,
+      "observed": "<body data-view=\"entry\">"
+    },
+    {
+      "name": "【G5】初始计时文本 120:00",
+      "ok": true,
+      "observed": "120:00"
+    },
+    {
+      "name": "【G5】关键控件 #id 全部存在（34 个）",
+      "ok": true,
+      "observed": []
+    },
+    {
+      "name": "【G5】submit/restart/retest 三弹层初始 hidden",
+      "ok": true,
+      "observed": "modal hidden state"
+    },
+    {
+      "name": "【G5】KaTeX 外层 span.katex 恰好 1298 个（与 katexRendered 同口径）",
+      "ok": true,
+      "observed": 1298
+    },
+    {
+      "name": "【G5】渲染产物无 katex-error 类",
+      "ok": true,
+      "observed": "katex-error found"
+    },
+    {
+      "name": "【G5】观察项（不阻断）：index.html 体积（SPEC §6 预期约 2—3.5MB，无字节硬上限，仅性能观察）",
+      "ok": true,
+      "observed": {
+        "bytes": 2421212,
+        "mb": 2.31,
+        "inExpectedRange": true
+      }
+    },
+    {
+      "name": "【G6】.tex 之外无裸 $ 分隔符",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "name": "【G6】.tex 之外无裸 \\dfrac 命令",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "name": "【G6】.tex 之外无裸 \\sqrt 命令",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "name": "【G6】无 katex-error（原始 HTML 兜底）",
+      "ok": true,
+      "observed": "katex-error"
+    },
+    {
+      "name": "【G6】KaTeX 字体已内联 data:font/woff2;base64",
+      "ok": true,
+      "observed": "font not inlined"
+    },
+    {
+      "name": "【G6】无外部 fonts/ url 引用",
+      "ok": true,
+      "observed": "external font url"
+    },
+    {
+      "name": "【G6】无 http(s) 外链 src/href",
+      "ok": true,
+      "observed": []
+    },
+    {
+      "name": "【G6】无 <script src= 外链",
+      "ok": true,
+      "observed": "external script"
+    },
+    {
+      "name": "【G6】无 <link href= 外链样式",
+      "ok": true,
+      "observed": "external link"
+    },
+    {
+      "name": "【G6】无 fetch( 调用",
+      "ok": true,
+      "observed": "fetch found"
+    },
+    {
+      "name": "【G6】无 XMLHttpRequest",
+      "ok": true,
+      "observed": "XHR found"
+    },
+    {
+      "name": "【G6】全页无 http(s) 字面量（剥 base64；含 xmlns，KaTeX svg 已去 xmlns）",
+      "ok": true,
+      "observed": []
+    },
+    {
+      "name": "【G6】标题含 2026 湖北·数学 / v44 / 隔离样板",
+      "ok": true,
+      "observed": "2026 湖北·数学 · 限时模考（v44 · 隔离样板）"
+    },
+    {
+      "name": "【G6】入口/页脚关键文案齐全（6×选对个数/待核细则/92 自评/P-204/不进复测/v44/第78棒/隔离样板等 11 项）",
+      "ok": true,
+      "observed": {
+        "missing": [],
+        "sample": "2026湖北·数学·限时模考（v44·隔离样板）P-209·v44隔离试跑·2026湖北数学HB-001·限时模考与回炉复测闭环（第78棒）2026湖北·数学·限时模考（v44·隔离样板）2026年湖北高考（新高考I卷）数学HB-001·120分钟·满分150分·8单选40分+3多选18分自动判分+3填空15分与5解答77分共92分整题自评+客观题回炉复测·题目数据来自gk2026-hb-SX题库（只读）19题（8单选+3多选+3填空+5解答）150分/120分钟（58自动判分+92整题自评）120:00限时，交卷即停1道题配图（Q15，doc-0115.png）题型分值构成：8单选40分+3多选18分+3填空15分+5解答77分（客观题58分+填空解答自评92分，合计150分）。真实题源：2026年湖北高考（新高考I卷）（HB-001，2026年湖北卷数学，真题原卷解析版）。本页为隔离样板：8单选+3多选+3填空+5解答，共19题/150分/120分钟；8单选40分+3多选18分共11道客观题58分自动判分；3填空15分+5解答77分共8题92分整题自评。多选全对6分、部分选对按6×选对个数÷正确项数折算（待核官方评分细则）、有错选0分；填空与解答8题共92分整题自评，不自动判分。客观题（单选+多选）得分低于题分即生成次日复测的本地回炉清单，可在清单里重做原题、提交复测、记录每次"
+      }
+    },
+    {
+      "name": "【G6】入口分值整句纯文本齐全：8 单选 40 + 3 多选 18 + 3 填空 15 + 5 解答 77（<b> 断开不影响）",
+      "ok": true,
+      "observed": []
+    },
+    {
+      "name": "【G6】可见文本无旧口径残留（75:00//100/v43/物理/HB-005/wuli/第77棒/旧答案串等 12 项）",
+      "ok": true,
+      "observed": []
+    },
+    {
+      "name": "【G6】原始 HTML/JS（剥 base64 后）无旧数值与旧卷 id（75:00、/100、4500000、HB-005、wuli）",
+      "ok": true,
+      "observed": []
+    },
+    {
+      "name": "【G6】提示项（不阻断）：剥 base64 后原始 HTML 注释/脚本中 v43/物理 出现次数（可见文本已要求为 0）",
+      "ok": true,
+      "observed": {
+        "v43Raw": 0,
+        "wuliRaw": 0
+      }
+    },
+    {
+      "name": "步1 入口视图可见（view=entry）",
+      "ok": true,
+      "observed": "entry"
+    },
+    {
+      "name": "步1 标题含 2026 湖北·数学/v44/隔离样板",
+      "ok": true,
+      "observed": "2026 湖北·数学 · 限时模考（v44 · 隔离样板）"
+    },
+    {
+      "name": "步1 19 题卡 / 19 导航 / 8 文字框",
+      "ok": true,
+      "observed": {
+        "card": 19,
+        "nav": 19,
+        "ans": 8
+      }
+    },
+    {
+      "name": "步1 四格=19 题 / 150 分 / 120:00 / 1 图",
+      "ok": true,
+      "observed": {
+        "cells": [
+          "19题（8 单选 + 3 多选 + 3 填空 + 5 解答）",
+          "150分 / 120 分钟（58 自动判分 + 92 整题自评）",
+          "120:00限时，交卷即停",
+          "1道题配图（Q15，doc-0115.png）"
+        ],
+        "joined": "19题（8 单选 + 3 多选 + 3 填空 + 5 解答） | 150分 / 120 分钟（58 自动判分 + 92 整题自评） | 120:00限时，交卷即停 | 1道题配图（Q15，doc-0115.png）"
+      }
+    },
+    {
+      "name": "步1 声明含「选对个数」比例规则与「待核官方评分细则」",
+      "ok": true,
+      "observed": "题型分值构成：8 单选 40 分 + 3 多选 18 分 + 3 填空 15 分 + 5 解答 77 分（客观题 58 分 + 填空解答自评 92 分，合计 150 分）。 真实题源：2026年湖北高考（新高考 I 卷）（HB-001，2026 年湖北卷数学，真题原卷解析版）。本页为隔离样板：8 单选 + 3 多选 + 3 填空 + 5 解答，共 19 题 / 150 分 / 120 分钟；8 单选 40 分 + 3 多选 18 分共 11 道客观题 58 分自动判分；3 填空 15 分 + 5 解答 77 分共 8 题 92 分整题自评。多选全对 6 分、部分选对按 6×选对个数÷正确项数 折算（待核官方评分细则）、有错选 0 分；填空与解答 8 题共 92 分整题自评，不自动判分。客观题（单选 + 多选）得分低于题分即生成次日复测的本地回炉清单，可在清单里重做原题、提交复测、记录每次选"
+    },
+    {
+      "name": "步1 声明含「不写 P-204」",
+      "ok": true,
+      "observed": "题型分值构成：8 单选 40 分 + 3 多选 18 分 + 3 填空 15 分 + 5 解答 77 分（客观题 58 分 + 填空解答自评 92 分，合计 150 分）。 真实题源：2026年湖北高考（新高考 I 卷）（HB-001，2026 年湖北卷数学，真题原卷解析版）。本页为隔离样板：8 单选 + 3 多选 + 3 填空 + 5 解答，共 19 题 / 150 分 / 120 分钟；8 单选 40 分 + 3 多选 18 分共 11 道客观题 58 分自动判分；3 填空 15 分 + 5 解答 77 分共 8 题 92 分整题自评。多选全对 6 分、部分选对按 6×选对个数÷正确项数 折算（待核官方评分细则）、有错选 0 分；填空与解答 8 题共 92 分整题自评，不自动判分。客观题（单选 + 多选）得分低于题分即生成次日复测的本地回炉清单，可在清单里重做原题、提交复测、记录每次选"
+    },
+    {
+      "name": "步1 声明含「不进复测」与 92 分整题自评",
+      "ok": true,
+      "observed": "题型分值构成：8 单选 40 分 + 3 多选 18 分 + 3 填空 15 分 + 5 解答 77 分（客观题 58 分 + 填空解答自评 92 分，合计 150 分）。 真实题源：2026年湖北高考（新高考 I 卷）（HB-001，2026 年湖北卷数学，真题原卷解析版）。本页为隔离样板：8 单选 + 3 多选 + 3 填空 + 5 解答，共 19 题 / 150 分 / 120 分钟；8 单选 40 分 + 3 多选 18 分共 11 道客观题 58 分自动判分；3 填空 15 分 + 5 解答 77 分共 8 题 92 分整题自评。多选全对 6 分、部分选对按 6×选对个数÷正确项数 折算（待核官方评分细则）、有错选 0 分；填空与解答 8 题共 92 分整题自评，不自动判分。客观题（单选 + 多选）得分低于题分即生成次日复测的本地回炉清单，可在清单里重做原题、提交复测、记录每次选择与是否通过；填空与解答不进复测（多选部分分不算通过，复测须满分）。所有记录只写本地，只写本地，不写 P-204、不写线上产品，不等同官方掌握结论。本页离线运行，不加载任何外部资源。"
+    },
+    {
+      "name": "步1 初始计时 120:00",
+      "ok": true,
+      "observed": "120:00"
+    },
+    {
+      "name": "步1 可见文本无裸 $ / \\dfrac / \\sqrt（已排除 KaTeX annotation 源码）",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "name": "步2 进入 exam 视图",
+      "ok": true,
+      "observed": {
+        "bodyView": "exam",
+        "active": "exam",
+        "views": [
+          {
+            "v": "entry",
+            "hidden": true,
+            "display": "none"
+          },
+          {
+            "v": "exam",
+            "hidden": false,
+            "display": "block"
+          },
+          {
+            "v": "result",
+            "hidden": true,
+            "display": "none"
+          }
+        ]
+      }
+    },
+    {
+      "name": "步2 计时器状态=计时中",
+      "ok": true,
+      "observed": "计时中"
+    },
+    {
+      "name": "步2 1.3s 后计时=119:59（倒计时已启动）",
+      "ok": true,
+      "observed": {
+        "before": "120:00",
+        "after": "119:59"
+      }
+    },
+    {
+      "name": "步2 只显示 Q1（可见卡仅 Q1；导航当前态若有标记须为 1）",
+      "ok": true,
+      "observed": {
+        "visible": [
+          "1"
+        ],
+        "current": "1"
+      }
+    },
+    {
+      "name": "步2 进度含 0/19",
+      "ok": true,
+      "observed": "已答 0/19"
+    },
+    {
+      "name": "步2 Q1 四个 radio 且无 figure",
+      "ok": true,
+      "observed": {
+        "radios": 4,
+        "figs": 0
+      }
+    },
+    {
+      "name": "步2 Q15 有 1 个 figure.fig 且为 doc-0115.png、自然宽度>0",
+      "ok": true,
+      "observed": {
+        "src": "assets/doc-0115.png",
+        "complete": true,
+        "nw": 968
+      }
+    },
+    {
+      "name": "步2 Q15 图位于题干块之后、(1) 小问之前（找不到小问标记时仅记录不阻断）",
+      "ok": true,
+      "observed": {
+        "ok": true,
+        "afterStem": true,
+        "figBeforeSub": true,
+        "hasSubMarker": true
+      }
+    },
+    {
+      "name": "步3 进度=13/19（7 单选 Q1-6/Q8 + 3 多选 + 3 文本；主对话勘误，SPEC 旧写 12/19 作废）",
+      "ok": true,
+      "observed": {
+        "progress": "已答 13/19",
+        "answered": 13,
+        "detail": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "15",
+          "16"
+        ]
+      }
+    },
+    {
+      "name": "步3 进度分子与 DOM 实际已答卡数一致（v43 口径：有选中/有文字即已答）",
+      "ok": true,
+      "observed": {
+        "progress": "已答 13/19",
+        "dom": 13
+      }
+    },
+    {
+      "name": "步3 Q15 卡内 figure.fig 可见且为 doc-0115.png",
+      "ok": true,
+      "observed": [
+        "assets/doc-0115.png"
+      ]
+    },
+    {
+      "name": "步3 #btn-prev 可往返到 Q14",
+      "ok": true,
+      "observed": true
+    },
+    {
+      "name": "步3 #btn-next 可往返到 Q15",
+      "ok": true,
+      "observed": true
+    },
+    {
+      "name": "步4 刷新后仍 exam",
+      "ok": true,
+      "observed": "exam"
+    },
+    {
+      "name": "步4 Q1=B / Q5=B / Q7 未选",
+      "ok": true,
+      "observed": {
+        "view": "exam",
+        "q1B": true,
+        "q5B": true,
+        "q7any": 0,
+        "q9A": true,
+        "q9B": false,
+        "q9C": true,
+        "q9D": false,
+        "q10B": true,
+        "q10D": true,
+        "q11B": true,
+        "q11C": true,
+        "q11D": true,
+        "t12": "x",
+        "t15": "见解析 1",
+        "t16": "见解析 2",
+        "t13": "",
+        "t14": "",
+        "progress": "已答 13/19",
+        "timer": "119:55"
+      }
+    },
+    {
+      "name": "步4 Q9=A+C（B/D 未选）",
+      "ok": true,
+      "observed": {
+        "view": "exam",
+        "q1B": true,
+        "q5B": true,
+        "q7any": 0,
+        "q9A": true,
+        "q9B": false,
+        "q9C": true,
+        "q9D": false,
+        "q10B": true,
+        "q10D": true,
+        "q11B": true,
+        "q11C": true,
+        "q11D": true,
+        "t12": "x",
+        "t15": "见解析 1",
+        "t16": "见解析 2",
+        "t13": "",
+        "t14": "",
+        "progress": "已答 13/19",
+        "timer": "119:55"
+      }
+    },
+    {
+      "name": "步4 Q10=B+D、Q11=B+C+D 恢复",
+      "ok": true,
+      "observed": {
+        "view": "exam",
+        "q1B": true,
+        "q5B": true,
+        "q7any": 0,
+        "q9A": true,
+        "q9B": false,
+        "q9C": true,
+        "q9D": false,
+        "q10B": true,
+        "q10D": true,
+        "q11B": true,
+        "q11C": true,
+        "q11D": true,
+        "t12": "x",
+        "t15": "见解析 1",
+        "t16": "见解析 2",
+        "t13": "",
+        "t14": "",
+        "progress": "已答 13/19",
+        "timer": "119:55"
+      }
+    },
+    {
+      "name": "步4 Q12/Q15/Q16 文本保留，Q13/Q14 仍空",
+      "ok": true,
+      "observed": {
+        "t12": "x",
+        "t15": "见解析 1",
+        "t16": "见解析 2"
+      }
+    },
+    {
+      "name": "步4 进度仍 13/19",
+      "ok": true,
+      "observed": "已答 13/19"
+    },
+    {
+      "name": "步4 计时未重置（非 120:00 且不回退）",
+      "ok": true,
+      "observed": {
+        "before": "119:55",
+        "after": "119:55"
+      }
+    },
+    {
+      "name": "步5 弹层含「客观题未答 1 题」",
+      "ok": true,
+      "observed": "客观题未答 1 题；主观题未填 5 题。主观题（填空与解答 8 题）不自动判分，提交后对照参考答案整题自评；交卷后计时停止。"
+    },
+    {
+      "name": "步5 弹层含「主观题未填 5 题」（Q13/Q14/Q17/Q18/Q19）",
+      "ok": true,
+      "observed": "客观题未答 1 题；主观题未填 5 题。主观题（填空与解答 8 题）不自动判分，提交后对照参考答案整题自评；交卷后计时停止。"
+    },
+    {
+      "name": "步5 取消后弹层隐藏且仍在 exam",
+      "ok": true,
+      "observed": true
+    },
+    {
+      "name": "步5 进入 result 视图",
+      "ok": true,
+      "observed": "result"
+    },
+    {
+      "name": "步5 客观 40/58",
+      "ok": true,
+      "observed": "40 / 58"
+    },
+    {
+      "name": "步5 自评初始 0/92",
+      "ok": true,
+      "observed": "0 / 92"
+    },
+    {
+      "name": "步5 总分 40/150",
+      "ok": true,
+      "observed": "40 / 150"
+    },
+    {
+      "name": "步5 单选统计 对6/错1/未答1",
+      "ok": true,
+      "observed": "对6 · 错1 · 未答1 ｜ 多选 全对1 · 部分1 · 错1 · 未答0"
+    },
+    {
+      "name": "步5 多选统计 全对1/部分1/错1/未答0",
+      "ok": true,
+      "observed": "对6 · 错1 · 未答1 ｜ 多选 全对1 · 部分1 · 错1 · 未答0"
+    },
+    {
+      "name": "步5 Q5 判错且你的 B / 正确 D",
+      "ok": true,
+      "observed": {
+        "text": "第 5 题单选题5 分单选 · 自动判分 错误 +0 分你的答案 B · 正确答案 D · 得分 0/5 错因归档 未选择审题/漏条件概念不清计算失误方法不会粗心时间不够写入本地回炉清单（R2_RELEARN，未写 P-204）；多选比例部分分（<6 分）同样进入回炉，复测须满分 6 分。 解析【答案】D 【分析】将已知点代入抛物线方程求解参数 p1​、p2​，再结合抛物线焦点坐标公式得到两个焦点坐标，最后代入距离公式计算即可。 【详解】∵抛物线 C1​:y2=2p1​x (p1​>0) 经过点 (4,8)，∴将 x=4，y=8 代入得 82=2p1​⋅4，即 64=8p1​，解得 p1​=8。 ∴C1​ 的焦点坐标为 F1​(2p1​​,0)，即 F1​(4,0)。 ∵抛物线 C2​:x2=2p2​y (p2​>0) 经过点 (4,8)，∴将 x=4，y=8 代入得 42=2p2​⋅8，即 16=16p2​，解得 p2​=1。 ∴C2​ 的焦点坐标为 F2​(0,2p2​​)，即 F2​(0,21​)。 根据两点间距离公式，F1​ 与 F2​ 之间的距离为 ∣F1​F2​∣=(4−0)2+(0−21​)2​=16+41​​=265​​。故选 D。",
+        "verdict": "错误 +0 分",
+        "your": "B",
+        "score": "0"
+      }
+    },
+    {
+      "name": "步5 Q9 判「部分」且 +4（6×2/3）",
+      "ok": true,
+      "observed": {
+        "text": "第 9 题多选题6 分多选 · 比例部分分自动判分 部分 +4 分你的答案 AC · 正确答案 ACD · 得分 4/6 错因归档 未选择审题/漏条件概念不清计算失误方法不会粗心时间不够写入本地回炉清单（R2_RELEARN，未写 P-204）；多选比例部分分（<6 分）同样进入回炉，复测须满分 6 分。 解析【答案】ACD 【详解】对于 A 选项，复数 z=a+bi 的共轭复数 zˉ=a−bi，因此 zˉ=3−2i，A 选项正确。对于 B 选项，复数的模 ∣z∣=a2+b2​，因此 ∣z∣=32+22​=13​=5，B 选项错误。对于 C 选项，∵z=3+2i，∴z2=(3+2i)2=32+2×3×2i+(2i)2=9+12i−4=5+12i，该选项正确。对于 D 选项，∵分子 z+3=3+2i+3=6+2i，分母 z−i=3+2i−i=3+i，∴z−iz+3​=3+i6+2i​=(3+i)(3−i)(6+2i)(3−i)​=9−i218−6i+6i−2i2​=1020​=2，2 是实数，故 z−iz+3​∈R，该选项正确。故选 ACD。",
+        "verdict": "部分 +4 分",
+        "your": "AC",
+        "score": "4"
+      }
+    },
+    {
+      "name": "步5 Q10 判错（含错选 0 分）",
+      "ok": true,
+      "observed": {
+        "text": "第 10 题多选题6 分多选 · 比例部分分自动判分 错误 +0 分你的答案 BD · 正确答案 BC · 得分 0/6 错因归档 未选择审题/漏条件概念不清计算失误方法不会粗心时间不够写入本地回炉清单（R2_RELEARN，未写 P-204）；多选比例部分分（<6 分）同样进入回炉，复测须满分 6 分。 解析【答案】BC 【分析】做出满足条件的图，过点 C 作 CE⊥AB，E 为垂足，过点 D 作 DF⊥AB，F 为垂足，过点 E 作 EG∥FD，由条件可得 ∠CEG=60∘，解三角形可得 CG=3​，由此判断 B；当点 A 与点 E 的距离无限大时，可得 ∠CAD 趋向于 0∘，排除 A；先证明 AB⊥ 平面 CDG，结合 AB⊥CD 证明 D,G 重合，由此证明 CD⊥ 平面 ABD；由 AB⊥ 平面 ACD 推出点 A 与 E 重合，点 D 与 G 重合，判断 D。 【详解】不失一般性作图如下（见图：C 在过 E 且垂直于 AB 的平面上、CE=2；D 在过 F 且垂直于 AB 的平面上、DF=1；EG∥FD 且 EG=FD），过点 C 作 CE⊥AB，E 为垂足，过点 D 作 DF⊥AB，F 为垂足，过点 E 作 EG∥FD，EG=FD，连接 GD，则 EG⊥AB，因为二面角 C−AB−D 为 60∘，所以 ∠CEG=60∘，由已知 CE=2，DF=1，所以 CG2=4+1−2×2×1×cos60∘=3，所以 CG=3​，故 CG⊥EG，CD≥CG=3​，B 正确； 当点 A 与点 E 的距离无限大时，CA，AD 无限大，CA，CD 无限靠近 AB，此时 ∠CAD 趋向于 0∘，A 错误； 因为 AB⊥CE，AB⊥EG，CE∩EG=E，CE，EG⊂ 平面 CEG，所以 AB⊥ 平面 CEG，又 CG⊂ 平面 CEG，所以 AB⊥CG，若 AB⊥CD，D，G 不重合，结合 CG∩CD=C，CG，CD⊂ 平面 CDG，可得 AB⊥ 平面 CDG，DG⊂ 平面 CDG，所以 AB⊥DG，矛盾，所以 D，G 重合，因为 AB⊥CG，CG⊥EG，EG∩EF=E，EG，EF⊂ 平面 EFDG，所以 CG⊥ 平面 EFDG，故 CD⊥ 平面 ABD，C 正确； 因为 AB⊥ 平面 CEG，若 AB⊥ 平面 ACD，则平面 CEG 与平面 ACD 重合，此时点 A 与点 E 重合，点 D 与点 G 重合，故 AC 与 AD 的夹角为 60∘，D 错误。故选 BC。",
+        "verdict": "错误 +0 分",
+        "your": "BD",
+        "score": "0"
+      }
+    },
+    {
+      "name": "步5 Q11 全对 +6",
+      "ok": true,
+      "observed": {
+        "text": "第 11 题多选题6 分多选 · 比例部分分自动判分 全对 +6 分你的答案 BCD · 正确答案 BCD · 得分 6/6 错因归档 未选择审题/漏条件概念不清计算失误方法不会粗心时间不够写入本地回炉清单（R2_RELEARN，未写 P-204）；多选比例部分分（<6 分）同样进入回炉，复测须满分 6 分。 解析【答案】BCD 【分析】已知三个圆均为半径 r=1 的等圆，圆心分别为 C1​(−1,0)、C2​(1,0)、C3​(0,3​)，利用弦长公式 si​=21−di2​​（di​ 为对应圆心到直线 l 的距离，且 di​<1 以保证直线与圆有两个交点），逐个分析选项即可。 【详解】记 C1​，C2​，C3​ 到直线 l:y=kx+b 的距离分别为 d1​，d2​，d3​，则 d1​=1+k2​∣b−k∣​，d2​=1+k2​∣b+k∣​，d3​=1+k2​∣b−3​∣​。∵直线与三个圆均有两个交点，∴d1​<1，d2​<1，d3​<1，对应弦长为 si​=21−di2​​ (i=1,2,3)。 A：∵解 d1​<1，得 k−1+k2​<b<k+1+k2​，解 d2​<1，得 −k−1+k2​<b<−k+1+k2​，不妨取 k>0，∵k+1+k2​>−k+1+k2​>0>k−1+k2​>−k−1+k2​，∴k−1+k2​<b<−k+1+k2​，记 A=(k−1+k2​,−k+1+k2​)；解 d3​<1，得 3​−1+k2​<b<3​+1+k2​，记 B=(3​−1+k2​,3​+1+k2​)。当 3​−1+k2​≥−k+1+k2​，即 k≥33​​ 时，A∩B=∅，此时不存在这样的直线 l 与三个圆都相交，∴k 不能取任意实数，A 错误。 B：∵s1​=s2​=s3​，∴d1​=d2​=d3​。由 d1​=d2​ 得 ∣b−k∣=∣b+k∣，平方得 −4bk=0，即 k=0 或 b=0。①当 k=0 时，直线为 y=b，由 d1​=d3​ 得 ∣b∣=∣b−3​∣，解得 b=23​​，此时 d1​=23​​<1，符合条件，对应直线 1 条；②当 b=0 时，直线为 y=kx，由 d1​=d3​ 得 1+k2​∣k∣​=1+k2​3​​，解得 k=±3​，此时 d1​=23​​<1，符合条件，对应直线 2 条。综上，共 3 条直线满足条件，B 正确。 C：令 b=0，∴s1​=s2​=21−1+k2k2​​=1+k2​2​，s3​=21−1+k23​​=1+k2​2k2−2​​，令 t=k2−2​ (t>0)，则 k2=t2+2，∴s1​+s2​+s3​=t2+3​2(2+t)​。令 s1​+s2​+s3​=3，即 t2+3​4+2t​=3，平方整理可得 5t2−16t+11=0，解得 t=511​ 或 t=1，即 k=±3​ 或 k=±5171​​，经验证，此时 d1​,d2​,d3​ 均小于 1，满足题目要求，此时已有 4 条直线，多于 3 条，C 正确。 D：当 b=0 时，d1​=d2​=1+k2​∣k∣​，d3​=1+k2​3​​，∴s1​=s2​=21−1+k2k2​​=1+k2​2​，s3​=21−1+k23​​=1+k2​2k2−2​​，令 t=k2−2​ (t>0)，则 k2=t2+2，∴s1​+s2​+s3​=t2+3​2(2+t)​。设 f(t)=t2+3​t+2​ (t>0)，求导得 f′(t)=(t2+3)23​3−2t​，令 f′(t)=0 得 t=23​，此时 f(t) 取最大值 f(23​)=(23​)2+3​23​+2​=21​7​=321​​，∴s1​+s2​+s3​ 的最大值为 2×321​​=3221​​，D 正确。故选 BCD。 【点睛】方法点睛：本题考查直线与圆的位置关系，核心是利用弦长公式将弦长关系转化为圆心到直线的距离关系，最值问题可通过换元结合导数求解，多选题可逐个验证选项，结合特殊情形快速判断正误。",
+        "verdict": "全对 +6 分",
+        "your": "BCD",
+        "score": "6"
+      }
+    },
+    {
+      "name": "步5 回炉清单 4 项（Q5/Q7/Q9/Q10）",
+      "ok": true,
+      "observed": 4
+    },
+    {
+      "name": "步5 回炉清单含 Q5",
+      "ok": true,
+      "observed": "Q5 错选R2_RELEARN你的答案 B · 得分 0/5 · 未选错因 · 原定复测 2027-01-03待回炉进入回炉复测Q7 未答R2_RELEARN你的答案 — · 得分 0/5 · 未选错因 · 原定复测 2027-01-03待回炉进入回炉复测Q9 部分得分R2_RELEARN你的答案 AC · 得分 4/6 · 未选错因 · 原定复测 2027-01-03待回炉进入回炉复测Q10 错选R2_RELEARN你的答案 BD · 得分 0/6 · 未选错因 · 原定复测 2027-01-03待回炉进入回炉复测"
+    },
+    {
+      "name": "步5 回炉清单含 Q7",
+      "ok": true,
+      "observed": "Q5 错选R2_RELEARN你的答案 B · 得分 0/5 · 未选错因 · 原定复测 2027-01-03待回炉进入回炉复测Q7 未答R2_RELEARN你的答案 — · 得分 0/5 · 未选错因 · 原定复测 2027-01-03待回炉进入回炉复测Q9 部分得分R2_RELEARN你的答案 AC · 得分 4/6 · 未选错因 · 原定复测 2027-01-03待回炉进入回炉复测Q10 错选R2_RELEARN你的答案 BD · 得分 0/6 · 未选错因 · 原定复测 2027-01-03待回炉进入回炉复测"
+    },
+    {
+      "name": "步5 回炉清单含 Q9",
+      "ok": true,
+      "observed": "Q5 错选R2_RELEARN你的答案 B · 得分 0/5 · 未选错因 · 原定复测 2027-01-03待回炉进入回炉复测Q7 未答R2_RELEARN你的答案 — · 得分 0/5 · 未选错因 · 原定复测 2027-01-03待回炉进入回炉复测Q9 部分得分R2_RELEARN你的答案 AC · 得分 4/6 · 未选错因 · 原定复测 2027-01-03待回炉进入回炉复测Q10 错选R2_RELEARN你的答案 BD · 得分 0/6 · 未选错因 · 原定复测 2027-01-03待回炉进入回炉复测"
+    },
+    {
+      "name": "步5 回炉清单含 Q10",
+      "ok": true,
+      "observed": "Q5 错选R2_RELEARN你的答案 B · 得分 0/5 · 未选错因 · 原定复测 2027-01-03待回炉进入回炉复测Q7 未答R2_RELEARN你的答案 — · 得分 0/5 · 未选错因 · 原定复测 2027-01-03待回炉进入回炉复测Q9 部分得分R2_RELEARN你的答案 AC · 得分 4/6 · 未选错因 · 原定复测 2027-01-03待回炉进入回炉复测Q10 错选R2_RELEARN你的答案 BD · 得分 0/6 · 未选错因 · 原定复测 2027-01-03待回炉进入回炉复测"
+    },
+    {
+      "name": "步5 回炉清单不含 Q11（全对）",
+      "ok": true,
+      "observed": "Q5 错选R2_RELEARN你的答案 B · 得分 0/5 · 未选错因 · 原定复测 2027-01-03待回炉进入回炉复测Q7 未答R2_RELEARN你的答案 — · 得分 0/5 · 未选错因 · 原定复测 2027-01-03待回炉进入回炉复测Q9 部分得分R2_RELEARN你的答案 AC · 得分 4/6 · 未选错因 · 原定复测 2027-01-03待回炉进入回炉复测Q10 错选R2_RELEARN你的答案 BD · 得分 0/6 · 未选错因 · 原定复测 2027-01-03待回炉进入回炉复测"
+    },
+    {
+      "name": "步5 #res-review-line 待回炉4/已通过0",
+      "ok": true,
+      "observed": "待回炉 4 · 已通过 0（客观题得分低于题分即入清单；多选比例部分分不算通过，复测须满分；填空与解答 8 题不进复测；本地隔离记录，不写 P-204，不等于官方掌握）"
+    },
+    {
+      "name": "步5 #review-summary 待回炉 4 · 已通过 0",
+      "ok": true,
+      "observed": "待回炉 4 · 已通过 0"
+    },
+    {
+      "name": "步5 错因框：Q1 隐藏（对）、Q5 显示（错）",
+      "ok": true,
+      "observed": {
+        "q1": true,
+        "q5": false
+      }
+    },
+    {
+      "name": "步6 Q5 错因选中 careless 并回显",
+      "ok": true,
+      "observed": "careless"
+    },
+    {
+      "name": "步6 Q5 回炉项有复测按钮",
+      "ok": true,
+      "observed": {
+        "text": "Q5 错选 R2_RELEARN 你的答案 B · 得分 0/5 · 粗心 · 原定复测 2027-01-03 待回炉 进入回炉复测",
+        "hasBtn": true,
+        "disabled": false,
+        "btnText": "进入回炉复测"
+      }
+    },
+    {
+      "name": "步6 点击 Q5 复测按钮打开弹层",
+      "ok": true,
+      "observed": "open Q5"
+    },
+    {
+      "name": "步6 Q5 标题含 Q5/单选/5 分",
+      "ok": true,
+      "observed": "回炉复测 · Q5（单选 5 分）"
+    },
+    {
+      "name": "步6 Q5 克隆 4 个 retest-q5 radio、无 figure、含题干",
+      "ok": true,
+      "observed": {
+        "title": "回炉复测 · Q5（单选 5 分）",
+        "sub": "原定复测 2027-01-03 · 错因：粗心 · 单选选对得满分（5 分）即通过。 隔离演练可随时重做；提交后显示判定并记录，点击「关闭」回到成绩页。",
+        "radios": 4,
+        "figs": 0,
+        "hasStem": true
+      }
+    },
+    {
+      "name": "步6 Q5 未选提交被拦截且 attempts 不增",
+      "ok": true,
+      "observed": {
+        "disabled": false,
+        "warn": "请先选择答案，再提交复测。"
+      }
+    },
+    {
+      "name": "步6 Q5 空提交不产生 attempt",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "name": "步6 Q5 选 B 未通过（反馈含未通过/错误）",
+      "ok": true,
+      "observed": "未通过：你的答案 B，正确答案 D，得 0 分；第 1 次复测未通过，建议回看解析后再次复测。"
+    },
+    {
+      "name": "步6 Q5 第 1 次 attempt：picked=B score=0 passed=false",
+      "ok": true,
+      "observed": {
+        "attempts": [
+          {
+            "picked": "B",
+            "score": 0,
+            "passed": false
+          }
+        ],
+        "passed": false,
+        "reason": "careless"
+      }
+    },
+    {
+      "name": "步6 Q5 选 D 通过（反馈含通过且非未通过）",
+      "ok": true,
+      "observed": "通过：你的答案 D，正确答案 D，得 5/5 分；第 2 次复测全对，已记录本地回炉通过。"
+    },
+    {
+      "name": "步6 Q5 attempts=2 且 passed=true",
+      "ok": true,
+      "observed": {
+        "attempts": [
+          {
+            "picked": "B",
+            "score": 0,
+            "passed": false
+          },
+          {
+            "picked": "D",
+            "score": 5,
+            "passed": true
+          }
+        ],
+        "passed": true,
+        "reason": "careless"
+      }
+    },
+    {
+      "name": "步6 Q5 通过后提交按钮禁用/文案「已通过」",
+      "ok": true,
+      "observed": {
+        "disabled": true,
+        "text": "已通过"
+      }
+    },
+    {
+      "name": "步6 Q5 关闭后 #retest-question 克隆子节点=0",
+      "ok": true,
+      "observed": 0
+    },
+    {
+      "name": "步6 Q9 错因选中 concept",
+      "ok": true,
+      "observed": "concept"
+    },
+    {
+      "name": "步6 点击 Q9 复测按钮打开弹层",
+      "ok": true,
+      "observed": "open Q9"
+    },
+    {
+      "name": "步6 Q9 标题含 Q9/多选/6 分，4 个 checkbox，无 figure",
+      "ok": true,
+      "observed": {
+        "title": "回炉复测 · Q9（多选 6 分）",
+        "checks": 4,
+        "figs": 0
+      }
+    },
+    {
+      "name": "步6 Q9 首次勾选 A+C",
+      "ok": true,
+      "observed": "AC"
+    },
+    {
+      "name": "步6 Q9 A+C 判部分得 4 分且不算通过（attempts 1）",
+      "ok": true,
+      "observed": "部分得分：你的答案 AC，正确答案 ACD，按 6×选对个数÷正确项数 折算得 4 分（非空真子集）。多选须全部选对才算通过，本次记为一次未通过尝试；第 1 次。"
+    },
+    {
+      "name": "步6 Q9 第 1 次 attempt：picked=AC score=4 passed=false",
+      "ok": true,
+      "observed": {
+        "attempts": [
+          {
+            "picked": "AC",
+            "score": 4,
+            "passed": false
+          }
+        ],
+        "passed": false,
+        "reason": "concept"
+      }
+    },
+    {
+      "name": "步6 Q9 二次勾选 A+C+D",
+      "ok": true,
+      "observed": "ACD"
+    },
+    {
+      "name": "步6 Q9 ACD 全对通过（attempts=2 passed=true）",
+      "ok": true,
+      "observed": {
+        "fb": "通过：你的答案 ACD，正确答案 ACD，得 6/6 分；第 2 次复测全对，已记录本地回炉通过。",
+        "rec": {
+          "attempts": [
+            {
+              "picked": "AC",
+              "score": 4,
+              "passed": false
+            },
+            {
+              "picked": "ACD",
+              "score": 6,
+              "passed": true
+            }
+          ],
+          "passed": true,
+          "reason": "concept"
+        }
+      }
+    },
+    {
+      "name": "步6 Q9 关闭后克隆子节点=0",
+      "ok": true,
+      "observed": 0
+    },
+    {
+      "name": "步6 回炉行 待回炉 2 / 已通过 2（剩 Q7/Q10）",
+      "ok": true,
+      "observed": "待回炉 2 · 已通过 2（客观题得分低于题分即入清单；多选比例部分分不算通过，复测须满分；填空与解答 8 题不进复测；本地隔离记录，不写 P-204，不等于官方掌握）"
+    },
+    {
+      "name": "步6 回炉摘要 待回炉 2 · 已通过 2",
+      "ok": true,
+      "observed": "待回炉 2 · 已通过 2"
+    },
+    {
+      "name": "步7 超限夹取：Q12=99→5，自评 5/92、总分 45/150",
+      "ok": true,
+      "observed": {
+        "q": 12,
+        "val": 99,
+        "v": "5",
+        "subj": "5 / 92",
+        "total": "45 / 150"
+      }
+    },
+    {
+      "name": "步7 累计自评 5/92 / 总分 45/150",
+      "ok": true,
+      "observed": {
+        "subj": "5 / 92",
+        "total": "45 / 150"
+      }
+    },
+    {
+      "name": "步7 满分：Q13=5→5，自评 10/92、总分 50/150",
+      "ok": true,
+      "observed": {
+        "q": 13,
+        "val": 5,
+        "v": "5",
+        "subj": "10 / 92",
+        "total": "50 / 150"
+      }
+    },
+    {
+      "name": "步7 累计自评 10/92 / 总分 50/150",
+      "ok": true,
+      "observed": {
+        "subj": "10 / 92",
+        "total": "50 / 150"
+      }
+    },
+    {
+      "name": "步7 解答自评：Q15=8→8，自评 18/92、总分 58/150",
+      "ok": true,
+      "observed": {
+        "q": 15,
+        "val": 8,
+        "v": "8",
+        "subj": "18 / 92",
+        "total": "58 / 150"
+      }
+    },
+    {
+      "name": "步7 累计自评 18/92 / 总分 58/150",
+      "ok": true,
+      "observed": {
+        "subj": "18 / 92",
+        "total": "58 / 150"
+      }
+    },
+    {
+      "name": "步7 解答自评：Q16=6→6，自评 24/92、总分 64/150",
+      "ok": true,
+      "observed": {
+        "q": 16,
+        "val": 6,
+        "v": "6",
+        "subj": "24 / 92",
+        "total": "64 / 150"
+      }
+    },
+    {
+      "name": "步7 累计自评 24/92 / 总分 64/150",
+      "ok": true,
+      "observed": {
+        "subj": "24 / 92",
+        "total": "64 / 150"
+      }
+    },
+    {
+      "name": "步7 解答自评：Q18=12→12，自评 36/92、总分 76/150",
+      "ok": true,
+      "observed": {
+        "q": 18,
+        "val": 12,
+        "v": "12",
+        "subj": "36 / 92",
+        "total": "76 / 150"
+      }
+    },
+    {
+      "name": "步7 累计自评 36/92 / 总分 76/150",
+      "ok": true,
+      "observed": {
+        "subj": "36 / 92",
+        "total": "76 / 150"
+      }
+    },
+    {
+      "name": "步7 刷新后仍 result 且 76/150、36/92",
+      "ok": true,
+      "observed": {
+        "view": "result",
+        "total": "76 / 150",
+        "subjective": "36 / 92",
+        "line": "待回炉 2 · 已通过 2（客观题得分低于题分即入清单；多选比例部分分不算通过，复测须满分；填空与解答 8 题不进复测；本地隔离记录，不写 P-204，不等于官方掌握）",
+        "q5reason": "careless",
+        "q9reason": "concept",
+        "q12score": "5",
+        "q13score": "5",
+        "q15score": "8",
+        "q16score": "6",
+        "q18score": "12",
+        "q5passed": true,
+        "q9passed": true
+      }
+    },
+    {
+      "name": "步7 自评值保持 5/5/8/6/12",
+      "ok": true,
+      "observed": {
+        "view": "result",
+        "total": "76 / 150",
+        "subjective": "36 / 92",
+        "line": "待回炉 2 · 已通过 2（客观题得分低于题分即入清单；多选比例部分分不算通过，复测须满分；填空与解答 8 题不进复测；本地隔离记录，不写 P-204，不等于官方掌握）",
+        "q5reason": "careless",
+        "q9reason": "concept",
+        "q12score": "5",
+        "q13score": "5",
+        "q15score": "8",
+        "q16score": "6",
+        "q18score": "12",
+        "q5passed": true,
+        "q9passed": true
+      }
+    },
+    {
+      "name": "步7 Q5/Q9 错因保持 careless/concept",
+      "ok": true,
+      "observed": {
+        "q5": "careless",
+        "q9": "concept"
+      }
+    },
+    {
+      "name": "步7 Q5/Q9 passed 保持 true（storage 可读时必须均 true；不可读由回炉行兜底）",
+      "ok": true,
+      "observed": {
+        "q5": true,
+        "q9": true
+      }
+    },
+    {
+      "name": "步7 刷新后回炉行仍 待回炉2/已通过2",
+      "ok": true,
+      "observed": "待回炉 2 · 已通过 2（客观题得分低于题分即入清单；多选比例部分分不算通过，复测须满分；填空与解答 8 题不进复测；本地隔离记录，不写 P-204，不等于官方掌握）"
+    },
+    {
+      "name": "步8 回到 entry 视图",
+      "ok": true,
+      "observed": "entry"
+    },
+    {
+      "name": "步8 进度 0/19、无选中、文字框空",
+      "ok": true,
+      "observed": {
+        "view": "entry",
+        "progress": "已答 0/19",
+        "checked": 0,
+        "filled": 0,
+        "selfVals": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "timer": "120:00",
+        "raw": null,
+        "emptyish": true
+      }
+    },
+    {
+      "name": "步8 计时复位 120:00",
+      "ok": true,
+      "observed": "120:00"
+    },
+    {
+      "name": "步8 localStorage 键被清或值为空",
+      "ok": true,
+      "observed": null
+    },
+    {
+      "name": "步8 观察项：自评输入框均为 0/空（隐藏结果 DOM 残留不影响 storage 已清的硬判据）",
+      "ok": true,
+      "observed": {
+        "allZero": true,
+        "selfVals": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "name": "运行期无未捕获页面异常",
+      "ok": true,
+      "observed": []
+    },
+    {
+      "name": "运行期无 console error（favicon 已过滤）",
+      "ok": true,
+      "observed": []
+    },
+    {
+      "name": "全部断言通过",
+      "ok": true,
+      "observed": []
+    }
+  ],
+  "groups": {
+    "G1": {
+      "total": 17,
+      "passed": 17
+    },
+    "G2": {
+      "total": 19,
+      "passed": 19
+    },
+    "G3": {
+      "total": 31,
+      "passed": 31
+    },
+    "G4": {
+      "total": 5,
+      "passed": 5
+    },
+    "G5": {
+      "total": 30,
+      "passed": 30
+    },
+    "G6": {
+      "total": 18,
+      "passed": 18
+    },
+    "RUNTIME": {
+      "total": 95,
+      "passed": 95
+    },
+    "OTHER": {
+      "total": 3,
+      "passed": 3
+    }
+  },
+  "static": {
+    "pins": {
+      "bank": {
+        "bytes": 58230,
+        "sha256": "4bbca92f6456417e8c00b8f79f0189f9211ce942dea6b9a4a2cf55acd1b28a89"
+      },
+      "md": {
+        "bytes": 67521,
+        "sha256": "a0a52ca66eff521c7d9f7bbc51b67b49b6d11fa2c866b9da76b0615d3e411a2d"
+      },
+      "image": {
+        "bytes": 98952,
+        "sha256": "13c4acaddbd21c1253e72357ab2b5ea1fd10ea6ab818e72296844350456315a5"
+      },
+      "katexJs": {
+        "bytes": 275414,
+        "sha256": "e6bfe5deebd4c7ccd272055bab63bd3ab2c73b907b6e6a22d352740a81381fd4"
+      },
+      "katexCss": {
+        "bytes": 23335,
+        "sha256": "717bc9ae7853b61f0f76455dddf0ecd4f527a783f42de2ac24684899c1c46258"
+      },
+      "fonts": {
+        "count": 20,
+        "bytes": 259792
+      }
+    },
+    "hashes": {
+      "data": "b6692c9fcbce90ae2e7d7160d5f87816df308170cade11686efbf40993272ff2",
+      "html": "008e383a229bb17f97c3766b2047335a9bfc1b19351e41d8484464da2dd22c48",
+      "buildReport": "f00f6e9d6562d740406622e2aa8ee3d61e732bb1e69d26314b8eb024a5713f58"
+    },
+    "counts": {
+      "answerCards": 19,
+      "resultCards": 19,
+      "katexOuter": 1298
+    },
+    "model": {
+      "schema": "p209/exam-model/v1",
+      "answerKey": "B,A,C,D,D,B,B,A | ACD,BC,BCD",
+      "questions": 19
+    }
+  },
+  "runtime": {
+    "steps": [
+      {
+        "name": "entry-loaded",
+        "ok": true,
+        "ms": 164,
+        "view": "entry",
+        "h1": null,
+        "startText": "开始考试（120:00）",
+        "cardCount": 19,
+        "navCount": 19,
+        "ansCount": 8,
+        "statCells": [
+          "19题（8 单选 + 3 多选 + 3 填空 + 5 解答）",
+          "150分 / 120 分钟（58 自动判分 + 92 整题自评）",
+          "120:00限时，交卷即停",
+          "1道题配图（Q15，doc-0115.png）"
+        ],
+        "statText": "19题（8 单选 + 3 多选 + 3 填空 + 5 解答） | 150分 / 120 分钟（58 自动判分 + 92 整题自评） | 120:00限时，交卷即停 | 1道题配图（Q15，doc-0115.png）",
+        "notice": "题型分值构成：8 单选 40 分 + 3 多选 18 分 + 3 填空 15 分 + 5 解答 77 分（客观题 58 分 + 填空解答自评 92 分，合计 150 分）。 真实题源：2026年湖北高考（新高考 I 卷）（HB-001，2026 年湖北卷数学，真题原卷解析版）。本页为隔离样板：8 单选 + 3 多选 + 3 填空 + 5 解答，共 19 题 / 150 分 / 120 分钟；8 单选 40 分 + 3 多选 18 分共 11 道客观题 58 分自动判分；3 填空 15 分 + 5 解答 77 分共 8 题 92 分整题自评。多选全对 6 分、部分选对按 6×选对个数÷正确项数 折算（待核官方评分细则）、有错选 0 分；填空与解答 8 题共 92 分整题自评，不自动判分。客观题（单选 + 多选）得分低于题分即生成次日复测的本地回炉清单，可在清单里重做原题、提交复测、记录每次选择与是否通过；填空与解答不进复测（多选部分分不算通过，复测须满分）。所有记录只写本地，只写本地，不写 P-204、不写线上产品，不等同官方掌握结论。本页离线运行，不加载任何外部资源。",
+        "title": "2026 湖北·数学 · 限时模考（v44 · 隔离样板）",
+        "timer": "120:00"
+      },
+      {
+        "name": "exam-started",
+        "ok": true,
+        "ms": 1908,
+        "timerBefore": "120:00",
+        "timerAfter": "119:59",
+        "timerState": "计时中",
+        "visible": [
+          "1"
+        ],
+        "current": "1",
+        "progress": "已答 0/19",
+        "q15fig": {
+          "src": "assets/doc-0115.png",
+          "complete": true,
+          "nw": 968
+        }
+      },
+      {
+        "name": "answered-and-navigated",
+        "ok": true,
+        "ms": 3210,
+        "progress": "已答 13/19",
+        "answered": {
+          "n": 13,
+          "detail": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "15",
+            "16"
+          ]
+        },
+        "q15figs": [
+          "assets/doc-0115.png"
+        ]
+      },
+      {
+        "name": "refresh-restore",
+        "ok": true,
+        "ms": 600,
+        "progress": "已答 13/19",
+        "timer": "119:55",
+        "timerBeforeReload": "119:55"
+      },
+      {
+        "name": "submitted-result",
+        "ok": true,
+        "ms": 1130,
+        "view": "result",
+        "objective": "40 / 58",
+        "subjective": "0 / 92",
+        "total": "40 / 150",
+        "correct": "对6 · 错1 · 未答1 ｜ 多选 全对1 · 部分1 · 错1 · 未答0",
+        "status": "客观题 58 分：单选 8 题×5 分，选对得 5 分、错答/未答 0 分；多选 3 题×6 分，全对 6 分、部分选对按 6×选对个数÷正确项数 折算、有错选或不选 0 分。填空 3 题 15 分与解答 5 题 77 分共 8 题 92 分整题自评（0—题分，超限夹取），不自动给分、不代表官方评分细则，不进回炉。",
+        "reviewLine": "待回炉 4 · 已通过 0（客观题得分低于题分即入清单；多选比例部分分不算通过，复测须满分；填空与解答 8 题不进复测；本地隔离记录，不写 P-204，不等于官方掌握）",
+        "reviewSummary": "待回炉 4 · 已通过 0",
+        "viewText": "交卷结果客观题自动判分40/58填空与解答自评0/92总分40/150客观题判定对6·错1·未答1｜多选全对1·部分1·错1·未答0客观题58分：单选8题×5分，选对得5分、错答/未答0分；多选3题×6分，全对6分、部分选对按6×选对个数÷正确项数折算、有错选或不选0分。填空3题15分与解答5题77分共8题92分整题自评（0—题分，超限夹取），不自动给分、不代表官方评分细则，不进回炉。待回炉4·已通过0（客观题得分低于题分即入清单；多选比例部分分不算通过，复测须满分；填空与解答8题不进复测；本地隔离记录，不写P-204，不等于官方掌握）待回炉清单（本地隔离）待回炉4·已通过0规则：客观题（单选+多选）得分低于题分→R2_RELEARN，原定次日复测。单选错/未答、多选0分或比例部分分均入清单；点「进入回炉复测」重做原题，每次提交记录所选答案、得分与是否通过；多选部分分不算通过，复测须满分（单选5/多选6）。填空与解答8题只自评，不进本清单。只写本机localStorage（p209-v44-shuxue2026-exam-v1），不写P-204，不等于官方掌握。Q5错选R2_RELEARN你的答案B·得分0/5·未选错因·原定复测2027-01-03待回炉进入回炉复测Q7未答R2_RELEARN你的答案—·得分0/5·未选错因·原定复测2027-01-03待回炉进入回炉复测Q9部分得分R2_RELEARN你的答案AC·得分4/6·未选错因·原定复测2027-01-03待回炉进入回炉复测Q10错选R2_RELEARN你的答案BD·得分0/6·未选错因·原定复测2027-01-03待回炉进入回炉复测逐题结果与解析第1题单选题5分单选·自动判分全对+5分你的答案B·正确答案B·得分5/5错因归档未选择审题/漏条件概念不清计算失误方法不会粗心时间不够写入本地回炉清单（R2_RELEARN，未写P-204）；多选比例部分分（<6分）同样进入回炉，复测须满分6分。解析【答案】B【分析】结合中位数定义可得。【详解】将已知数据从小到大排序为4,5,6,8,12，则中位数为6。故选B。第2题单选题5分单选·自动判分全对+5分你的答案A·正确答案A·得分5/5错因归档未选择审题/漏条件概念不清计算失误方法不会粗心时间不够写入本地回炉清单（R2_RELEARN，未写P-204）；多选比例部分分（<6分）同样进入回炉，复测须满分6分。解析【答案】A【分析】由平面向量基本定理可得。【详解】由题意可知平面向量a、b不共线，且2a+yb=xa−3b，由平面向量基本定理得{x=2y=−3​。故选A。第3题单选题5分单选·自动判分全对+5分你的答案C·正确答案C·得分5/5错因归档未选择审题/漏条件概念不清计算失误方法不会粗心时间不够写入本地回炉清单（R2_RELEARN，未写P-204）；多选比例部分分（<6分）同样进入回炉，复测须满分6分。解析【答案】C【详解】因为sin67π​=sin(π+6π​)=−sin6π​=−21​，cos35π​=cos(2π−3π​)=cos3π​=21​，tan45π​=tan(π+4π​)=tan4π​=1，即集合A={−21​,21​,1}，且集合B={−23​​,21​,1}，所以A∩B={−21​,1}。故选C。第4题单选题5分单选·自动判分全对+5分你的答案D·正确答案D·得分5/5错因归档未选择审题/漏条件概念不清计算失误方法不会粗心时间不够写入本地回炉清单（R2_RELEARN，未写P-204）；多选比例部分分（<6分）同样进入回炉，复测须满分6分。解析【答案】D【详解】因为y=5x+8lnx，则y′=5+x8​，当x=1时，y′=13，所以曲线y=5x+8lnx在点(1,5)处的切线方程为y−5=13(x−1)，即y=13x−8。故选D。第5题单选题5分单选·自动判分错误+0分你的答案B·正确答案D·得分0/5错因归档未选择审题/漏条件概念不清计算失误方法不会粗心时间不够写入本地回炉清单（R2_RELEARN，未写P-204）；多选比例部分分（<6分）同样进入回炉，复测须满分6分。解析【答案】D【分析】将已知点代入抛物线方程求解参数p1​、p2​，再结合抛物线焦点坐标公式得到两个焦点坐标，最后代入距离公式计算即可。【详解】∵抛物线C1​:y2=2p1​x(p1​>0)经过点(4,8)，∴将x=4，y=8代入得82=2p1​⋅4，即64=8p1​，解得p1​=8。∴C1​的焦点坐标为F1​(2p1​​,0)，即F1​(4,0)。∵抛物线C2​:x2=2p2​y(p2​>0)经过点(4,8)，∴将x=4，y=8代入得42=2p2​⋅8，即16=16p2​，解得p2​=1。∴C2​的焦点坐标为F2​(0,2p2​​)，即F2​(0,21​)。根据两点间距离公式，F1​与F2​之间的距离为∣F1​F2​∣=(4−0)2+(0−21​)2​=16+41​​=265​​。故选D。第6题单选题5分单选·自动判分全对+5分你的答案B·正确答案B·得分5/5错因归档未选择审题/漏条件概念不清计算失误方法不会粗心时间不够写入本地回炉清单（R2_RELEARN，未写P-204）；多选比例部分分（<6分）同样进入回炉，复测须满分6分。解析【答案】B【详解】法1：（1）当a<0时，由ex+a=0，解得x=ln(−a)，故函数f(x)定义域为(−∞,ln(−a))∪(ln(−a),+∞)。①当a<−e21​时，ln(−a)+2>0，当x→ln(−a)+，则f(x)→+∞，故不存在最大值，不合题意；②当a=−e21​时，此时f(x)=ex−e−2x+2​，f(0)=1−e−22​>2，故最大值不为1，不合题意；③当−e21​<a<0时，ln(−a)+2<0，当x→ln(−a)−，则f(x)→+∞，故不存在最大值，不合题意。（2）当a≥0时，则ex+a>0，函数f(x)定义域为R。且由f(x)最大值为1可知，x+2≤ex+a，即a≥x+2−ex对任意x∈R恒成立，且等号能取到。设g(x)=x+2−ex，则g′(x)=1−ex，当x<0时，g′(x)>0，g(x)单调递增；当x>0时，g′(x)<0，g(x)单调递减，故g(x)≤g(0)=1，且当且仅当x=0时g(x)max​=1，由a≥x+2−ex对任意x∈R恒成立，可知a≥1；又当a>1时，恒有g(x)≤1<a，取不到等号，所以有a=1。故选B。法2：f(x)=ex+ax+2​，由选项知a>0，则定义域为R，故最大值必在极值点处取到，不妨设此极值点为x0​，由f′(x)=(ex+a)2(ex+a)−(x+2)ex​=(ex+a)2−(x+1)ex+a​，则由f′(x0​)=0可得a=(x0​+1)ex0​①，且f(x0​)=ex0​+ax0​+2​=1，即a=x0​+2−ex0​②，联立①②解得{x0​=0a=1​。验证：当a=1时，f(x)=ex+1x+2​，则f′(x)=(ex+1)2−(x+1)ex+1​，设g(x)=−(x+1)ex+1，则g′(x)=−(x+2)ex，当x<−2时，g′(x)>0，则g(x)在(−∞,−2)上单调递增；当x>−2时，g′(x)<0，则g(x)在(−∞,−2)上单调递减（单调性由g′符号确定），g(x)max​=g(−2)=e21​+1，且g(0)=0；当x→−∞时g(x)→1，当x→+∞时g(x)→−∞，作出g(x)的大致图象（见图：g(x)图象在x=−2处取极大值e21​+1，过(0,0)，左端趋于1、右端趋于−∞），当x<0时，g(x)>0，f′(x)>0，f(x)在(−∞,0)上单调递增；当x>0时，g(x)<0，f′(x)<0，f(x)在(0,+∞)上单调递减，则f(x)max​=f(0)=1，满足题意，故a=1。法3：由选项知a>0，则定义域为R，由f(0)=1+a2​≤1(a>0)，解得a≥1，同法2验证可得a=1满足题意，由选项唯一可得。法4：由选项知a>0，则定义域为R，由f(0)=1+a2​≤1(a>0)，解得a≥1。验证：当a=1时，由不等式ex≥x+1可得ex+1≥x+2，故f(x)=ex+1x+2​≤1，且当且仅当x=0时等号成立，故a=1满足题意，由选项唯一可得。故选B。第7题单选题5分单选·自动判分未作答+0分你的答案—·正确答案B·得分0/5错因归档未选择审题/漏条件概念不清计算失误方法不会粗心时间不够写入本地回炉清单（R2_RELEARN，未写P-204）；多选比例部分分（<6分）同样进入回炉，复测须满分6分。解析【答案】B【分析】由条件求出数列{an​}的前12项的和，设新数列为{bn​}，设其公差为d，由条件可得b1​+25​d=18，结合选项判断即可。【详解】由已知a1​=1，a2​=a3​=3，a4​=a5​=5，ai​=7+2(i−6)=2i−5，i=6,7,8,9,10,11,12，设新数列为{bn​}，n=1,2,3,4,5,6，由已知数列{bn​}为等差数列，设其公差为d，d>0，又{an​}的前12项都为奇数，{bn​}所有项都为偶数，由已知d为正偶数，b1​为正偶数，则6b1​+26×5​×d=108，故b1​+25​d=18。若d=2，则b1​=13，矛盾；若d=6，则b1​=3，矛盾；若d=8，则b1​=−2，矛盾；若d=4，则b1​=8，此时可取b1​=a1​+a6​=8，b2​=a2​+a7​=12，b3​=a4​+a8​=16，b4​=a3​+a11​=20，b5​=a5​+a12​=24，b6​=a9​+a10​=28，满足要求。故选B。第8题单选题5分单选·自动判分全对+5分你的答案A·正确答案A·得分5/5错因归档未选择审题/漏条件概念不清计算失误方法不会粗心时间不够写入本地回炉清单（R2_RELEARN，未写P-204）；多选比例部分分（<6分）同样进入回炉，复测须满分6分。解析【答案】A【分析】由题意可知n(Ω)=63。解法一：根据古典概型求相应的概率，进而可得期望；解法二：可得P(X=−3)=634​，P(X=3)=633​，根据对称性运算求解；解法三：根据点的特征结合古典概型运算求解。【详解】由题意可知n(Ω)=4×4×4−1=63，且随机变量X的取值为−6,−5,−4,−3,−2,−1,0,1,2,3,4,5,6。解法一：依题意，可得P(X=−6)=P(X=6)=631​，P(X=−5)=P(X=5)=P(X=−4)=P(X=4)=633​，P(X=−3)=634​，P(X=3)=633​，P(X=−2)=P(X=2)=P(X=−1)=P(X=1)=639​，P(X=0)=636​，所以E(X)=(−6+6)×631​+(−5+5−4+4)×633​−3×634​+3×633​+(−2+2−1+1)×639​+0×636​=−211​。解法二：根据对称性可知：P(X=−6)=P(X=6)，P(X=−5)=P(X=5)，P(X=−4)=P(X=4)，P(X=−2)=P(X=2)，P(X=−1)=P(X=1)，又P(X=−3)=634​，P(X=3)=633​，所以E(X)=−3×634​+3×633​=−211​。解法三：因为xi​∈{−2,−1,1,2}，i∈{1,2,3}，对于任意一点(x1​,x2​,x3​)，均存在(−x1​,−x2​,−x3​)与之对应，可知这两点的坐标和为0，因为P(1,1,1)，样本空间Ω=∁U​{P}，可知样本空间Ω中存在唯一点(−1,−1,−1)与点P(1,1,1)对应，所以Ω中所有点的坐标和的总和为−1−1−1=−3，故E(X)=63−3​=−211​。故选A。第9题多选题6分多选·比例部分分自动判分部分+4分你的答案AC·正确答案ACD·得分4/6错因归档未选择审题/漏条件概念不清计算失误方法不会粗心时间不够写入本地回炉清单（R2_RELEARN，未写P-204）；多选比例部分分（<6分）同样进入回炉，复测须满分6分。解析【答案】ACD【详解】对于A选项，复数z=a+bi的共轭复数zˉ=a−bi，因此zˉ=3−2i，A选项正确。对于B选项，复数的模∣z∣=a2+b2​，因此∣z∣=32+22​=13​=5，B选项错误。对于C选项，∵z=3+2i，∴z2=(3+2i)2=32+2×3×2i+(2i)2=9+12i−4=5+12i，该选项正确。对于D选项，∵分子z+3=3+2i+3=6+2i，分母z−i=3+2i−i=3+i，∴z−iz+3​=3+i6+2i​=(3+i)(3−i)(6+2i)(3−i)​=9−i218−6i+6i−2i2​=1020​=2，2是实数，故z−iz+3​∈R，该选项正确。故选ACD。第10题多选题6分多选·比例部分分自动判分错误+0分你的答案BD·正确答案BC·得分0/6错因归档未选择审题/漏条件概念不清计算失误方法不会粗心时间不够写入本地回炉清单（R2_RELEARN，未写P-204）；多选比例部分分（<6分）同样进入回炉，复测须满分6分。解析【答案】BC【分析】做出满足条件的图，过点C作CE⊥AB，E为垂足，过点D作DF⊥AB，F为垂足，过点E作EG∥FD，由条件可得∠CEG=60∘，解三角形可得CG=3​，由此判断B；当点A与点E的距离无限大时，可得∠CAD趋向于0∘，排除A；先证明AB⊥平面CDG，结合AB⊥CD证明D,G重合，由此证明CD⊥平面ABD；由AB⊥平面ACD推出点A与E重合，点D与G重合，判断D。【详解】不失一般性作图如下（见图：C在过E且垂直于AB的平面上、CE=2；D在过F且垂直于AB的平面上、DF=1；EG∥FD且EG=FD），过点C作CE⊥AB，E为垂足，过点D作DF⊥AB，F为垂足，过点E作EG∥FD，EG=FD，连接GD，则EG⊥AB，因为二面角C−AB−D为60∘，所以∠CEG=60∘，由已知CE=2，DF=1，所以CG2=4+1−2×2×1×cos60∘=3，所以CG=3​，故CG⊥EG，CD≥CG=3​，B正确；当点A与点E的距离无限大时，CA，AD无限大，CA，CD无限靠近AB，此时∠CAD趋向于0∘，A错误；因为AB⊥CE，AB⊥EG，CE∩EG=E，CE，EG⊂平面CEG，所以AB⊥平面CEG，又CG⊂平面CEG，所以AB⊥CG，若AB⊥CD，D，G不重合，结合CG∩CD=C，CG，CD⊂平面CDG，可得AB⊥平面CDG，DG⊂平面CDG，所以AB⊥DG，矛盾，所以D，G重合，因为AB⊥CG，CG⊥EG，EG∩EF=E，EG，EF⊂平面EFDG，所以CG⊥平面EFDG，故CD⊥平面ABD，C正确；因为AB⊥平面CEG，若AB⊥平面ACD，则平面CEG与平面ACD重合，此时点A与点E重合，点D与点G重合，故AC与AD的夹角为60∘，D错误。故选BC。第11题多选题6分多选·比例部分分自动判分全对+6分你的答案BCD·正确答案BCD·得分6/6错因归档未选择审题/漏条件概念不清计算失误方法不会粗心时间不够写入本地回炉清单（R2_RELEARN，未写P-204）；多选比例部分分（<6分）同样进入回炉，复测须满分6分。解析【答案】BCD【分析】已知三个圆均为半径r=1的等圆，圆心分别为C1​(−1,0)、C2​(1,0)、C3​(0,3​)，利用弦长公式si​=21−di2​​（di​为对应圆心到直线l的距离，且di​<1以保证直线与圆有两个交点），逐个分析选项即可。【详解】记C1​，C2​，C3​到直线l:y=kx+b的距离分别为d1​，d2​，d3​，则d1​=1+k2​∣b−k∣​，d2​=1+k2​∣b+k∣​，d3​=1+k2​∣b−3​∣​。∵直线与三个圆均有两个交点，∴d1​<1，d2​<1，d3​<1，对应弦长为si​=21−di2​​(i=1,2,3)。A：∵解d1​<1，得k−1+k2​<b<k+1+k2​，解d2​<1，得−k−1+k2​<b<−k+1+k2​，不妨取k>0，∵k+1+k2​>−k+1+k2​>0>k−1+k2​>−k−1+k2​，∴k−1+k2​<b<−k+1+k2​，记A=(k−1+k2​,−k+1+k2​)；解d3​<1，得3​−1+k2​<b<3​+1+k2​，记B=(3​−1+k2​,3​+1+k2​)。当3​−1+k2​≥−k+1+k2​，即k≥33​​时，A∩B=∅，此时不存在这样的直线l与三个圆都相交，∴k不能取任意实数，A错误。B：∵s1​=s2​=s3​，∴d1​=d2​=d3​。由d1​=d2​得∣b−k∣=∣b+k∣，平方得−4bk=0，即k=0或b=0。①当k=0时，直线为y=b，由d1​=d3​得∣b∣=∣b−3​∣，解得b=23​​，此时d1​=23​​<1，符合条件，对应直线1条；②当b=0时，直线为y=kx，由d1​=d3​得1+k2​∣k∣​=1+k2​3​​，解得k=±3​，此时d1​=23​​<1，符合条件，对应直线2条。综上，共3条直线满足条件，B正确。C：令b=0，∴s1​=s2​=21−1+k2k2​​=1+k2​2​，s3​=21−1+k23​​=1+k2​2k2−2​​，令t=k2−2​(t>0)，则k2=t2+2，∴s1​+s2​+s3​=t2+3​2(2+t)​。令s1​+s2​+s3​=3，即t2+3​4+2t​=3，平方整理可得5t2−16t+11=0，解得t=511​或t=1，即k=±3​或k=±5171​​，经验证，此时d1​,d2​,d3​均小于1，满足题目要求，此时已有4条直线，多于3条，C正确。D：当b=0时，d1​=d2​=1+k2​∣k∣​，d3​=1+k2​3​​，∴s1​=s2​=21−1+k2k2​​=1+k2​2​，s3​=21−1+k23​​=1+k2​2k2−2​​，令t=k2−2​(t>0)，则k2=t2+2，∴s1​+s2​+s3​=t2+3​2(2+t)​。设f(t)=t2+3​t+2​(t>0)，求导得f′(t)=(t2+3)23​3−2t​，令f′(t)=0得t=23​，此时f(t)取最大值f(23​)=(23​)2+3​23​+2​=21​7​=321​​，∴s1​+s2​+s3​的最大值为2×321​​=3221​​，D正确。故选BCD。【点睛】方法点睛：本题考查直线与圆的位置关系，核心是利用弦长公式将弦长关系转化为圆心到直线的距离关系，最值问题可通过换元结合导数求解，多选题可逐个验证选项，结合特殊情形快速判断正误。第12题填空题5分填空·整题自评本题自评得分（0–5）：/5填空题参考答案含LaTeX，不做文本等价比对，整题自评；请对照参考答案与解析，输入超限自动夹到题分。填空与解答不进回炉。参考答案666​​解析【答案】666​​【分析】先将给定双曲线方程化为标准形式，确定a2、b2，再利用双曲线中a,b,c的关系求出c，最后根据离心率定义计算结果。【详解】将双曲线5x2−6y2=1化为标准方程，得51​x2​−61​y2​=1，则a2=51​，b2=61​，因此c2=a2+b2=51​+61​=3011​，则离心率为e=ac​=a2c2​​=3011​÷51​​=611​​=666​​。第13题填空题5分填空·整题自评本题自评得分（0–5）：/5填空题参考答案含LaTeX，不做文本等价比对，整题自评；请对照参考答案与解析，输入超限自动夹到题分。填空与解答不进回炉。参考答案①23π​②1解析【答案】①23π​②1【分析】根据单调性和周期性可得∣a∣=1,2。解法一：根据偶函数可得θ=2π​,23π​，并代入结合单调性检验即可；解法二：根据题意可得f′(0)=0，即可得θ=2π​,23π​，根据导数与单调性的关系分析求解；解法三：分析可知f(x)在x=0处取到极小值，可得θ=23π​，进而可得结果。【详解】设函数f(x)的最小正周期为T，由题意可知a=0。因为函数f(x)在(0,2π​)上单调递增，则2T​≥2π​，即T≥π，可得∣a∣2π​≥π，解得∣a∣≤2，且a∈Z，a=0，则∣a∣=1,2。解法一：因为函数f(x)=2sin(ax+θ)为偶函数，则θ=k1​π+2π​，k1​∈Z，且0≤θ<2π，则k1​=0,1，θ=2π​,23π​。若θ=2π​，则f(x)=2sin(ax+2π​)=2cosax=2cos(∣a∣x)，即f(x)=2cosx或f(x)=2cos2x，不符合题意；若θ=23π​，则f(x)=2sin(ax+23π​)=−2cosax=−2cos(∣a∣x)，即f(x)=−2cosx或f(x)=−2cos2x，符合题意；且f(32π​)=−2cos32π​=1或f(32π​)=−2cos34π​=−2cos(π+3π​)=2cos3π​=1；综上所述：θ=23π​，f(32π​)=1。解法二：因为f′(x)=2acos(ax+θ)，若函数f(x)为偶函数，则f′(0)=2acosθ=0，即cosθ=0，且0≤θ<2π，则θ=2π​,23π​。若θ=2π​，则f(x)=2sin(ax+2π​)=2cosax=2cos(∣a∣x)，f′(x)=−2∣a∣sin(∣a∣x)，即f′(x)=−2sinx<0或f′(x)=−4sin2x<0在(0,2π​)内恒成立，可知函数f(x)在(0,2π​)上单调递减，不符合题意；若θ=23π​，则f(x)=2sin(ax+23π​)=−2cosax=−2cos(∣a∣x)，f′(x)=2∣a∣sin(∣a∣x)，即f′(x)=2sinx>0或f′(x)=4sin2x>0在(0,2π​)内恒成立，可知函数f(x)在(0,2π​)上单调递增，符合题意，且f(32π​)=1，综上所述：θ=23π​，f(32π​)=1。解法三：因为函数f(x)=2sin(ax+θ)为偶函数，且函数f(x)在(0,2π​)上单调递增，可知f(x)在x=0处取到极小值，则θ=2k2​π−2π​，k2​∈Z，且0≤θ<2π，则k2​=1，θ=23π​，则f(x)=2sin(ax+23π​)=−2cosax=−2cos(∣a∣x)，即f(x)=−2cosx或f(x)=−2cos2x，符合题意；且f(32π​)=−2cos32π​=1或f(32π​)=−2cos34π​=1。综上所述：θ=23π​，f(32π​)=1。第14题填空题5分填空·整题自评本题自评得分（0–5）：/5填空题参考答案含LaTeX，不做文本等价比对，整题自评；请对照参考答案与解析，输入超限自动夹到题分。填空与解答不进回炉。参考答案2312​​解析【答案】2312​​【分析】由前3n项和公式推出每连续三项的和Tn​=2n。将连续9项按起始位置模3分类，每类中利用三项块和等于2n得到关于公比q的比例关系，通过相邻块和之比解得q3的上界，即可取得最大值。【详解】令Tn​=a3n−2​+a3n−1​+a3n​，由题意得Tn​=(n2+n)−[(n−1)2+(n−1)]=2n，因此每个三项块Bn​的和为2n。设这9项为x,xq,xq2,⋯,xq8，记C=1+q+q2。由于C>0，且完整三项块和均为正，下面按k除以3的余数讨论。若k=3m+1(m≥0)，这9项正好包含三个完整三项块，得xC=2(m+1)，xq3C=2(m+2)，xq6C=2(m+3)，于是q3=m+1m+2​且q3=m+2m+3​，矛盾，故这种起点不存在。若k=3m+2(m≥0)，其中两个完整三项块为第m+2块，第m+3块，得xq2C=2(m+2)，xq5C=2(m+3)，所以q3=m+2m+3​≤23​。若k=3m(m≥1)，其中两个完整三项块为第m+1块，第m+2块，得xqC=2(m+1)，xq4C=2(m+2)，所以q3=m+1m+2​≤23​。综上q3≤23​，所以q≤323​​，即q的最大值为2312​​。第15题解答题13分解答·整题自评本题自评得分（0–13）：/13解答题整题自评，不拆小问均分；请对照参考答案与解析，输入超限自动夹到题分。填空与解答不进回炉。参考答案(1)证明见解析（连接BC1​，D、E分别为AB、AC1​中点，故DE∥BC1​，又DE⊂平面BCC1​B1​，BC1​⊂平面BCC1​B1​，所以DE∥平面BCC1​B1​）(2)距离为1解析【分析与解答】(1)如图，连接BC1​，在△ABC1​中，D，E分别为AB，AC1​中点，∴DE∥BC1​，∵DE⊂平面BCC1​B1​，BC1​⊂平面BCC1​B1​，∴DE∥平面BCC1​B1​。(2)由题意及（1）得CC1​=2。在直三棱柱ABC−A1​B1​C1​中，∠ACB=90∘，设AC=BC=2t(t>0)，四边形ACC1​A1​与四边形BCC1​B1​是矩形，∴AC⊥BC，AC⊥CC1​，BC⊥CC1​。建立空间直角坐标系（见图：以C为原点，CB为x轴、CA为y轴、CC1​为z轴），得到A(0,2t,0)，B(2t,0,0)，C(0,0,0)，D(t,t,0)，E(0,t,1)，∴ED=(t,0,−1)，而面ACC1​A1​的一个法向量为n1​=(1,0,0)。∵直线DE与平面ACC1​A1​所成的角为45∘，设所成角为θ，∴sinθ=∣cos⟨ED,n1​⟩∣=∣ED∣∣n1​∣∣ED⋅n1​∣​=t2+0+(−1)2​×0+12+0​∣0+t×1+0∣​=sin45∘，解得t=1，∴A(0,2,0)，B(2,0,0)，C(0,0,0)，D(1,1,0)，E(0,1,1)。∵DE∥面BCC1​B1​，∴由几何知识得，DE到面BCC1​B1​的距离为xD​=1。法二：在直三棱柱ABC−A1​B1​C1​中，∠ACB=90∘，AC=BC，四边形ACC1​A1​与四边形BCC1​B1​是矩形，∴AC⊥BC，AC⊥CC1​，BC⊥CC1​。∵AC∩CC1​=C，AC⊂平面ACC1​A1​，CC1​⊂平面ACC1​A1​，BC⊂平面ACC1​A1​，∴BC⊥平面ACC1​A1​，∠BCC1​=90∘，∴∠BC1​C即为直线BC1​与平面ACC1​A1​所成的角。直线DE与平面ACC1​A1​所成的角为45∘，在△ABC1​中，D，E分别为AB，AC1​中点，DE∥BC1​，∴直线BC1​与平面ACC1​A1​所成的角为45∘，即∠BC1​C=45∘，在Rt△BCC1​中，∠BC1​C=45∘，∠BCC1​=90∘，CC1​=2，∴AC=BC=CC1​=2。在Rt△ABC中，AC⊥BC，AC=BC，∴△ABC为等腰直角三角形，过点D作DF∥AC，则点F为BC中点，DF=21​AC=1，DF⊥BC，由几何知识得，DE到面BCC1​B1​的距离即为DF=1。第16题解答题15分解答·整题自评本题自评得分（0–15）：/15解答题整题自评，不拆小问均分；请对照参考答案与解析，输入超限自动夹到题分。填空与解答不进回炉。参考答案(1)31​(2)35​解析【答案】(1)31​(2)35​【分析】(1)由已知两边及夹角，先用余弦定理求第三边AC，再用余弦定理求cosA；(2)建立坐标系，设出点D坐标，由平行关系得点E的坐标，利用垂直条件求参数，由DE长度解出t，再计算CE。【小问1详解】在△ABC中，AB=3，BC=23​，cosB=33​​，由余弦定理可知AC2=AB2+BC2−2⋅AB⋅BC⋅cosB=9+12−2×3×23​×33​​=9，故AC=3。再由余弦定理得cosA=2⋅AB⋅ACAB2+AC2−BC2​=2×3×39+9−12​=186​=31​。【小问2详解】以A为原点，AB为x轴正方向建立平面直角坐标系（见图：A在原点，B(3,0)，C在x轴上方，D在BA延长线上即x轴负半轴，DE∥BC且E在D左上方），则A(0,0)，B(3,0)，由AC=3，cosA=31​得C(1,22​)。D在BA延长线上，设AD=t>0，则D(−t,0)，BC=(−2,22​)，DE∥BC，设DE=λ(−2,22​)，则E(−t−2λ,22​λ)。由AE⊥AC，得AE⋅AC=0，即(−t−2λ)×1+(22​λ)×22​=0⇒−t+6λ=0⇒λ=6t​。于是DE=∣λ∣⋅∣BC∣=6t​×23​=33​​t。已知DE=6​，则33​​t=6​⇒t=32​，则λ=22​​。代入得E(−42​,2)，而C(1,22​)，故CE=(1+42​)2+(22​−2)2​=(33+82​)+(12−82​)​=45​=35​。第17题解答题15分解答·整题自评本题自评得分（0–15）：/15解答题整题自评，不拆小问均分；请对照参考答案与解析，输入超限自动夹到题分。填空与解答不进回炉。参考答案(1)分布列：P(X=1)=31​，P(X=2)=92​，P(X=3)=274​，P(X=4)=278​(2)(i)P(X>k)=(1−p)k；(ii)证明见解析解析【答案】(1)X的分布列如下表：|X|1|2|3|4||---|---|---|---|---||P|31​|92​|274​|278​|(2)(i)P(X>k)=(1−p)k；(ii)证明见解析。【分析】(1)求出X的可能取值，计算出不同取值下的概率，即可得出分布列。(2)(i)P(X>k)等价于前k次投篮全部未中，利用各次投篮的独立性，可求出P(X>k)。(ii)利用条件概率公式，结合(i)的结论与事件的包含关系即可证明结论。【小问1详解】由题意知，整数N≥2，某同学进行投篮练习，至多投篮N次，当且仅当投中1次时或N次均未投中时，停止练习，∴X的可能取值为1，2，3，4。当X=1时，表示第一次就投进球，P(X=1)=31​；当X=2时，表示第2次投进球，第1次没有投进，P(X=2)=(1−31​)×31​=92​；当X=3时，表示第3次投进球，前两次没有投进，P(X=3)=(1−31​)2×31​=274​；当X=4时，此事件等价于前3次投篮均未投中，P(X=4)=P(X>3)=(1−31​)3=278​。作出X的分布列如上表。【小问2详解】(i)由题意及(1)得，整数N≥2，某同学进行投篮练习，至多投篮N次，当且仅当投中1次时或N次均未投中时停止练习，当k≤N−1时，X>k表示前k次均未投中，∴P(X>k)=(1−p)k。(ii)由题意及(2)(i)证明如下：P(X>k+m∣X>k)=P(X>k)P(X>k+m∩X>k)​=P(X>k)P(X>k+m)​=(1−p)k(1−p)k+m​=(1−p)m=P(X>m)，即P(X>k+m∣X>k)=P(X>m)。第18题解答题17分解答·整题自评本题自评得分（0–17）：/17解答题整题自评，不拆小问均分；请对照参考答案与解析，输入超限自动夹到题分。填空与解答不进回炉。参考答案(1)4x2​+3y2​=1(2)(i)y=25​​(x+1)；(ii)43​解析【答案】(1)4x2​+3y2​=1(2)(i)y=25​​(x+1)；(ii)43​【分析】(1)根据焦点以及离心率的定义即可求解；(2)(i)通过联立直线与椭圆方程，利用韦达定理以及三角形的面积公式即可求解；(ii)由于∠PQR是直线PQ与直线RQ的夹角，列出tan∠PQR的表达式即可求解。【小问1详解】已知椭圆a2x2​+b2y2​=1的左焦点为F(−1,0)，离心率e=21​，则c=1，e=ac​=21​，解得a=2，b2=a2−c2=22−12=4−1=3，因此椭圆方程为4x2​+3y2​=1。【小问2详解】解法一：设l:y=k(x+1)(k>0)，点P(x1​,y1​)，点Q(x2​,y2​)，其中x1​>x2​，联立直线l与椭圆方程⎩⎨⎧​y=k(x+1)4x2​+3y2​=1​，得(3+4k2)x2+8k2x+4k2−12=0，由韦达定理得x1​+x2​=−3+4k28k2​，x1​x2​=3+4k24k2−12​。由于P，R两点在椭圆上，关于原点对称，所以点R(−x1​,−y1​)，且y1​=k(x1​+1)，y2​=k(x2​+1)。(i)由面积公式，S△PQO​=21​⋅∣OF∣⋅∣y1​−y2​∣=21​⋅1⋅∣y1​−y2​∣=21​∣y1​−y2​∣=2k​(x1​−x2​)，又因为O是线段PR的中点，所以S△PQO​=S△RQO​（同底OQ、等高，见图：O平分PR），所以S△PQR​=2S△PQO​=k(x1​−x2​)。S△PFO​=21​∣OF∣⋅∣y1​∣=2y1​​=2k(x1​+1)​。由于S△PFO​S△PQR​​=3，得2(x1​−x2​)=3(x1​+1)，即x1​+2x2​=−3。令u=k2，由x1​+x2​=−3+4u8u​与x1​+2x2​=−3，得x1​=3+4u9−4u​，x2​=3+4u9+4u​，代入x1​x2​=3+4u4u−12​，得(3+4u)2(9−4u)(9+4u)​=3+4u4u−12​，解得u=45​，所以k=25​​，所以直线l的方程为y=25​​(x+1)。(ii)直线QR的斜率为−x1​−x2​−y1​−y2​​=kx1​+x2​x1​+x2​+2​=−4k3​，于是tan∠PQR=​1−43​k+4k3​​​=4k+k3​≥24k⋅k3​​=43​，且当且仅当k=23​​时取等号，故tan∠PQR的最小值为43​。解法二：(i)如图所示（见图：椭圆内F在x轴负半轴，P在第一象限、Q在第三象限、R在第二象限，O为PR中点），设直线l的方程为x=my−1，其中斜率k=m1​>0⇒m>0。设点P(x1​,y1​)，点Q(x2​,y2​)，且x2​,y2​<0。根据椭圆的中心对称性可知，点R(−x1​,−y1​)。联立直线与椭圆方程，得⎩⎨⎧​x=my−14x2​+3y2​=1​，化简得(3m2+4)y2−6my−9=0，由韦达定理可得y1​+y2​=3m2+46m​，y1​y2​=3m2+4−9​。因为R是P关于原点O的对称点，所以O是线段PR的中点，因此S△PQO​=S△RQO​，所以S△PQR​=2S△PQO​。由于S△PQR​=3S△PFO​，所以2S△PQO​=3S△PFO​，S△PQO​=21​∣OF∣⋅∣y1​−y2​∣=21​⋅1⋅∣y1​−y2​∣=21​∣y1​−y2​∣，S△PFO​=21​∣OF∣⋅∣y1​∣=21​⋅1⋅∣y1​∣=21​∣y1​∣，所以2⋅(21​∣y1​−y2​∣)=3(21​∣y1​∣)，即∣y1​−y2​∣=23​∣y1​∣。由于y1​>0，y2​<0，所以简化为y1​−y2​=23​y1​⇒y1​=−2y2​，代入韦达定理，得y2​=3m2+4−6m​，则y1​y2​=−2y22​=−2(3m2+4−6m​)2=3m2+4−9​，化简得45m2=36，由于m>0，解得m=5​2​=525​​，所以直线l的方程为x=525​​y−1，即y=25​​(x+1)。(ii)由题意，∠PQR即为直线QP与直线QR的夹角，直线QP即直线l，方程为x=my−1(m>0)，点Q(x2​,y2​)，点P(x1​,y1​)，点R(−x1​,−y1​)，直线QP的斜率kQP​=m1​，直线QR的斜率kQR​=x2​−(−x1​)y2​−(−y1​)​=x2​+x1​y2​+y1​​，由于P，Q在直线x=my−1(m>0)上，有x1​=my1​−1，x2​=my2​−1，则kQR​=m(y1​+y2​)−2y1​+y2​​，代入y1​+y2​=3m2+46m​，则kQR​=m⋅3m2+46m​−23m2+46m​​=6m2−2(3m2+4)6m​=−86m​=−43m​，设直线QP的倾斜角为α，直线QR的倾斜角为β，则∠PQR=π−β+α，因此tan∠PQR=tan(π−β+α)=tan(α−β)=1+tanαtanβtanα−tanβ​=1+kQP​⋅kQR​kQP​−kQR​​，即tan∠PQR=1+kQP​⋅kQR​kQP​−kQR​​=1+m1​⋅(−43m​)m1​−(−43m​)​=m4+3m2​=3m+m4​，由基本不等式得3m+m4​≥23m⋅m4​​=43​，且当仅当3m=m4​，即m=323​​时取等号，所以tan∠PQR的最小值为43​。第19题解答题17分解答·整题自评本题自评得分（0–17）：/17解答题整题自评，不拆小问均分；请对照参考答案与解析，输入超限自动夹到题分。填空与解答不进回炉。参考答案(1)D(−1)=(0,23​)(2)证明见解析(3)(i)证明见解析；(ii)证明见解析解析【答案】(1)D(−1)=(0,23​)(2)证明见解析(3)(i)证明见解析；(ii)证明见解析【分析】(1)求出f(−1)，写出f(x)表达式，即可求出D(−1)；(2)求出f(x)表达式，化简集合D(x0​)并得出表达式，利用x1​x2​=0得出f(x1​)=0与f(x2​)=0，对f(x1​)≤f(x2​)的三种情况进行分类讨论，即可证明结论；(3)(i)法一：假设f(0)<1，则存在t∈(−1,0)，使得f(t)≥f(0)，取d0​=−2t​，求出d0​∈D(t)，与d0​=−2t​∈(0,21​)矛盾，进而证明结论；法二：假设f(0)<1，则存在t∈(0,2)，使得f(−t)=2−t≥f(0)，取d1​=2t​∈(0,1)，求出d1​∈D(t)，与d1​=2t​∈(0,1)时f(2t​)<f(0)矛盾，进而证明结论；(ii)将证明转化为证∀x0​>0，d>0，都有d∈D(x0​)，先证明：当x>0时，f(x)≤0，再证明对∀x0​>0，d>0，都有d∈D(x0​)，进而证明出f(x)在(0,+∞)上单调递增。【小问1详解】由题意，在f(x)中，f(x)={2x,x<01−x,x≥0​，f(−1)=21​。在D(x0​)={d∈R∣f(x0​+d)>f(x0​)}中，D(−1)={d∈R∣f(−1+d)>f(−1)}={d∈R∣f(−1+d)>21​}，∴f(−1+d)>21​。当−1+d<0时，2−1+d>21​=2−1，−1+d>−1，解得d>0；当−1+d≥0时，1−(−1+d)>21​，解得d<23​，∴0<d<23​，∴D(−1)=(0,23​)。【小问2详解】在f(x)中，f(x)是奇函数，当x<0时，f(x)=2x∈(0,1)，∴f(0)=0，当x>0时，f(x)=−f(−x)=−2−x∈(−1,0)，∴f(x)=⎩⎨⎧​2x,x<00,x=0−2−x,x>0​。在集合D(x0​)={d∈R∣f(x0​+d)>f(x0​)}中，当x0​<0时，D(x0​)={d∈R∣f(x0​+d)>f(x0​)}=(0,−x0​)；当x0​=0时，D(x0​)={d∈R∣f(x0​+d)>f(x0​)}=(−∞,−x0​)；当x0​>0时，D(x0​)={d∈R∣f(x0​+d)>f(x0​)}=(−∞,−x0​]∪(0,+∞)，∴D(x)=⎩⎨⎧​(0,−x),x<0(−∞,0),x=0(−∞,−x]∪(0,+∞),x>0​。∵x1​x2​=0，∴x1​=0且x2​=0，即f(x1​)=0，f(x2​)=0。∵f(x1​)≤f(x2​)，∴①当f(x1​)≤f(x2​)<0时，解得0<x1​≤x2​，D(x1​)=(−∞,−x1​]∪(0,+∞)，D(x2​)=(−∞,−x2​]∪(0,+∞)，此时D(x2​)⊆D(x1​)；②当f(x1​)<0<f(x2​)时，解得x2​<0<x1​，D(x1​)=(−∞,−x1​]∪(0,+∞)，D(x2​)=(0,−x2​)，此时D(x2​)⊆D(x1​)；③当0<f(x1​)≤f(x2​)时，解得x1​≤x2​<0，D(x1​)=(0,−x1​)，D(x2​)=(0,−x2​)，此时D(x2​)⊆D(x1​)。综上，D(x2​)⊆D(x1​)。【小问3详解】(i)法一：若f(0)<1，则存在t∈(−1,0)，使得f(t)≥f(0)，条件①：若f(x1​)≤f(x2​)，则D(x2​)⊆D(x1​)，∴f(0)≤f(t)，则D(t)⊆D(0)。取d0​=−2t​，则f(t+d0​)=f(2t​)>f(t)（因2t​<0且2t​>t，2x递增），此时d0​∈D(t)，∴d0​=−2t​∈(0,21​)，则f(d0​)<f(0)（由条件②），即d0​∈/D(0)，但d0​∈D(t)⊆D(0)⇒d0​∈D(0)，相矛盾，∴f(0)≥1。法二：假设f(0)<1，则存在t∈(0,2)，使得f(−t)=2−t≥f(0)，从而d1​=2t​∈(0,1)⊂D(−t)⊆D(0)，这导致f(2t​)>f(0)，但2t​∈(0,1)，由条件②又有f(2t​)<f(0)，矛盾，∴假设不成立，f(0)≥1。(ii)由题意、(2)及(3)(i)证明如下，在集合D(x0​)={d∈R∣f(x0​+d)>f(x0​)}中，要证f(x)在(0,+∞)上单调递增，即需证∀x0​>0，d>0，都有d∈D(x0​)，即需证∀x0​>0，d>0，都有f(x0​+d)>f(x0​)。①先证明：当x>0时，f(x)≤0。假设∃x0​>0，使得f(x0​)>0，∵当x<0时，f(x)=2x，∴∃x1​<0，使得f(x1​)≤f(x0​)，∴D(x0​)⊆D(x1​)，而当x1​<0时，D(x1​)⊆[0,+∞)（否则∃d<0，使得d∈D(x1​)，f(x1​+d)>f(x1​)，与f(x1​+d)≤f(x1​)矛盾），∴D(x0​)⊆[0,+∞)，∴−x0​∈/D(x0​)，∴f(0)=f(x0​+(−x0​))≤f(x0​)。由(3)(i)得f(0)≥1，则f(x0​)≥1。由条件②：当0<x<1时，f(x)<f(0)，则x0​≥1，否则x0​<1时f(x0​)<f(0)与f(0)≤f(x0​)矛盾，∴若∃x0​>0，使得f(x0​)>0，则x0​≥1，f(x0​)≥1（＊）。∴∃x2​<x3​<0，使得f(x2​)<f(x3​)<f(x0​)，则D(x2​)⊇D(x3​)⊇D(x0​)，令d=x0​−x3​>1，f(x3​+d)=f(x0​)>f(x3​)，此时d∈D(x3​)，则d∈D(x2​)，则f(x2​+d)>f(x2​)>0，即f(x0​−(x3​−x2​))>0。∵x3​−x2​∈(0,+∞)，∴易取x3​，x2​满足x0​−(x3​−x2​)∈(0,1)，∃u∈(0,1)使得f(u)>0，根据（＊）可得，此时u≥1，与u∈(0,1)矛盾，∴当x>0时，f(x)≤0。②证明：对∀x0​>0，d>0，都有d∈D(x0​)。∵∀x0​>0，x4​<0，都有f(x0​)<0<f(x4​)，∴D(x0​)⊇D(x4​)。对任意给定的d>0，取x4​<−d，则f(x4​+d)>f(x4​)⇒d∈D(x4​)⊆D(x0​)，∴对∀x0​>0，d>0，都有d∈D(x0​)，∴f(x)在(0,+∞)上单调递增。重新作答（清空本机记录）",
+        "reviewItems": 4,
+        "q5": {
+          "text": "第 5 题单选题5 分单选 · 自动判分 错误 +0 分你的答案 B · 正确答案 D · 得分 0/5 错因归档 未选择审题/漏条件概念不清计算失误方法不会粗心时间不够写入本地回炉清单（R2_RELEARN，未写 P-204）；多选比例部分分（<6 分）同样进入回炉，复测须满分 6 分。 解析【答案】D 【分析】将已知点代入抛物线方程求解参数 p1​、p2​，再结合抛物线焦点坐标公式得到两个焦点坐标，最后代入距离公式计算即可。 【详解】∵抛物线 C1​:y2=2p1​x (p1​>0) 经过点 (4,8)，∴将 x=4，y=8 代入得 82=2p1​⋅4，即 64=8p1​，解得 p1​=8。 ∴C1​ 的焦点坐标为 F1​(2p1​​,0)，即 F1​(4,0)。 ∵抛物线 C2​:x2=2p2​y (p2​>0) 经过点 (4,8)，∴将 x=4，y=8 代入得 42=2p2​⋅8，即 16=16p2​，解得 p2​=1。 ∴C2​ 的焦点坐标为 F2​(0,2p2​​)，即 F2​(0,21​)。 根据两点间距离公式，F1​ 与 F2​ 之间的距离为 ∣F1​F2​∣=(4−0)2+(0−21​)2​=16+41​​=265​​。故选 D。",
+          "verdict": "错误 +0 分",
+          "your": "B",
+          "score": "0"
+        },
+        "q9": {
+          "text": "第 9 题多选题6 分多选 · 比例部分分自动判分 部分 +4 分你的答案 AC · 正确答案 ACD · 得分 4/6 错因归档 未选择审题/漏条件概念不清计算失误方法不会粗心时间不够写入本地回炉清单（R2_RELEARN，未写 P-204）；多选比例部分分（<6 分）同样进入回炉，复测须满分 6 分。 解析【答案】ACD 【详解】对于 A 选项，复数 z=a+bi 的共轭复数 zˉ=a−bi，因此 zˉ=3−2i，A 选项正确。对于 B 选项，复数的模 ∣z∣=a2+b2​，因此 ∣z∣=32+22​=13​=5，B 选项错误。对于 C 选项，∵z=3+2i，∴z2=(3+2i)2=32+2×3×2i+(2i)2=9+12i−4=5+12i，该选项正确。对于 D 选项，∵分子 z+3=3+2i+3=6+2i，分母 z−i=3+2i−i=3+i，∴z−iz+3​=3+i6+2i​=(3+i)(3−i)(6+2i)(3−i)​=9−i218−6i+6i−2i2​=1020​=2，2 是实数，故 z−iz+3​∈R，该选项正确。故选 ACD。",
+          "verdict": "部分 +4 分",
+          "your": "AC",
+          "score": "4"
+        },
+        "q10": {
+          "text": "第 10 题多选题6 分多选 · 比例部分分自动判分 错误 +0 分你的答案 BD · 正确答案 BC · 得分 0/6 错因归档 未选择审题/漏条件概念不清计算失误方法不会粗心时间不够写入本地回炉清单（R2_RELEARN，未写 P-204）；多选比例部分分（<6 分）同样进入回炉，复测须满分 6 分。 解析【答案】BC 【分析】做出满足条件的图，过点 C 作 CE⊥AB，E 为垂足，过点 D 作 DF⊥AB，F 为垂足，过点 E 作 EG∥FD，由条件可得 ∠CEG=60∘，解三角形可得 CG=3​，由此判断 B；当点 A 与点 E 的距离无限大时，可得 ∠CAD 趋向于 0∘，排除 A；先证明 AB⊥ 平面 CDG，结合 AB⊥CD 证明 D,G 重合，由此证明 CD⊥ 平面 ABD；由 AB⊥ 平面 ACD 推出点 A 与 E 重合，点 D 与 G 重合，判断 D。 【详解】不失一般性作图如下（见图：C 在过 E 且垂直于 AB 的平面上、CE=2；D 在过 F 且垂直于 AB 的平面上、DF=1；EG∥FD 且 EG=FD），过点 C 作 CE⊥AB，E 为垂足，过点 D 作 DF⊥AB，F 为垂足，过点 E 作 EG∥FD，EG=FD，连接 GD，则 EG⊥AB，因为二面角 C−AB−D 为 60∘，所以 ∠CEG=60∘，由已知 CE=2，DF=1，所以 CG2=4+1−2×2×1×cos60∘=3，所以 CG=3​，故 CG⊥EG，CD≥CG=3​，B 正确； 当点 A 与点 E 的距离无限大时，CA，AD 无限大，CA，CD 无限靠近 AB，此时 ∠CAD 趋向于 0∘，A 错误； 因为 AB⊥CE，AB⊥EG，CE∩EG=E，CE，EG⊂ 平面 CEG，所以 AB⊥ 平面 CEG，又 CG⊂ 平面 CEG，所以 AB⊥CG，若 AB⊥CD，D，G 不重合，结合 CG∩CD=C，CG，CD⊂ 平面 CDG，可得 AB⊥ 平面 CDG，DG⊂ 平面 CDG，所以 AB⊥DG，矛盾，所以 D，G 重合，因为 AB⊥CG，CG⊥EG，EG∩EF=E，EG，EF⊂ 平面 EFDG，所以 CG⊥ 平面 EFDG，故 CD⊥ 平面 ABD，C 正确； 因为 AB⊥ 平面 CEG，若 AB⊥ 平面 ACD，则平面 CEG 与平面 ACD 重合，此时点 A 与点 E 重合，点 D 与点 G 重合，故 AC 与 AD 的夹角为 60∘，D 错误。故选 BC。",
+          "verdict": "错误 +0 分",
+          "your": "BD",
+          "score": "0"
+        },
+        "q11": {
+          "text": "第 11 题多选题6 分多选 · 比例部分分自动判分 全对 +6 分你的答案 BCD · 正确答案 BCD · 得分 6/6 错因归档 未选择审题/漏条件概念不清计算失误方法不会粗心时间不够写入本地回炉清单（R2_RELEARN，未写 P-204）；多选比例部分分（<6 分）同样进入回炉，复测须满分 6 分。 解析【答案】BCD 【分析】已知三个圆均为半径 r=1 的等圆，圆心分别为 C1​(−1,0)、C2​(1,0)、C3​(0,3​)，利用弦长公式 si​=21−di2​​（di​ 为对应圆心到直线 l 的距离，且 di​<1 以保证直线与圆有两个交点），逐个分析选项即可。 【详解】记 C1​，C2​，C3​ 到直线 l:y=kx+b 的距离分别为 d1​，d2​，d3​，则 d1​=1+k2​∣b−k∣​，d2​=1+k2​∣b+k∣​，d3​=1+k2​∣b−3​∣​。∵直线与三个圆均有两个交点，∴d1​<1，d2​<1，d3​<1，对应弦长为 si​=21−di2​​ (i=1,2,3)。 A：∵解 d1​<1，得 k−1+k2​<b<k+1+k2​，解 d2​<1，得 −k−1+k2​<b<−k+1+k2​，不妨取 k>0，∵k+1+k2​>−k+1+k2​>0>k−1+k2​>−k−1+k2​，∴k−1+k2​<b<−k+1+k2​，记 A=(k−1+k2​,−k+1+k2​)；解 d3​<1，得 3​−1+k2​<b<3​+1+k2​，记 B=(3​−1+k2​,3​+1+k2​)。当 3​−1+k2​≥−k+1+k2​，即 k≥33​​ 时，A∩B=∅，此时不存在这样的直线 l 与三个圆都相交，∴k 不能取任意实数，A 错误。 B：∵s1​=s2​=s3​，∴d1​=d2​=d3​。由 d1​=d2​ 得 ∣b−k∣=∣b+k∣，平方得 −4bk=0，即 k=0 或 b=0。①当 k=0 时，直线为 y=b，由 d1​=d3​ 得 ∣b∣=∣b−3​∣，解得 b=23​​，此时 d1​=23​​<1，符合条件，对应直线 1 条；②当 b=0 时，直线为 y=kx，由 d1​=d3​ 得 1+k2​∣k∣​=1+k2​3​​，解得 k=±3​，此时 d1​=23​​<1，符合条件，对应直线 2 条。综上，共 3 条直线满足条件，B 正确。 C：令 b=0，∴s1​=s2​=21−1+k2k2​​=1+k2​2​，s3​=21−1+k23​​=1+k2​2k2−2​​，令 t=k2−2​ (t>0)，则 k2=t2+2，∴s1​+s2​+s3​=t2+3​2(2+t)​。令 s1​+s2​+s3​=3，即 t2+3​4+2t​=3，平方整理可得 5t2−16t+11=0，解得 t=511​ 或 t=1，即 k=±3​ 或 k=±5171​​，经验证，此时 d1​,d2​,d3​ 均小于 1，满足题目要求，此时已有 4 条直线，多于 3 条，C 正确。 D：当 b=0 时，d1​=d2​=1+k2​∣k∣​，d3​=1+k2​3​​，∴s1​=s2​=21−1+k2k2​​=1+k2​2​，s3​=21−1+k23​​=1+k2​2k2−2​​，令 t=k2−2​ (t>0)，则 k2=t2+2，∴s1​+s2​+s3​=t2+3​2(2+t)​。设 f(t)=t2+3​t+2​ (t>0)，求导得 f′(t)=(t2+3)23​3−2t​，令 f′(t)=0 得 t=23​，此时 f(t) 取最大值 f(23​)=(23​)2+3​23​+2​=21​7​=321​​，∴s1​+s2​+s3​ 的最大值为 2×321​​=3221​​，D 正确。故选 BCD。 【点睛】方法点睛：本题考查直线与圆的位置关系，核心是利用弦长公式将弦长关系转化为圆心到直线的距离关系，最值问题可通过换元结合导数求解，多选题可逐个验证选项，结合特殊情形快速判断正误。",
+          "verdict": "全对 +6 分",
+          "your": "BCD",
+          "score": "6"
+        },
+        "reasonQ1Hidden": true,
+        "reasonQ5Hidden": false
+      },
+      {
+        "name": "retest-flow",
+        "ok": true,
+        "ms": 1966,
+        "q5pass": "通过：你的答案 D，正确答案 D，得 5/5 分；第 2 次复测全对，已记录本地回炉通过。",
+        "q9partial": "部分得分：你的答案 AC，正确答案 ACD，按 6×选对个数÷正确项数 折算得 4 分（非空真子集）。多选须全部选对才算通过，本次记为一次未通过尝试；第 1 次。",
+        "q9pass": "通过：你的答案 ACD，正确答案 ACD，得 6/6 分；第 2 次复测全对，已记录本地回炉通过。",
+        "line": "待回炉 2 · 已通过 2（客观题得分低于题分即入清单；多选比例部分分不算通过，复测须满分；填空与解答 8 题不进复测；本地隔离记录，不写 P-204，不等于官方掌握）",
+        "summary": "待回炉 2 · 已通过 2"
+      },
+      {
+        "name": "refresh-result-restore",
+        "ok": true,
+        "ms": 1894,
+        "view": "result",
+        "total": "76 / 150",
+        "subjective": "36 / 92",
+        "line": "待回炉 2 · 已通过 2（客观题得分低于题分即入清单；多选比例部分分不算通过，复测须满分；填空与解答 8 题不进复测；本地隔离记录，不写 P-204，不等于官方掌握）",
+        "q5reason": "careless",
+        "q9reason": "concept",
+        "q12score": "5",
+        "q13score": "5",
+        "q15score": "8",
+        "q16score": "6",
+        "q18score": "12",
+        "q5passed": true,
+        "q9passed": true
+      },
+      {
+        "name": "restart-cleared",
+        "ok": true,
+        "ms": 465,
+        "view": "entry",
+        "progress": "已答 0/19",
+        "checked": 0,
+        "filled": 0,
+        "selfVals": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "timer": "120:00",
+        "raw": null,
+        "emptyish": true
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "reports/edge-entry.png",
+        "abs": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v44-数学2026限时模考闭环\\reports\\edge-entry.png",
+        "bytes": 366578
+      },
+      {
+        "file": "reports/edge-exam-q1.png",
+        "abs": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v44-数学2026限时模考闭环\\reports\\edge-exam-q1.png",
+        "bytes": 180353
+      },
+      {
+        "file": "reports/edge-exam-q15.png",
+        "abs": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v44-数学2026限时模考闭环\\reports\\edge-exam-q15.png",
+        "bytes": 159235
+      },
+      {
+        "file": "reports/edge-result.png",
+        "abs": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v44-数学2026限时模考闭环\\reports\\edge-result.png",
+        "bytes": 239178
+      },
+      {
+        "file": "reports/edge-retest-pass.png",
+        "abs": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v44-数学2026限时模考闭环\\reports\\edge-retest-pass.png",
+        "bytes": 135532
+      },
+      {
+        "file": "reports/edge-retest-partial.png",
+        "abs": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v44-数学2026限时模考闭环\\reports\\edge-retest-partial.png",
+        "bytes": 180751
+      }
+    ],
+    "browser": "Edg/157.0.4341.42",
+    "pageErrors": [],
+    "consoleErrors": [],
+    "durationMs": 13344
+  },
+  "reports": {
+    "build": {
+      "path": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v44-数学2026限时模考闭环\\reports\\build-report.json",
+      "exists": true,
+      "sha256": "f00f6e9d6562d740406622e2aa8ee3d61e732bb1e69d26314b8eb024a5713f58"
+    },
+    "verify": {
+      "path": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v44-数学2026限时模考闭环\\reports\\verify-report.json"
+    }
+  }
+}

@@ -1,0 +1,856 @@
+{
+  "schema": "p209-v44-a-duizhang/v1",
+  "generatedAt": "2027-01-02",
+  "role": "A组候选评估与逐题四核（只读草案）",
+  "source": {
+    "bank": {
+      "path": "学业工作台/content/quiz/banks/gk2026-hb-SX.json",
+      "bytes": 58230,
+      "sha256": "4bbca92f6456417e8c00b8f79f0189f9211ce942dea6b9a4a2cf55acd1b28a89",
+      "md5": "7324d725df6e6d3978f86a219ab8be64",
+      "schema": "quiz-bank/v1",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "count": 19,
+      "verificationPresent": false,
+      "topKeys": [
+        "schema",
+        "source",
+        "subject",
+        "subjectName",
+        "sourceTitle",
+        "count",
+        "items"
+      ]
+    },
+    "sourceMd": {
+      "path": "数据收集/题库与真题/真题Markdown库-2026-12-20/papers/HB/HB-001_2026年全国1卷数学高考真题含详解.md",
+      "bytes": 67521,
+      "sha256": "a0a52ca66eff521c7d9f7bbc51b67b49b6d11fa2c866b9da76b0615d3e411a2d",
+      "md5": "db81605fb115bd4ec9171c6638c51c59",
+      "newlineCount": 1048,
+      "splitLength": 1049,
+      "frontmatterSourceMd5": "8d11a0bdc7dd981a（源docx完整md5前16位；docx实测 8d11a0bdc7dd981a54ea82081238d2b3，2,235,356 B，两份副本一致）"
+    },
+    "sourceHtmlPrint": {
+      "path": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-数学-打印版.html",
+      "bytes": 52036,
+      "md5": "0dc33a228b63453e850203cbe624129c",
+      "sha256": "a2cc2077e5c4f4a03336d8cc12383198c69cf01549bbed04834550f7c39e049b",
+      "copies": 2,
+      "note": "另一份在 数据收集/信息库存/接收信息/豆包交接-2026-11-26/04-A级打印版/ 下，字节与md5完全相同；题库19/19题sourceFile仅写文件名"
+    }
+  },
+  "summary": {
+    "itemCount": 19,
+    "byKind": {
+      "choice": 8,
+      "multi": 3,
+      "fill": 3,
+      "subjective": 5
+    },
+    "byType": {
+      "单选题": 8,
+      "多选题": 3,
+      "填空题": 3,
+      "解答题": 5
+    },
+    "scoreByType": {
+      "单选题": 40,
+      "多选题": 18,
+      "填空题": 15,
+      "解答题": 77
+    },
+    "scoreTotal": 150,
+    "objectiveCount": 11,
+    "objectiveScore": 58,
+    "selfScoreCount": 8,
+    "selfScore": 92,
+    "scoreSequence": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      6,
+      6,
+      6,
+      5,
+      5,
+      5,
+      13,
+      15,
+      15,
+      17,
+      17
+    ],
+    "answerKey": "B,A,C,D,D,B,B,A | ACD,BC,BCD",
+    "answerSequence": [
+      "B",
+      "A",
+      "C",
+      "D",
+      "D",
+      "B",
+      "B",
+      "A",
+      "ACD",
+      "BC",
+      "BCD",
+      "$\\dfrac{\\sqrt{66}}{6}$",
+      "① $\\dfrac{3\\pi}{2}$　② 1",
+      "$\\dfrac{\\sqrt[3]{12}}{2}$",
+      "(1) 证明见解析（连接 $BC_1$，$D$、$E$ 分别为 $AB$、$AC_1$ 中点，故 $DE\\parallel BC_1$，又 $DE\\not\\subset$ 平面 $BCC_1B_1$，$BC_1\\subset$ 平面 $BCC_1B_1$，所以 $DE\\parallel$ 平面 $BCC_1B_1$）\n(2) 距离为 1",
+      "(1) $\\dfrac{1}{3}$\n(2) $3\\sqrt{5}$",
+      "(1) 分布列：$P(X=1)=\\dfrac{1}{3}$，$P(X=2)=\\dfrac{2}{9}$，$P(X=3)=\\dfrac{4}{27}$，$P(X=4)=\\dfrac{8}{27}$\n(2)(i) $P(X>k)=(1-p)^k$；(ii) 证明见解析",
+      "(1) $\\dfrac{x^2}{4}+\\dfrac{y^2}{3}=1$\n(2)(i) $y=\\dfrac{\\sqrt{5}}{2}(x+1)$；(ii) $4\\sqrt{3}$",
+      "(1) $D(-1)=\\left(0,\\dfrac{3}{2}\\right)$\n(2) 证明见解析\n(3)(i) 证明见解析；(ii) 证明见解析"
+    ],
+    "mdObjectiveAnswerLines": {
+      "1": 147,
+      "2": 153,
+      "3": 161,
+      "4": 167,
+      "5": 175,
+      "6": 195,
+      "7": 287,
+      "8": 315,
+      "9": 349,
+      "10": 365,
+      "11": 409
+    },
+    "mdRuleLines": {
+      "single": 39,
+      "multi": 73,
+      "fill": 91,
+      "solve": 99,
+      "specCitedButWrong": {
+        "33": "注意事项1",
+        "35": "注意事项2",
+        "37": "注意事项3",
+        "39": "实为单选段（SPEC §1 称 L39 为解答77分，有误）"
+      }
+    },
+    "lengths": {
+      "stemMin": 16,
+      "stemMax": 406,
+      "stemTotal": 3144,
+      "solutionMin": 66,
+      "solutionMax": 4413,
+      "solutionTotal": 26033,
+      "unit": "Unicode码点（[...str].length），含LaTeX源码字符"
+    },
+    "latex": {
+      "regex": "/\\$\\$?([^$\\n]+?)\\$/g（逐字段、非跨行；题干/选项/答案/解析分别计数后求和）",
+      "total": 1298,
+      "byPart": {
+        "stem": 168,
+        "options": 43,
+        "answer": 26,
+        "solution": 1061
+      },
+      "dollarTotal": 2596,
+      "dollarEquals2x": true,
+      "oddDollarItems": [],
+      "ddInBank": 0,
+      "ddInSourceMd": {
+        "count": 2,
+        "pair": 1,
+        "line": 699,
+        "text": "$$E\\left( −4\\sqrt{2}, 2 \\right)$$",
+        "attribution": "Q16详解区（L667 Q16答案起，L705 Q17答案起）"
+      },
+      "katexRenderCheckedByA": false,
+      "katexNote": "A组仅复核片段计数与$配对；1298/1298渲染通过为 主对话/B组 结论，A组未执行KaTeX"
+    },
+    "flags": {
+      "hasAnswerAll": true,
+      "hasSolutionAll": true,
+      "qualitySet": [
+        "真题原卷解析版"
+      ],
+      "ocrSet": [
+        "false"
+      ],
+      "knowledgeMissing": [],
+      "pageMissing": [],
+      "optionsFieldAbsentFor": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    "figures": {
+      "mdImageReferences": 1205,
+      "shiReferences": 1194,
+      "tuReferences": 11,
+      "shiUniqueFiles": 791,
+      "tuUniqueFiles": 10,
+      "diskFiles": 801,
+      "diskBytes": 3563751,
+      "diskByExt": {
+        ".png": {
+          "count": 9,
+          "bytes": 607535
+        },
+        ".jpg": {
+          "count": 791,
+          "bytes": 2909528
+        },
+        ".jpeg": {
+          "count": 1,
+          "bytes": 46688
+        }
+      },
+      "referencedMissing": 0,
+      "mapped": [
+        {
+          "file": "doc-0115.png",
+          "question": 15,
+          "mdLine": 103,
+          "bytes": 98952,
+          "sha256": "13c4acaddbd21c1253e72357ab2b5ea1fd10ea6ab818e72296844350456315a5",
+          "width": 968,
+          "height": 991,
+          "placement": "Q15题干块之后、(1)之前"
+        }
+      ],
+      "excluded": [
+        {
+          "file": "doc-0001.png",
+          "mdLine": 25,
+          "reason": "卷头标题前近空白微小图（20×31，206B）"
+        },
+        {
+          "file": "doc-0257.png",
+          "mdLine": 263,
+          "reason": "Q6详解函数图象"
+        },
+        {
+          "file": "doc-0367.png",
+          "mdLine": 407,
+          "reason": "Q10详解空间几何图"
+        },
+        {
+          "file": "doc-0428.jpeg",
+          "mdLine": 481,
+          "reason": "Q11详解三圆与直线图"
+        },
+        {
+          "file": "doc-0510.png",
+          "mdLine": 589,
+          "reason": "Q15详解(1)辅助线图"
+        },
+        {
+          "file": "doc-0522.png",
+          "mdLine": 617,
+          "reason": "Q15详解(2)建系图"
+        },
+        {
+          "file": "doc-0551.png",
+          "mdLine": 665,
+          "reason": "Q15详解(2)距离辅助图"
+        },
+        {
+          "file": "doc-0562.png",
+          "mdLine": 683,
+          "reason": "Q16详解(2)建系图"
+        },
+        {
+          "file": "doc-0617.png",
+          "mdLines": [
+            789,
+            815
+          ],
+          "reason": "Q18详解椭圆图，两解法复用两次"
+        }
+      ],
+      "tenTuMeta": [
+        {
+          "file": "doc-0001.png",
+          "bytes": 206,
+          "sha256": "9341e257ff225e2a09c9a40b456b8d448dc5a1d85a7e2b095a16548742de775e",
+          "width": 20,
+          "height": 31
+        },
+        {
+          "file": "doc-0115.png",
+          "bytes": 98952,
+          "sha256": "13c4acaddbd21c1253e72357ab2b5ea1fd10ea6ab818e72296844350456315a5",
+          "width": 968,
+          "height": 991
+        },
+        {
+          "file": "doc-0257.png",
+          "bytes": 50646,
+          "sha256": "0fd9732374b8a05a0b4947c32ae343082d8851202d021f4cf50bd6a1cd875438",
+          "width": 978,
+          "height": 909
+        },
+        {
+          "file": "doc-0367.png",
+          "bytes": 42509,
+          "sha256": "6800412d4a61521d8c045fe896ce9141abc926c0321c718fa9ad7d0f482059d5",
+          "width": 826,
+          "height": 475
+        },
+        {
+          "file": "doc-0428.jpeg",
+          "bytes": 46688,
+          "sha256": "f6681d56893e44cf9c7689031799e4bb8f0bfba68e1d045e5d5eba0452b248a6"
+        },
+        {
+          "file": "doc-0510.png",
+          "bytes": 110099,
+          "sha256": "698bda028ba5f6c8779bbfa76bfba92be5f4b85e9f58def71f88b18e326237c9",
+          "width": 968,
+          "height": 991
+        },
+        {
+          "file": "doc-0522.png",
+          "bytes": 114893,
+          "sha256": "be221cc8e20aac3c5233918133c940c2dc287911c8144ff049570c3b58cfa39a",
+          "width": 974,
+          "height": 1063
+        },
+        {
+          "file": "doc-0551.png",
+          "bytes": 114958,
+          "sha256": "344fce4f1c9553781dab8643a9b0dc03fd2b8b7e2bb16226a130fdf60730d0a9",
+          "width": 968,
+          "height": 991
+        },
+        {
+          "file": "doc-0562.png",
+          "bytes": 39401,
+          "sha256": "f89e0ab6e689dddfaee771306d1b6f186fd2e58eff13c3b139fac9a71645112c",
+          "width": 918,
+          "height": 481
+        },
+        {
+          "file": "doc-0617.png",
+          "bytes": 35871,
+          "sha256": "12f97dbfd51362fa3401c8d4bee151b67416a286e10f0705dbaa8df15494486a",
+          "width": 856,
+          "height": 767
+        }
+      ]
+    },
+    "sourceChain": {
+      "bankSourceFileAll": [
+        "2026高考湖北新高考I卷-数学-打印版.html"
+      ],
+      "bankToHtmlNormalizedContainment": {
+        "answer": "19/19（主观题比答案首部）",
+        "solutionHead80": "19/19",
+        "stemHead50": "19/19",
+        "method": "去HTML标签+实体解码+去空白后包含匹配；首次粗检17/19系&lt;/&gt;/&#x27;实体被误删，解码后全中"
+      },
+      "mdToDocx": "HB-001 frontmatter source_md5 前16位与源docx完整md5前16位一致；MD为docx-omml转换（公式为jpg），题库为HTML打印版录入（LaTeX），两条转换链"
+    }
+  },
+  "items": [
+    {
+      "n": 1,
+      "kind": "choice",
+      "type": "单选题",
+      "score": 5,
+      "scoreText": "5 分",
+      "answer": "B",
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "stemLen": 29,
+      "solutionLen": 66,
+      "answerLen": 1,
+      "optionsCount": 4,
+      "latexSegments": 0,
+      "latexByPart": {
+        "stem": 0,
+        "options": 0,
+        "answer": 0,
+        "solution": 0
+      },
+      "knowledge": "统计（中位数）",
+      "page": "原卷 p.1",
+      "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html"
+    },
+    {
+      "n": 2,
+      "kind": "choice",
+      "type": "单选题",
+      "score": 5,
+      "scoreText": "5 分",
+      "answer": "A",
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "stemLen": 76,
+      "solutionLen": 154,
+      "answerLen": 1,
+      "optionsCount": 4,
+      "latexSegments": 15,
+      "latexByPart": {
+        "stem": 3,
+        "options": 8,
+        "answer": 0,
+        "solution": 4
+      },
+      "knowledge": "平面向量基本定理",
+      "page": "原卷 p.1",
+      "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html"
+    },
+    {
+      "n": 3,
+      "kind": "choice",
+      "type": "单选题",
+      "score": 5,
+      "scoreText": "5 分",
+      "answer": "C",
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "stemLen": 155,
+      "solutionLen": 435,
+      "answerLen": 1,
+      "optionsCount": 4,
+      "latexSegments": 13,
+      "latexByPart": {
+        "stem": 3,
+        "options": 4,
+        "answer": 0,
+        "solution": 6
+      },
+      "knowledge": "集合运算与三角函数求值",
+      "page": "原卷 p.1",
+      "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html"
+    },
+    {
+      "n": 4,
+      "kind": "choice",
+      "type": "单选题",
+      "score": 5,
+      "scoreText": "5 分",
+      "answer": "D",
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "stemLen": 39,
+      "solutionLen": 136,
+      "answerLen": 1,
+      "optionsCount": 4,
+      "latexSegments": 14,
+      "latexByPart": {
+        "stem": 2,
+        "options": 4,
+        "answer": 0,
+        "solution": 8
+      },
+      "knowledge": "导数的几何意义（切线方程）",
+      "page": "原卷 p.1",
+      "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html"
+    },
+    {
+      "n": 5,
+      "kind": "choice",
+      "type": "单选题",
+      "score": 5,
+      "scoreText": "5 分",
+      "answer": "D",
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "stemLen": 103,
+      "solutionLen": 568,
+      "answerLen": 1,
+      "optionsCount": 4,
+      "latexSegments": 32,
+      "latexByPart": {
+        "stem": 5,
+        "options": 2,
+        "answer": 0,
+        "solution": 25
+      },
+      "knowledge": "抛物线的焦点与两点间距离",
+      "page": "原卷 p.2",
+      "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html"
+    },
+    {
+      "n": 6,
+      "kind": "choice",
+      "type": "单选题",
+      "score": 5,
+      "scoreText": "5 分",
+      "answer": "B",
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "stemLen": 49,
+      "solutionLen": 2036,
+      "answerLen": 1,
+      "optionsCount": 4,
+      "latexSegments": 108,
+      "latexByPart": {
+        "stem": 2,
+        "options": 2,
+        "answer": 0,
+        "solution": 104
+      },
+      "knowledge": "函数最值与恒成立（含参指数型分式函数）",
+      "page": "原卷 p.2",
+      "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html"
+    },
+    {
+      "n": 7,
+      "kind": "choice",
+      "type": "单选题",
+      "score": 5,
+      "scoreText": "5 分",
+      "answer": "B",
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "stemLen": 290,
+      "solutionLen": 595,
+      "answerLen": 1,
+      "optionsCount": 4,
+      "latexSegments": 43,
+      "latexByPart": {
+        "stem": 9,
+        "options": 0,
+        "answer": 0,
+        "solution": 34
+      },
+      "knowledge": "等差数列与数列分组（实际问题建模）",
+      "page": "原卷 p.2",
+      "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html"
+    },
+    {
+      "n": 8,
+      "kind": "choice",
+      "type": "单选题",
+      "score": 5,
+      "scoreText": "5 分",
+      "answer": "A",
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "stemLen": 225,
+      "solutionLen": 1120,
+      "answerLen": 1,
+      "optionsCount": 4,
+      "latexSegments": 45,
+      "latexByPart": {
+        "stem": 9,
+        "options": 3,
+        "answer": 0,
+        "solution": 33
+      },
+      "knowledge": "离散型随机变量的期望（古典概型与对称性）",
+      "page": "原卷 p.2",
+      "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html"
+    },
+    {
+      "n": 9,
+      "kind": "multi",
+      "type": "多选题",
+      "score": 6,
+      "scoreText": "6 分",
+      "answer": "ACD",
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "stemLen": 16,
+      "solutionLen": 462,
+      "answerLen": 3,
+      "optionsCount": 4,
+      "latexSegments": 16,
+      "latexByPart": {
+        "stem": 1,
+        "options": 4,
+        "answer": 0,
+        "solution": 11
+      },
+      "knowledge": "复数（共轭、模、运算、实数判定）",
+      "page": "原卷 p.2",
+      "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html"
+    },
+    {
+      "n": 10,
+      "kind": "multi",
+      "type": "多选题",
+      "score": 6,
+      "scoreText": "6 分",
+      "answer": "BC",
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "stemLen": 99,
+      "solutionLen": 1407,
+      "answerLen": 2,
+      "optionsCount": 4,
+      "latexSegments": 129,
+      "latexByPart": {
+        "stem": 8,
+        "options": 8,
+        "answer": 0,
+        "solution": 113
+      },
+      "knowledge": "空间点线面的位置关系（二面角与距离）",
+      "page": "原卷 p.2",
+      "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html"
+    },
+    {
+      "n": 11,
+      "kind": "multi",
+      "type": "多选题",
+      "score": 6,
+      "scoreText": "6 分",
+      "answer": "BCD",
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "stemLen": 174,
+      "solutionLen": 2522,
+      "answerLen": 3,
+      "optionsCount": 4,
+      "latexSegments": 109,
+      "latexByPart": {
+        "stem": 14,
+        "options": 8,
+        "answer": 0,
+        "solution": 87
+      },
+      "knowledge": "直线与圆的位置关系（弦长公式与最值）",
+      "page": "原卷 p.2",
+      "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html"
+    },
+    {
+      "n": 12,
+      "kind": "fill",
+      "type": "填空题",
+      "score": 5,
+      "scoreText": "5 分",
+      "answer": "$\\dfrac{\\sqrt{66}}{6}$",
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "stemLen": 32,
+      "solutionLen": 416,
+      "answerLen": 22,
+      "optionsCount": 0,
+      "latexSegments": 13,
+      "latexByPart": {
+        "stem": 1,
+        "options": 0,
+        "answer": 1,
+        "solution": 11
+      },
+      "knowledge": "双曲线的离心率",
+      "page": "原卷 p.3",
+      "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html"
+    },
+    {
+      "n": 13,
+      "kind": "fill",
+      "type": "填空题",
+      "score": 5,
+      "scoreText": "5 分",
+      "answer": "① $\\dfrac{3\\pi}{2}$　② 1",
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "stemLen": 177,
+      "solutionLen": 2451,
+      "answerLen": 23,
+      "optionsCount": 0,
+      "latexSegments": 88,
+      "latexByPart": {
+        "stem": 7,
+        "options": 0,
+        "answer": 1,
+        "solution": 80
+      },
+      "knowledge": "三角函数的奇偶性与单调性（含参求值）",
+      "page": "原卷 p.3",
+      "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html"
+    },
+    {
+      "n": 14,
+      "kind": "fill",
+      "type": "填空题",
+      "score": 5,
+      "scoreText": "5 分",
+      "answer": "$\\dfrac{\\sqrt[3]{12}}{2}$",
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "stemLen": 177,
+      "solutionLen": 825,
+      "answerLen": 25,
+      "optionsCount": 0,
+      "latexSegments": 48,
+      "latexByPart": {
+        "stem": 11,
+        "options": 0,
+        "answer": 1,
+        "solution": 36
+      },
+      "knowledge": "数列与等比数列（存在性探究与最值）",
+      "page": "原卷 p.3",
+      "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html"
+    },
+    {
+      "n": 15,
+      "kind": "subjective",
+      "type": "解答题",
+      "score": 13,
+      "scoreText": "13 分",
+      "answer": "(1) 证明见解析（连接 $BC_1$，$D$、$E$ 分别为 $AB$、$AC_1$ 中点，故 $DE\\parallel BC_1$，又 $DE\\not\\subset$ 平面 $BCC_1B_1$，$BC_1\\subset$ 平面 $BCC_1B_1$，所以 $DE\\parallel$ 平面 $BCC_1B_1$）\n(2) 距离为 1",
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "stemLen": 346,
+      "solutionLen": 1795,
+      "answerLen": 169,
+      "optionsCount": 0,
+      "latexSegments": 144,
+      "latexByPart": {
+        "stem": 27,
+        "options": 0,
+        "answer": 12,
+        "solution": 105
+      },
+      "knowledge": "立体几何（线面平行证明与点到平面距离）",
+      "page": "原卷 p.3",
+      "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html"
+    },
+    {
+      "n": 16,
+      "kind": "subjective",
+      "type": "解答题",
+      "score": 15,
+      "scoreText": "15 分",
+      "answer": "(1) $\\dfrac{1}{3}$\n(2) $3\\sqrt{5}$",
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "stemLen": 179,
+      "solutionLen": 1406,
+      "answerLen": 34,
+      "optionsCount": 0,
+      "latexSegments": 67,
+      "latexByPart": {
+        "stem": 13,
+        "options": 0,
+        "answer": 2,
+        "solution": 52
+      },
+      "knowledge": "解三角形（余弦定理）与坐标法求线段长",
+      "page": "原卷 p.3",
+      "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html"
+    },
+    {
+      "n": 17,
+      "kind": "subjective",
+      "type": "解答题",
+      "score": 15,
+      "scoreText": "15 分",
+      "answer": "(1) 分布列：$P(X=1)=\\dfrac{1}{3}$，$P(X=2)=\\dfrac{2}{9}$，$P(X=3)=\\dfrac{4}{27}$，$P(X=4)=\\dfrac{8}{27}$\n(2)(i) $P(X>k)=(1-p)^k$；(ii) 证明见解析",
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "stemLen": 275,
+      "solutionLen": 1075,
+      "answerLen": 132,
+      "optionsCount": 0,
+      "latexSegments": 53,
+      "latexByPart": {
+        "stem": 14,
+        "options": 0,
+        "answer": 5,
+        "solution": 34
+      },
+      "knowledge": "概率与分布列、条件概率",
+      "page": "原卷 p.3",
+      "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html"
+    },
+    {
+      "n": 18,
+      "kind": "subjective",
+      "type": "解答题",
+      "score": 17,
+      "scoreText": "17 分",
+      "answer": "(1) $\\dfrac{x^2}{4}+\\dfrac{y^2}{3}=1$\n(2)(i) $y=\\dfrac{\\sqrt{5}}{2}(x+1)$；(ii) $4\\sqrt{3}$",
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "stemLen": 297,
+      "solutionLen": 4151,
+      "answerLen": 90,
+      "optionsCount": 0,
+      "latexSegments": 154,
+      "latexByPart": {
+        "stem": 18,
+        "options": 0,
+        "answer": 3,
+        "solution": 133
+      },
+      "knowledge": "椭圆（方程、直线与椭圆、三角形面积与夹角最值）",
+      "page": "原卷 p.4",
+      "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html"
+    },
+    {
+      "n": 19,
+      "kind": "subjective",
+      "type": "解答题",
+      "score": 17,
+      "scoreText": "17 分",
+      "answer": "(1) $D(-1)=\\left(0,\\dfrac{3}{2}\\right)$\n(2) 证明见解析\n(3)(i) 证明见解析；(ii) 证明见解析",
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "stemLen": 406,
+      "solutionLen": 4413,
+      "answerLen": 73,
+      "optionsCount": 0,
+      "latexSegments": 207,
+      "latexByPart": {
+        "stem": 21,
+        "options": 0,
+        "answer": 1,
+        "solution": 185
+      },
+      "knowledge": "函数综合（集合定义、奇偶性、单调性与抽象函数证明）",
+      "page": "原卷 p.4",
+      "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html"
+    }
+  ]
+}

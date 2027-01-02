@@ -389,7 +389,7 @@
     setTimeout(function(){ art.classList.remove('pouring'); },920);
   }
 
-  function ensureLoop(){
+  function ensureLoop(){if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     if(st.raf || !isShown()) return;
     st.lastTs=0;
     st.raf=requestAnimationFrame(tick);

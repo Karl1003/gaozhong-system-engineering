@@ -531,6 +531,18 @@
       "outputs": [
         "../收件箱/20261217-专题化内容架构/实验室开源包/docs/lab-v3-status.md"
       ]
+    },
+    {
+      "id": "lab.wb.intake",
+      "name": "WorkBuddy 回稿收口闸门",
+      "kind": "gate",
+      "command": [
+        "node",
+        "scripts/lab-wb-intake.mjs",
+        "--brief"
+      ],
+      "accept": "lab-wb-intake PASS main 4/4；转交 P-316 的 L3-019 不计入主线失败",
+      "outputs": []
     }
   ]
 }

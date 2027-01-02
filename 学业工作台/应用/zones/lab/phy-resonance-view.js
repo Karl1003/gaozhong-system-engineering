@@ -150,7 +150,7 @@ function valueFromX(px){
   return RANGE.fMin+frac*(RANGE.fMax-RANGE.fMin);
 }
 function stopLoop(){ if(raf&&window.cancelAnimationFrame) window.cancelAnimationFrame(raf); raf=0; lastTs=0; }
-function ensureLoop(){ if(raf||!window.requestAnimationFrame||!isVisible()) return; raf=window.requestAnimationFrame(tick); }
+function ensureLoop(){ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(raf||!window.requestAnimationFrame||!isVisible()) return; raf=window.requestAnimationFrame(tick); }
 function tick(ts){
   if(!isVisible()){ raf=0; lastTs=0; return; }
   if(!lastTs) lastTs=ts;

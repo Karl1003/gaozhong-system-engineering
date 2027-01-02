@@ -1735,13 +1735,13 @@ function animate(ts){
     if(ts-st.lastUi>100){ updateDynamic(); st.lastUi=ts; }
   }
   draw();
-  if(st.visible) st.raf=requestAnimationFrame(animate);
+  if(st.visible&&!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)) st.raf=requestAnimationFrame(animate);
 }
 function startLoop(){
   if(!cv) return;
   st.visible=true;
   st.lastTs=0;
-  if(!st.raf) st.raf=requestAnimationFrame(animate);
+  if(!st.raf&&!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)) st.raf=requestAnimationFrame(animate);
 }
 function stopLoop(){
   st.playing=false;

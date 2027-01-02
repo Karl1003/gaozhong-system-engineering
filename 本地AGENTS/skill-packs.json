@@ -1,6 +1,6 @@
 {
   "schema": "workbench/skill-packs/v1",
-  "updated": "2026-12-27",
+  "updated": "2027-01-02",
   "note": "项目 Skill 分包唯一清单；技能本体在 本地AGENTS/.skills/，打包输出到 学业工作台/发布/技能包/（不入库）。",
   "packs": [
     {
@@ -84,7 +84,8 @@
         "lab-experiment-design",
         "lab-source-scout",
         "lab-v3-workflow",
-        "lab-vertical-slice"
+        "lab-vertical-slice",
+        "sz-lab-wb-intake"
       ]
     },
     {

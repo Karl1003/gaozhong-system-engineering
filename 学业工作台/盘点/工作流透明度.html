@@ -1,0 +1,428 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>学业工作台 · 工作流透明度</title>
+<style>
+:root{--bg:#f4f7f6;--panel:#fff;--ink:#17211f;--muted:#5d6f6b;--line:#d9e3e0;--ok:#176b4d;--okbg:#e3f4ec;--warn:#925a00;--warnbg:#fff1d6;--fail:#a12b2b;--failbg:#fde7e7;--run:#1d5d8f;--runbg:#e4f0fb;--accent:#0f766e;--code:#eef4f2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+header{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end;margin-bottom:22px}
+h1{font-size:25px;margin:0 0 4px}h2{font-size:18px;margin:30px 0 12px;padding-left:10px;border-left:4px solid var(--accent)}
+h3{font-size:15px;margin:18px 0 8px}.sub{color:var(--muted);font-size:13px}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 1px 2px rgba(16,40,34,.04)}
+.kpi b{display:block;font-size:23px;line-height:1.2}.kpi span{color:var(--muted);font-size:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f7faf9;color:#40524e;font-weight:600;position:sticky;top:0}tr:last-child td{border-bottom:0}
+.badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.pass{background:var(--okbg);color:var(--ok)}.fail{background:var(--failbg);color:var(--fail)}.warn{background:var(--warnbg);color:var(--warn)}.skipped{background:#eef1f0;color:#5d6f6b}.dry{background:var(--runbg);color:var(--run)}
+.cmd{background:var(--code);border-radius:6px;padding:2px 6px;font-family:ui-monospace,Consolas,monospace;font-size:12px;word-break:break-all}
+.step{border-left:3px solid var(--line);padding:10px 0 10px 14px;margin:0 0 8px}.step.pass{border-color:var(--ok)}.step.fail{border-color:var(--fail)}.step.warn{border-color:#c98a16}.step-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.detail{color:var(--muted);font-size:12px;margin-top:4px;word-break:break-word}.meta{color:var(--muted);font-size:12px}
+.tag{display:inline-block;margin:2px 4px 2px 0;padding:1px 7px;border-radius:6px;background:#eef4f2;font-size:12px;color:#35514b}
+.finding{border-left:3px solid var(--warn);padding:8px 12px;margin:8px 0;background:#fffdf7;border-radius:0 8px 8px 0}.finding.P1{border-color:var(--fail);background:#fff7f7}
+.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:8px}input[type=search]{width:100%;max-width:360px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+details{margin-top:8px}summary{cursor:pointer;color:var(--accent);font-weight:600}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:12px}
+a{color:var(--accent)}
+@media(max-width:720px){.wrap{padding:18px 12px 44px}h1{font-size:21px}th,td{padding:7px 7px}}
+</style></head><body><div class="wrap">
+<header><div><h1>工作流透明度</h1><div class="sub">看得到做了什么、怎么做、结果如何 · 版本 6.2.3-M5D183 · 生成 2027/1/2 19:54:56</div></div><div class="sub">数据源：技能注册表 / 工作流运行.jsonl / 数据体检.json</div></header>
+<div class="grid">
+<div class="card kpi"><b>19</b><span>已登记工作流</span></div>
+<div class="card kpi"><b>43</b><span>已登记能力</span></div>
+<div class="card kpi"><b>94</b><span>运行记录</span></div>
+<div class="card kpi"><b>72/94</b><span>通过 / 总运行</span></div>
+<div class="card kpi"><b>54</b><span>收件箱目录</span></div>
+<div class="card kpi"><b>54338.2 MB</b><span>全工程物理体积</span></div>
+<div class="card kpi"><b>5241.3 MB</b><span>本轮清理释放</span></div>
+<div class="card kpi"><b>3</b><span>数据体检发现</span></div>
+</div>
+<h2>最近一次运行：做了什么、怎么做</h2>
+<div class="panel"><h3>lab-wb-intake <span class="badge pass">PASS</span></h3>
+  <div class="meta">开始 2027/1/2 19:54:56 · 总耗时 245 ms · 触发 manual · Git 6e9dc6fb · 步骤 1</div></div>
+<div class="panel"><b>这条工作流的目标：</b>盘点收件箱三线最新回稿与未修台账 → 校验四类已吸收落点与 P-316 转交项；用于每轮收口前快速对账。</div>
+<div class="panel">
+<div class="step pass"><div class="step-head"><span class="badge pass">PASS</span><b>lab.wb.intake</b><span class="meta">WorkBuddy 回稿收口闸门 · 244 ms</span></div>
+<div class="detail">命令：<span class="cmd">node scripts/lab-wb-intake.mjs --brief</span></div>
+<div class="detail">验收：lab-wb-intake PASS main 4/4；转交 P-316 的 L3-019 不计入主线失败</div>
+<div class="detail">输出：lab-wb-intake PASS main 4/4 routed 1 safety 51/103 open 5</div>
+</div>
+<div class="meta">复现命令：<span class="cmd">cd 学业工作台/应用 && node scripts/run-workflow.mjs lab-wb-intake</span></div></div>
+<h2>工作流清单</h2><div class="panel"><table><thead><tr><th>工作流</th><th>做什么</th><th>步骤链（按顺序）</th><th>运行</th><th>最近</th></tr></thead><tbody>
+<tr><td><b>workbench-capability-loop</b><div class="meta">能力包闭环</div></td><td>技能校验 → 全量闸门 → 视觉专项 → 互连专项 → 自进化扫描；改工作台后按这条链走。</td><td><span class="tag" title="技能校验与分包定义均 PASS / FAIL 0">1. check.skills</span> → <span class="tag" title="全量闸门顺序执行，末行 FAIL 0">2. gate.all</span> → <span class="tag" title="视觉与交互专项 FAIL 0">3. workbench.fx</span> → <span class="tag" title="内容互连专项 FAIL 0">4. workbench.bridge</span> → <span class="tag" title="写入 工作台账/进化扫描.json 与待审提案；五项原则 Skill 齐全">5. workbench.evolve</span></td><td>12 次 · 58%</td><td>2027/1/1 20:32:49</td></tr>
+<tr><td><b>release-check</b><div class="meta">发版前检查</div></td><td>先刷新能力注册表，再跑主要闸门；任一 FAIL 即停。</td><td><span class="tag" title="config/capabilities.json 与 docs/能力清单.md 更新">1. registry.capabilities</span> → <span class="tag" title="输出「结果：PASS … / FAIL 0」">2. gate.contract</span> → <span class="tag" title="FAIL 0（WARN 允许）">3. gate.paths</span> → <span class="tag" title="FAIL 0（页面发出的每个 data-action 都有处理；未接动作不得静默）">4. gate.actions</span> → <span class="tag" title="输出「检查通过」，五项计数与台账一致">5. gate.data</span> → <span class="tag" title="PASS 且 FAIL 0">6. gate.library</span> → <span class="tag" title="导出 UI 检查 PASS；导出模型无 quiz 字段，真实题库只练不导出，自产题隔离">7. gate.export</span> → <span class="tag" title="输出 check-topics：FAIL 0">8. gate.topics</span></td><td>4 次 · 75%</td><td>2026/12/13 10:39:31</td></tr>
+<tr><td><b>toolchain-check</b><div class="meta">工具箱回归</div></td><td>课程表时间解析与库同步两项；改工具箱后先跑这条。</td><td><span class="tag" title="全部 PASS">1. gate.schedule</span> → <span class="tag" title="PASS 且 FAIL 0">2. gate.library</span></td><td>3 次 · 100%</td><td>2026/12/13 10:39:31</td></tr>
+<tr><td><b>content-intake</b><div class="meta">内容接入检查</div></td><td>新卡片或新专题接入后跑：能力注册表、契约、库同步。</td><td><span class="tag" title="config/capabilities.json 与 docs/能力清单.md 更新">1. registry.capabilities</span> → <span class="tag" title="输出「结果：PASS … / FAIL 0」">2. gate.contract</span> → <span class="tag" title="输出 check-topics：FAIL 0">3. gate.topics</span> → <span class="tag" title="PASS 且 FAIL 0">4. gate.library</span></td><td>—</td><td>—</td></tr>
+<tr><td><b>daily-checkin</b><div class="meta">每日打卡检查</div></td><td>每天一次的最小闭环：能力注册表、模块清单、契约、课程表、库同步。</td><td><span class="tag" title="config/capabilities.json 与 docs/能力清单.md 更新">1. registry.capabilities</span> → <span class="tag" title="模块注册与文件一致">2. check.modules（可选）</span> → <span class="tag" title="FAIL 0（页面发出的每个 data-action 都有处理；未接动作不得静默）">3. gate.actions</span> → <span class="tag" title="输出「检查通过」，五项计数与台账一致">4. gate.data</span> → <span class="tag" title="输出「结果：PASS … / FAIL 0」">5. gate.contract</span> → <span class="tag" title="全部 PASS">6. gate.schedule</span> → <span class="tag" title="PASS 且 FAIL 0">7. gate.library</span></td><td>7 次 · 57%</td><td>2026/12/24 20:33:03</td></tr>
+<tr><td><b>weekly-evolve</b><div class="meta">每周自进化复盘</div></td><td>刷新能力注册表 → 全量闸门 → 技能校验 → 自进化扫描（生成反馈 JSON 与提案）→ 技能打包快照；只提案不自动改规则。</td><td><span class="tag" title="config/capabilities.json 与 docs/能力清单.md 更新">1. registry.capabilities</span> → <span class="tag" title="全量闸门顺序执行，末行 FAIL 0">2. gate.all</span> → <span class="tag" title="技能校验与分包定义均 PASS / FAIL 0">3. check.skills</span> → <span class="tag" title="写入 工作台账/进化扫描.json 与待审提案；五项原则 Skill 齐全">4. workbench.evolve</span> → <span class="tag" title="打包完成 PASS / FAIL 0，生成 zip 与 manifest.json">5. skills.pack</span></td><td>3 次 · 100%</td><td>2026/12/29 20:32:33</td></tr>
+<tr><td><b>skill-release</b><div class="meta">技能校验与打包</div></td><td>技能格式校验 → 打包主题包与全量包 → 刷新自进化扫描；改 Skill 后走这条。</td><td><span class="tag" title="技能校验与分包定义均 PASS / FAIL 0">1. check.skills</span> → <span class="tag" title="打包完成 PASS / FAIL 0，生成 zip 与 manifest.json">2. skills.pack</span> → <span class="tag" title="写入 工作台账/进化扫描.json 与待审提案；五项原则 Skill 齐全">3. workbench.evolve</span></td><td>12 次 · 100%</td><td>2027/1/1 20:30:12</td></tr>
+<tr><td><b>web-publish</b><div class="meta">网页版出包检查</div></td><td>重建网页版属手动步骤；出包后跑脱敏与卫生两道闸门。</td><td><span class="tag" title="workbench.js 与入口版本同步">1. build.config</span> → <span class="tag" title="网页版生成且隐私门禁通过">2. build.web</span> → <span class="tag" title="盘符路径清零">3. release.sanitize</span> → <span class="tag" title="隐私、垃圾文件、断链全 PASS">4. release.hygiene</span></td><td>—</td><td>—</td></tr>
+<tr><td><b>outsource-first</b><div class="meta">外包优先分流</div></td><td>开工先判外包：可判定、边界清楚、只读回稿的活优先外包；百度搭子可频繁外包，其他模型能外包就外包；外包不了或涉主线产品代码由主线执行。</td><td><span class="tag" title="输出外包优先分流结论；AGENTS.md 与 waibao-dispatch 技能均含百度搭子规则">1. outsource.route</span></td><td>—</td><td>—</td></tr>
+<tr><td><b>lab-delivery</b><div class="meta">实验室交付闭环</div></td><td>清单+打包 → 最新回归源码 → 最新回归 dist → 静态契约校验；改实验室后走这条。</td><td><span class="tag" title="build PASS；manifest 刷新、dist 重建且 missing refs none">1. lab.build</span> → <span class="tag" title="regress PASS 且最新版本测试 N/N PASS">2. lab.regress.source</span> → <span class="tag" title="regress PASS 且最新版本测试 N/N PASS">3. lab.regress.dist</span> → <span class="tag" title="verify PASS；核心闸门 FAIL 0；主线集成漂移仅 WARN">4. lab.verify</span></td><td>37 次 · 68%</td><td>2026/12/24 10:00:54</td></tr>
+<tr><td><b>lab-check</b><div class="meta">实验室快速巡检</div></td><td>只跑静态契约与主线漂移报告，不重建、不跑浏览器回归。</td><td><span class="tag" title="verify PASS；核心闸门 FAIL 0；主线集成漂移仅 WARN">1. lab.verify</span></td><td>2 次 · 100%</td><td>2026/12/21 19:06:06</td></tr>
+<tr><td><b>lab-sync</b><div class="meta">实验室同步主线</div></td><td>受保护的手动同步：默认遇主线集成差异即停；确认覆盖需显式 --allow-manual 并确认无集成改动。</td><td><span class="tag" title="sync PASS；主线与 dist 全文件一致；有集成差异时默认拒绝覆盖">1. lab.sync</span></td><td>—</td><td>—</td></tr>
+<tr><td><b>data-health</b><div class="meta">数据体检与接入回归</div></td><td>只读体检数据区 → 收件箱状态机巡检 → 实验卡派生一致 → 知识包候选试跑 → 内容源校验；每一步都留运行记录并刷新透明度看板。</td><td><span class="tag" title="生成盘点/数据体检.json 与数据体检报告.md，收件箱、重复文件、知识包、发现项均有输出">1. audit.data</span> → <span class="tag" title="收件箱目录全部具备 manifest 且 status 属 5 态，FAIL 0；超期与大件仅 WARN">2. inbox.check</span> → <span class="tag" title="PASS labs.js 与 zones/lab 必修一子集一致">3. gate.labs</span> → <span class="tag" title="输出 check PASS；概念 id/标题与方法 id 冲突均为 0">4. intake.knowledge</span> → <span class="tag" title="输出 errors 0 / warnings 0">5. gate.content</span></td><td>9 次 · 100%</td><td>2026/12/21 19:08:22</td></tr>
+<tr><td><b>knowledge-intake</b><div class="meta">课堂知识包接入预演</div></td><td>知识包试跑与候选 staging → 内容源校验 → 刷新数据体检；不写 content/。</td><td><span class="tag" title="输出 check PASS；概念 id/标题与方法 id 冲突均为 0">1. intake.knowledge</span> → <span class="tag" title="输出 errors 0 / warnings 0">2. gate.content</span> → <span class="tag" title="生成盘点/数据体检.json 与数据体检报告.md，收件箱、重复文件、知识包、发现项均有输出">3. audit.data</span></td><td>—</td><td>—</td></tr>
+<tr><td><b>transparency-report</b><div class="meta">刷新透明度看板</div></td><td>只读重算工作流透明度 HTML / Markdown，不跑业务闸门。</td><td><span class="tag" title="生成盘点/工作流透明度.html 与工作流透明度.md">1. report.transparency</span></td><td>1 次 · 100%</td><td>2026/12/21 17:17:13</td></tr>
+<tr><td><b>inbox-check</b><div class="meta">收件箱状态机巡检</div></td><td>按《状态机与淘汰规则》校验收件箱 54 目录的 manifest 与 5 态，出超期/大件 WARN 并写盘点/收件箱状态.json；不改目录内容。</td><td><span class="tag" title="收件箱目录全部具备 manifest 且 status 属 5 态，FAIL 0；超期与大件仅 WARN">1. inbox.check</span></td><td>1 次 · 100%</td><td>2026/12/21 19:44:03</td></tr>
+<tr><td><b>lab-v3</b><div class="meta">实验室 V3 全链路</div></td><td>覆盖审计 → 开源侦察报告 → 吸收与 Skill 绑定闸门 → 构建 → 源码回归 → dist 回归 → 静态契约与五项原则 → 证据汇总；每一步对应明确项目 Skill，失败按 lab-v3-stages.json 的 onFailure 改进。</td><td><span class="tag" title="audit PASS；docs/lab-v3-coverage.json 与 .md 由目录/契约派生">1. lab.v3.audit</span> → <span class="tag" title="scout PASS；关键词 ≥30、结果非空、许可分级齐全">2. lab.v3.scout</span> → <span class="tag" title="gate PASS；每一步有 Skill、吸收决策字段齐全、已吸收项落位存在">3. lab.v3.gate</span> → <span class="tag" title="build PASS；manifest 刷新、dist 重建且 missing refs none">4. lab.build</span> → <span class="tag" title="regress PASS 且最新版本测试 N/N PASS">5. lab.regress.source</span> → <span class="tag" title="regress PASS 且最新版本测试 N/N PASS">6. lab.regress.dist</span> → <span class="tag" title="verify PASS；核心闸门 FAIL 0；主线集成漂移仅 WARN">7. lab.verify</span> → <span class="tag" title="evidence PASS；docs/lab-v3-status.md 生成">8. lab.v3.evidence</span></td><td>2 次 · 50%</td><td>2026/12/22 19:47:52</td></tr>
+<tr><td><b>ui-interaction-loop</b><div class="meta">界面交互整改闭环</div></td><td>界面合并、就地偏好、自动轮播与对比度适配等交互改造：可用性检查 → 视觉交互专项 → 全量闸门 → 自进化扫描。</td><td><span class="tag" title="输出「check-usability：FAIL 0」">1. workbench.usability</span> → <span class="tag" title="视觉与交互专项 FAIL 0">2. workbench.fx</span> → <span class="tag" title="全量闸门顺序执行，末行 FAIL 0">3. gate.all</span> → <span class="tag" title="写入 工作台账/进化扫描.json 与待审提案；五项原则 Skill 齐全">4. workbench.evolve</span></td><td>—</td><td>—</td></tr>
+<tr><td><b>lab-wb-intake</b><div class="meta">WorkBuddy 三线回稿验收吸收</div></td><td>盘点收件箱三线最新回稿与未修台账 → 校验四类已吸收落点与 P-316 转交项；用于每轮收口前快速对账。</td><td><span class="tag" title="lab-wb-intake PASS main 4/4；转交 P-316 的 L3-019 不计入主线失败">1. lab.wb.intake</span></td><td>1 次 · 100%</td><td>2027/1/2 19:54:56</td></tr>
+</tbody></table></div>
+<h2>能力清单（每条能力 = 命令 + 验收 + 产出）</h2>
+<div class="panel"><div class="toolbar"><input type="search" id="skillFilter" placeholder="筛选能力 id / 名称 / 命令 / 验收..."></div>
+<table id="skillTable"><thead><tr><th>能力</th><th>类型</th><th>命令</th><th>验收标准</th><th>声明产出</th><th>最近状态</th><th>平均耗时</th></tr></thead><tbody>
+<tr><td><b>gate.contract</b><div class="meta">模块契约闸门</div></td><td>gate</td><td><span class="cmd">python scripts/check-engineering-contract.py</span></td><td>输出「结果：PASS … / FAIL 0」</td><td><span class="meta">—</span></td><td><span class="badge pass">pass</span><div class="meta">2026/12/20 20:35:22</div></td><td>473 ms</td></tr>
+<tr><td><b>gate.paths</b><div class="meta">盘符与退场路径闸门</div></td><td>gate</td><td><span class="cmd">node scripts/check-paths.mjs</span></td><td>FAIL 0（WARN 允许）</td><td><span class="meta">—</span></td><td><span class="badge pass">pass</span><div class="meta">2026/12/13 10:39:31</div></td><td>628 ms</td></tr>
+<tr><td><b>gate.actions</b><div class="meta">动作与计数闸门</div></td><td>gate</td><td><span class="cmd">node scripts/check-actions.mjs</span></td><td>FAIL 0（页面发出的每个 data-action 都有处理；未接动作不得静默）</td><td><span class="meta">—</span></td><td><span class="badge pass">pass</span><div class="meta">2026/12/24 20:33:03</div></td><td>404 ms</td></tr>
+<tr><td><b>gate.data</b><div class="meta">数据计数闸门</div></td><td>gate</td><td><span class="cmd">node scripts/build-data.mjs --check --strict-counts --quiet</span></td><td>输出「检查通过」，五项计数与台账一致</td><td><span class="meta">—</span></td><td><span class="badge fail">fail</span><div class="meta">2026/12/24 20:33:03</div></td><td>518 ms</td></tr>
+<tr><td><b>gate.library</b><div class="meta">库同步闸门</div></td><td>gate</td><td><span class="cmd">node scripts/check-library-sync.mjs</span></td><td>PASS 且 FAIL 0</td><td><span class="meta">—</span></td><td><span class="badge pass">pass</span><div class="meta">2026/12/20 20:35:22</div></td><td>114 ms</td></tr>
+<tr><td><b>gate.export</b><div class="meta">导出 UI 闸门</div></td><td>gate</td><td><span class="cmd">node scripts/check-export-ui.mjs</span></td><td>导出 UI 检查 PASS；导出模型无 quiz 字段，真实题库只练不导出，自产题隔离</td><td><span class="meta">—</span></td><td><span class="badge pass">pass</span><div class="meta">2026/12/13 10:39:31</div></td><td>297 ms</td></tr>
+<tr><td><b>gate.schedule</b><div class="meta">课程表时间解析闸门</div></td><td>gate</td><td><span class="cmd">node ../工具链/巧传成范/tools/check-schedule.mjs</span></td><td>全部 PASS</td><td><span class="meta">—</span></td><td><span class="badge pass">pass</span><div class="meta">2026/12/20 20:35:22</div></td><td>121 ms</td></tr>
+<tr><td><b>registry.capabilities</b><div class="meta">生成能力注册表</div></td><td>generate</td><td><span class="cmd">node scripts/build-capability-registry.mjs</span></td><td>config/capabilities.json 与 docs/能力清单.md 更新</td><td><span class="tag">✓ config/capabilities.json</span><span class="tag">✓ docs/能力清单.md</span></td><td><span class="badge pass">pass</span><div class="meta">2026/12/29 20:32:33</div></td><td>212 ms</td></tr>
+<tr><td><b>build.config</b><div class="meta">生成配置产物</div></td><td>build</td><td><span class="cmd">pwsh -NoProfile -File scripts/build-config.ps1</span></td><td>workbench.js 与入口版本同步</td><td><span class="tag">✓ config/workbench.js</span></td><td><span class="meta">未运行</span></td><td>—</td></tr>
+<tr><td><b>build.web</b><div class="meta">生成网页版 · 手动</div></td><td>build</td><td><span class="cmd">pwsh -NoProfile -File scripts/build-web.ps1</span></td><td>网页版生成且隐私门禁通过</td><td><span class="tag">✓ ../网页版</span></td><td><span class="meta">未运行</span></td><td>—</td></tr>
+<tr><td><b>build.data</b><div class="meta">构建数据核心</div></td><td>build</td><td><span class="cmd">node scripts/build-data.mjs</span></td><td>src/data.js 重生成且无报错</td><td><span class="tag">✓ src/data.js</span></td><td><span class="meta">未运行</span></td><td>—</td></tr>
+<tr><td><b>build.subview</b><div class="meta">构建学科视图</div></td><td>build</td><td><span class="cmd">node scripts/build-subview.mjs</span></td><td>data/subview 全部重生成</td><td><span class="tag">✓ data/subview</span></td><td><span class="meta">未运行</span></td><td>—</td></tr>
+<tr><td><b>check.modules</b><div class="meta">模块清单闸门</div></td><td>gate</td><td><span class="cmd">node scripts/check-modules.mjs</span></td><td>模块注册与文件一致</td><td><span class="meta">—</span></td><td><span class="badge pass">pass</span><div class="meta">2026/12/24 20:33:03</div></td><td>384 ms</td></tr>
+<tr><td><b>gate.all</b><div class="meta">全量闸门</div></td><td>gate</td><td><span class="cmd">pwsh -NoProfile -File scripts/check-all.ps1</span></td><td>全量闸门顺序执行，末行 FAIL 0</td><td><span class="meta">—</span></td><td><span class="badge pass">pass</span><div class="meta">2027/1/1 20:32:49</div></td><td>179.7 s</td></tr>
+<tr><td><b>workbench.fx</b><div class="meta">视觉与交互专项</div></td><td>gate</td><td><span class="cmd">node ../../本地AGENTS/.skills/workbench-fx/scripts/check-fx.mjs</span></td><td>视觉与交互专项 FAIL 0</td><td><span class="meta">—</span></td><td><span class="badge pass">pass</span><div class="meta">2027/1/1 20:32:49</div></td><td>234 ms</td></tr>
+<tr><td><b>workbench.visual</b><div class="meta">视觉语法与母题落位专项</div></td><td>gate</td><td><span class="cmd">node ../../本地AGENTS/.skills/sz-visual-grammar/scripts/check-visual-grammar.mjs</span></td><td>输出「check-visual-grammar：PASS … / FAIL 0」</td><td><span class="meta">—</span></td><td><span class="meta">未运行</span></td><td>—</td></tr>
+<tr><td><b>workbench.bridge</b><div class="meta">内容互连专项</div></td><td>gate</td><td><span class="cmd">node ../../本地AGENTS/.skills/workbench-bridge/scripts/check-bridges.mjs</span></td><td>内容互连专项 FAIL 0</td><td><span class="meta">—</span></td><td><span class="badge fail">fail</span><div class="meta">2027/1/1 20:32:49</div></td><td>263 ms</td></tr>
+<tr><td><b>workbench.usability</b><div class="meta">界面实用性与人性化专项</div></td><td>gate</td><td><span class="cmd">node ../../本地AGENTS/.skills/workbench-usability/scripts/check-usability.mjs</span></td><td>输出「check-usability：FAIL 0」</td><td><span class="meta">—</span></td><td><span class="meta">未运行</span></td><td>—</td></tr>
+<tr><td><b>workbench.evolve</b><div class="meta">自进化扫描</div></td><td>generate</td><td><span class="cmd">node ../../本地AGENTS/.skills/workbench-evolve/scripts/evolve-scan.mjs</span></td><td>写入 工作台账/进化扫描.json 与待审提案；五项原则 Skill 齐全</td><td><span class="tag">✓ ../工作台账/进化扫描.json</span></td><td><span class="badge pass">pass</span><div class="meta">2027/1/1 20:30:12</div></td><td>1.6 s</td></tr>
+<tr><td><b>workbench.evolve.apply</b><div class="meta">受控应用 Skill 变更</div></td><td>method</td><td><span class="cmd">node ../../本地AGENTS/.skills/workbench-evolve/scripts/apply-skill-change.mjs --list</span></td><td>列出待审提案；应用/回滚必须带 --id 且留备份与变更记录</td><td><span class="tag">✓ ../工作台账/Skill变更.jsonl</span></td><td><span class="meta">未运行</span></td><td>—</td></tr>
+<tr><td><b>check.skills</b><div class="meta">项目技能校验</div></td><td>gate</td><td><span class="cmd">node ../../本地AGENTS/.skills/skill-packager/scripts/pack-skills.mjs --validate</span></td><td>技能校验与分包定义均 PASS / FAIL 0</td><td><span class="meta">—</span></td><td><span class="badge pass">pass</span><div class="meta">2027/1/1 20:32:49</div></td><td>1.6 s</td></tr>
+<tr><td><b>skills.pack</b><div class="meta">技能打包</div></td><td>generate</td><td><span class="cmd">node ../../本地AGENTS/.skills/skill-packager/scripts/pack-skills.mjs --pack all</span></td><td>打包完成 PASS / FAIL 0，生成 zip 与 manifest.json</td><td><span class="tag">✓ ../发布/技能包</span></td><td><span class="badge pass">pass</span><div class="meta">2027/1/1 20:30:12</div></td><td>14.5 s</td></tr>
+<tr><td><b>academic.terms</b><div class="meta">学术术语与简写台账</div></td><td>method</td><td><span class="cmd">python ../../本地AGENTS/.skills/academic-terms/scripts/terms.py build</span></td><td>生成候选术语台账；条目保留本地来源行号，待审包与隔离区不得写成已验证结论</td><td><span class="tag">✓ ../../本地AGENTS/.skills/academic-terms/assets/terms.json</span></td><td><span class="meta">未运行</span></td><td>—</td></tr>
+<tr><td><b>release.sanitize</b><div class="meta">发布脱敏</div></td><td>gate</td><td><span class="cmd">python scripts/sanitize_release.py ../网页版</span></td><td>盘符路径清零</td><td><span class="meta">—</span></td><td><span class="meta">未运行</span></td><td>—</td></tr>
+<tr><td><b>release.hygiene</b><div class="meta">发布卫生闸门</div></td><td>gate</td><td><span class="cmd">python scripts/check-release-hygiene.py ../网页版</span></td><td>隐私、垃圾文件、断链全 PASS</td><td><span class="meta">—</span></td><td><span class="meta">未运行</span></td><td>—</td></tr>
+<tr><td><b>outsource.route</b><div class="meta">外包优先分流</div></td><td>method</td><td><span class="cmd">node scripts/outsource-route.mjs</span></td><td>输出外包优先分流结论；AGENTS.md 与 waibao-dispatch 技能均含百度搭子规则</td><td><span class="meta">—</span></td><td><span class="meta">未运行</span></td><td>—</td></tr>
+<tr><td><b>gate.topics</b><div class="meta">专题源闸门</div></td><td>gate</td><td><span class="cmd">node scripts/check-topics.mjs</span></td><td>输出 check-topics：FAIL 0</td><td><span class="meta">—</span></td><td><span class="meta">未运行</span></td><td>—</td></tr>
+<tr><td><b>lab.build</b><div class="meta">实验室清单与打包</div></td><td>build</td><td><span class="cmd">node ../收件箱/20261217-专题化内容架构/实验室开源包/scripts/lab-workflow.mjs build</span></td><td>build PASS；manifest 刷新、dist 重建且 missing refs none</td><td><span class="tag">✓ ../收件箱/20261217-专题化内容架构/实验室开源包/dist</span></td><td><span class="badge pass">pass</span><div class="meta">2026/12/24 10:00:54</div></td><td>1.4 s</td></tr>
+<tr><td><b>lab.regress.source</b><div class="meta">实验室最新回归（源码）</div></td><td>gate</td><td><span class="cmd">node ../收件箱/20261217-专题化内容架构/实验室开源包/scripts/lab-workflow.mjs regress --target source</span></td><td>regress PASS 且最新版本测试 N/N PASS</td><td><span class="meta">—</span></td><td><span class="badge fail">fail</span><div class="meta">2026/12/24 10:00:54</div></td><td>51.6 s</td></tr>
+<tr><td><b>lab.regress.dist</b><div class="meta">实验室最新回归（dist）</div></td><td>gate</td><td><span class="cmd">node ../收件箱/20261217-专题化内容架构/实验室开源包/scripts/lab-workflow.mjs regress --target dist</span></td><td>regress PASS 且最新版本测试 N/N PASS</td><td><span class="meta">—</span></td><td><span class="badge pass">pass</span><div class="meta">2026/12/23 20:57:50</div></td><td>50.4 s</td></tr>
+<tr><td><b>lab.verify</b><div class="meta">实验室静态契约与主线漂移</div></td><td>gate</td><td><span class="cmd">node ../收件箱/20261217-专题化内容架构/实验室开源包/scripts/lab-workflow.mjs verify</span></td><td>verify PASS；核心闸门 FAIL 0；主线集成漂移仅 WARN</td><td><span class="meta">—</span></td><td><span class="badge pass">pass</span><div class="meta">2026/12/23 20:57:50</div></td><td>8.9 s</td></tr>
+<tr><td><b>lab.sync</b><div class="meta">实验室同步主线（受保护） · 手动</div></td><td>generate</td><td><span class="cmd">node ../收件箱/20261217-专题化内容架构/实验室开源包/scripts/lab-workflow.mjs sync</span></td><td>sync PASS；主线与 dist 全文件一致；有集成差异时默认拒绝覆盖</td><td><span class="tag">✓ zones/lab</span></td><td><span class="meta">未运行</span></td><td>—</td></tr>
+<tr><td><b>audit.data</b><div class="meta">全工作台数据体检</div></td><td>gate</td><td><span class="cmd">node scripts/audit-workbench.mjs</span></td><td>生成盘点/数据体检.json 与数据体检报告.md，收件箱、重复文件、知识包、发现项均有输出</td><td><span class="tag">✓ ../盘点/数据体检.json</span><span class="tag">✓ ../盘点/数据体检报告.md</span></td><td><span class="badge pass">pass</span><div class="meta">2026/12/21 19:08:22</div></td><td>92.9 s</td></tr>
+<tr><td><b>gate.content</b><div class="meta">内容源校验闸门</div></td><td>gate</td><td><span class="cmd">node ../content/scripts/validate-content.mjs</span></td><td>输出 errors 0 / warnings 0</td><td><span class="meta">—</span></td><td><span class="badge pass">pass</span><div class="meta">2026/12/21 19:08:22</div></td><td>313 ms</td></tr>
+<tr><td><b>gate.labs</b><div class="meta">实验卡派生一致闸门</div></td><td>gate</td><td><span class="cmd">node scripts/sync-labs.mjs --check</span></td><td>PASS labs.js 与 zones/lab 必修一子集一致</td><td><span class="meta">—</span></td><td><span class="badge pass">pass</span><div class="meta">2026/12/21 19:08:22</div></td><td>135 ms</td></tr>
+<tr><td><b>intake.knowledge</b><div class="meta">课堂知识包试跑与候选 staging</div></td><td>generate</td><td><span class="cmd">node ../content/scripts/knowledge-pack-intake.mjs --check --stage ../收件箱/20261221-知识包转内容dryrun</span></td><td>输出 check PASS；概念 id/标题与方法 id 冲突均为 0</td><td><span class="tag">✓ ../收件箱/20261221-知识包转内容dryrun/staging-candidates.json</span></td><td><span class="badge pass">pass</span><div class="meta">2026/12/21 19:08:22</div></td><td>160 ms</td></tr>
+<tr><td><b>report.transparency</b><div class="meta">生成工作流透明度看板</div></td><td>generate</td><td><span class="cmd">node scripts/build-transparency.mjs</span></td><td>生成盘点/工作流透明度.html 与工作流透明度.md</td><td><span class="tag">✓ ../盘点/工作流透明度.html</span><span class="tag">✓ ../盘点/工作流透明度.md</span></td><td><span class="badge pass">pass</span><div class="meta">2026/12/21 17:17:13</div></td><td>238 ms</td></tr>
+<tr><td><b>inbox.check</b><div class="meta">收件箱状态机与淘汰巡检</div></td><td>gate</td><td><span class="cmd">node scripts/inbox-check.mjs</span></td><td>收件箱目录全部具备 manifest 且 status 属 5 态，FAIL 0；超期与大件仅 WARN</td><td><span class="tag">✓ ../盘点/收件箱状态.json</span></td><td><span class="badge pass">pass</span><div class="meta">2026/12/21 19:44:03</div></td><td>170 ms</td></tr>
+<tr><td><b>lab.v3.audit</b><div class="meta">实验室 V3 覆盖审计</div></td><td>gate</td><td><span class="cmd">node ../收件箱/20261217-专题化内容架构/实验室开源包/scripts/lab-v3-audit.mjs --write</span></td><td>audit PASS；docs/lab-v3-coverage.json 与 .md 由目录/契约派生</td><td><span class="tag">✓ ../收件箱/20261217-专题化内容架构/实验室开源包/docs/lab-v3-coverage.json</span><span class="tag">✓ ../收件箱/20261217-专题化内容架构/实验室开源包/docs/lab-v3-coverage.md</span></td><td><span class="badge pass">pass</span><div class="meta">2026/12/22 19:47:52</div></td><td>202 ms</td></tr>
+<tr><td><b>lab.v3.scout</b><div class="meta">实验室开源侦察报告</div></td><td>gate</td><td><span class="cmd">node ../收件箱/20261217-专题化内容架构/实验室开源包/scripts/lab-source-scout.mjs --report</span></td><td>scout PASS；关键词 ≥30、结果非空、许可分级齐全</td><td><span class="tag">✓ ../收件箱/20261217-专题化内容架构/实验室开源包/docs/scout-results.md</span></td><td><span class="badge pass">pass</span><div class="meta">2026/12/22 19:47:52</div></td><td>186 ms</td></tr>
+<tr><td><b>lab.v3.gate</b><div class="meta">实验室 V3 吸收与 Skill 绑定闸门</div></td><td>gate</td><td><span class="cmd">node ../收件箱/20261217-专题化内容架构/实验室开源包/scripts/lab-v3-gate.mjs</span></td><td>gate PASS；每一步有 Skill、吸收决策字段齐全、已吸收项落位存在</td><td><span class="tag">✓ ../收件箱/20261217-专题化内容架构/实验室开源包/docs/lab-v3-adoption.md</span></td><td><span class="badge pass">pass</span><div class="meta">2026/12/22 19:47:52</div></td><td>239 ms</td></tr>
+<tr><td><b>lab.v3.evidence</b><div class="meta">实验室 V3 证据汇总</div></td><td>generate</td><td><span class="cmd">node ../收件箱/20261217-专题化内容架构/实验室开源包/scripts/lab-v3-audit.mjs --evidence</span></td><td>evidence PASS；docs/lab-v3-status.md 生成</td><td><span class="tag">✓ ../收件箱/20261217-专题化内容架构/实验室开源包/docs/lab-v3-status.md</span></td><td><span class="badge pass">pass</span><div class="meta">2026/12/22 19:47:52</div></td><td>360 ms</td></tr>
+<tr><td><b>lab.wb.intake</b><div class="meta">WorkBuddy 回稿收口闸门</div></td><td>gate</td><td><span class="cmd">node scripts/lab-wb-intake.mjs --brief</span></td><td>lab-wb-intake PASS main 4/4；转交 P-316 的 L3-019 不计入主线失败</td><td><span class="meta">—</span></td><td><span class="badge pass">pass</span><div class="meta">2027/1/2 19:54:56</div></td><td>244 ms</td></tr>
+</tbody></table></div>
+<h2>数据体检摘要</h2>
+<div class="panel"><div class="meta">体检时间 2026/12/22 07:41:14 · 全工程扫描 · <a href="./数据体检报告.md">数据体检报告.md</a> · <a href="./数据体检.json">数据体检.json</a> · <a href="./数据清理执行记录.json">数据清理执行记录.json</a></div>
+<div class="grid" style="margin-top:12px">
+  <div class="card kpi"><b>139245</b><span>全工程文件（跳过 .git/node_modules）</span></div>
+  <div class="card kpi"><b>56853.1 MB</b><span>逻辑体积</span></div>
+  <div class="card kpi"><b>54338.2 MB</b><span>去重后物理体积</span></div>
+  <div class="card kpi"><b>2514.9 MB</b><span>硬链接节省</span></div>
+  <div class="card kpi"><b>0</b><span>活跃区失效联接 / 共 33 链接</span></div>
+  <div class="card kpi"><b>9</b><span>临时候选（保留项含分类）</span></div>
+  </div>
+<div class="grid" style="margin-top:12px">
+  <div class="card kpi"><b>1787</b><span>收件箱文件</span></div>
+  <div class="card kpi"><b>263.8 MB</b><span>收件箱体积</span></div>
+  <div class="card kpi"><b>54/54</b><span>有 manifest</span></div>
+  <div class="card kpi"><b>0</b><span>活跃文档零引用</span></div>
+  <div class="card kpi"><b>978</b><span>重复文件组</span></div>
+  <div class="card kpi"><b>38 MB</b><span>待复核重复（545 组）</span></div>
+  </div></div>
+<div class="panel"><h3>本轮清理执行（做了什么、释放多少）</h3>
+    <div class="meta">执行时间 2026/12/21 19:06:26 · 动作 3629 条 · 删除 18076 文件 / 2735.2 MB · 硬链接释放 2506.1 MB · 有效释放合计 5241.3 MB</div>
+    <table style="margin-top:10px"><thead><tr><th>类别</th><th>动作数</th><th>文件</th><th>MB</th></tr></thead><tbody>
+<tr><td>浏览器缓存（保留用户数据）</td><td>64</td><td>2258</td><td>557.81</td></tr>
+<tr><td>开源试跑缓存</td><td>8</td><td>12940</td><td>1396.27</td></tr>
+<tr><td>课堂素材重复副本</td><td>6</td><td>6</td><td>469.36</td></tr>
+<tr><td>临时/缓存</td><td>3</td><td>236</td><td>155.19</td></tr>
+<tr><td>已完成视觉测试过程件</td><td>22</td><td>99</td><td>19.03</td></tr>
+<tr><td>已修复任务的回滚备份</td><td>2</td><td>2</td><td>7.76</td></tr>
+<tr><td>可重建大缓存</td><td>1</td><td>1</td><td>11.21</td></tr>
+<tr><td>临时文件</td><td>5</td><td>5</td><td>0.06</td></tr>
+<tr><td>重复文件去重（同盘硬链接）</td><td>4</td><td>4</td><td>1608.14</td></tr>
+<tr><td>重复文件去重（同目录副本）</td><td>4</td><td>4</td><td>12.99</td></tr>
+<tr><td>跨区/目录重复去重（同盘硬链接）</td><td>3506</td><td>3506</td><td>897.96</td></tr>
+<tr><td>已完成并入的收件箱副本</td><td>1</td><td>50</td><td>19.14</td></tr>
+<tr><td>AI阅读版审计中间件</td><td>3</td><td>2475</td><td>86.4</td></tr>
+</tbody></table><details><summary>逐条动作（最近 30 条）</summary><table><thead><tr><th>动作</th><th>类别</th><th>路径</th><th>MB</th><th>原因</th></tr></thead><tbody>
+<tr><td>hardlink</td><td>跨区/目录重复去重（同盘硬链接）</td><td class="mono">E:\高中系统工程\学业工作台\工具链\巧传成范\site\icon-maskable-512.png</td><td>0.06</td><td>与 学业工作台/工具链/巧传成范/site/icon-512.png SHA256 完全一致；保留双路径可访问，释放一份字节</td></tr>
+<tr><td>hardlink</td><td>跨区/目录重复去重（同盘硬链接）</td><td class="mono">E:\高中系统工程\数据收集\AI工作框架数据收集\temp\cross_vendor\autogen_magentic_one.md.txt</td><td>0.01</td><td>与 数据收集/AI工作框架数据收集/temp/cross_vendor/autogen_magentic_one.md SHA256 完全一致；保留双路径可访问，释放一份字节</td></tr>
+<tr><td>hardlink</td><td>跨区/目录重复去重（同盘硬链接）</td><td class="mono">E:\高中系统工程\数据收集\AI工作框架数据收集\temp\cross_vendor\autogen_m1_prompts.py</td><td>0.01</td><td>与 数据收集/AI工作框架数据收集/temp/cross_vendor/_prompts.py SHA256 完全一致；保留双路径可访问，释放一份字节</td></tr>
+<tr><td>hardlink</td><td>跨区/目录重复去重（同盘硬链接）</td><td class="mono">E:\高中系统工程\数据收集\AI工作框架数据收集\temp\cross_vendor\_magentic_one_group_chat.py</td><td>0.01</td><td>与 数据收集/AI工作框架数据收集/temp/cross_vendor/autogen_m1_group_chat.py SHA256 完全一致；保留双路径可访问，释放一份字节</td></tr>
+<tr><td>hardlink</td><td>跨区/目录重复去重（同盘硬链接）</td><td class="mono">E:\高中系统工程\数据收集\AI工作框架数据收集\temp\cross_vendor\autogen_ext_magentic_one.py</td><td>0.01</td><td>与 数据收集/AI工作框架数据收集/temp/cross_vendor/magentic_one.py SHA256 完全一致；保留双路径可访问，释放一份字节</td></tr>
+<tr><td>hardlink</td><td>跨区/目录重复去重（同盘硬链接）</td><td class="mono">E:\高中系统工程\数据收集\AI工作框架数据收集\temp\cross_vendor\_magentic_one_orchestrator.py</td><td>0.02</td><td>与 数据收集/AI工作框架数据收集/temp/cross_vendor/agentchat_m1_orch.py SHA256 完全一致；保留双路径可访问，释放一份字节</td></tr>
+<tr><td>hardlink</td><td>跨区/目录重复去重（同盘硬链接）</td><td class="mono">E:\高中系统工程\数据收集\AI工作框架数据收集\temp\mcp\build-server.mdx</td><td>0.09</td><td>与 数据收集/AI工作框架数据收集/temp/build-server.mdx SHA256 完全一致；保留双路径可访问，释放一份字节</td></tr>
+<tr><td>hardlink</td><td>跨区/目录重复去重（同盘硬链接）</td><td class="mono">E:\高中系统工程\数据收集\资料卡\_sidecar\zhihui_edu_catalog_2026-11-27.json</td><td>0.04</td><td>与 数据收集/资料卡/_sidecar/zhihui_edu_catalog_20261127.json SHA256 完全一致；保留双路径可访问，释放一份字节</td></tr>
+<tr><td>hardlink</td><td>跨区/目录重复去重（同盘硬链接）</td><td class="mono">E:\高中系统工程\数据收集\资料卡\_sidecar\p3_stale_queue_v5_7_20261201.json</td><td>0.02</td><td>与 数据收集/资料卡/_sidecar/p3_stale_queue_v5_6_20261201.json SHA256 完全一致；保留双路径可访问，释放一份字节</td></tr>
+<tr><td>hardlink</td><td>跨区/目录重复去重（同盘硬链接）</td><td class="mono">E:\高中系统工程\数据收集\资料卡\_sidecar\p3_stale_queue_v5_5_20261130.json</td><td>0.02</td><td>与 数据收集/资料卡/_sidecar/p3_stale_queue_20261130.json SHA256 完全一致；保留双路径可访问，释放一份字节</td></tr>
+<tr><td>hardlink</td><td>跨区/目录重复去重（同盘硬链接）</td><td class="mono">E:\高中系统工程\数据收集\资料卡\zhihui_edu_catalog_2026-11-27.md</td><td>0.01</td><td>与 数据收集/资料卡/智慧教育平台_必修一五科目录_20261127.md SHA256 完全一致；保留双路径可访问，释放一份字节</td></tr>
+<tr><td>hardlink</td><td>跨区/目录重复去重（同盘硬链接）</td><td class="mono">E:\高中系统工程\数据收集\学科工作区\学科负责人\改版-V6.0\_wip\scan_sub.mjs</td><td>0</td><td>与 数据收集/学科工作区/学科负责人/改版-V6.0/_wip/scan_sub.js SHA256 完全一致；保留双路径可访问，释放一份字节</td></tr>
+<tr><td>hardlink</td><td>跨区/目录重复去重（同盘硬链接）</td><td class="mono">E:\高中系统工程\数据收集\学科工作区\学科负责人\改版-V6.0\_wip\counts-run.mjs</td><td>0</td><td>与 数据收集/学科工作区/学科负责人/改版-V6.0/_wip/counts.mjs SHA256 完全一致；保留双路径可访问，释放一份字节</td></tr>
+<tr><td>hardlink</td><td>跨区/目录重复去重（同盘硬链接）</td><td class="mono">E:\高中系统工程\数据收集\学科工作区\学科负责人\改版-V6.0\00-基线-V5.1.4\产品副本\学业工作台\缺口总账-实时.js</td><td>0.2</td><td>与 数据收集/学科工作区/学科负责人/诊断/V514-backup-20261202/缺口总账-实时.js SHA256 完全一致；保留双路径可访问，释放一份字节</td></tr>
+<tr><td>hardlink</td><td>跨区/目录重复去重（同盘硬链接）</td><td class="mono">E:\高中系统工程\数据收集\学科工作区\学科负责人\诊断\Z1Z2-解包-20261202\02-输入-T4T5-P2审计.md</td><td>0.01</td><td>与 数据收集/学科工作区/学科负责人/诊断/T4T5-P2审计与补丁提案-20261201.md SHA256 完全一致；保留双路径可访问，释放一份字节</td></tr>
+<tr><td>hardlink</td><td>跨区/目录重复去重（同盘硬链接）</td><td class="mono">E:\高中系统工程\数据收集\学科工作区\学科负责人\诊断\e5_CHEM-10.txt</td><td>0</td><td>与 数据收集/学科工作区/学科负责人/诊断/e5_chem10.txt SHA256 完全一致；保留双路径可访问，释放一份字节</td></tr>
+<tr><td>hardlink</td><td>跨区/目录重复去重（同盘硬链接）</td><td class="mono">E:\高中系统工程\数据收集\学科知识采集\temp\_blk_status_309.txt</td><td>0.01</td><td>与 数据收集/学科知识采集/temp/_blk_index_309.txt SHA256 完全一致；保留双路径可访问，释放一份字节</td></tr>
+<tr><td>hardlink</td><td>跨区/目录重复去重（同盘硬链接）</td><td class="mono">E:\高中系统工程\数据收集\学科知识采集\_工具\缺口状态映射_v2.json</td><td>0.06</td><td>与 数据收集/学科知识采集/_工具/缺口状态映射.json SHA256 完全一致；保留双路径可访问，释放一份字节</td></tr>
+<tr><td>hardlink</td><td>跨区/目录重复去重（同盘硬链接）</td><td class="mono">E:\高中系统工程\数据收集\学科知识采集\temp\_qa_card_copy.txt</td><td>0.01</td><td>与 数据收集/学科知识采集/_工具/qa_card.py SHA256 完全一致；保留双路径可访问，释放一份字节</td></tr>
+<tr><td>hardlink</td><td>跨区/目录重复去重（同盘硬链接）</td><td class="mono">E:\高中系统工程\数据收集\学科知识采集\temp\_precheck2_copy.txt</td><td>0.01</td><td>与 数据收集/学科知识采集/_工具/precheck2.py SHA256 完全一致；保留双路径可访问，释放一份字节</td></tr>
+<tr><td>hardlink</td><td>跨区/目录重复去重（同盘硬链接）</td><td class="mono">E:\高中系统工程\数据收集\学科知识采集\_工具\_deprecated\precheck.py</td><td>0.01</td><td>与 数据收集/学科知识采集/_工具/precheck.py SHA256 完全一致；保留双路径可访问，释放一份字节</td></tr>
+<tr><td>hardlink</td><td>跨区/目录重复去重（同盘硬链接）</td><td class="mono">E:\高中系统工程\数据收集\学科知识采集\temp\_aigc_norm_copy.txt</td><td>0.01</td><td>与 数据收集/学科知识采集/_工具/aigc_norm.py SHA256 完全一致；保留双路径可访问，释放一份字节</td></tr>
+<tr><td>hardlink</td><td>跨区/目录重复去重（同盘硬链接）</td><td class="mono">E:\高中系统工程\数据收集\学科工作区\学科负责人\诊断\_检查工具\_grcheck\b3.js</td><td>0</td><td>与 数据收集/学科工作区/学科负责人/诊断/_检查工具/_excheck/b3.js SHA256 完全一致；保留双路径可访问，释放一份字节</td></tr>
+<tr><td>hardlink</td><td>跨区/目录重复去重（同盘硬链接）</td><td class="mono">E:\高中系统工程\数据收集\学科知识采集\temp\fix446b_20261203\证据\KJ-20261203-446_语言_英语冠词有定性的判据分离与类指特指边界_证据.md</td><td>0.01</td><td>与 数据收集/学科知识采集/temp/fix446_20261203/KJ-20261203-446_语言_英语冠词有定性的判据分离与类指特指边界_证据.md SHA256 完全一致；保留双路径可访问，释放一份字节</td></tr>
+<tr><td>hardlink</td><td>跨区/目录重复去重（同盘硬链接）</td><td class="mono">E:\高中系统工程\数据收集\学科知识采集\导出包\二机_20261120_跨学科_概念同构与理论迁移关系图谱_自足包.md</td><td>0.01</td><td>与 数据收集/学科知识采集/导出包/二机_20261120_跨学科概念同构与理论迁移关系图谱_自足包.md SHA256 完全一致；保留双路径可访问，释放一份字节</td></tr>
+<tr><td>hardlink</td><td>跨区/目录重复去重（同盘硬链接）</td><td class="mono">E:\高中系统工程\数据收集\学科知识采集\导出包\二机_20261120_知识结构_前置依赖与学习进阶关系图谱_自足包.md</td><td>0.01</td><td>与 数据收集/学科知识采集/导出包/二机_20261120_知识结构前置依赖与学习进阶图谱_自足包.md SHA256 完全一致；保留双路径可访问，释放一份字节</td></tr>
+<tr><td>hardlink</td><td>跨区/目录重复去重（同盘硬链接）</td><td class="mono">E:\高中系统工程\数据收集\学科知识采集\证据\二机_20261120_跨学科_概念同构与理论迁移关系图谱_证据.md</td><td>0.01</td><td>与 数据收集/学科知识采集/证据/二机_20261120_跨学科概念同构与理论迁移关系图谱_证据.md SHA256 完全一致；保留双路径可访问，释放一份字节</td></tr>
+<tr><td>hardlink</td><td>跨区/目录重复去重（同盘硬链接）</td><td class="mono">E:\高中系统工程\数据收集\学科知识采集\证据\二机_20261120_知识结构_前置依赖与学习进阶关系图谱_证据.md</td><td>0.01</td><td>与 数据收集/学科知识采集/证据/二机_20261120_知识结构前置依赖与学习进阶图谱_证据.md SHA256 完全一致；保留双路径可访问，释放一份字节</td></tr>
+<tr><td>hardlink</td><td>跨区/目录重复去重（同盘硬链接）</td><td class="mono">E:\高中系统工程\数据收集\学科知识采集\资料卡\二机_20261120_跨学科_概念同构与理论迁移关系图谱.md</td><td>0.02</td><td>与 数据收集/学科知识采集/资料卡/二机_20261120_跨学科概念同构与理论迁移关系图谱.md SHA256 完全一致；保留双路径可访问，释放一份字节</td></tr>
+<tr><td>hardlink</td><td>跨区/目录重复去重（同盘硬链接）</td><td class="mono">E:\高中系统工程\数据收集\学科知识采集\资料卡\二机_20261120_知识结构_前置依赖与学习进阶关系图谱.md</td><td>0.01</td><td>与 数据收集/学科知识采集/资料卡/二机_20261120_知识结构前置依赖与学习进阶图谱.md SHA256 完全一致；保留双路径可访问，释放一份字节</td></tr>
+</tbody></table></details></div>
+<div class="panel"><h3>重复文件分类</h3><table><thead><tr><th>分类</th><th>组数</th><th>独立副本数</th><th>涉及体积</th></tr></thead><tbody>
+<tr><td>归档历史内重复</td><td>220</td><td>659</td><td>162.8 MB</td></tr>
+<tr><td>跨区/其他重复</td><td>524</td><td>1126</td><td>35.7 MB</td></tr>
+<tr><td>活跃区与归档重复（归档保留）</td><td>210</td><td>649</td><td>1679 MB</td></tr>
+<tr><td>收件箱内重复</td><td>21</td><td>43</td><td>2.3 MB</td></tr>
+<tr><td>实验室原型与打包镜像</td><td>3</td><td>6</td><td>1 MB</td></tr>
+</tbody></table><div class="meta">结构镜像、教材AI阅读版按页图、平台/归档保留项不按垃圾处理；待复核项仍需逐组确认。 未哈希的外部/历史根：数据收集/平台资源库（61474 文件 / 1402.3 MB）；数据收集/Surfcore（16470 文件 / 30401.8 MB）</div></div>
+<div class="panel"><h3>待复核重复的目录组合</h3><table><thead><tr><th>目录组合</th><th>组数</th><th>可回收</th><th>样例</th></tr></thead><tbody>
+<tr><td>学业工作台/应用/assets ↔ 学业工作台/网页版/assets</td><td>227</td><td>14.2 MB</td><td class="mono">学业工作台/应用/assets/figures/yy/yy-mouth-c01.svg ↔ 学业工作台/网页版/assets/figures/yy/yy-mouth-c01.svg</td></tr>
+<tr><td>学业工作台/应用/data ↔ 学业工作台/网页版/data</td><td>54</td><td>5.1 MB</td><td class="mono">学业工作台/应用/data/answer-bank.js ↔ 学业工作台/网页版/data/answer-bank.js</td></tr>
+<tr><td>学业工作台/应用/zones ↔ 学业工作台/收件箱/20261217-专题化内容架构</td><td>54</td><td>4.7 MB</td><td class="mono">学业工作台/应用/zones/lab/bio-microscope.css ↔ 学业工作台/收件箱/20261217-专题化内容架构/实验室原型/bio-microscope.css</td></tr>
+<tr><td>学业工作台/应用/assets ↔ 学业工作台/收件箱/20261221-英语必背朗读</td><td>26</td><td>4.7 MB</td><td class="mono">学业工作台/应用/assets/audio/recite/朗读-必背英语-01-应用文开头句块.mp3 ↔ 学业工作台/收件箱/20261221-英语必背朗读/raw/朗读-必背英语-01-应用文开头句块.mp3</td></tr>
+<tr><td>学业工作台/工具链/巧传成范 ↔ 学业工作台/网页版/zones</td><td>35</td><td>2.5 MB</td><td class="mono">学业工作台/工具链/巧传成范/site/content.json ↔ 学业工作台/网页版/zones/toolbox/content.json</td></tr>
+<tr><td>学业工作台/收件箱/20261215-马维斯数据 ↔ 数据收集/信息库存/接收信息</td><td>9</td><td>1.5 MB</td><td class="mono">学业工作台/收件箱/20261215-马维斯数据/output/D05D06D13D15增量变更清单-v0.1.csv ↔ 数据收集/信息库存/接收信息/词汇-待审包/D05D06D13D15增量变更清单-v0.1.csv</td></tr>
+<tr><td>学业工作台/收件箱/20261220-双基底复审</td><td>7</td><td>0.9 MB</td><td class="mono">学业工作台/收件箱/20261220-双基底复审/r1-coldlight-day-progress.png ↔ 学业工作台/收件箱/20261220-双基底复审/r4-coldlight-day-progress.png</td></tr>
+<tr><td>学业工作台/应用/styles ↔ 学业工作台/网页版/styles</td><td>14</td><td>0.8 MB</td><td class="mono">学业工作台/应用/styles/app-inline.css ↔ 学业工作台/网页版/styles/app-inline.css</td></tr>
+<tr><td>学业工作台/收件箱/20261220-双基底细节统一</td><td>2</td><td>0.7 MB</td><td class="mono">学业工作台/收件箱/20261220-双基底细节统一/coldlight-day-06-巧传成范-下段.png ↔ 学业工作台/收件箱/20261220-双基底细节统一/coldlight-day-07-巧传成范-其余工具.png</td></tr>
+<tr><td>学业工作台/入口/.app-profile</td><td>2</td><td>0.6 MB</td><td class="mono">学业工作台/入口/.app-profile/Default/JumpListIconsRecentClosed/0186e4bc-f59e-4a5d-9ee0-8c0f5c747a0f.tmp ↔ 学业工作台/入口/.app-profile/Default/JumpListIconsRecentClosed/89c3c46c-5ed6-4efe-8037-fa667d2480c6.tmp</td></tr>
+<tr><td>学业工作台/收件箱/20261219-双基底视觉深化</td><td>3</td><td>0.4 MB</td><td class="mono">学业工作台/收件箱/20261219-双基底视觉深化/第十一轮截图-苏维埃波平面海报与夜间文字保护/03-苏维埃波-设置-昼.png ↔ 学业工作台/收件箱/20261219-双基底视觉深化/第十一轮截图-苏维埃波平面海报与夜间文字保护/04-苏维埃波-学情-夜.png</td></tr>
+<tr><td>数据收集/学科知识采集/_归档</td><td>8</td><td>0.3 MB</td><td class="mono">数据收集/学科知识采集/_归档/修复备份_20261211/fix3_src/datafix_KJ-20261209-547_化学_电化学基础三层判据分层_装置类型判定层电极反应方向层与电子守恒计量层的互不替代_证据.md ↔ 数据收集/学科知识采集/_归档/修复备份_20261211/fix3_src/证_KJ-20261209-547_化学_电化学基础三层判据分层_装置类型判定层电极反应方向层与电子守恒计量层的互不替代_证据.md</td></tr>
+<tr><td>学业工作台/应用/src ↔ 学业工作台/网页版/src</td><td>25</td><td>0.3 MB</td><td class="mono">学业工作台/应用/src/modules/missing.js ↔ 学业工作台/网页版/src/modules/missing.js</td></tr>
+<tr><td>学业工作台/收件箱/20261219-双基底视觉深化 ↔ 学业工作台/收件箱/20261220-双基底细节统一</td><td>2</td><td>0.3 MB</td><td class="mono">学业工作台/收件箱/20261219-双基底视觉深化/第十一轮截图-苏维埃波平面海报与夜间文字保护/p7-01-总览-昼.png ↔ 学业工作台/收件箱/20261220-双基底细节统一/soviet-day-01-总览.png</td></tr>
+<tr><td>数据收集/学科知识采集/_归档 ↔ 数据收集/学科知识采集/资料卡</td><td>19</td><td>0.2 MB</td><td class="mono">数据收集/学科知识采集/_归档/根目录旧件-20261218/重复-二机_20261120_人文社科_跨域移植失败的修正与回退.md ↔ 数据收集/学科知识采集/资料卡/二机_20261120_人文社科_跨域移植失败的修正与回退.md</td></tr>
+<tr><td>数据收集/AI工作框架数据收集/_归档</td><td>4</td><td>0.2 MB</td><td class="mono">数据收集/AI工作框架数据收集/_归档/00_索引旧备份-20261218/待核验与缺口.md.bak_20261207_190240 ↔ 数据收集/AI工作框架数据收集/_归档/00_索引旧备份-20261218/待核验与缺口.md.bak_20261207_190302</td></tr>
+<tr><td>学业工作台/应用/assets ↔ 学业工作台/网页版/favicon.ico</td><td>1</td><td>0.2 MB</td><td class="mono">学业工作台/应用/assets/app-icon.ico ↔ 学业工作台/网页版/favicon.ico</td></tr>
+<tr><td>学业工作台/子台/svg ↔ 学业工作台/应用/zones ↔ 学业工作台/料/可视化模型/svg ↔ 学业工作台/网页版/zones</td><td>8</td><td>0.1 MB</td><td class="mono">学业工作台/子台/svg/VF-P13-xt与vt图像对照.svg ↔ 学业工作台/应用/zones/model-svg/VF-P13-xt与vt图像对照.svg</td></tr>
+<tr><td>学业工作台/收件箱/20261217-专题化内容架构</td><td>5</td><td>0.1 MB</td><td class="mono">学业工作台/收件箱/20261217-专题化内容架构/专题2.0/逆向拆解-dsh-chem-化学结构输入与面板交互-20261219.md ↔ 学业工作台/收件箱/20261217-专题化内容架构/实验室开源包/docs/逆向拆解-dsh-chem-化学结构输入与面板交互-20261219.md</td></tr>
+<tr><td>数据收集/学科知识采集/_归档 ↔ 数据收集/学科知识采集/证据</td><td>6</td><td>0 MB</td><td class="mono">数据收集/学科知识采集/_归档/修复备份_20261211/fix3_src/证_KJ-20261208-511_数学_压缩感知恢复判据三层判据分层_限制等距层零空间性质层与稀疏恢复可辨识层的互不替代_证据.md ↔ 数据收集/学科知识采集/证据/KJ-20261208-511_数学_压缩感知恢复判据三层判据分层_限制等距层零空间性质层与稀疏恢复可辨识层的互不替代_证据.md</td></tr>
+<tr><td>数据收集/学科知识采集/_归档 ↔ 数据收集/学科知识采集/台账</td><td>2</td><td>0 MB</td><td class="mono">数据收集/学科知识采集/_归档/旧账/缺口三账_结账前_20261201/缺口主账.md ↔ 数据收集/学科知识采集/台账/缺口主账.md.bak_20261202_205003</td></tr>
+<tr><td>学业工作台/收件箱/20261215-马维斯数据 ↔ 数据收集/学科知识采集/多媒体素材与开源参考</td><td>4</td><td>0 MB</td><td class="mono">学业工作台/收件箱/20261215-马维斯数据/output/可借鉴开源项目清单.csv ↔ 数据收集/学科知识采集/多媒体素材与开源参考/可借鉴开源项目清单.csv</td></tr>
+<tr><td>学业工作台/应用/config ↔ 学业工作台/网页版/config</td><td>6</td><td>0 MB</td><td class="mono">学业工作台/应用/config/bases.js ↔ 学业工作台/网页版/config/bases.js</td></tr>
+<tr><td>数据收集/学科知识采集/_归档 ↔ 数据收集/学科知识采集/导出包</td><td>4</td><td>0 MB</td><td class="mono">数据收集/学科知识采集/_归档/根目录旧件-20261218/重复-二机_20261120_人文社科_概念跨域迁移与译名规范_自足包.md ↔ 数据收集/学科知识采集/导出包/二机_20261120_人文社科_概念跨域迁移与译名规范_自足包.md</td></tr>
+<tr><td>数据收集/学科工作区/学科负责人</td><td>1</td><td>0 MB</td><td class="mono">数据收集/学科工作区/学科负责人/诊断/_历史归档/_历史/2026-11-30-T5-T6临时件/Z6-T6-红队复核-单文件包-v1-20261130.md ↔ 数据收集/学科工作区/学科负责人/诊断/_历史归档/_历史/2026-11-30-T5-T6临时件/任务包Z6-T6红队复核-v1-2026-11-30/Z6-T6-红队复核-单文件包-20261130.md</td></tr>
+</tbody></table></div>
+<details class="panel"><summary>全工程临时/缓存候选（9）</summary><table><thead><tr><th>目录</th><th>文件</th><th>MB</th><th>分类</th><th>活跃引用命中</th></tr></thead><tbody>
+<tr><td class="mono">数据收集/学科知识采集/temp</td><td>185</td><td>49.6</td><td>含证据PDF（先复核）</td><td>116</td></tr>
+<tr><td class="mono">数据收集/平台资源库/豆包工作/_整理/tmp</td><td>3</td><td>2.7</td><td>平台快照内（随快照保留）</td><td>31</td></tr>
+<tr><td class="mono">数据收集/AI工作框架数据收集/temp</td><td>54</td><td>0.8</td><td>含研究摘录（先复核）</td><td>116</td></tr>
+<tr><td class="mono">数据收集/学科知识采集/_工具/temp</td><td>2</td><td>0.4</td><td>平台/工具临时（先复核）</td><td>116</td></tr>
+<tr><td class="mono">数据收集/平台资源库/Trae CN/03-内置扩展与功能实现/extensions/cloudide.icube-im-bridge/.rush/temp</td><td>1</td><td>0</td><td>平台快照内（随快照保留）</td><td>116</td></tr>
+<tr><td class="mono">归档/20261218-平台资源合并/千问办公资源库-旧副本/02-数据分析与处理/li-etl-handle/tests/temp</td><td>1</td><td>0</td><td>历史归档内（保留）</td><td>116</td></tr>
+<tr><td class="mono">数据收集/平台资源库/千问办公/02-数据分析与处理/li-etl-handle/tests/temp</td><td>1</td><td>0</td><td>平台快照内（随快照保留）</td><td>116</td></tr>
+<tr><td class="mono">数据收集/平台资源库/千问办公/15-技能实体-运行目录/内置技能/li-etl-handle/tests/temp</td><td>1</td><td>0</td><td>平台快照内（随快照保留）</td><td>116</td></tr>
+<tr><td class="mono">数据收集/平台资源库/千问办公/15-技能实体-运行目录/已安装技能/li-etl-handle/tests/temp</td><td>1</td><td>0</td><td>平台快照内（随快照保留）</td><td>116</td></tr>
+</tbody></table></details>
+<details class="panel"><summary>根目录一级条目（含隐藏配置）</summary><table><thead><tr><th>条目</th><th>类型</th><th>文件</th><th>逻辑 MB</th><th>物理 MB</th><th>硬链接文件</th></tr></thead><tbody>
+<tr><td class="mono">数据收集</td><td>dir</td><td>93755</td><td>34605.2</td><td>34272</td><td>4616</td></tr>
+<tr><td class="mono">学业工作台</td><td>dir</td><td>38103</td><td>11115.1</td><td>9384.7</td><td>4442</td></tr>
+<tr><td class="mono">归档</td><td>dir</td><td>6424</td><td>10636.7</td><td>10636.7</td><td>0</td></tr>
+<tr><td class="mono">本地工程总集</td><td>dir</td><td>363</td><td>469.2</td><td>469.2</td><td>132</td></tr>
+<tr><td class="mono">本地AGENTS</td><td>dir</td><td>223</td><td>20.1</td><td>20.1</td><td>1</td></tr>
+<tr><td class="mono">总档案</td><td>dir</td><td>345</td><td>6.7</td><td>6.7</td><td>0</td></tr>
+<tr><td class="mono">.clinerules</td><td>dir</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class="mono">.codebuddy</td><td>dir</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class="mono">.cursor</td><td>dir</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class="mono">.gitattributes</td><td>file</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class="mono">.github</td><td>dir</td><td>2</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class="mono">.gitignore</td><td>file</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class="mono">.obsidian</td><td>dir</td><td>6</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class="mono">.qoder</td><td>dir</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class="mono">.trae</td><td>dir</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class="mono">.vscode</td><td>dir</td><td>3</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class="mono">.windsurf</td><td>dir</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class="mono">.workbuddy</td><td>dir</td><td>4</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class="mono">AGENTS.md</td><td>file</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class="mono">CLAUDE.md</td><td>file</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class="mono">CODEBUDDY.md</td><td>file</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class="mono">CONTRIBUTING.md</td><td>file</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class="mono">GEMINI.md</td><td>file</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class="mono">LICENSE</td><td>file</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class="mono">NOTICE.md</td><td>file</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class="mono">README.md</td><td>file</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class="mono">目录树.md</td><td>file</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+</tbody></table></details>
+<details class="panel"><summary>大文件（≥20MB，前 40）</summary><table><thead><tr><th>路径</th><th>MB</th><th>硬链接</th></tr></thead><tbody>
+<tr><td class="mono">数据收集/Surfcore/surfcore_resource/voice/voice-local-offline-v1.0.0-win-x64.zip</td><td>4811.3</td><td>否</td></tr>
+<tr><td class="mono">数据收集/Surfcore/SurfCore内核资源/语音/voice-local-offline-v1.0.0-win-x64.zip</td><td>4655</td><td>否</td></tr>
+<tr><td class="mono">数据收集/Surfcore/SurfCore内核资源/感官/qwen3-vl-2b-cpu.zip</td><td>1553.9</td><td>否</td></tr>
+<tr><td class="mono">数据收集/Surfcore/SurfCore内核资源/记忆/bge-m3.zip</td><td>1104.2</td><td>否</td></tr>
+<tr><td class="mono">数据收集/Surfcore/整理结果/04_模型与权重/_解压/bge-m3（向量模型）/model.gguf</td><td>1104</td><td>否</td></tr>
+<tr><td class="mono">数据收集/Surfcore/整理结果/03_插件与工具包/03a_安装程序/idea-2025.3.1.exe</td><td>1057.5</td><td>否</td></tr>
+<tr><td class="mono">数据收集/Surfcore/整理结果/03_插件与工具包/03a_安装程序/pycharm-2025.3.1.exe</td><td>846.8</td><td>否</td></tr>
+<tr><td class="mono">数据收集/Surfcore/整理结果/03_插件与工具包/03c_语音与音色包/_解压/车万女仆音色（新）/peco/D_2333333.pth</td><td>817.4</td><td>否</td></tr>
+<tr><td class="mono">数据收集/Surfcore/整理结果/03_插件与工具包/03c_语音与音色包/_解压/车万女仆音色（旧）/touhou/D_2333333.pth</td><td>817.4</td><td>否</td></tr>
+<tr><td class="mono">学业工作台/料/电子书域/电子书库-统一底稿-2026-11-29/ai/corpus.sqlite</td><td>767.4</td><td>否</td></tr>
+<tr><td class="mono">数据收集/Surfcore/整理结果/03_插件与工具包/03b_机器人框架与部署/_解压/自然之需_BOT一键包/自然之需_BOT一键包/pack/自然之需_仅玩家版.mrpack</td><td>726.9</td><td>否</td></tr>
+<tr><td class="mono">数据收集/Surfcore/整理结果/03_插件与工具包/03b_机器人框架与部署/_解压/自然之需_仅玩家版_发布包/自然之需_仅玩家版_发布包/01_整合包/自然之需_仅玩家版.mrpack</td><td>726.9</td><td>否</td></tr>
+<tr><td class="mono">数据收集/Surfcore/整理结果/03_插件与工具包/03b_机器人框架与部署/_解压/Snowluma&amp;Napcat备份/Snowluma&amp;Napcat备份/SnowLuma-v2.4.2-docker-image.tar</td><td>702.4</td><td>否</td></tr>
+<tr><td class="mono">数据收集/Surfcore/SurfCore内核资源/记忆/qwen3-embedding-0.6b.zip</td><td>609.6</td><td>否</td></tr>
+<tr><td class="mono">学业工作台/料/教材资产/思想方法导引/高中物理思想方法导引.pdf</td><td>542.4</td><td>是</td></tr>
+<tr><td class="mono">学业工作台/料/电子书域/00-原始电子书/高中思想方法导引/高中物理思想方法导引.pdf</td><td>542.4</td><td>是</td></tr>
+<tr><td class="mono">归档/desktop-20261211/高中教材PDF/参考教辅/浙大优辅-思想方法导引/高中物理思想方法导引.pdf</td><td>542.4</td><td>否</td></tr>
+<tr><td class="mono">学业工作台/料/教材资产/思想方法导引/高中化学思想方法导引.pdf</td><td>534.6</td><td>是</td></tr>
+<tr><td class="mono">学业工作台/料/电子书域/00-原始电子书/高中思想方法导引/2026浙大优学高中化学思想方法导引(2).pdf</td><td>534.6</td><td>是</td></tr>
+<tr><td class="mono">归档/desktop-20261211/高中教材PDF/参考教辅/浙大优辅-思想方法导引/2026浙大优学高中化学思想方法导引(2).pdf</td><td>534.6</td><td>否</td></tr>
+<tr><td class="mono">学业工作台/料/电子书域/电子书库-统一底稿-2026-11-29/ai/corpus_bi.sqlite</td><td>465.3</td><td>否</td></tr>
+<tr><td class="mono">数据收集/Surfcore/整理结果/03_插件与工具包/03c_语音与音色包/_解压/车万女仆音色（新）/peco/G_2333333.pth</td><td>417.5</td><td>否</td></tr>
+<tr><td class="mono">数据收集/Surfcore/整理结果/03_插件与工具包/03c_语音与音色包/_解压/车万女仆音色（旧）/touhou/G_2333333.pth</td><td>417.5</td><td>否</td></tr>
+<tr><td class="mono">学业工作台/料/教材资产/思想方法导引/高中数学思想方法导引.pdf</td><td>300.6</td><td>是</td></tr>
+<tr><td class="mono">学业工作台/料/电子书域/00-原始电子书/高中思想方法导引/高中数学思想方法导引.pdf</td><td>300.6</td><td>是</td></tr>
+<tr><td class="mono">归档/desktop-20261211/高中教材PDF/参考教辅/浙大优辅-思想方法导引/高中数学思想方法导引.pdf</td><td>300.6</td><td>否</td></tr>
+<tr><td class="mono">数据收集/Surfcore/DSH-deepseek完整资料/dsh-latest-windows-x64.exe</td><td>276</td><td>否</td></tr>
+<tr><td class="mono">数据收集/Surfcore/整理结果/03_插件与工具包/03b_机器人框架与部署/_解压/Snowluma&amp;Napcat备份/Snowluma&amp;Napcat备份/SnowLuma-v2.4.2-docker-image_解压/blobs/sha256/a320aebc0bd3abcb7c61e5e0d57b69bf9f510f509ff69dd261d21a8290f85dc8</td><td>259.5</td><td>否</td></tr>
+<tr><td class="mono">数据收集/Surfcore/DSH-deepseek完整资料/dsh-latest-macos-arm64.dmg</td><td>252.7</td><td>否</td></tr>
+<tr><td class="mono">数据收集/Surfcore/整理结果/05_音频/MONKEY MAJIK - Running In The Dark.wav</td><td>243.2</td><td>否</td></tr>
+<tr><td class="mono">学业工作台/料/教材资产/思想方法导引/高中英语思想方法导引.pdf</td><td>230.6</td><td>是</td></tr>
+<tr><td class="mono">学业工作台/料/电子书域/00-原始电子书/高中思想方法导引/高中英语思想方法导引.pdf</td><td>230.6</td><td>是</td></tr>
+<tr><td class="mono">归档/desktop-20261211/高中教材PDF/参考教辅/浙大优辅-思想方法导引/高中英语思想方法导引(1).pdf</td><td>230.6</td><td>否</td></tr>
+<tr><td class="mono">数据收集/Surfcore/整理结果/03_插件与工具包/03e_APK/base_v3.apk</td><td>228.3</td><td>否</td></tr>
+<tr><td class="mono">数据收集/Surfcore/SurfCore内核资源/语音/voice-cloud-offline-v1.0.0-win-x64.zip</td><td>224.8</td><td>否</td></tr>
+<tr><td class="mono">数据收集/Surfcore/整理结果/04_模型与权重/长夜月.safetensors</td><td>218</td><td>否</td></tr>
+<tr><td class="mono">归档/desktop-20261211/高中教材PDF/合并/思想政治_必修4哲学与文化.pdf</td><td>191.5</td><td>否</td></tr>
+<tr><td class="mono">数据收集/Surfcore/SurfCore内核资源/感官/whisper-base-cpu.zip</td><td>177.2</td><td>否</td></tr>
+<tr><td class="mono">归档/desktop-20261211/高中教材PDF/拆分/思想政治/思想政治必修4哲学与文化_按节拆分/思想政治必修4哲学与文化/综合探究三/发展中国特色社会主义文化.pdf</td><td>158.1</td><td>否</td></tr>
+<tr><td class="mono">归档/desktop-20261211/高中教材PDF/拆分/思想政治/思想政治必修4哲学与文化_按节拆分/思想政治必修4哲学与文化/00_前缀/目录与单元导引.pdf</td><td>157.9</td><td>否</td></tr>
+</tbody></table></details>
+<div class="panel"><h3>体检发现</h3>
+<div class="finding P2"><b>[P2] 归档历史副本内有 11 个失效联接（不影响现行入口）</b><div class="detail">建议：属于旧快照，按“旧快照不回改”保留；仅作透明记录，不按现行故障处理。</div><div class="detail">证据：归档/20261213-桌面旧工作副本/p0-2-build-root/content → E:\高中系统工程\产出物\台\学业工作台\content；归档/20261213-桌面旧工作副本/p0-2-build-root/子台 → E:\高中系统工程\产出物\台\学业工作台\子台；归档/20261213-桌面旧工作副本/p0-2-build-root/子台数据 → E:\高中系统工程\产出物\台\学业工作台\子台数据；归档/20261213-桌面旧工作副本/p0-2-build-root/工具链 → E:\高中系统工程\产出物\台\学业工作台\工具链</div></div>
+<div class="finding P2"><b>[P2] 全工程发现 978 组完全重复文件（可回收 1880.8 MB）：归档历史内重复 220 组 / 162.8MB；跨区/其他重复 524 组 / 35.7MB；活跃区与归档重复（归档保留） 210 组 / 1679MB；收件箱内重复 21 组 / 2.3MB；实验室原型与打包镜像 3 组 / 1MB</b><div class="detail">建议：教材双视图镜像、实验室镜像与历史归档保留不按垃圾删；收件箱内/跨区其他重复 545 组约 38 MB 需逐组复核；大于 8MB 的条目使用头尾指纹，删除前必须全量 SHA256 复核。</div><div class="detail">证据：[跨区/其他重复] 2 份 × 1.6MB：学业工作台/应用/assets/fonts/noto-serif-sc-common.woff2 ↔ 学业工作台/网页版/assets/fonts/noto-serif-sc-common.woff2；[跨区/其他重复] 2 份 × 1.2MB：学业工作台/应用/assets/fonts/noto-sans-sc-common.woff2 ↔ 学业工作台/网页版/assets/fonts/noto-sans-sc-common.woff2；[跨区/其他重复] 2 份 × 1.1MB：学业工作台/应用/assets/figures/sw/sw-mitosis-stages.svg ↔ 学业工作台/网页版/assets/figures/sw/sw-mitosis-stages.svg；[跨区/其他重复] 2 份 × 1MB：学业工作台/应用/assets/fonts/lxgw-wenkai-common.woff2 ↔ 学业工作台/网页版/assets/fonts/lxgw-wenkai-common.woff2；[跨区/其他重复] 2 份 × 0.8MB：学业工作台/工具链/巧传成范/site/moju-vocab-cards.js ↔ 学业工作台/网页版/zones/toolbox/moju-vocab-cards.js</div></div>
+<div class="finding P2"><b>[P2] 归档/desktop-20261211 占用 9859.3 MB（旧桌面教材 PDF 历史归档）</b><div class="detail">建议：历史归档默认不清退；若需释放空间，需用户明确批准后按清单处理。</div><div class="detail">证据：3829 个文件；归档只读保留，不作入口</div></div>
+</div>
+<div class="panel"><h3>区域规模</h3><table><thead><tr><th>区域</th><th>文件</th><th>体积</th><th>最近修改</th></tr></thead><tbody>
+<tr><td>content</td><td>173</td><td>13.8 MB</td><td>2026-12-21 23:40</td></tr>
+<tr><td>学业工作台/料</td><td>33521</td><td>10640.8 MB</td><td>2026-12-21 06:47</td></tr>
+<tr><td>学业工作台/收件箱</td><td>1791</td><td>263.8 MB</td><td>2026-12-21 23:35</td></tr>
+<tr><td>学业工作台/应用</td><td>836</td><td>78.2 MB</td><td>2026-12-21 23:36</td></tr>
+<tr><td>学业工作台/网页版</td><td>633</td><td>32.7 MB</td><td>2026-12-21 09:05</td></tr>
+<tr><td>学业工作台/发布</td><td>11</td><td>18.6 MB</td><td>2026-12-21 12:32</td></tr>
+<tr><td>学业工作台/入口</td><td>640</td><td>29.9 MB</td><td>2026-12-20 07:48</td></tr>
+<tr><td>学业工作台/工具链</td><td>174</td><td>8.4 MB</td><td>2026-12-21 22:57</td></tr>
+<tr><td>学业工作台/子台数据</td><td>27</td><td>5 MB</td><td>2026-12-18 13:59</td></tr>
+<tr><td>学业工作台/子台</td><td>41</td><td>4.7 MB</td><td>2026-12-13 02:35</td></tr>
+<tr><td>学业工作台/法</td><td>98</td><td>1.2 MB</td><td>2026-12-18 09:43</td></tr>
+<tr><td>学业工作台/规划</td><td>42</td><td>0.5 MB</td><td>2026-12-21 23:29</td></tr>
+<tr><td>学业工作台/工作台账</td><td>15</td><td>0.2 MB</td><td>2026-12-21 23:30</td></tr>
+<tr><td>学业工作台/源</td><td>5</td><td>10.2 MB</td><td>2026-12-11 09:28</td></tr>
+<tr><td>数据收集</td><td>93755</td><td>34605.2 MB</td><td>2026-12-21 12:52</td></tr>
+<tr><td>归档</td><td>6424</td><td>10636.7 MB</td><td>2026-12-19 11:20</td></tr>
+<tr><td>本地工程总集</td><td>363</td><td>469.2 MB</td><td>2026-12-14 07:24</td></tr>
+<tr><td>总档案</td><td>345</td><td>6.7 MB</td><td>2026-12-21 23:07</td></tr>
+<tr><td>本地AGENTS</td><td>223</td><td>20.1 MB</td><td>2026-12-21 23:30</td></tr>
+</tbody></table></div>
+<details class="panel"><summary>收件箱逐目录状态（54）</summary><table><thead><tr><th>目录</th><th>分类</th><th>状态</th><th>文件 / MB</th><th>活跃引用</th><th>标记</th></tr></thead><tbody>
+<tr><td>20261213-开源复用</td><td>活跃引用</td><td>待验收</td><td>5 / 0</td><td>4</td><td></td></tr>
+<tr><td>20261214-前身吸收</td><td>活跃引用</td><td>待验收</td><td>6 / 0.1</td><td>2</td><td></td></tr>
+<tr><td>20261214-化学节点边表</td><td>活跃引用</td><td>待验收</td><td>10 / 0.4</td><td>2</td><td></td></tr>
+<tr><td>20261214-必修一逻辑地图</td><td>活跃引用</td><td>待验收</td><td>214 / 0.4</td><td>6</td><td></td></tr>
+<tr><td>20261215-平台派单</td><td>活跃引用</td><td>证据保留</td><td>4 / 0</td><td>2</td><td></td></tr>
+<tr><td>20261215-必修一习题Markdown</td><td>活跃引用</td><td>待验收</td><td>242 / 4</td><td>1</td><td>待验收已超1天</td></tr>
+<tr><td>20261215-智能体平台盘点</td><td>活跃引用</td><td>待验收</td><td>4 / 0.1</td><td>2</td><td></td></tr>
+<tr><td>20261215-百度搭子-器材图</td><td>活跃引用</td><td>待验收</td><td>4 / 0.4</td><td>4</td><td></td></tr>
+<tr><td>20261215-百度搭子-方法六科</td><td>活跃引用</td><td>待验收</td><td>6 / 0</td><td>2</td><td></td></tr>
+<tr><td>20261215-百度搭子-方法抽取</td><td>活跃引用</td><td>待验收</td><td>2 / 0</td><td>3</td><td></td></tr>
+<tr><td>20261215-百度搭子-板块应试</td><td>活跃引用</td><td>待验收</td><td>3 / 0</td><td>3</td><td></td></tr>
+<tr><td>20261215-百度搭子-派单</td><td>活跃引用</td><td>证据保留</td><td>7 / 0</td><td>2</td><td></td></tr>
+<tr><td>20261215-百度搭子-能力盘点</td><td>活跃引用</td><td>待验收</td><td>2 / 0</td><td>2</td><td></td></tr>
+<tr><td>20261215-百度搭子-通道</td><td>活跃引用</td><td>证据保留</td><td>3 / 0</td><td>4</td><td></td></tr>
+<tr><td>20261215-马维斯数据</td><td>活跃引用</td><td>待验收</td><td>62 / 3.5</td><td>2</td><td></td></tr>
+<tr><td>20261216-智能体团队</td><td>活跃引用</td><td>待验收</td><td>46 / 0.1</td><td>3</td><td>待验收已超1天</td></tr>
+<tr><td>20261217-V4.1架构升级</td><td>活跃引用</td><td>证据保留</td><td>7 / 0.1</td><td>6</td><td></td></tr>
+<tr><td>20261217-V4大升级</td><td>活跃引用</td><td>证据保留</td><td>9 / 0.1</td><td>6</td><td></td></tr>
+<tr><td>20261217-专题化内容架构</td><td>活跃引用</td><td>证据保留</td><td>376 / 34.8</td><td>25</td><td>大于20MB</td></tr>
+<tr><td>20261217-智能体团队实战</td><td>活跃引用</td><td>证据保留</td><td>125 / 1.3</td><td>3</td><td></td></tr>
+<tr><td>20261217-语文必背古诗文清单</td><td>活跃引用</td><td>待并入</td><td>2 / 0</td><td>2</td><td>待验收已超1天</td></tr>
+<tr><td>20261217-课表调整</td><td>活跃引用</td><td>证据保留</td><td>3 / 0.6</td><td>5</td><td></td></tr>
+<tr><td>20261218-P1双核心局部特征方案</td><td>活跃引用</td><td>待验收</td><td>3 / 0</td><td>1</td><td></td></tr>
+<tr><td>20261218-XYZ布局层深核查</td><td>活跃引用</td><td>待验收</td><td>4 / 0</td><td>1</td><td></td></tr>
+<tr><td>20261218-七基底口径对账</td><td>活跃引用</td><td>待验收</td><td>3 / 0</td><td>1</td><td></td></tr>
+<tr><td>20261218-人机交互与动效升级提案</td><td>活跃引用</td><td>待验收</td><td>8 / 0.6</td><td>1</td><td></td></tr>
+<tr><td>20261218-助手学习直达</td><td>活跃引用</td><td>待验收</td><td>8 / 1.1</td><td>1</td><td></td></tr>
+<tr><td>20261218-助手语音增强</td><td>活跃引用</td><td>待验收</td><td>10 / 1.1</td><td>1</td><td></td></tr>
+<tr><td>20261218-双基底残留样式核查</td><td>活跃引用</td><td>待验收</td><td>5 / 0</td><td>1</td><td></td></tr>
+<tr><td>20261218-双核心深化二轮</td><td>活跃引用</td><td>待验收</td><td>4 / 0</td><td>1</td><td></td></tr>
+<tr><td>20261218-双核心深度定稿</td><td>活跃引用</td><td>待验收</td><td>4 / 0</td><td>1</td><td></td></tr>
+<tr><td>20261218-同心圆角校准</td><td>活跃引用</td><td>待验收</td><td>11 / 1</td><td>1</td><td></td></tr>
+<tr><td>20261218-基底保留与融合方案</td><td>活跃引用</td><td>待验收</td><td>3 / 0</td><td>1</td><td></td></tr>
+<tr><td>20261218-工作台场景改进提案</td><td>活跃引用</td><td>待验收</td><td>3 / 0</td><td>1</td><td></td></tr>
+<tr><td>20261218-布局修复补丁建议</td><td>活跃引用</td><td>待验收</td><td>5 / 0</td><td>1</td><td></td></tr>
+<tr><td>20261218-开源辅助项目调研</td><td>活跃引用</td><td>待验收</td><td>3 / 0</td><td>1</td><td></td></tr>
+<tr><td>20261218-教材OCR复核</td><td>活跃引用</td><td>待验收</td><td>4 / 6.1</td><td>4</td><td></td></tr>
+<tr><td>20261218-真实设备互联</td><td>活跃引用</td><td>待验收</td><td>9 / 1</td><td>1</td><td></td></tr>
+<tr><td>20261218-离线本地朗读方案</td><td>活跃引用</td><td>待验收</td><td>4 / 0</td><td>1</td><td></td></tr>
+<tr><td>20261218-苏维埃波文化母题补充</td><td>活跃引用</td><td>待验收</td><td>4 / 0</td><td>1</td><td></td></tr>
+<tr><td>20261218-音效与BGM使用方案</td><td>活跃引用</td><td>待验收</td><td>4 / 0</td><td>1</td><td></td></tr>
+<tr><td>20261218-风格基底精简建议</td><td>活跃引用</td><td>待验收</td><td>3 / 0</td><td>1</td><td></td></tr>
+<tr><td>20261219-PUA解码</td><td>活跃引用</td><td>已接入</td><td>23 / 0.9</td><td>2</td><td></td></tr>
+<tr><td>20261219-双基底视觉深化</td><td>活跃引用</td><td>证据保留</td><td>117 / 30.6</td><td>2</td><td>大于20MB</td></tr>
+<tr><td>20261219-符号与音频素材整理</td><td>活跃引用</td><td>证据保留</td><td>37 / 0.8</td><td>2</td><td></td></tr>
+<tr><td>20261220-双基底复审</td><td>活跃引用</td><td>证据保留</td><td>103 / 21.6</td><td>3</td><td>大于20MB</td></tr>
+<tr><td>20261220-双基底细节统一</td><td>活跃引用</td><td>证据保留</td><td>124 / 19.4</td><td>3</td><td></td></tr>
+<tr><td>20261220-必背音频</td><td>活跃引用</td><td>已接入</td><td>19 / 6.7</td><td>4</td><td></td></tr>
+<tr><td>20261220-音频落地</td><td>活跃引用</td><td>已接入</td><td>33 / 24.4</td><td>5</td><td>大于20MB</td></tr>
+<tr><td>20261221-BGE语义扫描</td><td>活跃引用</td><td>已接入</td><td>16 / 0.9</td><td>2</td><td></td></tr>
+<tr><td>20261221-必背朗读</td><td>活跃引用</td><td>已接入</td><td>22 / 96</td><td>3</td><td>大于20MB</td></tr>
+<tr><td>20261221-知识包转内容dryrun</td><td>活跃引用</td><td>已接入</td><td>5 / 0.2</td><td>7</td><td></td></tr>
+<tr><td>20261221-英语必背朗读</td><td>活跃引用</td><td>已接入</td><td>35 / 4.7</td><td>2</td><td></td></tr>
+<tr><td>20261221-音频命名</td><td>活跃引用</td><td>已接入</td><td>9 / 0.5</td><td>5</td><td></td></tr>
+</tbody></table></details>
+<details class="panel"><summary>课堂知识包（7）</summary><table><thead><tr><th>包</th><th>学科</th><th>状态</th><th>概念</th><th>方法</th><th>例题</th><th>表格</th><th>缺图</th></tr></thead><tbody>
+<tr><td>20261220-生物必修一-主动运输</td><td>生物</td><td>converted</td><td>9</td><td>0</td><td>8</td><td>4</td><td>0</td></tr>
+<tr><td>20261220-生物必修一-被动运输</td><td>生物</td><td>converted</td><td>9</td><td>0</td><td>2</td><td>3</td><td>0</td></tr>
+<tr><td>20261221-物理-动态平衡与大小变力法</td><td>物理</td><td>converted</td><td>7</td><td>3</td><td>4</td><td>3</td><td>0</td></tr>
+<tr><td>20261221-物理-拉密定理</td><td>物理</td><td>converted</td><td>7</td><td>1</td><td>3</td><td>3</td><td>0</td></tr>
+<tr><td>20261221-物理-晾衣绳模型</td><td>物理</td><td>converted</td><td>7</td><td>1</td><td>3</td><td>3</td><td>0</td></tr>
+<tr><td>20261221-物理-相似三角形法</td><td>物理</td><td>converted</td><td>7</td><td>1</td><td>4</td><td>3</td><td>0</td></tr>
+<tr><td>20261221-物理-辅助圆法</td><td>物理</td><td>converted</td><td>5</td><td>1</td><td>2</td><td>3</td><td>0</td></tr>
+</tbody></table></details>
+<h2>历史运行（最近 25 条）</h2><div class="panel"><table><thead><tr><th>时间</th><th>工作流</th><th>结果</th><th>耗时</th><th>步骤</th><th>Git</th></tr></thead><tbody>
+<tr><td>2027/1/2 19:54:56</td><td>lab-wb-intake</td><td><span class="badge pass">PASS</span></td><td>245 ms</td><td><span class="tag">lab.wb.intake:pass</span></td><td>6e9dc6fb</td></tr>
+<tr><td>2027/1/1 20:32:49</td><td>workbench-capability-loop</td><td><span class="badge fail">FAIL</span></td><td>156.4 s</td><td><span class="tag">check.skills:pass</span><span class="tag">gate.all:pass</span><span class="tag">workbench.fx:pass</span><span class="tag">workbench.bridge:fail</span></td><td>68e93407</td></tr>
+<tr><td>2027/1/1 20:30:12</td><td>skill-release</td><td><span class="badge pass">PASS</span></td><td>9.1 s</td><td><span class="tag">check.skills:pass</span><span class="tag">skills.pack:pass</span><span class="tag">workbench.evolve:pass</span></td><td>68e93407</td></tr>
+<tr><td>2026/12/31 20:30:19</td><td>skill-release</td><td><span class="badge pass">PASS</span></td><td>14.7 s</td><td><span class="tag">check.skills:pass</span><span class="tag">skills.pack:pass</span><span class="tag">workbench.evolve:pass</span></td><td>1b164840</td></tr>
+<tr><td>2026/12/30 20:30:14</td><td>skill-release</td><td><span class="badge pass">PASS</span></td><td>10.9 s</td><td><span class="tag">check.skills:pass</span><span class="tag">skills.pack:pass</span><span class="tag">workbench.evolve:pass</span></td><td>b2976179</td></tr>
+<tr><td>2026/12/29 20:32:33</td><td>weekly-evolve</td><td><span class="badge pass">PASS</span></td><td>142.2 s</td><td><span class="tag">registry.capabilities:pass</span><span class="tag">gate.all:pass</span><span class="tag">check.skills:pass</span><span class="tag">workbench.evolve:pass</span><span class="tag">skills.pack:pass</span></td><td>761a9f6c</td></tr>
+<tr><td>2026/12/27 20:34:47</td><td>workbench-capability-loop</td><td><span class="badge fail">FAIL</span></td><td>267.9 s</td><td><span class="tag">check.skills:pass</span><span class="tag">gate.all:pass</span><span class="tag">workbench.fx:pass</span><span class="tag">workbench.bridge:fail</span></td><td>658bbe24</td></tr>
+<tr><td>2026/12/27 20:30:18</td><td>skill-release</td><td><span class="badge pass">PASS</span></td><td>13.5 s</td><td><span class="tag">check.skills:pass</span><span class="tag">skills.pack:pass</span><span class="tag">workbench.evolve:pass</span></td><td>658bbe24</td></tr>
+<tr><td>2026/12/26 20:30:18</td><td>skill-release</td><td><span class="badge pass">PASS</span></td><td>14.2 s</td><td><span class="tag">check.skills:pass</span><span class="tag">skills.pack:pass</span><span class="tag">workbench.evolve:pass</span></td><td>2dd0ade0</td></tr>
+<tr><td>2026/12/24 20:33:03</td><td>daily-checkin</td><td><span class="badge fail">FAIL</span></td><td>4.4 s</td><td><span class="tag">registry.capabilities:pass</span><span class="tag">check.modules:pass</span><span class="tag">gate.actions:pass</span><span class="tag">gate.data:fail</span></td><td>2dd0ade0</td></tr>
+<tr><td>2026/12/24 20:32:56</td><td>workbench-capability-loop</td><td><span class="badge pass">PASS</span></td><td>112.6 s</td><td><span class="tag">check.skills:pass</span><span class="tag">gate.all:pass</span><span class="tag">workbench.fx:pass</span><span class="tag">workbench.bridge:pass</span><span class="tag">workbench.evolve:pass</span></td><td>2dd0ade0</td></tr>
+<tr><td>2026/12/24 20:31:01</td><td>skill-release</td><td><span class="badge pass">PASS</span></td><td>51.0 s</td><td><span class="tag">check.skills:pass</span><span class="tag">skills.pack:pass</span><span class="tag">workbench.evolve:pass</span></td><td>2dd0ade0</td></tr>
+<tr><td>2026/12/24 10:00:54</td><td>lab-delivery</td><td><span class="badge fail">FAIL</span></td><td>202.8 s</td><td><span class="tag">lab.build:pass</span><span class="tag">lab.regress.source:fail</span></td><td>2dd0ade0</td></tr>
+<tr><td>2026/12/24 09:41:18</td><td>workbench-capability-loop</td><td><span class="badge pass">PASS</span></td><td>61.8 s</td><td><span class="tag">check.skills:pass</span><span class="tag">gate.all:pass</span><span class="tag">workbench.fx:pass</span><span class="tag">workbench.bridge:pass</span><span class="tag">workbench.evolve:pass</span></td><td>2dd0ade0</td></tr>
+<tr><td>2026/12/24 09:35:38</td><td>lab-delivery</td><td><span class="badge fail">FAIL</span></td><td>131.1 s</td><td><span class="tag">lab.build:pass</span><span class="tag">lab.regress.source:fail</span></td><td>2dd0ade0</td></tr>
+<tr><td>2026/12/24 09:14:58</td><td>workbench-capability-loop</td><td><span class="badge pass">PASS</span></td><td>169.9 s</td><td><span class="tag">check.skills:pass</span><span class="tag">gate.all:pass</span><span class="tag">workbench.fx:pass</span><span class="tag">workbench.bridge:pass</span><span class="tag">workbench.evolve:pass</span></td><td>2dd0ade0</td></tr>
+<tr><td>2026/12/24 08:37:58</td><td>workbench-capability-loop</td><td><span class="badge pass">PASS</span></td><td>281.1 s</td><td><span class="tag">check.skills:pass</span><span class="tag">gate.all:pass</span><span class="tag">workbench.fx:pass</span><span class="tag">workbench.bridge:pass</span><span class="tag">workbench.evolve:pass</span></td><td>2dd0ade0</td></tr>
+<tr><td>2026/12/24 08:02:32</td><td>workbench-capability-loop</td><td><span class="badge fail">FAIL</span></td><td>144.2 s</td><td><span class="tag">check.skills:pass</span><span class="tag">gate.all:fail</span></td><td>2dd0ade0</td></tr>
+<tr><td>2026/12/23 20:57:50</td><td>lab-delivery</td><td><span class="badge pass">PASS</span></td><td>328.4 s</td><td><span class="tag">lab.build:pass</span><span class="tag">lab.regress.source:pass</span><span class="tag">lab.regress.dist:pass</span><span class="tag">lab.verify:pass</span></td><td>2dd0ade0</td></tr>
+<tr><td>2026/12/23 20:35:52</td><td>workbench-capability-loop</td><td><span class="badge fail">FAIL</span></td><td>301.0 s</td><td><span class="tag">check.skills:pass</span><span class="tag">gate.all:fail</span></td><td>2dd0ade0</td></tr>
+<tr><td>2026/12/23 20:30:51</td><td>skill-release</td><td><span class="badge pass">PASS</span></td><td>33.4 s</td><td><span class="tag">check.skills:pass</span><span class="tag">skills.pack:pass</span><span class="tag">workbench.evolve:pass</span></td><td>2dd0ade0</td></tr>
+<tr><td>2026/12/23 18:47:55</td><td>lab-delivery</td><td><span class="badge pass">PASS</span></td><td>426.9 s</td><td><span class="tag">lab.build:pass</span><span class="tag">lab.regress.source:pass</span><span class="tag">lab.regress.dist:pass</span><span class="tag">lab.verify:pass</span></td><td>fbcf98ae</td></tr>
+<tr><td>2026/12/23 18:33:26</td><td>lab-delivery</td><td><span class="badge fail">FAIL</span></td><td>97.6 s</td><td><span class="tag">lab.build:pass</span><span class="tag">lab.regress.source:fail</span></td><td>fbcf98ae</td></tr>
+<tr><td>2026/12/22 20:30:31</td><td>skill-release</td><td><span class="badge pass">PASS</span></td><td>26.7 s</td><td><span class="tag">check.skills:pass</span><span class="tag">skills.pack:pass</span><span class="tag">workbench.evolve:pass</span></td><td>56ad02f5</td></tr>
+<tr><td>2026/12/22 19:47:52</td><td>lab-v3</td><td><span class="badge pass">PASS</span></td><td>204.4 s</td><td><span class="tag">lab.v3.audit:pass</span><span class="tag">lab.v3.scout:pass</span><span class="tag">lab.v3.gate:pass</span><span class="tag">lab.build:pass</span><span class="tag">lab.regress.source:pass</span><span class="tag">lab.regress.dist:pass</span><span class="tag">lab.verify:pass</span><span class="tag">lab.v3.evidence:pass</span></td><td>f5ab1337</td></tr>
+</tbody></table></div>
+<h2>怎么复跑</h2><div class="panel"><ul>
+<li>数据体检：<span class="cmd">cd 学业工作台/应用 && node scripts/audit-workbench.mjs</span></li>
+<li>工作流校验：<span class="cmd">node scripts/run-workflow.mjs --validate</span></li>
+<li>运行一条工作流：<span class="cmd">node scripts/run-workflow.mjs data-health</span></li>
+<li>重新生成本页：<span class="cmd">node scripts/run-workflow.mjs --report</span> 或 <span class="cmd">node scripts/build-transparency.mjs</span></li>
+</ul><div class="meta">所有数字来自实际扫描/运行记录；本页不修改任何数据。</div></div>
+<script>
+const input=document.getElementById('skillFilter');
+if(input){input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();document.querySelectorAll('#skillTable tbody tr').forEach(tr=>{tr.style.display=!q||tr.textContent.toLowerCase().includes(q)?'':'none';});});}
+</script></div></body></html>

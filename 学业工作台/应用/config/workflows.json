@@ -348,6 +348,17 @@
           "skill": "workbench.evolve"
         }
       ]
+    },
+    {
+      "id": "lab-wb-intake",
+      "name": "WorkBuddy 三线回稿验收吸收",
+      "description": "盘点收件箱三线最新回稿与未修台账 → 校验四类已吸收落点与 P-316 转交项；用于每轮收口前快速对账。",
+      "failFast": true,
+      "steps": [
+        {
+          "skill": "lab.wb.intake"
+        }
+      ]
     }
   ]
 }

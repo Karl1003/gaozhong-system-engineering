@@ -1,0 +1,799 @@
+{
+  "startedAt": "2027-01-02T11:52:23.002Z",
+  "checks": [
+    {
+      "name": "数学 coldlight #func 激活",
+      "pass": true,
+      "detail": "func"
+    },
+    {
+      "name": "数学 #funcEqVertex 对比度 ≥4.5",
+      "pass": true,
+      "detail": {
+        "text": "y = 1.0x²",
+        "color": "rgb(21, 33, 43)",
+        "bg": "rgb(213,224,227)",
+        "ratio": 12.15
+      }
+    },
+    {
+      "name": "数学 #funcEqStd 对比度 ≥4.5",
+      "pass": true,
+      "detail": {
+        "text": "y = 1.00x²",
+        "color": "rgb(21, 33, 43)",
+        "bg": "rgb(213,224,227)",
+        "ratio": 12.15
+      }
+    },
+    {
+      "name": "模型 soviet #view 科学依据卡已渲染",
+      "pass": true,
+      "detail": {
+        "hidden": false,
+        "count": 3
+      }
+    },
+    {
+      "name": "模型 soviet .basis-grid b/.basis-src>b 全部 ≥4.5",
+      "pass": true,
+      "detail": [
+        {
+          "text": "适用边界",
+          "color": "rgb(156, 47, 33)",
+          "bg": "rgb(231,220,196)",
+          "ratio": 5.43
+        },
+        {
+          "text": "常见误读",
+          "color": "rgb(156, 47, 33)",
+          "bg": "rgb(231,220,196)",
+          "ratio": 5.43
+        },
+        {
+          "text": "依据来源",
+          "color": "rgb(156, 47, 33)",
+          "bg": "rgb(230,219,195)",
+          "ratio": 5.38
+        }
+      ]
+    },
+    {
+      "name": "phy 考试页 canvas 有 role=img 与 aria-label",
+      "pass": true,
+      "detail": {
+        "exists": true,
+        "role": "img",
+        "aria": "物理教材核心实验台示意图：显示当前高频实验装置、读数与正误判定",
+        "tabindex": null,
+        "visible": true,
+        "w": 687,
+        "h": 400
+      }
+    },
+    {
+      "name": "phy 考试页 canvas 可见且不误入 tab 序",
+      "pass": true,
+      "detail": {
+        "exists": true,
+        "role": "img",
+        "aria": "物理教材核心实验台示意图：显示当前高频实验装置、读数与正误判定",
+        "tabindex": null,
+        "visible": true,
+        "w": 687,
+        "h": 400
+      }
+    },
+    {
+      "name": "chem 考试页 canvas 有 role=img 与 aria-label",
+      "pass": true,
+      "detail": {
+        "exists": true,
+        "role": "img",
+        "aria": "化学教材核心实验台示意图：显示当前高频实验装置、现象与正误判定",
+        "tabindex": null,
+        "visible": true,
+        "w": 687,
+        "h": 400
+      }
+    },
+    {
+      "name": "chem 考试页 canvas 可见且不误入 tab 序",
+      "pass": true,
+      "detail": {
+        "exists": true,
+        "role": "img",
+        "aria": "化学教材核心实验台示意图：显示当前高频实验装置、现象与正误判定",
+        "tabindex": null,
+        "visible": true,
+        "w": 687,
+        "h": 400
+      }
+    },
+    {
+      "name": "bio 考试页 canvas 有 role=img 与 aria-label",
+      "pass": true,
+      "detail": {
+        "exists": true,
+        "role": "img",
+        "aria": "生物教材核心实验台示意图：显示当前高频实验操作、现象与正误判定",
+        "tabindex": null,
+        "visible": true,
+        "w": 687,
+        "h": 400
+      }
+    },
+    {
+      "name": "bio 考试页 canvas 可见且不误入 tab 序",
+      "pass": true,
+      "detail": {
+        "exists": true,
+        "role": "img",
+        "aria": "生物教材核心实验台示意图：显示当前高频实验操作、现象与正误判定",
+        "tabindex": null,
+        "visible": true,
+        "w": 687,
+        "h": 400
+      }
+    },
+    {
+      "name": "phy-resonance reduce 常驻 rAF=0",
+      "pass": true,
+      "detail": {
+        "raf": 0,
+        "anims": 0,
+        "panelVisible": true,
+        "canvas": true,
+        "inkRatio": 1,
+        "distinct": 74,
+        "w": 766,
+        "h": 390
+      }
+    },
+    {
+      "name": "phy-resonance reduce CSS 动画=0",
+      "pass": true,
+      "detail": {
+        "raf": 0,
+        "anims": 0,
+        "panelVisible": true,
+        "canvas": true,
+        "inkRatio": 1,
+        "distinct": 74,
+        "w": 766,
+        "h": 390
+      }
+    },
+    {
+      "name": "phy-resonance reduce 首帧墨迹保留",
+      "pass": true,
+      "detail": {
+        "raf": 0,
+        "anims": 0,
+        "panelVisible": true,
+        "canvas": true,
+        "inkRatio": 1,
+        "distinct": 74,
+        "w": 766,
+        "h": 390
+      }
+    },
+    {
+      "name": "phy-resonance reduce 运行零异常",
+      "pass": true,
+      "detail": {
+        "exceptions": [],
+        "consoleErrors": [],
+        "logErrors": []
+      }
+    },
+    {
+      "name": "phy-sensor reduce 常驻 rAF=0",
+      "pass": true,
+      "detail": {
+        "raf": 0,
+        "anims": 0,
+        "panelVisible": true,
+        "canvas": true,
+        "inkRatio": 1,
+        "distinct": 83,
+        "w": 766,
+        "h": 390
+      }
+    },
+    {
+      "name": "phy-sensor reduce CSS 动画=0",
+      "pass": true,
+      "detail": {
+        "raf": 0,
+        "anims": 0,
+        "panelVisible": true,
+        "canvas": true,
+        "inkRatio": 1,
+        "distinct": 83,
+        "w": 766,
+        "h": 390
+      }
+    },
+    {
+      "name": "phy-sensor reduce 首帧墨迹保留",
+      "pass": true,
+      "detail": {
+        "raf": 0,
+        "anims": 0,
+        "panelVisible": true,
+        "canvas": true,
+        "inkRatio": 1,
+        "distinct": 83,
+        "w": 766,
+        "h": 390
+      }
+    },
+    {
+      "name": "phy-sensor reduce 运行零异常",
+      "pass": true,
+      "detail": {
+        "exceptions": [],
+        "consoleErrors": [],
+        "logErrors": []
+      }
+    },
+    {
+      "name": "phy-problem reduce 常驻 rAF=0",
+      "pass": true,
+      "detail": {
+        "raf": 0,
+        "anims": 0,
+        "panelVisible": true,
+        "canvas": true,
+        "inkRatio": 0.3055,
+        "distinct": 38,
+        "w": 725,
+        "h": 500
+      }
+    },
+    {
+      "name": "phy-problem reduce CSS 动画=0",
+      "pass": true,
+      "detail": {
+        "raf": 0,
+        "anims": 0,
+        "panelVisible": true,
+        "canvas": true,
+        "inkRatio": 0.3055,
+        "distinct": 38,
+        "w": 725,
+        "h": 500
+      }
+    },
+    {
+      "name": "phy-problem reduce 首帧墨迹保留",
+      "pass": true,
+      "detail": {
+        "raf": 0,
+        "anims": 0,
+        "panelVisible": true,
+        "canvas": true,
+        "inkRatio": 0.3055,
+        "distinct": 38,
+        "w": 725,
+        "h": 500
+      }
+    },
+    {
+      "name": "phy-problem reduce 运行零异常",
+      "pass": true,
+      "detail": {
+        "exceptions": [],
+        "consoleErrors": [],
+        "logErrors": []
+      }
+    },
+    {
+      "name": "bio-plasmolysis reduce 常驻 rAF=0",
+      "pass": true,
+      "detail": {
+        "raf": 0,
+        "anims": 0,
+        "panelVisible": true,
+        "canvas": true,
+        "inkRatio": 1,
+        "distinct": 99,
+        "w": 725,
+        "h": 428
+      }
+    },
+    {
+      "name": "bio-plasmolysis reduce CSS 动画=0",
+      "pass": true,
+      "detail": {
+        "raf": 0,
+        "anims": 0,
+        "panelVisible": true,
+        "canvas": true,
+        "inkRatio": 1,
+        "distinct": 99,
+        "w": 725,
+        "h": 428
+      }
+    },
+    {
+      "name": "bio-plasmolysis reduce 首帧墨迹保留",
+      "pass": true,
+      "detail": {
+        "raf": 0,
+        "anims": 0,
+        "panelVisible": true,
+        "canvas": true,
+        "inkRatio": 1,
+        "distinct": 99,
+        "w": 725,
+        "h": 428
+      }
+    },
+    {
+      "name": "bio-plasmolysis reduce 运行零异常",
+      "pass": true,
+      "detail": {
+        "exceptions": [],
+        "consoleErrors": [],
+        "logErrors": []
+      }
+    },
+    {
+      "name": "bio-transport reduce 常驻 rAF=0",
+      "pass": true,
+      "detail": {
+        "raf": 0,
+        "anims": 0,
+        "panelVisible": true,
+        "canvas": true,
+        "inkRatio": 1,
+        "distinct": 73,
+        "w": 725,
+        "h": 498
+      }
+    },
+    {
+      "name": "bio-transport reduce CSS 动画=0",
+      "pass": true,
+      "detail": {
+        "raf": 0,
+        "anims": 0,
+        "panelVisible": true,
+        "canvas": true,
+        "inkRatio": 1,
+        "distinct": 73,
+        "w": 725,
+        "h": 498
+      }
+    },
+    {
+      "name": "bio-transport reduce 首帧墨迹保留",
+      "pass": true,
+      "detail": {
+        "raf": 0,
+        "anims": 0,
+        "panelVisible": true,
+        "canvas": true,
+        "inkRatio": 1,
+        "distinct": 73,
+        "w": 725,
+        "h": 498
+      }
+    },
+    {
+      "name": "bio-transport reduce 运行零异常",
+      "pass": true,
+      "detail": {
+        "exceptions": [],
+        "consoleErrors": [],
+        "logErrors": []
+      }
+    },
+    {
+      "name": "bio-respiration reduce 常驻 rAF=0",
+      "pass": true,
+      "detail": {
+        "raf": 0,
+        "anims": 0,
+        "panelVisible": true,
+        "canvas": true,
+        "inkRatio": 1,
+        "distinct": 88,
+        "w": 725,
+        "h": 428
+      }
+    },
+    {
+      "name": "bio-respiration reduce CSS 动画=0",
+      "pass": true,
+      "detail": {
+        "raf": 0,
+        "anims": 0,
+        "panelVisible": true,
+        "canvas": true,
+        "inkRatio": 1,
+        "distinct": 88,
+        "w": 725,
+        "h": 428
+      }
+    },
+    {
+      "name": "bio-respiration reduce 首帧墨迹保留",
+      "pass": true,
+      "detail": {
+        "raf": 0,
+        "anims": 0,
+        "panelVisible": true,
+        "canvas": true,
+        "inkRatio": 1,
+        "distinct": 88,
+        "w": 725,
+        "h": 428
+      }
+    },
+    {
+      "name": "bio-respiration reduce 运行零异常",
+      "pass": true,
+      "detail": {
+        "exceptions": [],
+        "consoleErrors": [],
+        "logErrors": []
+      }
+    },
+    {
+      "name": "bio-blood reduce 常驻 rAF=0",
+      "pass": true,
+      "detail": {
+        "raf": 0,
+        "anims": 0,
+        "panelVisible": true,
+        "canvas": true,
+        "inkRatio": 1,
+        "distinct": 70,
+        "w": 725,
+        "h": 498
+      }
+    },
+    {
+      "name": "bio-blood reduce CSS 动画=0",
+      "pass": true,
+      "detail": {
+        "raf": 0,
+        "anims": 0,
+        "panelVisible": true,
+        "canvas": true,
+        "inkRatio": 1,
+        "distinct": 70,
+        "w": 725,
+        "h": 498
+      }
+    },
+    {
+      "name": "bio-blood reduce 首帧墨迹保留",
+      "pass": true,
+      "detail": {
+        "raf": 0,
+        "anims": 0,
+        "panelVisible": true,
+        "canvas": true,
+        "inkRatio": 1,
+        "distinct": 70,
+        "w": 725,
+        "h": 498
+      }
+    },
+    {
+      "name": "bio-blood reduce 运行零异常",
+      "pass": true,
+      "detail": {
+        "exceptions": [],
+        "consoleErrors": [],
+        "logErrors": []
+      }
+    },
+    {
+      "name": "bio-pigments reduce 常驻 rAF=0",
+      "pass": true,
+      "detail": {
+        "raf": 0,
+        "anims": 0,
+        "panelVisible": true,
+        "canvas": true,
+        "inkRatio": 1,
+        "distinct": 73,
+        "w": 725,
+        "h": 438
+      }
+    },
+    {
+      "name": "bio-pigments reduce CSS 动画=0",
+      "pass": true,
+      "detail": {
+        "raf": 0,
+        "anims": 0,
+        "panelVisible": true,
+        "canvas": true,
+        "inkRatio": 1,
+        "distinct": 73,
+        "w": 725,
+        "h": 438
+      }
+    },
+    {
+      "name": "bio-pigments reduce 首帧墨迹保留",
+      "pass": true,
+      "detail": {
+        "raf": 0,
+        "anims": 0,
+        "panelVisible": true,
+        "canvas": true,
+        "inkRatio": 1,
+        "distinct": 73,
+        "w": 725,
+        "h": 438
+      }
+    },
+    {
+      "name": "bio-pigments reduce 运行零异常",
+      "pass": true,
+      "detail": {
+        "exceptions": [],
+        "consoleErrors": [],
+        "logErrors": []
+      }
+    },
+    {
+      "name": "声音语义 .pred-result.bad → 单次 alert",
+      "pass": true,
+      "detail": [
+        "alert"
+      ]
+    },
+    {
+      "name": "声音语义 .pred-result.ok → 追加 complete",
+      "pass": true,
+      "detail": [
+        "alert",
+        "complete"
+      ]
+    },
+    {
+      "name": "声音语义 .exam-result.bad → 单次 alert",
+      "pass": true,
+      "detail": [
+        "alert"
+      ]
+    },
+    {
+      "name": "声音语义 exam 同态改文案不重复告警",
+      "pass": true,
+      "detail": [
+        "alert"
+      ]
+    },
+    {
+      "name": "声音语义 .exam-result ok → 追加 complete",
+      "pass": true,
+      "detail": [
+        "alert",
+        "complete"
+      ]
+    }
+  ],
+  "math": {
+    "vertex": {
+      "text": "y = 1.0x²",
+      "color": "rgb(21, 33, 43)",
+      "bg": "rgb(213,224,227)",
+      "ratio": 12.15
+    },
+    "std": {
+      "text": "y = 1.00x²",
+      "color": "rgb(21, 33, 43)",
+      "bg": "rgb(213,224,227)",
+      "ratio": 12.15
+    },
+    "active": "func"
+  },
+  "model": {
+    "basisHidden": false,
+    "items": [
+      {
+        "text": "适用边界",
+        "color": "rgb(156, 47, 33)",
+        "bg": "rgb(231,220,196)",
+        "ratio": 5.43
+      },
+      {
+        "text": "常见误读",
+        "color": "rgb(156, 47, 33)",
+        "bg": "rgb(231,220,196)",
+        "ratio": 5.43
+      },
+      {
+        "text": "依据来源",
+        "color": "rgb(156, 47, 33)",
+        "bg": "rgb(230,219,195)",
+        "ratio": 5.38
+      }
+    ]
+  },
+  "exams": {
+    "phy": {
+      "exists": true,
+      "role": "img",
+      "aria": "物理教材核心实验台示意图：显示当前高频实验装置、读数与正误判定",
+      "tabindex": null,
+      "visible": true,
+      "w": 687,
+      "h": 400
+    },
+    "chem": {
+      "exists": true,
+      "role": "img",
+      "aria": "化学教材核心实验台示意图：显示当前高频实验装置、现象与正误判定",
+      "tabindex": null,
+      "visible": true,
+      "w": 687,
+      "h": 400
+    },
+    "bio": {
+      "exists": true,
+      "role": "img",
+      "aria": "生物教材核心实验台示意图：显示当前高频实验操作、现象与正误判定",
+      "tabindex": null,
+      "visible": true,
+      "w": 687,
+      "h": 400
+    }
+  },
+  "reduce": {
+    "phy-resonance": {
+      "raf": 0,
+      "anims": 0,
+      "panelVisible": true,
+      "canvas": true,
+      "inkRatio": 1,
+      "distinct": 74,
+      "w": 766,
+      "h": 390
+    },
+    "phy-sensor": {
+      "raf": 0,
+      "anims": 0,
+      "panelVisible": true,
+      "canvas": true,
+      "inkRatio": 1,
+      "distinct": 83,
+      "w": 766,
+      "h": 390
+    },
+    "phy-problem": {
+      "raf": 0,
+      "anims": 0,
+      "panelVisible": true,
+      "canvas": true,
+      "inkRatio": 0.3055,
+      "distinct": 38,
+      "w": 725,
+      "h": 500
+    },
+    "bio-plasmolysis": {
+      "raf": 0,
+      "anims": 0,
+      "panelVisible": true,
+      "canvas": true,
+      "inkRatio": 1,
+      "distinct": 99,
+      "w": 725,
+      "h": 428
+    },
+    "bio-transport": {
+      "raf": 0,
+      "anims": 0,
+      "panelVisible": true,
+      "canvas": true,
+      "inkRatio": 1,
+      "distinct": 73,
+      "w": 725,
+      "h": 498
+    },
+    "bio-respiration": {
+      "raf": 0,
+      "anims": 0,
+      "panelVisible": true,
+      "canvas": true,
+      "inkRatio": 1,
+      "distinct": 88,
+      "w": 725,
+      "h": 428
+    },
+    "bio-blood": {
+      "raf": 0,
+      "anims": 0,
+      "panelVisible": true,
+      "canvas": true,
+      "inkRatio": 1,
+      "distinct": 70,
+      "w": 725,
+      "h": 498
+    },
+    "bio-pigments": {
+      "raf": 0,
+      "anims": 0,
+      "panelVisible": true,
+      "canvas": true,
+      "inkRatio": 1,
+      "distinct": 73,
+      "w": 725,
+      "h": 438
+    }
+  },
+  "sound": {
+    "predBad": [
+      "alert"
+    ],
+    "predOk": [
+      "alert",
+      "complete"
+    ],
+    "examBad": [
+      "alert"
+    ],
+    "examBadAfterTextChange": [
+      "alert"
+    ],
+    "examOk": [
+      "alert",
+      "complete"
+    ]
+  },
+  "screenshots": [
+    "r40-math-func-coldlight-1440.png",
+    "r40-model-basis-soviet-1440.png",
+    "r40-phy-exam-canvas-1440.png",
+    "r40-reduce-resonance-1440.png"
+  ],
+  "errors": {
+    "math": {
+      "exceptions": [],
+      "consoleErrors": [],
+      "logErrors": []
+    },
+    "model": {
+      "exceptions": [],
+      "consoleErrors": [],
+      "logErrors": []
+    },
+    "exam_phy": {
+      "exceptions": [],
+      "consoleErrors": [],
+      "logErrors": []
+    },
+    "exam_chem": {
+      "exceptions": [],
+      "consoleErrors": [],
+      "logErrors": []
+    },
+    "exam_bio": {
+      "exceptions": [],
+      "consoleErrors": [],
+      "logErrors": []
+    },
+    "sound": {
+      "exceptions": [],
+      "consoleErrors": [],
+      "logErrors": []
+    },
+    "all": {
+      "exceptions": [],
+      "consoleErrors": [],
+      "logErrors": []
+    }
+  },
+  "pass": true,
+  "failed": 0,
+  "finishedAt": "2027-01-02T11:52:51.265Z"
+}

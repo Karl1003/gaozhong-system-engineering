@@ -1,0 +1,548 @@
+{
+  "schema": "workbench/skill-registry/v1",
+  "updated": "2026-12-22",
+  "note": "一个 skill 等于一条可执行能力：给出命令、输入、产出与验收。工作流只按 id 引用，不复制命令。",
+  "skills": [
+    {
+      "id": "gate.contract",
+      "name": "模块契约闸门",
+      "kind": "gate",
+      "command": [
+        "python",
+        "scripts/check-engineering-contract.py"
+      ],
+      "accept": "输出「结果：PASS … / FAIL 0」",
+      "outputs": []
+    },
+    {
+      "id": "gate.paths",
+      "name": "盘符与退场路径闸门",
+      "kind": "gate",
+      "command": [
+        "node",
+        "scripts/check-paths.mjs"
+      ],
+      "accept": "FAIL 0（WARN 允许）",
+      "outputs": []
+    },
+    {
+      "id": "gate.actions",
+      "name": "动作与计数闸门",
+      "kind": "gate",
+      "command": [
+        "node",
+        "scripts/check-actions.mjs"
+      ],
+      "accept": "FAIL 0（页面发出的每个 data-action 都有处理；未接动作不得静默）",
+      "outputs": []
+    },
+    {
+      "id": "gate.data",
+      "name": "数据计数闸门",
+      "kind": "gate",
+      "command": [
+        "node",
+        "scripts/build-data.mjs",
+        "--check",
+        "--strict-counts",
+        "--quiet"
+      ],
+      "accept": "输出「检查通过」，五项计数与台账一致",
+      "outputs": []
+    },
+    {
+      "id": "gate.library",
+      "name": "库同步闸门",
+      "kind": "gate",
+      "command": [
+        "node",
+        "scripts/check-library-sync.mjs"
+      ],
+      "accept": "PASS 且 FAIL 0",
+      "outputs": []
+    },
+    {
+      "id": "gate.export",
+      "name": "导出 UI 闸门",
+      "kind": "gate",
+      "command": [
+        "node",
+        "scripts/check-export-ui.mjs"
+      ],
+      "accept": "导出 UI 检查 PASS；导出模型无 quiz 字段，真实题库只练不导出，自产题隔离",
+      "outputs": []
+    },
+    {
+      "id": "gate.schedule",
+      "name": "课程表时间解析闸门",
+      "kind": "gate",
+      "command": [
+        "node",
+        "../工具链/巧传成范/tools/check-schedule.mjs"
+      ],
+      "accept": "全部 PASS",
+      "outputs": []
+    },
+    {
+      "id": "registry.capabilities",
+      "name": "生成能力注册表",
+      "kind": "generate",
+      "command": [
+        "node",
+        "scripts/build-capability-registry.mjs"
+      ],
+      "accept": "config/capabilities.json 与 docs/能力清单.md 更新",
+      "outputs": [
+        "config/capabilities.json",
+        "docs/能力清单.md"
+      ]
+    },
+    {
+      "id": "build.config",
+      "name": "生成配置产物",
+      "kind": "build",
+      "command": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "scripts/build-config.ps1"
+      ],
+      "accept": "workbench.js 与入口版本同步",
+      "outputs": [
+        "config/workbench.js"
+      ]
+    },
+    {
+      "id": "build.web",
+      "name": "生成网页版",
+      "kind": "build",
+      "manual": true,
+      "command": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "scripts/build-web.ps1"
+      ],
+      "accept": "网页版生成且隐私门禁通过",
+      "outputs": [
+        "../网页版"
+      ],
+      "note": "会删除并重建网页版，执行前必须停掉占用 8772 的静态服务；默认不在自动链里跑。"
+    },
+    {
+      "id": "build.data",
+      "name": "构建数据核心",
+      "kind": "build",
+      "command": [
+        "node",
+        "scripts/build-data.mjs"
+      ],
+      "accept": "src/data.js 重生成且无报错",
+      "outputs": [
+        "src/data.js"
+      ]
+    },
+    {
+      "id": "build.subview",
+      "name": "构建学科视图",
+      "kind": "build",
+      "command": [
+        "node",
+        "scripts/build-subview.mjs"
+      ],
+      "accept": "data/subview 全部重生成",
+      "outputs": [
+        "data/subview"
+      ]
+    },
+    {
+      "id": "check.modules",
+      "name": "模块清单闸门",
+      "kind": "gate",
+      "command": [
+        "node",
+        "scripts/check-modules.mjs"
+      ],
+      "accept": "模块注册与文件一致",
+      "outputs": []
+    },
+    {
+      "id": "gate.all",
+      "name": "全量闸门",
+      "kind": "gate",
+      "command": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "scripts/check-all.ps1"
+      ],
+      "timeoutMs": 900000,
+      "accept": "全量闸门顺序执行，末行 FAIL 0",
+      "outputs": []
+    },
+    {
+      "id": "workbench.fx",
+      "name": "视觉与交互专项",
+      "kind": "gate",
+      "command": [
+        "node",
+        "../../本地AGENTS/.skills/workbench-fx/scripts/check-fx.mjs"
+      ],
+      "accept": "视觉与交互专项 FAIL 0",
+      "outputs": []
+    },
+    {
+      "id": "workbench.bridge",
+      "name": "内容互连专项",
+      "kind": "gate",
+      "command": [
+        "node",
+        "../../本地AGENTS/.skills/workbench-bridge/scripts/check-bridges.mjs"
+      ],
+      "accept": "内容互连专项 FAIL 0",
+      "outputs": []
+    },
+    {
+      "id": "workbench.usability",
+      "name": "界面实用性与人性化专项",
+      "kind": "gate",
+      "command": [
+        "node",
+        "../../本地AGENTS/.skills/workbench-usability/scripts/check-usability.mjs"
+      ],
+      "accept": "输出「check-usability：FAIL 0」",
+      "outputs": []
+    },
+    {
+      "id": "workbench.evolve",
+      "name": "自进化扫描",
+      "kind": "generate",
+      "command": [
+        "node",
+        "../../本地AGENTS/.skills/workbench-evolve/scripts/evolve-scan.mjs"
+      ],
+      "accept": "写入 工作台账/进化扫描.json 与待审提案；五项原则 Skill 齐全",
+      "outputs": [
+        "../工作台账/进化扫描.json"
+      ]
+    },
+    {
+      "id": "workbench.evolve.apply",
+      "name": "受控应用 Skill 变更",
+      "kind": "method",
+      "command": [
+        "node",
+        "../../本地AGENTS/.skills/workbench-evolve/scripts/apply-skill-change.mjs",
+        "--list"
+      ],
+      "accept": "列出待审提案；应用/回滚必须带 --id 且留备份与变更记录",
+      "outputs": [
+        "../工作台账/Skill变更.jsonl"
+      ]
+    },
+    {
+      "id": "check.skills",
+      "name": "项目技能校验",
+      "kind": "gate",
+      "command": [
+        "node",
+        "../../本地AGENTS/.skills/skill-packager/scripts/pack-skills.mjs",
+        "--validate"
+      ],
+      "accept": "技能校验与分包定义均 PASS / FAIL 0",
+      "outputs": []
+    },
+    {
+      "id": "skills.pack",
+      "name": "技能打包",
+      "kind": "generate",
+      "command": [
+        "node",
+        "../../本地AGENTS/.skills/skill-packager/scripts/pack-skills.mjs",
+        "--pack",
+        "all"
+      ],
+      "accept": "打包完成 PASS / FAIL 0，生成 zip 与 manifest.json",
+      "outputs": [
+        "../发布/技能包"
+      ]
+    },
+    {
+      "id": "academic.terms",
+      "name": "学术术语与简写台账",
+      "kind": "method",
+      "command": [
+        "python",
+        "../../本地AGENTS/.skills/academic-terms/scripts/terms.py",
+        "build"
+      ],
+      "accept": "生成候选术语台账；条目保留本地来源行号，待审包与隔离区不得写成已验证结论",
+      "outputs": [
+        "../../本地AGENTS/.skills/academic-terms/assets/terms.json"
+      ]
+    },
+    {
+      "id": "release.sanitize",
+      "name": "发布脱敏",
+      "kind": "gate",
+      "command": [
+        "python",
+        "scripts/sanitize_release.py",
+        "../网页版"
+      ],
+      "accept": "盘符路径清零",
+      "outputs": []
+    },
+    {
+      "id": "release.hygiene",
+      "name": "发布卫生闸门",
+      "kind": "gate",
+      "command": [
+        "python",
+        "scripts/check-release-hygiene.py",
+        "../网页版"
+      ],
+      "accept": "隐私、垃圾文件、断链全 PASS",
+      "outputs": []
+    },
+    {
+      "id": "outsource.route",
+      "name": "外包优先分流",
+      "kind": "method",
+      "command": [
+        "node",
+        "scripts/outsource-route.mjs"
+      ],
+      "accept": "输出外包优先分流结论；AGENTS.md 与 waibao-dispatch 技能均含百度搭子规则",
+      "outputs": []
+    },
+    {
+      "id": "gate.topics",
+      "name": "专题源闸门",
+      "kind": "gate",
+      "command": [
+        "node",
+        "scripts/check-topics.mjs"
+      ],
+      "accept": "输出 check-topics：FAIL 0",
+      "outputs": []
+    },
+    {
+      "id": "lab.build",
+      "name": "实验室清单与打包",
+      "kind": "build",
+      "command": [
+        "node",
+        "../收件箱/20261217-专题化内容架构/实验室开源包/scripts/lab-workflow.mjs",
+        "build"
+      ],
+      "accept": "build PASS；manifest 刷新、dist 重建且 missing refs none",
+      "outputs": [
+        "../收件箱/20261217-专题化内容架构/实验室开源包/dist"
+      ]
+    },
+    {
+      "id": "lab.regress.source",
+      "name": "实验室最新回归（源码）",
+      "kind": "gate",
+      "command": [
+        "node",
+        "../收件箱/20261217-专题化内容架构/实验室开源包/scripts/lab-workflow.mjs",
+        "regress",
+        "--target",
+        "source"
+      ],
+      "accept": "regress PASS 且最新版本测试 N/N PASS",
+      "outputs": []
+    },
+    {
+      "id": "lab.regress.dist",
+      "name": "实验室最新回归（dist）",
+      "kind": "gate",
+      "command": [
+        "node",
+        "../收件箱/20261217-专题化内容架构/实验室开源包/scripts/lab-workflow.mjs",
+        "regress",
+        "--target",
+        "dist"
+      ],
+      "accept": "regress PASS 且最新版本测试 N/N PASS",
+      "outputs": []
+    },
+    {
+      "id": "lab.verify",
+      "name": "实验室静态契约与主线漂移",
+      "kind": "gate",
+      "command": [
+        "node",
+        "../收件箱/20261217-专题化内容架构/实验室开源包/scripts/lab-workflow.mjs",
+        "verify"
+      ],
+      "accept": "verify PASS；核心闸门 FAIL 0；主线集成漂移仅 WARN",
+      "outputs": []
+    },
+    {
+      "id": "lab.sync",
+      "name": "实验室同步主线（受保护）",
+      "kind": "generate",
+      "manual": true,
+      "command": [
+        "node",
+        "../收件箱/20261217-专题化内容架构/实验室开源包/scripts/lab-workflow.mjs",
+        "sync"
+      ],
+      "accept": "sync PASS；主线与 dist 全文件一致；有集成差异时默认拒绝覆盖",
+      "outputs": [
+        "zones/lab"
+      ]
+    },
+    {
+      "id": "audit.data",
+      "name": "全工作台数据体检",
+      "kind": "gate",
+      "command": [
+        "node",
+        "scripts/audit-workbench.mjs"
+      ],
+      "accept": "生成盘点/数据体检.json 与数据体检报告.md，收件箱、重复文件、知识包、发现项均有输出",
+      "outputs": [
+        "../盘点/数据体检.json",
+        "../盘点/数据体检报告.md"
+      ]
+    },
+    {
+      "id": "gate.content",
+      "name": "内容源校验闸门",
+      "kind": "gate",
+      "command": [
+        "node",
+        "../content/scripts/validate-content.mjs"
+      ],
+      "accept": "输出 errors 0 / warnings 0",
+      "outputs": []
+    },
+    {
+      "id": "gate.labs",
+      "name": "实验卡派生一致闸门",
+      "kind": "gate",
+      "command": [
+        "node",
+        "scripts/sync-labs.mjs",
+        "--check"
+      ],
+      "accept": "PASS labs.js 与 zones/lab 必修一子集一致",
+      "outputs": []
+    },
+    {
+      "id": "intake.knowledge",
+      "name": "课堂知识包试跑与候选 staging",
+      "kind": "generate",
+      "command": [
+        "node",
+        "../content/scripts/knowledge-pack-intake.mjs",
+        "--check",
+        "--stage",
+        "../收件箱/20261221-知识包转内容dryrun"
+      ],
+      "accept": "输出 check PASS；概念 id/标题与方法 id 冲突均为 0",
+      "outputs": [
+        "../收件箱/20261221-知识包转内容dryrun/staging-candidates.json"
+      ]
+    },
+    {
+      "id": "report.transparency",
+      "name": "生成工作流透明度看板",
+      "kind": "generate",
+      "command": [
+        "node",
+        "scripts/build-transparency.mjs"
+      ],
+      "accept": "生成盘点/工作流透明度.html 与工作流透明度.md",
+      "outputs": [
+        "../盘点/工作流透明度.html",
+        "../盘点/工作流透明度.md"
+      ]
+    },
+    {
+      "id": "inbox.check",
+      "name": "收件箱状态机与淘汰巡检",
+      "kind": "gate",
+      "command": [
+        "node",
+        "scripts/inbox-check.mjs"
+      ],
+      "accept": "收件箱目录全部具备 manifest 且 status 属 5 态，FAIL 0；超期与大件仅 WARN",
+      "outputs": [
+        "../盘点/收件箱状态.json"
+      ]
+    },
+    {
+      "id": "lab.v3.audit",
+      "name": "实验室 V3 覆盖审计",
+      "kind": "gate",
+      "command": [
+        "node",
+        "../收件箱/20261217-专题化内容架构/实验室开源包/scripts/lab-v3-audit.mjs",
+        "--write"
+      ],
+      "accept": "audit PASS；docs/lab-v3-coverage.json 与 .md 由目录/契约派生",
+      "outputs": [
+        "../收件箱/20261217-专题化内容架构/实验室开源包/docs/lab-v3-coverage.json",
+        "../收件箱/20261217-专题化内容架构/实验室开源包/docs/lab-v3-coverage.md"
+      ]
+    },
+    {
+      "id": "lab.v3.scout",
+      "name": "实验室开源侦察报告",
+      "kind": "gate",
+      "command": [
+        "node",
+        "../收件箱/20261217-专题化内容架构/实验室开源包/scripts/lab-source-scout.mjs",
+        "--report"
+      ],
+      "accept": "scout PASS；关键词 ≥30、结果非空、许可分级齐全",
+      "outputs": [
+        "../收件箱/20261217-专题化内容架构/实验室开源包/docs/scout-results.md"
+      ]
+    },
+    {
+      "id": "lab.v3.gate",
+      "name": "实验室 V3 吸收与 Skill 绑定闸门",
+      "kind": "gate",
+      "command": [
+        "node",
+        "../收件箱/20261217-专题化内容架构/实验室开源包/scripts/lab-v3-gate.mjs"
+      ],
+      "accept": "gate PASS；每一步有 Skill、吸收决策字段齐全、已吸收项落位存在",
+      "outputs": [
+        "../收件箱/20261217-专题化内容架构/实验室开源包/docs/lab-v3-adoption.md"
+      ]
+    },
+    {
+      "id": "lab.v3.evidence",
+      "name": "实验室 V3 证据汇总",
+      "kind": "generate",
+      "command": [
+        "node",
+        "../收件箱/20261217-专题化内容架构/实验室开源包/scripts/lab-v3-audit.mjs",
+        "--evidence"
+      ],
+      "accept": "evidence PASS；docs/lab-v3-status.md 生成",
+      "outputs": [
+        "../收件箱/20261217-专题化内容架构/实验室开源包/docs/lab-v3-status.md"
+      ]
+    },
+    {
+      "id": "lab.wb.intake",
+      "name": "WorkBuddy 回稿收口闸门",
+      "kind": "gate",
+      "command": [
+        "node",
+        "scripts/lab-wb-intake.mjs",
+        "--brief"
+      ],
+      "accept": "lab-wb-intake PASS main 4/4；转交 P-316 的 L3-019 不计入主线失败",
+      "outputs": []
+    }
+  ]
+}

@@ -241,7 +241,7 @@ function stopLoop(){
   if(raf&&window.cancelAnimationFrame){ window.cancelAnimationFrame(raf); }
   raf=0; lastTs=0;
 }
-function ensureLoop(){
+function ensureLoop(){if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   if(raf||!window.requestAnimationFrame||!isVisible()) return;
   raf=window.requestAnimationFrame(tick);
 }

@@ -1,0 +1,715 @@
+{
+  "generatedAt": "2027-01-02",
+  "externalValidationSummary": {
+    "baseDate": "2027-01-02",
+    "overallPass": true,
+    "gates": {
+      "ajvMetaSchema": true,
+      "ajvV37Instance": true,
+      "ajvV39Instance": true,
+      "ajvV40Instance": true,
+      "pythonMetaAndInstances": true,
+      "examDeepEqualV37": true,
+      "artifactPins": true
+    },
+    "toolVersions": {
+      "baseDate": "2027-01-02",
+      "node": "v22.23.2",
+      "npm": "",
+      "platform": "win32",
+      "arch": "x64",
+      "ajv": "8.17.1",
+      "ajvDraft": "2020-12",
+      "python": "python",
+      "pythonRuntime": "Python 3.13.16",
+      "pythonJsonschema": "4.23.0"
+    },
+    "counts": {
+      "ajvV37Errors": 0,
+      "ajvV39Errors": 0,
+      "ajvV40Errors": 0,
+      "pythonErrors": 0,
+      "pinFailures": 0,
+      "deepequalMismatchesV39": 0,
+      "deepequalMismatchesV40": 0,
+      "omittedSubQuestionCountsV39": 19,
+      "omittedSubQuestionCountsV40": 19
+    },
+    "evidence": [
+      "tool-versions.json",
+      "ajv-meta-validation.json",
+      "ajv-v37-instance.json",
+      "ajv-v39-instance.json",
+      "ajv-v40-instance.json",
+      "python-jsonschema-validation.json",
+      "exam-deepequal-v37.json",
+      "artifact-pins.json"
+    ]
+  },
+  "ajv": {
+    "v37Instance": {
+      "instance": "v37/data/question-sample-v2.json",
+      "instanceSha256": "5187f9938690cf6408e46e72c28d27c259d9f9370d7d239970d0e356cbc8413d",
+      "schemaSha256": "248286e27200f5a9c79f6e79350dd64becbfc620b7fb3ba065e32dc3da9da6e6",
+      "valid": true,
+      "errorCount": 0,
+      "errors": []
+    },
+    "v39Instance": {
+      "instance": "v39/data/exam-model-v1.json",
+      "instanceSha256": "edd03083d3a9e4532788b08c27002b307a3c9805e8dc25bb84cc0067eaa1ef02",
+      "schema": "schema/exam-model-v1.schema.json",
+      "valid": true,
+      "errorCount": 0,
+      "errors": []
+    },
+    "v40Instance": {
+      "instance": "v40/data/exam-model-v1.json",
+      "instanceSha256": "ca3fff2442433c1b7e73a76d1f5d7ba7f0a5c5d292a22367434e6abfdb1436bf",
+      "schema": "schema/exam-model-v1.schema.json",
+      "valid": true,
+      "errorCount": 0,
+      "errors": []
+    }
+  },
+  "pythonJsonschema": {
+    "validator": "python-jsonschema",
+    "jsonschemaVersion": "4.23.0",
+    "draft": "2020-12",
+    "checks": {
+      "v2SchemaMeta": {
+        "valid": true,
+        "errorCount": 0,
+        "errors": []
+      },
+      "v2InstanceV37": {
+        "valid": true,
+        "errorCount": 0,
+        "errors": []
+      },
+      "examSchemaMeta": {
+        "valid": true,
+        "errorCount": 0,
+        "errors": []
+      },
+      "v39ExamInstance": {
+        "valid": true,
+        "errorCount": 0,
+        "errors": []
+      },
+      "v40ExamInstance": {
+        "valid": true,
+        "errorCount": 0,
+        "errors": []
+      }
+    },
+    "overallPass": true
+  },
+  "examDeepEqualV37": {
+    "v39": {
+      "allEqual": true,
+      "equalityScope": "题面/选项/小问/答案/解析块与派生计数（题目级 counts、缺口清单、answerKind）逐键深等；小问级 counts 为 exam-model 有意省略的投影字段，单独登记不计差异",
+      "questionCount": 19,
+      "subQuestionsCompared": 19,
+      "comparedQuestionKeys": [
+        "question",
+        "type",
+        "score",
+        "stemBlocks",
+        "options",
+        "answer",
+        "answerKind",
+        "answerBlocks",
+        "analysisBlocks",
+        "missingAnalysisItems",
+        "analysisGapNote",
+        "counts"
+      ],
+      "comparedSubQuestionKeys": [
+        "no",
+        "label",
+        "stemBlocks",
+        "answerBlocks",
+        "analysisBlocks",
+        "answerMissing",
+        "analysisMissing"
+      ],
+      "perQuestion": [
+        {
+          "question": 1,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 2,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 3,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 4,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 5,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 6,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 7,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 8,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 9,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 10,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 11,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 12,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 13,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 14,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 15,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 16,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 17,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 18,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 19,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        }
+      ],
+      "omittedSubQuestionCounts": [
+        {
+          "question": 16,
+          "no": 1
+        },
+        {
+          "question": 16,
+          "no": 2
+        },
+        {
+          "question": 16,
+          "no": 3
+        },
+        {
+          "question": 16,
+          "no": 4
+        },
+        {
+          "question": 16,
+          "no": 5
+        },
+        {
+          "question": 16,
+          "no": 6
+        },
+        {
+          "question": 17,
+          "no": 1
+        },
+        {
+          "question": 17,
+          "no": 2
+        },
+        {
+          "question": 17,
+          "no": 3
+        },
+        {
+          "question": 18,
+          "no": 1
+        },
+        {
+          "question": 18,
+          "no": 2
+        },
+        {
+          "question": 18,
+          "no": 3
+        },
+        {
+          "question": 18,
+          "no": 4
+        },
+        {
+          "question": 19,
+          "no": 1
+        },
+        {
+          "question": 19,
+          "no": 2
+        },
+        {
+          "question": 19,
+          "no": 3
+        },
+        {
+          "question": 19,
+          "no": 4
+        },
+        {
+          "question": 19,
+          "no": 5
+        },
+        {
+          "question": 19,
+          "no": 6
+        }
+      ],
+      "omittedSubQuestionCountsNote": "v39/v40 exam-model/v1 小问为 7 键（无 counts），v2 小问为 8 键（含 counts）；属构建期投影裁剪，块内容本身 19/19 深等。",
+      "answerKey": {
+        "exam": "C,D,B,B,A,B,A,B,D,C,C,D,C,B,B",
+        "v2ChoiceAnswers": "C,D,B,B,A,B,A,B,D,C,C,D,C,B,B",
+        "match": true
+      }
+    },
+    "v40": {
+      "allEqual": true,
+      "equalityScope": "题面/选项/小问/答案/解析块与派生计数（题目级 counts、缺口清单、answerKind）逐键深等；小问级 counts 为 exam-model 有意省略的投影字段，单独登记不计差异",
+      "questionCount": 19,
+      "subQuestionsCompared": 19,
+      "comparedQuestionKeys": [
+        "question",
+        "type",
+        "score",
+        "stemBlocks",
+        "options",
+        "answer",
+        "answerKind",
+        "answerBlocks",
+        "analysisBlocks",
+        "missingAnalysisItems",
+        "analysisGapNote",
+        "counts"
+      ],
+      "comparedSubQuestionKeys": [
+        "no",
+        "label",
+        "stemBlocks",
+        "answerBlocks",
+        "analysisBlocks",
+        "answerMissing",
+        "analysisMissing"
+      ],
+      "perQuestion": [
+        {
+          "question": 1,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 2,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 3,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 4,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 5,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 6,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 7,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 8,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 9,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 10,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 11,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 12,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 13,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 14,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 15,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 16,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 17,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 18,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        },
+        {
+          "question": 19,
+          "blockSurfaceEqual": true,
+          "mismatchedKeys": []
+        }
+      ],
+      "omittedSubQuestionCounts": [
+        {
+          "question": 16,
+          "no": 1
+        },
+        {
+          "question": 16,
+          "no": 2
+        },
+        {
+          "question": 16,
+          "no": 3
+        },
+        {
+          "question": 16,
+          "no": 4
+        },
+        {
+          "question": 16,
+          "no": 5
+        },
+        {
+          "question": 16,
+          "no": 6
+        },
+        {
+          "question": 17,
+          "no": 1
+        },
+        {
+          "question": 17,
+          "no": 2
+        },
+        {
+          "question": 17,
+          "no": 3
+        },
+        {
+          "question": 18,
+          "no": 1
+        },
+        {
+          "question": 18,
+          "no": 2
+        },
+        {
+          "question": 18,
+          "no": 3
+        },
+        {
+          "question": 18,
+          "no": 4
+        },
+        {
+          "question": 19,
+          "no": 1
+        },
+        {
+          "question": 19,
+          "no": 2
+        },
+        {
+          "question": 19,
+          "no": 3
+        },
+        {
+          "question": 19,
+          "no": 4
+        },
+        {
+          "question": 19,
+          "no": 5
+        },
+        {
+          "question": 19,
+          "no": 6
+        }
+      ],
+      "omittedSubQuestionCountsNote": "v39/v40 exam-model/v1 小问为 7 键（无 counts），v2 小问为 8 键（含 counts）；属构建期投影裁剪，块内容本身 19/19 深等。",
+      "answerKey": {
+        "exam": "C,D,B,B,A,B,A,B,D,C,C,D,C,B,B",
+        "v2ChoiceAnswers": "C,D,B,B,A,B,A,B,D,C,C,D,C,B,B",
+        "match": true
+      }
+    }
+  },
+  "artifactPins": {
+    "allPass": true,
+    "checks": [
+      {
+        "id": "v36-data",
+        "pass": true,
+        "actual": {
+          "bytes": 401532,
+          "sha256": "97d5d2b9f6b01efdc48ebb8cbb794909c8ebea8fc5006ebe29bfbc422c75187b"
+        },
+        "expected": {
+          "bytes": 401532,
+          "sha256": "97d5d2b9f6b01efdc48ebb8cbb794909c8ebea8fc5006ebe29bfbc422c75187b"
+        }
+      },
+      {
+        "id": "v37-data",
+        "pass": true,
+        "actual": {
+          "bytes": 421958,
+          "sha256": "5187f9938690cf6408e46e72c28d27c259d9f9370d7d239970d0e356cbc8413d"
+        },
+        "expected": {
+          "bytes": 421958,
+          "sha256": "5187f9938690cf6408e46e72c28d27c259d9f9370d7d239970d0e356cbc8413d"
+        }
+      },
+      {
+        "id": "v38-schema-copy",
+        "pass": true,
+        "actual": {
+          "bytes": 21751,
+          "sha256": "248286e27200f5a9c79f6e79350dd64becbfc620b7fb3ba065e32dc3da9da6e6"
+        },
+        "expected": {
+          "bytes": 21751,
+          "sha256": "248286e27200f5a9c79f6e79350dd64becbfc620b7fb3ba065e32dc3da9da6e6"
+        }
+      },
+      {
+        "id": "v37-assets-manifest",
+        "pass": true,
+        "actual": {
+          "fileCount": 325,
+          "totalBytes": 706475,
+          "manifestSha256": "44cc9a8d015ccfb03cf2d71baa6005c37c953b883d65eb4dd9990ac8431e57f0"
+        },
+        "expected": {
+          "fileCount": 325,
+          "totalBytes": 706475,
+          "manifestSha256": "44cc9a8d015ccfb03cf2d71baa6005c37c953b883d65eb4dd9990ac8431e57f0"
+        }
+      },
+      {
+        "id": "v39-model",
+        "pass": true,
+        "actual": {
+          "bytes": 189730,
+          "sha256": "edd03083d3a9e4532788b08c27002b307a3c9805e8dc25bb84cc0067eaa1ef02"
+        },
+        "expected": {
+          "bytes": 189730,
+          "sha256": "edd03083d3a9e4532788b08c27002b307a3c9805e8dc25bb84cc0067eaa1ef02"
+        }
+      },
+      {
+        "id": "v39-index",
+        "pass": true,
+        "actual": {
+          "bytes": 276763,
+          "sha256": "5def166a1577e0e832704e7b8613511147c56d9606479945c89fbd461598e8cc"
+        },
+        "expected": {
+          "bytes": 276763,
+          "sha256": "5def166a1577e0e832704e7b8613511147c56d9606479945c89fbd461598e8cc"
+        }
+      },
+      {
+        "id": "v39-build-report",
+        "pass": true,
+        "actual": {
+          "bytes": 1030,
+          "sha256": "6634a93d018cff4f4ff003c51f3e851ec01ea688066f16c8bae9cac99fa9b779"
+        },
+        "expected": {
+          "bytes": 1030,
+          "sha256": "6634a93d018cff4f4ff003c51f3e851ec01ea688066f16c8bae9cac99fa9b779"
+        }
+      },
+      {
+        "id": "v39-verify-report",
+        "pass": true,
+        "actual": {
+          "bytes": 16863,
+          "sha256": "68250fd532cc9518f7ac9a80fa052a0cfd9bc98a243ce91882e691056351c4f5"
+        },
+        "expected": {
+          "bytes": 16863,
+          "sha256": "68250fd532cc9518f7ac9a80fa052a0cfd9bc98a243ce91882e691056351c4f5"
+        }
+      },
+      {
+        "id": "v39-assets-manifest",
+        "pass": true,
+        "actual": {
+          "fileCount": 325,
+          "totalBytes": 706475,
+          "manifestSha256": "44cc9a8d015ccfb03cf2d71baa6005c37c953b883d65eb4dd9990ac8431e57f0"
+        },
+        "expected": {
+          "fileCount": 325,
+          "totalBytes": 706475,
+          "manifestSha256": "44cc9a8d015ccfb03cf2d71baa6005c37c953b883d65eb4dd9990ac8431e57f0"
+        }
+      },
+      {
+        "id": "v40-model",
+        "pass": true,
+        "actual": {
+          "bytes": 190043,
+          "sha256": "ca3fff2442433c1b7e73a76d1f5d7ba7f0a5c5d292a22367434e6abfdb1436bf"
+        },
+        "expected": {
+          "bytes": 190043,
+          "sha256": "ca3fff2442433c1b7e73a76d1f5d7ba7f0a5c5d292a22367434e6abfdb1436bf"
+        }
+      },
+      {
+        "id": "v40-index",
+        "pass": true,
+        "actual": {
+          "bytes": 284510,
+          "sha256": "7392cc4cd94c13fb6a891e8f70d2490fe05b5171c39abd7f24d18a579969c9b5"
+        },
+        "expected": {
+          "bytes": 284510,
+          "sha256": "7392cc4cd94c13fb6a891e8f70d2490fe05b5171c39abd7f24d18a579969c9b5"
+        }
+      },
+      {
+        "id": "v40-build-report",
+        "pass": true,
+        "actual": {
+          "bytes": 1098,
+          "sha256": "dce0ec1af1bbdf6a0e08a2bbb636b130d64039850fc6f51892a8ca71a18bb2ce"
+        },
+        "expected": {
+          "bytes": 1098,
+          "sha256": "dce0ec1af1bbdf6a0e08a2bbb636b130d64039850fc6f51892a8ca71a18bb2ce"
+        }
+      },
+      {
+        "id": "v40-verify-report",
+        "pass": true,
+        "actual": {
+          "bytes": 25599,
+          "sha256": "35595e1b4897136e8c601ddd73c82114529eaaeb2eb989ac84facecc27bb21ef"
+        },
+        "expected": {
+          "bytes": 25599,
+          "sha256": "35595e1b4897136e8c601ddd73c82114529eaaeb2eb989ac84facecc27bb21ef"
+        }
+      },
+      {
+        "id": "v40-assets-manifest",
+        "pass": true,
+        "actual": {
+          "fileCount": 325,
+          "totalBytes": 706475,
+          "manifestSha256": "44cc9a8d015ccfb03cf2d71baa6005c37c953b883d65eb4dd9990ac8431e57f0"
+        },
+        "expected": {
+          "fileCount": 325,
+          "totalBytes": 706475,
+          "manifestSha256": "44cc9a8d015ccfb03cf2d71baa6005c37c953b883d65eb4dd9990ac8431e57f0"
+        }
+      }
+    ]
+  },
+  "selftest": {
+    "suite": "P209_V44_V1_COMPAT_SELFTEST",
+    "passed": 11,
+    "total": 11,
+    "failed": 0
+  }
+}

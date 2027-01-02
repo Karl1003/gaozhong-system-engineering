@@ -1,0 +1,153 @@
+{
+  "schema": "p209/v42-q10-parity/v1",
+  "checkedAt": "2027-01-02T09:41:45.085Z",
+  "formalGrader": "../../prototype/v2-split/源码/应试/判分.mjs",
+  "formalGraderSha256": "ee2e7c5ad6fbebc626f932425cd86bd120891f80920ce188f36e3b5cbddd90ab",
+  "model": {
+    "objectiveScore": 30,
+    "subjectiveScore": 120,
+    "objectiveCount": 10,
+    "subjectiveCount": 12
+  },
+  "totals": {
+    "objectiveCount": 10,
+    "objectiveMax": 30,
+    "subjectiveMax": 120,
+    "autoScoreAllCorrect": 30,
+    "correctCount": 10
+  },
+  "totalsOk": true,
+  "q10ModelOk": true,
+  "casesOk": true,
+  "cases": [
+    {
+      "raw": "BEH",
+      "ok": true,
+      "actual": {
+        "selected": "BEH",
+        "correct": true,
+        "score": 3,
+        "verdict": "correct"
+      },
+      "expect": {
+        "selected": "BEH",
+        "correct": true,
+        "score": 3,
+        "verdict": "correct"
+      }
+    },
+    {
+      "raw": "HBE",
+      "ok": true,
+      "actual": {
+        "selected": "BEH",
+        "correct": true,
+        "score": 3,
+        "verdict": "correct"
+      },
+      "expect": {
+        "selected": "BEH",
+        "correct": true,
+        "score": 3,
+        "verdict": "correct"
+      }
+    },
+    {
+      "raw": "B E H",
+      "ok": true,
+      "actual": {
+        "selected": "BEH",
+        "correct": true,
+        "score": 3,
+        "verdict": "correct"
+      },
+      "expect": {
+        "selected": "BEH",
+        "correct": true,
+        "score": 3,
+        "verdict": "correct"
+      }
+    },
+    {
+      "raw": "be h",
+      "ok": true,
+      "actual": {
+        "selected": "BEH",
+        "correct": true,
+        "score": 3,
+        "verdict": "correct"
+      },
+      "expect": {
+        "selected": "BEH",
+        "correct": true,
+        "score": 3,
+        "verdict": "correct"
+      }
+    },
+    {
+      "raw": "BE",
+      "ok": true,
+      "actual": {
+        "selected": "BE",
+        "correct": false,
+        "score": 0,
+        "verdict": "wrong"
+      },
+      "expect": {
+        "selected": "BE",
+        "correct": false,
+        "score": 0,
+        "verdict": "wrong"
+      }
+    },
+    {
+      "raw": "BEG",
+      "ok": true,
+      "actual": {
+        "selected": "BEG",
+        "correct": false,
+        "score": 0,
+        "verdict": "wrong"
+      },
+      "expect": {
+        "selected": "BEG",
+        "correct": false,
+        "score": 0,
+        "verdict": "wrong"
+      }
+    },
+    {
+      "raw": "BEHH",
+      "ok": true,
+      "actual": {
+        "selected": "BEH",
+        "correct": true,
+        "score": 3,
+        "verdict": "correct"
+      },
+      "expect": {
+        "selected": "BEH",
+        "correct": true,
+        "score": 3,
+        "verdict": "correct"
+      }
+    },
+    {
+      "raw": "",
+      "ok": true,
+      "actual": {
+        "selected": "",
+        "correct": false,
+        "score": 0,
+        "verdict": "blank"
+      },
+      "expect": {
+        "selected": "",
+        "correct": false,
+        "score": 0,
+        "verdict": "blank"
+      }
+    }
+  ],
+  "result": "PASS"
+}

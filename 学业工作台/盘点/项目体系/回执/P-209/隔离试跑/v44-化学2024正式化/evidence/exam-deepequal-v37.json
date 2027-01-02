@@ -1,0 +1,422 @@
+{
+  "v39": {
+    "allEqual": true,
+    "equalityScope": "题面/选项/小问/答案/解析块与派生计数（题目级 counts、缺口清单、answerKind）逐键深等；小问级 counts 为 exam-model 有意省略的投影字段，单独登记不计差异",
+    "questionCount": 19,
+    "subQuestionsCompared": 19,
+    "comparedQuestionKeys": [
+      "question",
+      "type",
+      "score",
+      "stemBlocks",
+      "options",
+      "answer",
+      "answerKind",
+      "answerBlocks",
+      "analysisBlocks",
+      "missingAnalysisItems",
+      "analysisGapNote",
+      "counts"
+    ],
+    "comparedSubQuestionKeys": [
+      "no",
+      "label",
+      "stemBlocks",
+      "answerBlocks",
+      "analysisBlocks",
+      "answerMissing",
+      "analysisMissing"
+    ],
+    "perQuestion": [
+      {
+        "question": 1,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 2,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 3,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 4,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 5,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 6,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 7,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 8,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 9,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 10,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 11,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 12,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 13,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 14,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 15,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 16,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 17,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 18,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 19,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      }
+    ],
+    "omittedSubQuestionCounts": [
+      {
+        "question": 16,
+        "no": 1
+      },
+      {
+        "question": 16,
+        "no": 2
+      },
+      {
+        "question": 16,
+        "no": 3
+      },
+      {
+        "question": 16,
+        "no": 4
+      },
+      {
+        "question": 16,
+        "no": 5
+      },
+      {
+        "question": 16,
+        "no": 6
+      },
+      {
+        "question": 17,
+        "no": 1
+      },
+      {
+        "question": 17,
+        "no": 2
+      },
+      {
+        "question": 17,
+        "no": 3
+      },
+      {
+        "question": 18,
+        "no": 1
+      },
+      {
+        "question": 18,
+        "no": 2
+      },
+      {
+        "question": 18,
+        "no": 3
+      },
+      {
+        "question": 18,
+        "no": 4
+      },
+      {
+        "question": 19,
+        "no": 1
+      },
+      {
+        "question": 19,
+        "no": 2
+      },
+      {
+        "question": 19,
+        "no": 3
+      },
+      {
+        "question": 19,
+        "no": 4
+      },
+      {
+        "question": 19,
+        "no": 5
+      },
+      {
+        "question": 19,
+        "no": 6
+      }
+    ],
+    "omittedSubQuestionCountsNote": "v39/v40 exam-model/v1 小问为 7 键（无 counts），v2 小问为 8 键（含 counts）；属构建期投影裁剪，块内容本身 19/19 深等。",
+    "answerKey": {
+      "exam": "C,D,B,B,A,B,A,B,D,C,C,D,C,B,B",
+      "v2ChoiceAnswers": "C,D,B,B,A,B,A,B,D,C,C,D,C,B,B",
+      "match": true
+    }
+  },
+  "v40": {
+    "allEqual": true,
+    "equalityScope": "题面/选项/小问/答案/解析块与派生计数（题目级 counts、缺口清单、answerKind）逐键深等；小问级 counts 为 exam-model 有意省略的投影字段，单独登记不计差异",
+    "questionCount": 19,
+    "subQuestionsCompared": 19,
+    "comparedQuestionKeys": [
+      "question",
+      "type",
+      "score",
+      "stemBlocks",
+      "options",
+      "answer",
+      "answerKind",
+      "answerBlocks",
+      "analysisBlocks",
+      "missingAnalysisItems",
+      "analysisGapNote",
+      "counts"
+    ],
+    "comparedSubQuestionKeys": [
+      "no",
+      "label",
+      "stemBlocks",
+      "answerBlocks",
+      "analysisBlocks",
+      "answerMissing",
+      "analysisMissing"
+    ],
+    "perQuestion": [
+      {
+        "question": 1,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 2,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 3,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 4,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 5,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 6,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 7,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 8,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 9,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 10,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 11,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 12,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 13,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 14,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 15,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 16,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 17,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 18,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      },
+      {
+        "question": 19,
+        "blockSurfaceEqual": true,
+        "mismatchedKeys": []
+      }
+    ],
+    "omittedSubQuestionCounts": [
+      {
+        "question": 16,
+        "no": 1
+      },
+      {
+        "question": 16,
+        "no": 2
+      },
+      {
+        "question": 16,
+        "no": 3
+      },
+      {
+        "question": 16,
+        "no": 4
+      },
+      {
+        "question": 16,
+        "no": 5
+      },
+      {
+        "question": 16,
+        "no": 6
+      },
+      {
+        "question": 17,
+        "no": 1
+      },
+      {
+        "question": 17,
+        "no": 2
+      },
+      {
+        "question": 17,
+        "no": 3
+      },
+      {
+        "question": 18,
+        "no": 1
+      },
+      {
+        "question": 18,
+        "no": 2
+      },
+      {
+        "question": 18,
+        "no": 3
+      },
+      {
+        "question": 18,
+        "no": 4
+      },
+      {
+        "question": 19,
+        "no": 1
+      },
+      {
+        "question": 19,
+        "no": 2
+      },
+      {
+        "question": 19,
+        "no": 3
+      },
+      {
+        "question": 19,
+        "no": 4
+      },
+      {
+        "question": 19,
+        "no": 5
+      },
+      {
+        "question": 19,
+        "no": 6
+      }
+    ],
+    "omittedSubQuestionCountsNote": "v39/v40 exam-model/v1 小问为 7 键（无 counts），v2 小问为 8 键（含 counts）；属构建期投影裁剪，块内容本身 19/19 深等。",
+    "answerKey": {
+      "exam": "C,D,B,B,A,B,A,B,D,C,C,D,C,B,B",
+      "v2ChoiceAnswers": "C,D,B,B,A,B,A,B,D,C,C,D,C,B,B",
+      "match": true
+    }
+  }
+}

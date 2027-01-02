@@ -1,0 +1,7 @@
+P209_V44_VERIFY PASS gates=3/3
+  [PASS] A_externalMetaAndInstances
+  [PASS] B_v1CompatSelftest
+  [PASS] C_hb016SampleIntegrity
+  external: ajvMeta=true ajvV37=true ajvV39=true ajvV40=true python=true deepequal=true pins=true
+  v1 selftest: 11/11
+  sample artifacts: 6/6 intact

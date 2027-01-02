@@ -1,0 +1,208 @@
+{
+  "manifestVersion": "1.0.0-candidate",
+  "sampleId": "HB-016-2024-chem",
+  "title": "2024 湖北高考化学（HB-016）首个正式样板候选：限时模考 v39 + 回炉复测 v40",
+  "stage": "candidate-first-formal-sample",
+  "formalStatus": "candidate-not-formal-pending-mainline-acceptance",
+  "generatedAt": "2027-01-02",
+  "scope": {
+    "included": [
+      "化学 HB-016（2024 湖北卷）",
+      "v39 限时模考闭环",
+      "v40 回炉复测闭环",
+      "v37 v2 整卷数据（只读引用）",
+      "v36 v1 兼容读取（只读引用）"
+    ],
+    "excluded": [
+      "其他学科",
+      "其他试卷",
+      "v19/v26/v2-split 正式源修改",
+      "互通 v1—v4 数据层修改",
+      "content/ 与应用/ 修改",
+      "部署/打包/git 操作"
+    ],
+    "rolloutRule": "仅 HB-016 一个样板；后续每科过同一门禁（外部 meta+instance、v1 兼容、深等/pin、verify 全绿）后再扩。"
+  },
+  "schema": {
+    "questionSampleV2": {
+      "id": "p209/question-sample/v2-candidate",
+      "version": "v2-candidate-1",
+      "status": "candidate-not-formal",
+      "publishedCopy": "schema/question-sample-v2.schema.json",
+      "source": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v38-题卷schema评审包/schema/question-sample-v2.schema.json",
+      "bytes": 21751,
+      "sha256": "248286e27200f5a9c79f6e79350dd64becbfc620b7fb3ba065e32dc3da9da6e6"
+    },
+    "examModelV1Candidate": {
+      "id": "p209/exam-model/v1",
+      "candidateSchema": "schema/exam-model-v1.schema.json",
+      "note": "由 v39/v40 实例与 README 反向归纳的候选契约，非已发布正式 schema。"
+    }
+  },
+  "sourceData": {
+    "v36QuestionSampleV1": {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v36-化学2024整卷合并/data/question-sample-v1.json",
+      "bytes": 401532,
+      "sha256": "97d5d2b9f6b01efdc48ebb8cbb794909c8ebea8fc5006ebe29bfbc422c75187b"
+    },
+    "v37QuestionSampleV2": {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v37-化学2024整卷schema统一/data/question-sample-v2.json",
+      "bytes": 421958,
+      "sha256": "5187f9938690cf6408e46e72c28d27c259d9f9370d7d239970d0e356cbc8413d"
+    },
+    "assets": {
+      "fileCount": 325,
+      "totalBytes": 706475,
+      "manifestSha256": "44cc9a8d015ccfb03cf2d71baa6005c37c953b883d65eb4dd9990ac8431e57f0"
+    }
+  },
+  "closedLoops": {
+    "v39TimedExam": {
+      "sourceDir": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v39-化学2024限时模考闭环",
+      "model": {
+        "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v39-化学2024限时模考闭环/data/exam-model-v1.json",
+        "absolutePath": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v39-化学2024限时模考闭环\\data\\exam-model-v1.json",
+        "bytes": 189730,
+        "sha256": "edd03083d3a9e4532788b08c27002b307a3c9805e8dc25bb84cc0067eaa1ef02"
+      },
+      "indexHtml": {
+        "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v39-化学2024限时模考闭环/index.html",
+        "absolutePath": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v39-化学2024限时模考闭环\\index.html",
+        "bytes": 276763,
+        "sha256": "5def166a1577e0e832704e7b8613511147c56d9606479945c89fbd461598e8cc"
+      },
+      "assets": {
+        "fileCount": 325,
+        "totalBytes": 706475,
+        "manifestSha256": "44cc9a8d015ccfb03cf2d71baa6005c37c953b883d65eb4dd9990ac8431e57f0"
+      },
+      "storageKey": "p209-v39-chem2024-exam-v1",
+      "durationMinutes": 75,
+      "verifyReport": "artifacts/v39-verify-report.json",
+      "buildReport": "artifacts/v39-build-report.json"
+    },
+    "v40RelearnRetest": {
+      "sourceDir": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v40-化学2024回炉复测闭环",
+      "model": {
+        "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v40-化学2024回炉复测闭环/data/exam-model-v1.json",
+        "absolutePath": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v40-化学2024回炉复测闭环\\data\\exam-model-v1.json",
+        "bytes": 190043,
+        "sha256": "ca3fff2442433c1b7e73a76d1f5d7ba7f0a5c5d292a22367434e6abfdb1436bf"
+      },
+      "indexHtml": {
+        "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v40-化学2024回炉复测闭环/index.html",
+        "absolutePath": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v40-化学2024回炉复测闭环\\index.html",
+        "bytes": 284510,
+        "sha256": "7392cc4cd94c13fb6a891e8f70d2490fe05b5171c39abd7f24d18a579969c9b5"
+      },
+      "assets": {
+        "fileCount": 325,
+        "totalBytes": 706475,
+        "manifestSha256": "44cc9a8d015ccfb03cf2d71baa6005c37c953b883d65eb4dd9990ac8431e57f0"
+      },
+      "storageKey": "p209-v40-chem2024-exam-v1",
+      "reviewRule": "R2_RELEARN",
+      "dueOffsetHours": 24,
+      "storage": "localStorage-only（未写 P-204/互通）",
+      "verifyReport": "artifacts/v40-verify-report.json",
+      "buildReport": "artifacts/v40-build-report.json"
+    }
+  },
+  "artifacts": [
+    {
+      "key": "v39-exam-model-v1",
+      "source": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v39-化学2024限时模考闭环/data/exam-model-v1.json",
+      "sourceBytes": 189730,
+      "sourceSha256": "edd03083d3a9e4532788b08c27002b307a3c9805e8dc25bb84cc0067eaa1ef02",
+      "bytes": 189730,
+      "sha256": "edd03083d3a9e4532788b08c27002b307a3c9805e8dc25bb84cc0067eaa1ef02",
+      "copiedTo": "artifacts/v39-exam-model-v1.json"
+    },
+    {
+      "key": "v40-exam-model-v1",
+      "source": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v40-化学2024回炉复测闭环/data/exam-model-v1.json",
+      "sourceBytes": 190043,
+      "sourceSha256": "ca3fff2442433c1b7e73a76d1f5d7ba7f0a5c5d292a22367434e6abfdb1436bf",
+      "bytes": 190043,
+      "sha256": "ca3fff2442433c1b7e73a76d1f5d7ba7f0a5c5d292a22367434e6abfdb1436bf",
+      "copiedTo": "artifacts/v40-exam-model-v1.json"
+    },
+    {
+      "key": "v39-verify-report",
+      "source": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v39-化学2024限时模考闭环/reports/verify-report.json",
+      "sourceBytes": 16863,
+      "sourceSha256": "68250fd532cc9518f7ac9a80fa052a0cfd9bc98a243ce91882e691056351c4f5",
+      "bytes": 16863,
+      "sha256": "68250fd532cc9518f7ac9a80fa052a0cfd9bc98a243ce91882e691056351c4f5",
+      "copiedTo": "artifacts/v39-verify-report.json"
+    },
+    {
+      "key": "v40-verify-report",
+      "source": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v40-化学2024回炉复测闭环/reports/verify-report.json",
+      "sourceBytes": 25599,
+      "sourceSha256": "35595e1b4897136e8c601ddd73c82114529eaaeb2eb989ac84facecc27bb21ef",
+      "bytes": 25599,
+      "sha256": "35595e1b4897136e8c601ddd73c82114529eaaeb2eb989ac84facecc27bb21ef",
+      "copiedTo": "artifacts/v40-verify-report.json"
+    },
+    {
+      "key": "v39-build-report",
+      "source": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v39-化学2024限时模考闭环/reports/build-report.json",
+      "sourceBytes": 1030,
+      "sourceSha256": "6634a93d018cff4f4ff003c51f3e851ec01ea688066f16c8bae9cac99fa9b779",
+      "bytes": 1030,
+      "sha256": "6634a93d018cff4f4ff003c51f3e851ec01ea688066f16c8bae9cac99fa9b779",
+      "copiedTo": "artifacts/v39-build-report.json"
+    },
+    {
+      "key": "v40-build-report",
+      "source": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v40-化学2024回炉复测闭环/reports/build-report.json",
+      "sourceBytes": 1098,
+      "sourceSha256": "dce0ec1af1bbdf6a0e08a2bbb636b130d64039850fc6f51892a8ca71a18bb2ce",
+      "bytes": 1098,
+      "sha256": "dce0ec1af1bbdf6a0e08a2bbb636b130d64039850fc6f51892a8ca71a18bb2ce",
+      "copiedTo": "artifacts/v40-build-report.json"
+    }
+  ],
+  "gates": {
+    "externalValidation": {
+      "ajvMetaSchema": true,
+      "ajvV37Instance": true,
+      "ajvV39Instance": true,
+      "ajvV40Instance": true,
+      "pythonMetaAndInstances": true,
+      "examDeepEqualV37": true,
+      "artifactPins": true
+    },
+    "externalOverallPass": true,
+    "v1CompatSelftest": {
+      "passed": 11,
+      "total": 11,
+      "failed": 0
+    },
+    "dualRead": {
+      "ok": true,
+      "summary": {
+        "checkCount": 7,
+        "passed": 7,
+        "failed": 0,
+        "choiceSharedSurfaceEqual": 15,
+        "images": {
+          "v1": 325,
+          "v2": 325
+        }
+      }
+    },
+    "sampleIntegrity": "verified-by-verify.mjs"
+  },
+  "v1CompatReadSample": "compat/v1-read-sample.json",
+  "validationRecord": "v2-validation-record.json",
+  "dualReadRecord": "dual-read-record.json",
+  "formalIntegrationTodos": [
+    "主线确认正式 schema 发布位：P-209 自有 v2-split 源码契约目录（建议 回执/P-209/prototype/v2-split/源码/应试/schemas/）或经 P-401/P-402/content 线授权进入 学业工作台/content/schemas/；发布时 schema id 去掉 candidate、status 改 formal 并补 schemaSpec。",
+    "v2-split 数据层 源码/应试/数据.mjs 新增 HB-016 v2 加载器（v37 题卷 + v39/v40 闭环模型），保留 v25 chemistry-exam-pack 双读，不删旧包。",
+    "走 skill/p209-split-maintain/scripts/重建并校验.mjs 与 check-preview-v2.mjs，过 P209_SPLIT_GATE_OK（当前 v1.16 基线 245/245、67 检查）。",
+    "若题级数据进入互通统一索引，按 回执/P-209/互通/v4 流程改 build.mjs 并重钉 148 个 pins，复跑 verify（当前 97/97）；P-204 回炉事件化需 P-204 授权，v39/v40 仅 localStorage。",
+    "正式接入前不得把本候选 manifest 当作已发布数据；门禁任一失败则保持候选并在 P-209 回执登记。"
+  ]
+}

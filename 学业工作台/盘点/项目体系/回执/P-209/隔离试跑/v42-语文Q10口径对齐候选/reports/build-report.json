@@ -1,0 +1,66 @@
+{
+  "schema": "p209/exam-build-report/v1",
+  "builtAt": "2027-01-01",
+  "result": "PASS",
+  "input": {
+    "bank": {
+      "path": "学业工作台/content/quiz/banks/gk2026-hb-YW.json",
+      "bytes": 131043,
+      "sha256": "d6698b3402a06a240904d13689564c65d74ad8617a078245e6ebd7a1179e8e65",
+      "schema": "quiz-bank/v1",
+      "quality": "真题原卷解析版"
+    },
+    "md": {
+      "path": "数据收集/题库与真题/真题Markdown库-2026-12-20/papers/HB/HB-002_2026年全国1卷语文高考真题含详解.md",
+      "bytes": 57810,
+      "sha256": "d739064f76107684410e2b5840503279131dd4a90336f2019e5eac9846a42442",
+      "role": "对照 pin（只读，不参与生成）"
+    }
+  },
+  "output": {
+    "data": {
+      "path": "data/exam-model-v1.json",
+      "bytes": 95014,
+      "sha256": "8f0a8df694763ee51ea6e6d56c92c4ca4f97e999c3b330850d61ceee933501a2"
+    },
+    "html": {
+      "path": "index.html",
+      "bytes": 279511,
+      "sha256": "4b2243b97ef15c8e943440da307c9f61d97a1b55e67236af50dcda9f007f1aa0"
+    }
+  },
+  "counts": {
+    "questions": 22,
+    "singleChoice": 9,
+    "multiExact": 1,
+    "objectiveAuto": 10,
+    "freeResponse": 12,
+    "essay": 1,
+    "fill": 1,
+    "passages": 5,
+    "sections": 7,
+    "totalScore": 150,
+    "objectiveScore": 30,
+    "subjectiveScore": 120,
+    "rawBankObjectiveScore": 27,
+    "rawBankSubjectiveScore": 123,
+    "durationMinutes": 150,
+    "answerKey": "C,D,A,D,C,A,D,D,B",
+    "multiAnswerKey": "BEH"
+  },
+  "q10Alignment": {
+    "status": "candidate-aligned-to-formal-v2-split-multi-exact",
+    "ruling": "用户 2027-01-02 裁定：v42 语文 Q10 口径统一以正式 v2-split 的 multi-exact 为准——答案 B、E、H 集合全等自动判分；语文客观 10 题 30 分、非选择 12 题 120 分。v42 隔离样板未对齐，不作为正式化依据，仅候选对齐；进入正式化评审时改齐题库/内容源。",
+    "formalRef": "prototype/v2-split/源码/应试/判分.mjs normalizeLetters L13-17、gradeOne multi-exact L51-63、gradeAll 客观/主观聚合 L100-150；源码/应试/数据.mjs validateChinesePack objective10 L671、subjective12 L672、score150 L670、duanjuSemantics L679；验收-应试模块.mjs L273/L363/L367/L369/L370",
+    "sourceDefect": "D2：题库 gk2026-hb-YW.json Q10 被误标 kind=subjective（A—H 标号内嵌题干，answer=B E H）；只读题库 pin 不改，候选在构建层归一化。"
+  },
+  "assumptions": {
+    "durationNote": "HB-002 源文 L31 原句「本试卷共10页,22小题,满分150分。考试用时150分钟。」；题库 JSON 无时长字段",
+    "note": "题库未标考试时长，按新高考 I 卷语文通行 150 分钟；主观题为整题自评（逐题分值取自源文每题标分），不代表官方评分细则。Q10 为候选构建层归一化（D2 源瑕疵），对齐正式 v2-split multi-exact；只读题库 pin 未改，正式化须修内容源并走 v29 语文整卷 pack 口径。"
+  },
+  "features": {
+    "examLoop": true,
+    "reviewRetest": true,
+    "passageShared": true
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "baseDate": "2027-01-02",
+  "suite": "P209_V44_V1_COMPAT_SELFTEST",
+  "total": 11,
+  "passed": 11,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "detect-v1-v2-and-reject-unknown",
+      "ok": true,
+      "detail": {
+        "v1": "p209/question-sample/v1",
+        "v2": "p209/question-sample/v2-candidate"
+      }
+    },
+    {
+      "id": "read-v1-adapter-normalizes-heterogeneous-subquestions",
+      "ok": true,
+      "detail": {
+        "questions": 19,
+        "labelOnly": [
+          16,
+          17,
+          18
+        ],
+        "stemOnly": [
+          19
+        ]
+      }
+    },
+    {
+      "id": "adapter-is-lossless-against-raw-document",
+      "ok": true,
+      "detail": {
+        "rawQuestions": 19,
+        "comparedFields": 11
+      }
+    },
+    {
+      "id": "fail-closed-on-unknown-subquestion-shape",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "id": "reject-malformed-document",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "id": "dual-read-check-on-real-v1-v2-passes",
+      "ok": true,
+      "detail": {
+        "checkCount": 7,
+        "passed": 7,
+        "failed": 0,
+        "choiceSharedSurfaceEqual": 15,
+        "images": {
+          "v1": 325,
+          "v2": 325
+        }
+      }
+    },
+    {
+      "id": "negative-tampered-v1-answer-is-detected",
+      "ok": true,
+      "detail": {
+        "detected": true,
+        "mismatches": 1
+      }
+    },
+    {
+      "id": "negative-tampered-v2-image-is-detected",
+      "ok": true,
+      "detail": {
+        "detected": true
+      }
+    },
+    {
+      "id": "v2-native-read-bypasses-adapter",
+      "ok": true,
+      "detail": {
+        "mode": "native-v2"
+      }
+    },
+    {
+      "id": "v2-shape-draft-is-gap-annotated-and-honestly-non-conformant",
+      "ok": true,
+      "detail": {
+        "gapCount": 6,
+        "ajvErrorCount": 124,
+        "sampleErrors": [
+          "/schemaSpec must be object",
+          "/stats/subQuestionsTotal must be integer",
+          "/stats/questionsWithSubQuestions must be integer",
+          "/stats/subQuestionsByQuestion must be object"
+        ]
+      }
+    },
+    {
+      "id": "converter-is-deterministic",
+      "ok": true,
+      "detail": {
+        "deterministic": true
+      }
+    }
+  ],
+  "sourcePins": {
+    "v1Sha256": "97d5d2b9f6b01efdc48ebb8cbb794909c8ebea8fc5006ebe29bfbc422c75187b",
+    "v2Sha256": "5187f9938690cf6408e46e72c28d27c259d9f9370d7d239970d0e356cbc8413d"
+  }
+}

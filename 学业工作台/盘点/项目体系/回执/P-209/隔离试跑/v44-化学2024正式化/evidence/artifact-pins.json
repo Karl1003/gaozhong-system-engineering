@@ -1,0 +1,179 @@
+{
+  "allPass": true,
+  "checks": [
+    {
+      "id": "v36-data",
+      "pass": true,
+      "actual": {
+        "bytes": 401532,
+        "sha256": "97d5d2b9f6b01efdc48ebb8cbb794909c8ebea8fc5006ebe29bfbc422c75187b"
+      },
+      "expected": {
+        "bytes": 401532,
+        "sha256": "97d5d2b9f6b01efdc48ebb8cbb794909c8ebea8fc5006ebe29bfbc422c75187b"
+      }
+    },
+    {
+      "id": "v37-data",
+      "pass": true,
+      "actual": {
+        "bytes": 421958,
+        "sha256": "5187f9938690cf6408e46e72c28d27c259d9f9370d7d239970d0e356cbc8413d"
+      },
+      "expected": {
+        "bytes": 421958,
+        "sha256": "5187f9938690cf6408e46e72c28d27c259d9f9370d7d239970d0e356cbc8413d"
+      }
+    },
+    {
+      "id": "v38-schema-copy",
+      "pass": true,
+      "actual": {
+        "bytes": 21751,
+        "sha256": "248286e27200f5a9c79f6e79350dd64becbfc620b7fb3ba065e32dc3da9da6e6"
+      },
+      "expected": {
+        "bytes": 21751,
+        "sha256": "248286e27200f5a9c79f6e79350dd64becbfc620b7fb3ba065e32dc3da9da6e6"
+      }
+    },
+    {
+      "id": "v37-assets-manifest",
+      "pass": true,
+      "actual": {
+        "fileCount": 325,
+        "totalBytes": 706475,
+        "manifestSha256": "44cc9a8d015ccfb03cf2d71baa6005c37c953b883d65eb4dd9990ac8431e57f0"
+      },
+      "expected": {
+        "fileCount": 325,
+        "totalBytes": 706475,
+        "manifestSha256": "44cc9a8d015ccfb03cf2d71baa6005c37c953b883d65eb4dd9990ac8431e57f0"
+      }
+    },
+    {
+      "id": "v39-model",
+      "pass": true,
+      "actual": {
+        "bytes": 189730,
+        "sha256": "edd03083d3a9e4532788b08c27002b307a3c9805e8dc25bb84cc0067eaa1ef02"
+      },
+      "expected": {
+        "bytes": 189730,
+        "sha256": "edd03083d3a9e4532788b08c27002b307a3c9805e8dc25bb84cc0067eaa1ef02"
+      }
+    },
+    {
+      "id": "v39-index",
+      "pass": true,
+      "actual": {
+        "bytes": 276763,
+        "sha256": "5def166a1577e0e832704e7b8613511147c56d9606479945c89fbd461598e8cc"
+      },
+      "expected": {
+        "bytes": 276763,
+        "sha256": "5def166a1577e0e832704e7b8613511147c56d9606479945c89fbd461598e8cc"
+      }
+    },
+    {
+      "id": "v39-build-report",
+      "pass": true,
+      "actual": {
+        "bytes": 1030,
+        "sha256": "6634a93d018cff4f4ff003c51f3e851ec01ea688066f16c8bae9cac99fa9b779"
+      },
+      "expected": {
+        "bytes": 1030,
+        "sha256": "6634a93d018cff4f4ff003c51f3e851ec01ea688066f16c8bae9cac99fa9b779"
+      }
+    },
+    {
+      "id": "v39-verify-report",
+      "pass": true,
+      "actual": {
+        "bytes": 16863,
+        "sha256": "68250fd532cc9518f7ac9a80fa052a0cfd9bc98a243ce91882e691056351c4f5"
+      },
+      "expected": {
+        "bytes": 16863,
+        "sha256": "68250fd532cc9518f7ac9a80fa052a0cfd9bc98a243ce91882e691056351c4f5"
+      }
+    },
+    {
+      "id": "v39-assets-manifest",
+      "pass": true,
+      "actual": {
+        "fileCount": 325,
+        "totalBytes": 706475,
+        "manifestSha256": "44cc9a8d015ccfb03cf2d71baa6005c37c953b883d65eb4dd9990ac8431e57f0"
+      },
+      "expected": {
+        "fileCount": 325,
+        "totalBytes": 706475,
+        "manifestSha256": "44cc9a8d015ccfb03cf2d71baa6005c37c953b883d65eb4dd9990ac8431e57f0"
+      }
+    },
+    {
+      "id": "v40-model",
+      "pass": true,
+      "actual": {
+        "bytes": 190043,
+        "sha256": "ca3fff2442433c1b7e73a76d1f5d7ba7f0a5c5d292a22367434e6abfdb1436bf"
+      },
+      "expected": {
+        "bytes": 190043,
+        "sha256": "ca3fff2442433c1b7e73a76d1f5d7ba7f0a5c5d292a22367434e6abfdb1436bf"
+      }
+    },
+    {
+      "id": "v40-index",
+      "pass": true,
+      "actual": {
+        "bytes": 284510,
+        "sha256": "7392cc4cd94c13fb6a891e8f70d2490fe05b5171c39abd7f24d18a579969c9b5"
+      },
+      "expected": {
+        "bytes": 284510,
+        "sha256": "7392cc4cd94c13fb6a891e8f70d2490fe05b5171c39abd7f24d18a579969c9b5"
+      }
+    },
+    {
+      "id": "v40-build-report",
+      "pass": true,
+      "actual": {
+        "bytes": 1098,
+        "sha256": "dce0ec1af1bbdf6a0e08a2bbb636b130d64039850fc6f51892a8ca71a18bb2ce"
+      },
+      "expected": {
+        "bytes": 1098,
+        "sha256": "dce0ec1af1bbdf6a0e08a2bbb636b130d64039850fc6f51892a8ca71a18bb2ce"
+      }
+    },
+    {
+      "id": "v40-verify-report",
+      "pass": true,
+      "actual": {
+        "bytes": 25599,
+        "sha256": "35595e1b4897136e8c601ddd73c82114529eaaeb2eb989ac84facecc27bb21ef"
+      },
+      "expected": {
+        "bytes": 25599,
+        "sha256": "35595e1b4897136e8c601ddd73c82114529eaaeb2eb989ac84facecc27bb21ef"
+      }
+    },
+    {
+      "id": "v40-assets-manifest",
+      "pass": true,
+      "actual": {
+        "fileCount": 325,
+        "totalBytes": 706475,
+        "manifestSha256": "44cc9a8d015ccfb03cf2d71baa6005c37c953b883d65eb4dd9990ac8431e57f0"
+      },
+      "expected": {
+        "fileCount": 325,
+        "totalBytes": 706475,
+        "manifestSha256": "44cc9a8d015ccfb03cf2d71baa6005c37c953b883d65eb4dd9990ac8431e57f0"
+      }
+    }
+  ]
+}

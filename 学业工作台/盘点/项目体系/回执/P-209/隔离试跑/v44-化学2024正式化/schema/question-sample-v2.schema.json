@@ -1,0 +1,550 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:p209:question-sample:v2-candidate:1",
+  "title": "P-209 题卷样例数据（小问 schema 统一候选 v2-candidate-1）",
+  "description": "候选 schema，candidate-not-formal；只在本评审包与隔离候选中使用，未获用户裁定前不得作为正式 schema。结构约束由本文件给出，计数一致性、题号序列、图库/资产/统计一致性由 scripts/validate.mjs 的语义规则补充。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "version",
+    "status",
+    "generatedAt",
+    "title",
+    "basedOn",
+    "paper",
+    "source",
+    "mergeSources",
+    "paperSections",
+    "schemaSpec",
+    "stats",
+    "sourceDefects",
+    "imageInventory",
+    "questions",
+    "migrationNotes"
+  ],
+  "properties": {
+    "schema": { "const": "p209/question-sample/v2-candidate" },
+    "version": { "const": "v2-candidate-1" },
+    "status": { "const": "candidate-not-formal" },
+    "generatedAt": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "title": { "$ref": "#/$defs/nonEmptyString" },
+    "basedOn": { "$ref": "#/$defs/basedOn" },
+    "paper": { "$ref": "#/$defs/paper" },
+    "source": { "$ref": "#/$defs/source" },
+    "mergeSources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/mergeSource" } },
+    "paperSections": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/paperSection" } },
+    "schemaSpec": { "$ref": "#/$defs/schemaSpec" },
+    "stats": { "$ref": "#/$defs/stats" },
+    "sourceDefects": { "type": "array", "items": { "$ref": "#/$defs/sourceDefectPaper" } },
+    "imageInventory": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/imageInventoryItem" } },
+    "questions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/question" } },
+    "migrationNotes": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/migrationNote" } }
+  },
+  "$defs": {
+    "nonEmptyString": { "type": "string", "minLength": 1 },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "imageFile": { "type": "string", "pattern": "^[0-9]{3}\\.(jpg|gif)$" },
+    "rolePattern": { "type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$" },
+    "section": { "enum": ["stem", "options", "answer", "analysis", "subQuestions"] },
+    "anchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["line", "offset"],
+      "properties": {
+        "line": { "type": "integer", "minimum": 1 },
+        "offset": { "type": ["integer", "null"], "minimum": 0 }
+      }
+    },
+    "block": {
+      "oneOf": [
+        { "$ref": "#/$defs/textBlock" },
+        { "$ref": "#/$defs/imageBlock" }
+      ]
+    },
+    "textBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "text", "srcLine"],
+      "properties": {
+        "type": { "const": "text" },
+        "text": { "$ref": "#/$defs/nonEmptyString" },
+        "srcLine": { "type": "integer", "minimum": 1 },
+        "item": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "imageBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "file", "width", "height", "alt", "role", "srcLine"],
+      "properties": {
+        "type": { "const": "image" },
+        "file": { "$ref": "#/$defs/imageFile" },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "alt": { "$ref": "#/$defs/nonEmptyString" },
+        "role": { "$ref": "#/$defs/rolePattern" },
+        "srcLine": { "type": "integer", "minimum": 1 },
+        "item": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "countsTop": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stem", "options", "answer", "analysis", "total"],
+      "properties": {
+        "stem": { "type": "integer", "minimum": 0 },
+        "options": { "type": "integer", "minimum": 0 },
+        "answer": { "type": "integer", "minimum": 0 },
+        "analysis": { "type": "integer", "minimum": 0 },
+        "total": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "countsSub": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stem", "answer", "analysis", "total"],
+      "properties": {
+        "stem": { "type": "integer", "minimum": 0 },
+        "answer": { "type": "integer", "minimum": 0 },
+        "analysis": { "type": "integer", "minimum": 0 },
+        "total": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "basedOn": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sampleDir", "dataFile", "schema", "version", "bytes", "sha256"],
+      "properties": {
+        "sampleDir": { "$ref": "#/$defs/nonEmptyString" },
+        "dataFile": { "$ref": "#/$defs/nonEmptyString" },
+        "schema": { "const": "p209/question-sample/v1" },
+        "version": { "const": "v1-fullpaper" },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "paper": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "subject", "year", "region", "sourceTitle",
+        "questionCount", "choiceCount", "freeCount", "totalScore",
+        "scoreBreakdown", "durationMinutes", "durationNote"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonEmptyString" },
+        "subject": { "$ref": "#/$defs/nonEmptyString" },
+        "year": { "type": "integer", "minimum": 2000, "maximum": 2100 },
+        "region": { "$ref": "#/$defs/nonEmptyString" },
+        "sourceTitle": { "$ref": "#/$defs/nonEmptyString" },
+        "questionCount": { "type": "integer", "minimum": 1 },
+        "choiceCount": { "type": "integer", "minimum": 0 },
+        "freeCount": { "type": "integer", "minimum": 0 },
+        "totalScore": { "type": "number", "minimum": 1 },
+        "scoreBreakdown": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["choice", "free", "byQuestion"],
+          "properties": {
+            "choice": { "type": "number", "minimum": 0 },
+            "free": { "type": "number", "minimum": 0 },
+            "byQuestion": {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": { "pattern": "^Q[0-9]+$" },
+              "additionalProperties": { "type": "number", "minimum": 0 }
+            }
+          }
+        },
+        "durationMinutes": { "type": "integer", "minimum": 1 },
+        "durationNote": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "paper", "title", "markdown", "imageDir", "markdownBytes",
+        "markdownSha256", "questionNumbers", "policy"
+      ],
+      "properties": {
+        "paper": { "$ref": "#/$defs/nonEmptyString" },
+        "title": { "$ref": "#/$defs/nonEmptyString" },
+        "markdown": { "$ref": "#/$defs/nonEmptyString" },
+        "imageDir": { "$ref": "#/$defs/nonEmptyString" },
+        "markdownBytes": { "type": "integer", "minimum": 1 },
+        "markdownSha256": { "$ref": "#/$defs/sha256" },
+        "questionNumbers": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "integer", "minimum": 1 }
+        },
+        "policy": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "mergeSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sampleDir", "dataFile", "dataBytes", "dataSha256", "questions", "images"],
+      "properties": {
+        "sampleDir": { "$ref": "#/$defs/nonEmptyString" },
+        "dataFile": { "$ref": "#/$defs/nonEmptyString" },
+        "dataBytes": { "type": "integer", "minimum": 1 },
+        "dataSha256": { "$ref": "#/$defs/sha256" },
+        "questions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "integer", "minimum": 1 }
+        },
+        "images": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "paperSection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "text", "afterQuestion", "beforeQuestion", "srcLine", "srcOffset"],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonEmptyString" },
+        "title": { "$ref": "#/$defs/nonEmptyString" },
+        "text": { "$ref": "#/$defs/nonEmptyString" },
+        "afterQuestion": { "type": "integer", "minimum": 0 },
+        "beforeQuestion": { "type": "integer", "minimum": 1 },
+        "srcLine": { "type": "integer", "minimum": 1 },
+        "srcOffset": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "schemaSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "status", "unifiedQuestionKeys", "subQuestionKeys", "rules"],
+      "properties": {
+        "id": { "const": "p209/question-sample/v2-candidate" },
+        "status": { "const": "candidate-not-formal" },
+        "unifiedQuestionKeys": {
+          "const": [
+            "question", "type", "score", "stemBlocks", "options", "subQuestions",
+            "answer", "selectedChoice", "answerKind", "answerBlocks", "analysisBlocks",
+            "answerItems", "analysisItems", "missingAnalysisItems", "analysisGapNote",
+            "counts", "sourceRefs", "sourceDefects", "needsHumanReview"
+          ]
+        },
+        "subQuestionKeys": {
+          "const": [
+            "no", "label", "stemBlocks", "answerBlocks", "analysisBlocks",
+            "answerMissing", "analysisMissing", "counts"
+          ]
+        },
+        "rules": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        }
+      }
+    },
+    "stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "questions", "images", "imageBytes", "jpgImages", "gifImages",
+        "subQuestionsTotal", "questionsWithSubQuestions", "subQuestionsByQuestion",
+        "textBlocks", "textLabels", "textCharsBlocks", "textLabelChars", "textChars",
+        "legacyV36TextBlocks", "legacyV36TextChars", "textCharsDeltaFromLegacy", "textCharsNote",
+        "sourceDefectsTotal", "sourceDefectsPaperLevel", "sourceDefectsQuestionLevel",
+        "needsHumanReviewEntries", "needsHumanReviewSingles", "needsHumanReviewGroups",
+        "needsHumanReviewGroupFiles", "needsHumanReviewCoveredImages",
+        "needsHumanReviewUncoveredImages", "roleCounts"
+      ],
+      "properties": {
+        "questions": { "type": "integer", "minimum": 1 },
+        "images": { "type": "integer", "minimum": 1 },
+        "imageBytes": { "type": "integer", "minimum": 1 },
+        "jpgImages": { "type": "integer", "minimum": 0 },
+        "gifImages": { "type": "integer", "minimum": 0 },
+        "subQuestionsTotal": { "type": "integer", "minimum": 0 },
+        "questionsWithSubQuestions": { "type": "integer", "minimum": 0 },
+        "subQuestionsByQuestion": {
+          "type": "object",
+          "propertyNames": { "pattern": "^Q[0-9]+$" },
+          "additionalProperties": { "type": "integer", "minimum": 1 }
+        },
+        "textBlocks": { "type": "integer", "minimum": 0 },
+        "textLabels": { "type": "integer", "minimum": 0 },
+        "textCharsBlocks": { "type": "integer", "minimum": 0 },
+        "textLabelChars": { "type": "integer", "minimum": 0 },
+        "textChars": { "type": "integer", "minimum": 0 },
+        "legacyV36TextBlocks": { "type": "integer", "minimum": 0 },
+        "legacyV36TextChars": { "type": "integer", "minimum": 0 },
+        "textCharsDeltaFromLegacy": { "type": "integer" },
+        "textCharsNote": { "$ref": "#/$defs/nonEmptyString" },
+        "sourceDefectsTotal": { "type": "integer", "minimum": 0 },
+        "sourceDefectsPaperLevel": { "type": "integer", "minimum": 0 },
+        "sourceDefectsQuestionLevel": { "type": "integer", "minimum": 0 },
+        "needsHumanReviewEntries": { "type": "integer", "minimum": 0 },
+        "needsHumanReviewSingles": { "type": "integer", "minimum": 0 },
+        "needsHumanReviewGroups": { "type": "integer", "minimum": 0 },
+        "needsHumanReviewGroupFiles": { "type": "integer", "minimum": 0 },
+        "needsHumanReviewCoveredImages": { "type": "integer", "minimum": 0 },
+        "needsHumanReviewUncoveredImages": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/imageFile" }
+        },
+        "roleCounts": {
+          "type": "object",
+          "propertyNames": { "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$" },
+          "additionalProperties": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "sourceDefectPaper": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "scope", "where", "kind", "text"],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonEmptyString" },
+        "scope": { "$ref": "#/$defs/nonEmptyString" },
+        "where": { "$ref": "#/$defs/nonEmptyString" },
+        "kind": { "$ref": "#/$defs/nonEmptyString" },
+        "text": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "sourceDefectQuestion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "where", "kind", "text"],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonEmptyString" },
+        "where": { "$ref": "#/$defs/nonEmptyString" },
+        "kind": { "$ref": "#/$defs/nonEmptyString" },
+        "text": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "imageInventoryItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["question", "file", "width", "height", "bytes", "sha256", "role", "section", "srcLine", "alt"],
+      "properties": {
+        "question": { "type": "integer", "minimum": 1 },
+        "file": { "$ref": "#/$defs/imageFile" },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "role": { "$ref": "#/$defs/rolePattern" },
+        "section": { "$ref": "#/$defs/section" },
+        "option": { "type": "string", "pattern": "^[A-H]$" },
+        "srcLine": { "type": "integer", "minimum": 1 },
+        "alt": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "reviewSingle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "reason"],
+      "properties": {
+        "file": { "$ref": "#/$defs/imageFile" },
+        "reason": { "$ref": "#/$defs/nonEmptyString" },
+        "kind": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "reviewGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "files", "count", "kind", "reason"],
+      "properties": {
+        "file": { "type": "null" },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/imageFile" }
+        },
+        "count": { "type": "integer", "minimum": 1 },
+        "kind": { "$ref": "#/$defs/nonEmptyString" },
+        "reason": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "reviewEntry": {
+      "oneOf": [
+        { "$ref": "#/$defs/reviewSingle" },
+        { "$ref": "#/$defs/reviewGroup" }
+      ]
+    },
+    "sourceRefItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "line", "section"],
+      "properties": {
+        "file": { "$ref": "#/$defs/imageFile" },
+        "line": { "type": "integer", "minimum": 1 },
+        "section": { "$ref": "#/$defs/section" },
+        "option": { "type": "string", "pattern": "^[A-H]$" },
+        "item": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "sourceRefs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mdStartLine", "mdEndLine", "mdStartOffset", "mdEndOffset", "anchors", "images"],
+      "properties": {
+        "mdStartLine": { "type": "integer", "minimum": 1 },
+        "mdEndLine": { "type": "integer", "minimum": 1 },
+        "mdStartOffset": { "type": "integer", "minimum": 0 },
+        "mdEndOffset": { "type": "integer", "minimum": 0 },
+        "anchors": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": { "$ref": "#/$defs/anchor" }
+        },
+        "images": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/sourceRefItem" }
+        }
+      }
+    },
+    "subQuestion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "no", "label", "stemBlocks", "answerBlocks", "analysisBlocks",
+        "answerMissing", "analysisMissing", "counts"
+      ],
+      "properties": {
+        "no": { "type": "integer", "minimum": 1 },
+        "label": { "type": "string", "pattern": "^（[0-9]+）$" },
+        "stemBlocks": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/block" } },
+        "answerBlocks": { "type": "array", "items": { "$ref": "#/$defs/block" } },
+        "analysisBlocks": { "type": "array", "items": { "$ref": "#/$defs/block" } },
+        "answerMissing": { "type": "boolean" },
+        "analysisMissing": { "type": "boolean" },
+        "counts": { "$ref": "#/$defs/countsSub" }
+      }
+    },
+    "inlineOptionItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "blocks"],
+      "properties": {
+        "label": { "type": "string", "pattern": "^[A-H]$" },
+        "blocks": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/block" } }
+      }
+    },
+    "inlineOptions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "label", "items"],
+      "properties": {
+        "kind": { "const": "inline-options" },
+        "label": { "$ref": "#/$defs/nonEmptyString" },
+        "items": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": { "$ref": "#/$defs/inlineOptionItem" }
+        }
+      }
+    },
+    "imageTableOptions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "image", "width", "height", "alt", "role", "srcLine", "placeholderNoise", "note"],
+      "properties": {
+        "kind": { "const": "image-table" },
+        "image": { "$ref": "#/$defs/imageFile" },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "alt": { "$ref": "#/$defs/nonEmptyString" },
+        "role": { "$ref": "#/$defs/rolePattern" },
+        "srcLine": { "type": "integer", "minimum": 1 },
+        "placeholderNoise": { "type": "string" },
+        "note": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "question", "type", "score", "stemBlocks", "options", "subQuestions",
+        "answer", "selectedChoice", "answerKind", "answerBlocks", "analysisBlocks",
+        "answerItems", "analysisItems", "missingAnalysisItems", "analysisGapNote",
+        "counts", "sourceRefs", "sourceDefects", "needsHumanReview"
+      ],
+      "properties": {
+        "question": { "type": "integer", "minimum": 1 },
+        "type": { "enum": ["单选题", "简答题"] },
+        "score": { "type": "number", "minimum": 1 },
+        "stemBlocks": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/block" } },
+        "options": {
+          "anyOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/inlineOptions" },
+            { "$ref": "#/$defs/imageTableOptions" }
+          ]
+        },
+        "subQuestions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/subQuestion" }
+        },
+        "answer": {
+          "anyOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/nonEmptyString" }
+          ]
+        },
+        "selectedChoice": {
+          "anyOf": [
+            { "type": "null" },
+            { "type": "string", "pattern": "^[A-H]$" }
+          ]
+        },
+        "answerKind": { "enum": ["single-choice", "reference-answer"] },
+        "answerBlocks": { "type": "array", "items": { "$ref": "#/$defs/block" } },
+        "analysisBlocks": { "type": "array", "items": { "$ref": "#/$defs/block" } },
+        "answerItems": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "integer", "minimum": 1 }
+        },
+        "analysisItems": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "integer", "minimum": 1 }
+        },
+        "missingAnalysisItems": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "integer", "minimum": 1 }
+        },
+        "analysisGapNote": {
+          "anyOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/nonEmptyString" }
+          ]
+        },
+        "counts": { "$ref": "#/$defs/countsTop" },
+        "sourceRefs": { "$ref": "#/$defs/sourceRefs" },
+        "sourceDefects": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/sourceDefectQuestion" }
+        },
+        "needsHumanReview": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/reviewEntry" }
+        }
+      }
+    },
+    "migrationNote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "text"],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonEmptyString" },
+        "kind": { "$ref": "#/$defs/nonEmptyString" },
+        "text": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    }
+  }
+}

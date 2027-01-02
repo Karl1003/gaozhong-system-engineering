@@ -1,0 +1,67 @@
+P-209 信号卡第 5 层候选（signalCards v0.1.0-draft）门禁真实输出
+目录：隔离试跑/信号卡第5层候选/（v19 v2.1.3 候选副本，正式源未改）
+采集时间：2027-01-02T09:29:05.129Z（UTC；本地 2027-01-02 晚）
+运行环境：node v22.23.2；Edge headless（verify.mjs 内置 CDP）
+
+========== 命令 1：node build.mjs ==========
+P209_V19_LOGIC_LIBRARY_BUILD_PASS knowledge=825 types=30 composite=51 questions=149 linked=91/149 physicsIndexed=15 contrast=825/825 toolExclusions=149/149 judgment=1055/1055
+{"htmlBytes":5661322,"jsonBytes":6323983,"checks":31}
+P209_V19_SIGNAL_LAYER_BUILD_DRAFT_PASS version=v0.1.0-draft status=草案·未审定 cards=5 aliases=3 fourLayerUnchanged=825/30/51/149
+
+========== 命令 2：node verify.mjs ==========
+P209_V19_LOGIC_LIBRARY_VERIFY_PASS 48/48（原 36 项断言全部 PASS + 信号层新增 12 项 S1-S6/R1-R6）
+pageErrors=0 consoleErrors=0 remoteRequests=0 screenshots=7（[object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object]）
+
+========== 逐条断言（源自 evidence/runtime-evidence.json）==========
+PASS 01 | 构建报告 ok=true 且 31 项检查全绿
+PASS 02 | 数据计数：825 考法 / 30 题型 / 51 复合 / 149 真题 / 15 物理索引
+PASS 03 | v2.1.3 判断链四层全覆盖：1055/1055 张三句判据 + 判定链（audit-patch 996 条 = v32 924 + v33 72）
+PASS 04 | v2 判断链覆盖：825/825 有对比边界，149/149 有工具排除
+PASS 05 | 825 考法卡四要素齐全（看到/先想/依据/边界）
+PASS 06 | 825 考法卡三句判据与判定链齐全
+PASS 07 | 149 题级卡四要素齐全（看到/先想/依据/作答形态）
+PASS 08 | 149 题级卡四工具/三错项/三句判据齐全
+PASS 09 | 复合卡覆盖 91/149 真题（v2.1.3 起 CP-YW-04 收窄后语文 20 挂复合）
+PASS 10 | 离线约束：HTML 无 http(s):// / fetch( / XMLHttpRequest
+PASS 11 | 单文件内联数据：含 window.__examLogic 与 DATA
+PASS 12 | HTML 体积 > 4MB（数据内联）
+PASS 13 | [信号层] S1 独立版本与草案身份：signalLayer v0.1.0-draft / 草案·未审定，base 库版本仍 v2.1.3
+PASS 14 | [信号层] S2 5 张新卡 id/kind/草案状态/必填字段齐全
+PASS 15 | [信号层] S3 3 个别名仅索引：关键词齐全、目标卡均在四层、不与新卡撞号
+PASS 16 | [信号层] S4 四层计数与判断链不被信号层改变：825/30/51/149、1055，stats 不挂 signalCards
+PASS 17 | [信号层] S5 草稿文件与内联数据同源（5 卡 + 3 别名，版本一致）
+PASS 18 | [信号层] S6 页面内联第 5 层展示区、草案标记与全部 8 个 SIG id
+PASS 19 | 页面标题与数据同源（v2.1.3 / 825/30/51/149/15/91）
+PASS 20 | 总纲页五页签 + 四层 + 四句模板 + 八环节 + 五步 + 四错因
+PASS 21 | 总纲含关键口径：v2.1.3 四层 1055 张 / 识别句判定句排除句 / 判据失守 / 模型提出逻辑验收 / 优先队列
+PASS 22 | 页头标注 v19 / v2.1.3，不带旧版 v18 / v2.1.2 / v2.0
+PASS 23 | 题型卡页渲染 30 张且首卡为数学 QT-SX-CHOICE
+PASS 24 | 题型卡含“识别句/判定句/排除句/判断依据/动作链”五块
+PASS 25 | 物理题型卡 4 张且同源正式物理判断卡
+PASS 26 | 考点页初始显示 48 / 825（分批加载）
+PASS 27 | 考点卡含判定句 + 看到/先想/依据/排除句 + 边界折叠
+PASS 28 | “加载更多”后 108 张（48 + 60）
+PASS 29 | 搜索“交集运算”命中考点卡并高亮，排除句指向并集/补集
+PASS 30 | 学科筛选：数学 76 张
+PASS 31 | 复合卡页 51 张，首卡 CP-SX-01，含接口与组件标签
+PASS 32 | 复合卡含“多知识点复合/多线索复合/物理复合”三类
+PASS 33 | 复合卡含识别句/判定句/排除句/接口
+PASS 34 | 搜索 CP-HX-03 命中且含“电化学 × 氧化还原”与“接口”
+PASS 35 | 真题页初始 36 / 149
+PASS 36 | 真题首卡 GK2026-SX-01 含判定句/排除句/四工具/思考链
+PASS 37 | 真题首卡工具排除列出三个错项
+PASS 38 | 复合卡关联题按钮跳转到真题卡并按题号过滤
+PASS 39 | 物理在真题卡显示空态并指向正式物理判断卡，不混入 149
+PASS 40 | [信号层] R1 进入第5层：5 张信号卡 + 3 别名行；#tabs 仍为 5 个页签（独立入口不占页签）
+PASS 41 | [信号层] R2 首卡 YW-01，元信息与横幅标注独立版本和草案身份
+PASS 42 | [信号层] R3 搜索“化学图像”仅命中 SIG-2026-HX-01 且含三读口径
+PASS 43 | [信号层] R4 学科筛选“数学”得 SX-01/SX-03 两张
+PASS 44 | [信号层] R5 证据真题按钮跳转真题卡并按题号过滤（关联互通）
+PASS 45 | [信号层] R6 回总纲：原四层仍为 4、页签 5、候选入口与总纲面板均在（不破坏原页面）
+PASS 46 | 页面零 pageerror
+PASS 47 | 控制台零 error
+PASS 48 | 运行态零远程请求（全离线 file://）
+
+数据哈希：
+index.html sha256=8c1e7664a8eae72e45cce5af1949a88c8edf57c70ff805e2cd6da9e5751de23a bytes=5661322
+data/应试判断逻辑库.json sha256=ef0e60906cc3d68f850b01d955000461e2dcdec70ff8ff3ca20d8d3aff64d44d bytes=6323983

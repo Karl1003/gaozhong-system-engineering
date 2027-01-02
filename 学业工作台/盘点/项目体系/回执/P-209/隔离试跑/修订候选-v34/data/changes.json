@@ -1,0 +1,4199 @@
+{
+  "schema": "p209/v34-candidate-changes/v1",
+  "candidate": "修订候选-v34",
+  "version": "v2.1.4-candidate-v34",
+  "basedOn": "v2.1.3（audit-patch 996 edits；原生 verify 36 项）",
+  "rulings": [
+    "D2 结构卡分层路由：CP-SW-09 保留并收窄为 SW-19(2)→(3) 真链；CP-SW-01/02/04/06/11/12/14、CP-YW-01/02/03/05 共 11 张撤销跨题复合，降级为板块考点清单/单点入口",
+    "D3 联动卡并入 v34：0343/0344 合力句、0465 受迫振动名路由、0001/0007 悬空名路由、0825 WL-C-0032→0367、GK2026-YW-15.compositeIds 派生复核、0276↔0286/0307 联动",
+    "D5 P206-EXAM-0276 路线②：改名「函数概念·对应关系判定」，表格判定信号与 steps[0] 并入 0286，0276 保留别名重定向；0307 为取整术语主卡；跨板 SX-B01→SX-B02、sourceRef SX-GN-049 登记上游待回写"
+  ],
+  "createdAt": "2027-01-02T09:42:28.417Z",
+  "scope": "仅候选目录；正式 v19/v26/v2-split/互通/状态/回执/缺口账/接力入口均未修改；未 git 提交或推送；不部署不打包。",
+  "generatedAt": "2027-01-02T09:42:28.671Z",
+  "baseline": {
+    "version": "v2.1.3",
+    "stats": {
+      "compositeCards": 51,
+      "compositeLinkedQuestions": 91,
+      "judgmentCoverageTotalCards": 1055,
+      "bySubject": {
+        "生物": {
+          "compositeCards": 14,
+          "compositeLinkedQuestions": 14
+        },
+        "语文": {
+          "compositeCards": 6,
+          "compositeLinkedQuestions": 20
+        }
+      }
+    },
+    "auditPatch": {
+      "edits": 996,
+      "applied": 993,
+      "alreadyApplied": 3
+    }
+  },
+  "afterStats": {
+    "knowledgeCards": 825,
+    "typeCards": 30,
+    "compositeCards": 40,
+    "questionCards": 149,
+    "compositeLinkedQuestions": 66,
+    "judgmentCoverage": {
+      "totalCards": 1044,
+      "withSentenceParts": 1044,
+      "withLogic": 1044,
+      "layers": {
+        "type": {
+          "total": 30,
+          "sentenceParts": 30,
+          "logic": 30
+        },
+        "knowledge": {
+          "total": 825,
+          "sentenceParts": 825,
+          "logic": 825
+        },
+        "composite": {
+          "total": 40,
+          "sentenceParts": 40,
+          "logic": 40
+        },
+        "question": {
+          "total": 149,
+          "sentenceParts": 149,
+          "logic": 149
+        }
+      }
+    },
+    "bySubject": {
+      "数学": {
+        "knowledgeCards": 76,
+        "typeCards": 4,
+        "compositeCards": 10,
+        "questionCards": 19,
+        "compositeLinkedQuestions": 10,
+        "physicsIndexed": 0
+      },
+      "化学": {
+        "knowledgeCards": 15,
+        "typeCards": 5,
+        "compositeCards": 8,
+        "questionCards": 19,
+        "compositeLinkedQuestions": 8,
+        "physicsIndexed": 0
+      },
+      "生物": {
+        "knowledgeCards": 251,
+        "typeCards": 3,
+        "compositeCards": 7,
+        "questionCards": 22,
+        "compositeLinkedQuestions": 7,
+        "physicsIndexed": 0
+      },
+      "英语": {
+        "knowledgeCards": 68,
+        "typeCards": 7,
+        "compositeCards": 6,
+        "questionCards": 67,
+        "compositeLinkedQuestions": 39,
+        "physicsIndexed": 0
+      },
+      "语文": {
+        "knowledgeCards": 46,
+        "typeCards": 7,
+        "compositeCards": 2,
+        "questionCards": 22,
+        "compositeLinkedQuestions": 2,
+        "physicsIndexed": 0
+      },
+      "物理": {
+        "knowledgeCards": 363,
+        "typeCards": 4,
+        "compositeCards": 7,
+        "questionCards": 0,
+        "compositeLinkedQuestions": 0,
+        "physicsIndexed": 15
+      },
+      "未分科": {
+        "knowledgeCards": 6,
+        "typeCards": 0,
+        "compositeCards": 0,
+        "questionCards": 0,
+        "compositeLinkedQuestions": 0,
+        "physicsIndexed": 0
+      }
+    },
+    "plateChecklistCards": 11,
+    "candidateRelations": 19,
+    "candidateGaps": 19
+  },
+  "summary": {
+    "downgraded": 11,
+    "narrowed": 1,
+    "d3KnowledgeCards": 7,
+    "d5Cards": 3,
+    "gaps": 19,
+    "relations": 19
+  },
+  "cardDispositions": [
+    {
+      "cardId": "CP-SW-01",
+      "subject": "生物",
+      "name": "光合作用光反应/暗反应 × 生物固碳",
+      "action": "downgrade-to-plate-checklist",
+      "plate": "光合作用与生物固碳（板块考点清单）",
+      "sourceQuestionIds": [
+        "GK2026-SW-04"
+      ],
+      "existingKnowledgeHints": [
+        "P206-EXAM-0257",
+        "P206-EXAM-0262"
+      ],
+      "missingKnowledgeHints": []
+    },
+    {
+      "cardId": "CP-SW-02",
+      "subject": "生物",
+      "name": "免疫细胞分化 × 胞吞消化 × 抗体产生",
+      "action": "downgrade-to-plate-checklist",
+      "plate": "免疫细胞分化与功能（板块考点清单）",
+      "sourceQuestionIds": [
+        "GK2026-SW-06"
+      ],
+      "existingKnowledgeHints": [
+        "P206-EXAM-0053",
+        "P206-EXAM-0151",
+        "P206-EXAM-0079",
+        "P206-EXAM-0040",
+        "P206-EXAM-0043",
+        "P206-EXAM-0162"
+      ],
+      "missingKnowledgeHints": []
+    },
+    {
+      "cardId": "CP-SW-04",
+      "subject": "生物",
+      "name": "群落演替 × 光合特性图表",
+      "action": "downgrade-to-plate-checklist",
+      "plate": "群落演替与光合特性图表（板块考点清单）",
+      "sourceQuestionIds": [
+        "GK2026-SW-10"
+      ],
+      "existingKnowledgeHints": [
+        "P206-EXAM-0213"
+      ],
+      "missingKnowledgeHints": []
+    },
+    {
+      "cardId": "CP-SW-06",
+      "subject": "生物",
+      "name": "神经调节 × 语言中枢 × 脑机接口",
+      "action": "downgrade-to-plate-checklist",
+      "plate": "神经调节与脑机接口（板块考点清单）",
+      "sourceQuestionIds": [
+        "GK2026-SW-16"
+      ],
+      "existingKnowledgeHints": [],
+      "missingKnowledgeHints": []
+    },
+    {
+      "cardId": "CP-SW-11",
+      "subject": "生物",
+      "name": "碱基编辑器 × 基因编辑 × 遗传病治疗",
+      "action": "downgrade-to-plate-checklist",
+      "plate": "碱基编辑器与遗传病治疗（板块考点清单）",
+      "sourceQuestionIds": [
+        "GK2026-SW-22"
+      ],
+      "existingKnowledgeHints": [],
+      "missingKnowledgeHints": []
+    },
+    {
+      "cardId": "CP-SW-12",
+      "subject": "生物",
+      "name": "免疫治疗 × 特异性免疫（工程菌/新抗原）",
+      "action": "downgrade-to-plate-checklist",
+      "plate": "免疫治疗（工程菌/新抗原/免疫监视）（板块考点清单）",
+      "sourceQuestionIds": [
+        "GK2026-SW-12"
+      ],
+      "existingKnowledgeHints": [
+        "P206-EXAM-0164"
+      ],
+      "missingKnowledgeHints": []
+    },
+    {
+      "cardId": "CP-SW-14",
+      "subject": "生物",
+      "name": "种间关系 × 生态位 × 种群调节",
+      "action": "downgrade-to-plate-checklist",
+      "plate": "种间关系·密度制约·生态位·保护（板块考点清单）",
+      "sourceQuestionIds": [
+        "GK2026-SW-20"
+      ],
+      "existingKnowledgeHints": [
+        "P206-EXAM-0197",
+        "P206-EXAM-0218"
+      ],
+      "missingKnowledgeHints": []
+    },
+    {
+      "cardId": "CP-YW-01",
+      "subject": "语文",
+      "name": "信息类多材料阅读 × 筛选整合/逻辑推断/情境任务",
+      "action": "downgrade-to-plate-checklist",
+      "plate": "QT-YW-INFO 信息类阅读板块考点清单",
+      "sourceQuestionIds": [
+        "GK2026-YW-01",
+        "GK2026-YW-02",
+        "GK2026-YW-03",
+        "GK2026-YW-04",
+        "GK2026-YW-05"
+      ],
+      "existingKnowledgeHints": [],
+      "missingKnowledgeHints": []
+    },
+    {
+      "cardId": "CP-YW-02",
+      "subject": "语文",
+      "name": "文学类小说阅读 × 内容鉴赏/画线句/表达效果/语境补写",
+      "action": "downgrade-to-plate-checklist",
+      "plate": "QT-YW-LIT 小说阅读板块考点清单",
+      "sourceQuestionIds": [
+        "GK2026-YW-06",
+        "GK2026-YW-07",
+        "GK2026-YW-08",
+        "GK2026-YW-09"
+      ],
+      "existingKnowledgeHints": [],
+      "missingKnowledgeHints": []
+    },
+    {
+      "cardId": "CP-YW-03",
+      "subject": "语文",
+      "name": "文言文阅读 × 断句/实词/概述/翻译/多材料论证",
+      "action": "downgrade-to-plate-checklist",
+      "plate": "QT-YW-CLASSICAL 文言文板块考点清单",
+      "sourceQuestionIds": [
+        "GK2026-YW-10",
+        "GK2026-YW-11",
+        "GK2026-YW-12",
+        "GK2026-YW-13",
+        "GK2026-YW-14"
+      ],
+      "existingKnowledgeHints": [],
+      "missingKnowledgeHints": []
+    },
+    {
+      "cardId": "CP-YW-05",
+      "subject": "语文",
+      "name": "语言文字运用 × 错别字/衔接/病句/词义释义",
+      "action": "downgrade-to-plate-checklist",
+      "plate": "QT-YW-LANGUAGE 语言文字运用板块考点清单",
+      "sourceQuestionIds": [
+        "GK2026-YW-18",
+        "GK2026-YW-19",
+        "GK2026-YW-20",
+        "GK2026-YW-21"
+      ],
+      "existingKnowledgeHints": [],
+      "missingKnowledgeHints": []
+    },
+    {
+      "cardId": "CP-SW-09",
+      "subject": "生物",
+      "name": "基因定位 × 体细胞杂交 × 荧光原位杂交",
+      "action": "narrow-retain-composite",
+      "newName": "体细胞杂交交集法基因定位",
+      "questionIds": [
+        "GK2026-SW-19"
+      ],
+      "compositeSubQuestions": [
+        "GK2026-SW-19(2)",
+        "GK2026-SW-19(3)"
+      ],
+      "parallelMounted": [
+        "P206-EXAM-0111"
+      ],
+      "parallelGaps": [
+        "GAP-D2-CP-SW-09-1",
+        "GAP-D2-CP-SW-09-4"
+      ]
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "action": "renamed-merged-redirect-alias",
+      "newName": "函数概念·对应关系判定",
+      "redirectTo": "P206-EXAM-0286",
+      "termMaster": "P206-EXAM-0307",
+      "boardMigration": "SX-B01→SX-B02（上游 SX-GN-049 待回写）",
+      "mergedLeaves": [
+        "howTested",
+        "angles[0]",
+        "see[0]",
+        "steps[0]",
+        "pitfalls[3]",
+        "motherQuestions[0]",
+        "basis",
+        "basisParts.keyStep/criterion",
+        "sentence",
+        "sentenceParts.judge",
+        "logic.criterion"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gapId": "GAP-D2-CP-SW-01",
+      "ruling": "D2",
+      "cardId": "CP-SW-01",
+      "kind": "downgraded-plate-single-points",
+      "questionIds": [
+        "GK2026-SW-04"
+      ],
+      "status": "open-mainline",
+      "note": "选项级单点卡/小问级 id 缺失；候选不补造，是否拆单点或挂 0257/0262 由内容 owner 与 P-203/P-206 定。"
+    },
+    {
+      "gapId": "GAP-D2-CP-SW-02",
+      "ruling": "D2",
+      "cardId": "CP-SW-02",
+      "kind": "downgraded-plate-single-points",
+      "questionIds": [
+        "GK2026-SW-06"
+      ],
+      "status": "open-mainline",
+      "note": "选项级单点卡缺失；0053/0151/0079/0040/0043/0162 仅为 v33 建议候选，未做选项级挂载核验。"
+    },
+    {
+      "gapId": "GAP-D2-CP-SW-04",
+      "ruling": "D2",
+      "cardId": "CP-SW-04",
+      "kind": "downgraded-plate-single-points",
+      "questionIds": [
+        "GK2026-SW-10"
+      ],
+      "status": "open-mainline",
+      "note": "选项级单点卡缺失；0213 仅为 v33 建议，未做选项级核验。"
+    },
+    {
+      "gapId": "GAP-D2-CP-SW-06",
+      "ruling": "D2",
+      "cardId": "CP-SW-06",
+      "kind": "downgraded-plate-single-points",
+      "questionIds": [
+        "GK2026-SW-16"
+      ],
+      "status": "open-mainline",
+      "note": "言语区、胶质细胞等库内无同名知识卡；候选不补造，仅登记缺口。"
+    },
+    {
+      "gapId": "GAP-D2-CP-SW-11",
+      "ruling": "D2",
+      "cardId": "CP-SW-11",
+      "kind": "downgraded-plate-single-points",
+      "questionIds": [
+        "GK2026-SW-22"
+      ],
+      "status": "open-mainline",
+      "note": "启动子、造血干细胞、镰状突变等库内无同名卡；候选不补造。"
+    },
+    {
+      "gapId": "GAP-D2-CP-SW-12",
+      "ruling": "D2",
+      "cardId": "CP-SW-12",
+      "kind": "downgraded-plate-single-points",
+      "questionIds": [
+        "GK2026-SW-12"
+      ],
+      "status": "open-mainline",
+      "note": "选项级单点卡缺失；0164 仅为 v33 建议，未做选项级核验。"
+    },
+    {
+      "gapId": "GAP-D2-CP-SW-14",
+      "ruling": "D2",
+      "cardId": "CP-SW-14",
+      "kind": "downgraded-plate-single-points",
+      "questionIds": [
+        "GK2026-SW-20"
+      ],
+      "status": "open-mainline",
+      "note": "小问级 id 与单点卡缺失；0197/0218 仅为 v33 建议，未做小问级挂载核验。"
+    },
+    {
+      "gapId": "GAP-D2-CP-YW-01",
+      "ruling": "D2",
+      "cardId": "CP-YW-01",
+      "kind": "downgraded-plate-single-points",
+      "questionIds": [
+        "GK2026-YW-01",
+        "GK2026-YW-02",
+        "GK2026-YW-03",
+        "GK2026-YW-04",
+        "GK2026-YW-05"
+      ],
+      "status": "open-mainline",
+      "note": "q1—q5 题级单点化与小问/题型卡挂载由语文 owner 与 P-203/P-206 流程定；候选不补造。"
+    },
+    {
+      "gapId": "GAP-D2-CP-YW-02",
+      "ruling": "D2",
+      "cardId": "CP-YW-02",
+      "kind": "downgraded-plate-single-points",
+      "questionIds": [
+        "GK2026-YW-06",
+        "GK2026-YW-07",
+        "GK2026-YW-08",
+        "GK2026-YW-09"
+      ],
+      "status": "open-mainline",
+      "note": "q6—q9 题级单点化由语文 owner 定；候选不补造。"
+    },
+    {
+      "gapId": "GAP-D2-CP-YW-03",
+      "ruling": "D2",
+      "cardId": "CP-YW-03",
+      "kind": "downgraded-plate-single-points",
+      "questionIds": [
+        "GK2026-YW-10",
+        "GK2026-YW-11",
+        "GK2026-YW-12",
+        "GK2026-YW-13",
+        "GK2026-YW-14"
+      ],
+      "status": "open-mainline",
+      "note": "q10—q14 题级单点化由语文 owner 定；候选不补造。"
+    },
+    {
+      "gapId": "GAP-D2-CP-YW-05",
+      "ruling": "D2",
+      "cardId": "CP-YW-05",
+      "kind": "downgraded-plate-single-points",
+      "questionIds": [
+        "GK2026-YW-18",
+        "GK2026-YW-19",
+        "GK2026-YW-20",
+        "GK2026-YW-21"
+      ],
+      "status": "open-mainline",
+      "note": "q18—q21 题级单点化（q20 病句诊断链/q21 义项归纳链若要保留单题内部复合，需语文 owner 另开候选）；候选不补造。"
+    },
+    {
+      "gapId": "GAP-D2-CP-SW-09-1",
+      "ruling": "D2",
+      "cardId": "CP-SW-09",
+      "kind": "parallel-single-point-card",
+      "subQuestion": "GK2026-SW-19(1)",
+      "status": "open-mainline",
+      "note": "PEG/细胞融合化学诱导剂无同名知识卡，候选不补造。"
+    },
+    {
+      "gapId": "GAP-D2-CP-SW-09-4",
+      "ruling": "D2",
+      "cardId": "CP-SW-09",
+      "kind": "parallel-single-point-card",
+      "subQuestion": "GK2026-SW-19(4)",
+      "status": "open-mainline",
+      "note": "FISH/姐妹染色单体/有丝分裂中期无专用卡；0115 仅顺带提及，不挂载。"
+    },
+    {
+      "gapId": "GAP-D3-PINGHENG-LI",
+      "ruling": "D3",
+      "cardId": "P206-EXAM-0343",
+      "kind": "missing-name-route-card",
+      "term": "平衡力",
+      "status": "open-mainline",
+      "note": "0343 旧文三处「改走平衡力/平衡力卡」为悬空路由；候选改为本卡对比 + 0379 列式路由，独立卡缺口登记。"
+    },
+    {
+      "gapId": "GAP-D3-HELI",
+      "ruling": "D3",
+      "cardId": "P206-EXAM-0344",
+      "kind": "missing-name-route-card",
+      "term": "合力（独立合成考法）",
+      "status": "open-mainline",
+      "note": "0344 旧文把「合力」当互斥改道目标；候选改为语境分流 0395/0442 + 概念对比保留，独立合成卡缺口登记。"
+    },
+    {
+      "gapId": "GAP-D3-SHOUPUO",
+      "ruling": "D3",
+      "cardId": "P206-EXAM-0465",
+      "kind": "missing-name-route-card",
+      "term": "受迫振动",
+      "status": "open-mainline",
+      "note": "0465 判定句旧文「走受迫振动卡」为悬空路由；0446《调谐质量阻尼器》/0473《固有振动》仅提及，非同名主卡，不挂载。"
+    },
+    {
+      "gapId": "GAP-D3-RONGYE",
+      "ruling": "D3",
+      "cardId": "P206-EXAM-0001",
+      "kind": "missing-name-route-card",
+      "term": "溶液",
+      "status": "open-mainline",
+      "note": "0001 四处「转溶液子卡/溶液卡」为悬空路由；候选改为本卡判据兜底 + 缺口登记。"
+    },
+    {
+      "gapId": "GAP-D3-MOER-TIJI",
+      "ruling": "D3",
+      "cardId": "P206-EXAM-0007",
+      "kind": "missing-name-route-card",
+      "term": "摩尔体积",
+      "status": "open-mainline",
+      "note": "0007 三处「转摩尔体积卡」为悬空路由；候选改为本卡通用定义兜底 + 缺口登记。"
+    },
+    {
+      "gapId": "GAP-D5-SX-GN-049-BOARD",
+      "ruling": "D5",
+      "cardId": "P206-EXAM-0276",
+      "kind": "upstream-writeback",
+      "status": "pending-mainline",
+      "note": "上游 exam-structured/SX.json 记录 SX-GN-049 仍为 SX-B01、旧名「取整函数」；需主线在 content/ 源回写：板块 SX-B01→SX-B02、名称/合并/别名与 0307 主从关系。候选严格只读 content/。"
+    }
+  ],
+  "relations": [
+    {
+      "from": "CP-SW-09",
+      "to": "P206-EXAM-0111",
+      "relation": "parallel-single-point",
+      "status": "resolved",
+      "source": "D2",
+      "note": "SW-19(5)"
+    },
+    {
+      "from": "P206-EXAM-0343",
+      "targetId": "P206-EXAM-0379",
+      "relation": "balance-equation",
+      "status": "resolved",
+      "note": "共点力平衡列式/正交分解",
+      "source": "D3"
+    },
+    {
+      "from": "P206-EXAM-0343",
+      "targetName": "平衡力",
+      "relation": "contrast-only-no-card",
+      "status": "gap",
+      "gapId": "GAP-D3-PINGHENG-LI",
+      "note": "库内无独立「平衡力」知识卡；保留 basisParts 对比，不伪造指针",
+      "source": "D3"
+    },
+    {
+      "from": "P206-EXAM-0344",
+      "targetId": "P206-EXAM-0395",
+      "relation": "context-route-dynamics",
+      "status": "resolved",
+      "note": "动力学语境：矢量合成得合力后 a=F合/m",
+      "source": "D3"
+    },
+    {
+      "from": "P206-EXAM-0344",
+      "targetId": "P206-EXAM-0442",
+      "relation": "context-route-impulse",
+      "status": "resolved",
+      "note": "冲量语境：合力的冲量",
+      "source": "D3"
+    },
+    {
+      "from": "P206-EXAM-0344",
+      "targetName": "合力（矢量合成通则/独立合成考法）",
+      "relation": "concept-contrast-only-no-card",
+      "status": "gap",
+      "gapId": "GAP-D3-HELI",
+      "note": "库内无独立「合力」合成卡；0395/0442 为特定语境卡，不冒充合成通则卡；basisParts 对比保留",
+      "source": "D3"
+    },
+    {
+      "from": "P206-EXAM-0465",
+      "targetName": "受迫振动（一般规律）",
+      "relation": "concept-contrast-only-no-card",
+      "status": "gap",
+      "gapId": "GAP-D3-SHOUPUO",
+      "note": "0465 basisParts 已含受迫振动概念对比；无独立卡，不伪造跳转",
+      "source": "D3"
+    },
+    {
+      "from": "P206-EXAM-0001",
+      "targetName": "溶液（子卡）",
+      "relation": "subset-name-route-no-card",
+      "status": "gap",
+      "gapId": "GAP-D3-RONGYE",
+      "note": "溶液是分散系子集；本卡边界/对比已承载定义，独立子卡缺失",
+      "source": "D3"
+    },
+    {
+      "from": "P206-EXAM-0007",
+      "targetName": "摩尔体积（一般定义卡）",
+      "relation": "general-concept-name-route-no-card",
+      "status": "gap",
+      "gapId": "GAP-D3-MOER-TIJI",
+      "note": "Vₘ=V/n 通用定义已在本卡 boundary；独立一般摩尔体积卡缺失",
+      "source": "D3"
+    },
+    {
+      "from": "P206-EXAM-0825",
+      "targetId": "P206-EXAM-0367",
+      "relation": "same-concept-full-name",
+      "externalRef": "WL-C-0032",
+      "status": "resolved",
+      "note": "惯性系（简称）↔ 惯性参考系（全称）；WL-C-0032 映射经 D3 核验",
+      "source": "D3"
+    },
+    {
+      "from": "P206-EXAM-0367",
+      "targetId": "P206-EXAM-0825",
+      "relation": "same-concept-short-name",
+      "status": "resolved",
+      "note": "简称「惯性系」，外部术语 WL-C-0032 全称定位即本卡（D3 双向登记）",
+      "source": "D3"
+    },
+    {
+      "from": "P206-EXAM-0367",
+      "targetId": "P206-EXAM-0397",
+      "relation": "contrast-route",
+      "status": "resolved",
+      "note": "非惯性系对照卡；现网排除句「改走非惯性系」目标存在",
+      "source": "D3"
+    },
+    {
+      "from": "GK2026-YW-15",
+      "to": "CP-YW-04",
+      "relation": "derived-reverse-index-cleared",
+      "status": "resolved",
+      "source": "D3",
+      "note": "原误挂 CP-YW-04，D1 收窄后派生清空"
+    },
+    {
+      "from": "P206-EXAM-0286",
+      "to": "P206-EXAM-0276",
+      "relation": "merged-from",
+      "status": "resolved",
+      "source": "D5"
+    },
+    {
+      "from": "P206-EXAM-0286",
+      "to": "P206-EXAM-0307",
+      "relation": "floor-function-master",
+      "status": "resolved",
+      "source": "D5"
+    },
+    {
+      "from": "P206-EXAM-0276",
+      "to": "P206-EXAM-0286",
+      "relation": "merged-into-redirect",
+      "status": "resolved",
+      "source": "D5"
+    },
+    {
+      "from": "P206-EXAM-0276",
+      "to": "P206-EXAM-0307",
+      "relation": "term-master",
+      "status": "resolved",
+      "source": "D5"
+    },
+    {
+      "from": "P206-EXAM-0307",
+      "to": "P206-EXAM-0276",
+      "relation": "deprecated-misnamed-alias",
+      "status": "resolved",
+      "source": "D5"
+    },
+    {
+      "from": "P206-EXAM-0307",
+      "to": "P206-EXAM-0286",
+      "relation": "function-concept-sibling",
+      "status": "resolved",
+      "source": "D5"
+    }
+  ],
+  "pendingMainline": [
+    "正式 v19 回写：把 v34-candidate-patch.mjs 作为候选补丁链接入正式 build.mjs（audit-patch 之后、6.7 反向索引之前），或按 changes.json 把结构迁移与叶修订转成 audit-patch seq 997+（结构移动类操作不适合纯字段 edits，建议保留独立 patch 步骤）；priority-patch PACKAGE_VERSION 升 v2.1.4；verify.mjs 期望同步（51→40、91→66、1055→1044、语文 6/20→2/2、生物 14/14→7/7、新增 plateChecklists=11 与 D3/D5 断言）；README 增补 v2.1.4 段。",
+    "上游 content/knowledge/exam-structured/SX.json（只读源，候选未改）：SX-GN-049 / P206-EXAM-0276 板块归属 SX-B01→SX-B02，名称按 D5 改为「函数概念·对应关系判定」并与 SX-GN-006 / P206-EXAM-0286 合并、与 SX-GN-029 / P206-EXAM-0307 建立主从；需 P-402/P-206 owner 确认上游卡身份、sourceRef 与溯源（SX-B01.json 源文件同改）。",
+    "缺口登记待内容 owner：D3 五个名称路由缺口（平衡力/合力合成/受迫振动/溶液/摩尔体积）；D2 十一张降级清单的选项/小问级单点卡与小问级 questionId（SW-19 仅有整题 id，(2)→(3) 精确挂接受限）；CP-YW-05 语文 q18—q21 单点化或单题内部链需语文 owner 选路线。",
+    "0276 正式形态二选一：候选采用「保留全字段别名/重定向卡 + redirectTo/termMaster + archivedCardBeforeV34 快照」（知识卡总数仍 825、门禁改动最小、别名可搜索）；主线也可选择物理删除并建独立 redirects 表，届时需同步 verify 计数与页面搜索。",
+    "D3 中 0344→0395/0442 为语境分流建议（非同名卡），0343→0379 为平衡列式路由；正式回写前建议物理/化学 owner 各复核一次语境适配。"
+  ],
+  "changes": [
+    {
+      "cardId": "CP-SW-01",
+      "ruling": "D2",
+      "op": "move",
+      "from": "compositeCards",
+      "to": "plateChecklists",
+      "before": {
+        "id": "CP-SW-01",
+        "subject": "生物",
+        "kind": "多知识点复合",
+        "name": "光合作用光反应/暗反应 × 生物固碳",
+        "components": [
+          "光反应与暗反应的相互联系",
+          "光合作用影响因素",
+          "自养生物与碳循环"
+        ],
+        "questionIds": [
+          "GK2026-SW-04"
+        ],
+        "physicsRefs": [],
+        "howCombine": "以光合微生物固碳制清洁燃料为情境，考光反应与暗反应是否独立、CO₂/温度如何影响固碳、蓝细菌在碳循环中的生产者角色。",
+        "see": [
+          "看到“光能转化效率与暗反应关系”，先想暗反应受阻→ATP/NADPH 积累→反过来抑制光反应",
+          "看到蓝细菌，先定其为自养生产者而非分解者"
+        ],
+        "think": "把光反应与暗反应用“产物/原料互供”连成闭环，再逐项判断影响因素与生态角色。",
+        "basis": [
+          "光反应给暗反应提供 ATP、NADPH；暗反应给光反应提供 ADP、Pi、NADP⁺",
+          "CO₂ 是暗反应原料，温度影响酶活性",
+          "蓝细菌是自养生产者，固定 CO₂ 进入生物群落"
+        ],
+        "order": [
+          "画光反应—暗反应物质联系",
+          "逐项判断影响因素与效率",
+          "判断蓝细菌生态角色",
+          "圈出错误项"
+        ],
+        "interface": "光反应产物 → 暗反应原料 → 固碳效率与碳循环",
+        "traps": [
+          "把光反应和暗反应当彼此独立",
+          "忽略暗反应受阻会反过来抑制光反应",
+          "把蓝细菌当分解者"
+        ],
+        "status": "draft-待教师审定",
+        "boundary": "若题干只考「光反应与暗反应的相互联系」而无需通过「光反应产物 → 暗反应原料 → 固碳效率与碳循环」进入后续步骤，就不是本复合，改走单点考法卡。",
+        "sentenceParts": {
+          "recognize": "看到「“光能转化效率与暗反应关系”，先想暗反应受阻→ATP/NADPH 积累→反过来抑制光反应」，先想「光合作用光反应/暗反应 × 生物固碳」这一类多知识点复合。",
+          "judge": "发现题干同时出现「光反应与暗反应的相互联系、光合作用影响因素、自养生物与碳循环」，并且靠「光反应产物 → 暗反应原料 → 固碳效率与碳循环」接上，就判为「光合作用光反应/暗反应 × 生物固碳」。",
+          "exclude": "若题干只考「光反应与暗反应的相互联系」而无需通过「光反应产物 → 暗反应原料 → 固碳效率与碳循环」进入后续步骤，就不是本复合，改走单点考法卡。"
+        },
+        "logic": {
+          "signal": "看到“光能转化效率与暗反应关系”，先想暗反应受阻→ATP/NADPH 积累→反过来抑制光反应",
+          "candidate": "光合作用光反应/暗反应 × 生物固碳",
+          "components": [
+            "光反应与暗反应的相互联系",
+            "光合作用影响因素",
+            "自养生物与碳循环"
+          ],
+          "criterion": "以光合微生物固碳制清洁燃料为情境，考光反应与暗反应是否独立、CO₂/温度如何影响固碳、蓝细菌在碳循环中的生产者角色。",
+          "interface": "光反应产物 → 暗反应原料 → 固碳效率与碳循环",
+          "boundary": "若题干只考「光反应与暗反应的相互联系」而无需通过「光反应产物 → 暗反应原料 → 固碳效率与碳循环」进入后续步骤，就不是本复合，改走单点考法卡。",
+          "check": "把光反应和暗反应当彼此独立"
+        }
+      },
+      "after": {
+        "id": "CP-SW-01",
+        "subject": "生物",
+        "kind": "多知识点复合",
+        "name": "光合作用光反应/暗反应 × 生物固碳",
+        "components": [
+          "光反应与暗反应的相互联系",
+          "光合作用影响因素",
+          "自养生物与碳循环"
+        ],
+        "questionIds": [],
+        "physicsRefs": [],
+        "howCombine": "以光合微生物固碳制清洁燃料为情境，考光反应与暗反应是否独立、CO₂/温度如何影响固碳、蓝细菌在碳循环中的生产者角色。",
+        "see": [
+          "看到“光能转化效率与暗反应关系”，先想暗反应受阻→ATP/NADPH 积累→反过来抑制光反应",
+          "看到蓝细菌，先定其为自养生产者而非分解者"
+        ],
+        "think": "把光反应与暗反应用“产物/原料互供”连成闭环，再逐项判断影响因素与生态角色。",
+        "basis": [
+          "光反应给暗反应提供 ATP、NADPH；暗反应给光反应提供 ADP、Pi、NADP⁺",
+          "CO₂ 是暗反应原料，温度影响酶活性",
+          "蓝细菌是自养生产者，固定 CO₂ 进入生物群落"
+        ],
+        "order": [
+          "画光反应—暗反应物质联系",
+          "逐项判断影响因素与效率",
+          "判断蓝细菌生态角色",
+          "圈出错误项"
+        ],
+        "interface": "光反应产物 → 暗反应原料 → 固碳效率与碳循环",
+        "traps": [
+          "把光反应和暗反应当彼此独立",
+          "忽略暗反应受阻会反过来抑制光反应",
+          "把蓝细菌当分解者"
+        ],
+        "status": "draft-待教师审定",
+        "boundary": "若题干只考「光反应与暗反应的相互联系」而无需通过「光反应产物 → 暗反应原料 → 固碳效率与碳循环」进入后续步骤，就不是本复合，改走单点考法卡。",
+        "sentenceParts": {
+          "recognize": "看到「“光能转化效率与暗反应关系”，先想暗反应受阻→ATP/NADPH 积累→反过来抑制光反应」，先想「光合作用光反应/暗反应 × 生物固碳」这一类多知识点复合。",
+          "judge": "发现题干同时出现「光反应与暗反应的相互联系、光合作用影响因素、自养生物与碳循环」，并且靠「光反应产物 → 暗反应原料 → 固碳效率与碳循环」接上，就判为「光合作用光反应/暗反应 × 生物固碳」。",
+          "exclude": "若题干只考「光反应与暗反应的相互联系」而无需通过「光反应产物 → 暗反应原料 → 固碳效率与碳循环」进入后续步骤，就不是本复合，改走单点考法卡。"
+        },
+        "logic": {
+          "signal": "看到“光能转化效率与暗反应关系”，先想暗反应受阻→ATP/NADPH 积累→反过来抑制光反应",
+          "candidate": "光合作用光反应/暗反应 × 生物固碳",
+          "components": [
+            "光反应与暗反应的相互联系",
+            "光合作用影响因素",
+            "自养生物与碳循环"
+          ],
+          "criterion": "以光合微生物固碳制清洁燃料为情境，考光反应与暗反应是否独立、CO₂/温度如何影响固碳、蓝细菌在碳循环中的生产者角色。",
+          "interface": "光反应产物 → 暗反应原料 → 固碳效率与碳循环",
+          "boundary": "若题干只考「光反应与暗反应的相互联系」而无需通过「光反应产物 → 暗反应原料 → 固碳效率与碳循环」进入后续步骤，就不是本复合，改走单点考法卡。",
+          "check": "把光反应和暗反应当彼此独立"
+        },
+        "disposition": "downgraded-plate-checklist",
+        "d2Ruling": {
+          "ruling": "D2",
+          "date": "2027-01-02",
+          "action": "revoke-cross-question-composite-downgrade-to-plate-checklist",
+          "route": "v33 fixRoute 推荐②：撤销跨题复合，降级为「光合作用与生物固碳」考点清单；GK2026-SW-04 各选项按并列单点处理（A 项暗反应受阻→ATP/NADPH 积累→反馈抑制光反应仅为同题选项内链，不构成跨题复合）。",
+          "source": "用户裁定 D2（MainAgent 落 v34 候选，待主线正式回写）"
+        },
+        "plateChecklist": {
+          "plateName": "光合作用与生物固碳（板块考点清单）",
+          "plateCardId": null,
+          "sourceQuestionIds": [
+            "GK2026-SW-04"
+          ],
+          "entries": [
+            "光反应与暗反应的相互联系",
+            "光合作用影响因素",
+            "自养生物与碳循环"
+          ],
+          "parallelPoints": [
+            {
+              "questionId": "GK2026-SW-04",
+              "n": 4,
+              "short": "光合固碳·选非",
+              "role": "整题级考点入口（D2 撤销跨题复合后保留为板块清单条目；无选项/小问级 id，不伪造小问挂接）",
+              "linkedKnowledgeId": null,
+              "status": "whole-question-entry"
+            }
+          ],
+          "knowledgeHints": [
+            {
+              "knowledgeId": "P206-EXAM-0257",
+              "label": "光反应阶段（v33 建议挂接，候选未做选项级核验）",
+              "exists": true
+            },
+            {
+              "knowledgeId": "P206-EXAM-0262",
+              "label": "暗反应阶段（v33 建议挂接，候选未做选项级核验）",
+              "exists": true
+            }
+          ],
+          "gaps": [
+            {
+              "gapId": "GAP-D2-CP-SW-01",
+              "kind": "single-point-card-or-subquestion-id",
+              "note": "选项级单点卡/小问级 id 缺失；候选不补造，是否拆单点或挂 0257/0262 由内容 owner 与 P-203/P-206 定。"
+            }
+          ]
+        },
+        "sourceQuestionIds": [
+          "GK2026-SW-04"
+        ]
+      },
+      "note": "v33 fixRoute 推荐②：撤销跨题复合，降级为「光合作用与生物固碳」考点清单；GK2026-SW-04 各选项按并列单点处理（A 项暗反应受阻→ATP/NADPH 积累→反馈抑制光反应仅为同题选项内链，不构成跨题复合）。"
+    },
+    {
+      "cardId": "CP-SW-02",
+      "ruling": "D2",
+      "op": "move",
+      "from": "compositeCards",
+      "to": "plateChecklists",
+      "before": {
+        "id": "CP-SW-02",
+        "subject": "生物",
+        "kind": "多知识点复合",
+        "name": "免疫细胞分化 × 胞吞消化 × 抗体产生",
+        "components": [
+          "单核细胞分化",
+          "胞吞与溶酶体消化",
+          "内环境",
+          "免疫细胞功能与抗体来源"
+        ],
+        "questionIds": [
+          "GK2026-SW-06"
+        ],
+        "physicsRefs": [],
+        "howCombine": "以单核细胞入组织分化为巨噬细胞、胞吞消灭胞外病原体为材料，串起分化、胞吞、溶酶体、内环境信号、全能性与抗体来源多个概念。",
+        "see": [
+          "看到“胞吞消灭病原体”，先想溶酶体水解酶消化，不等同细胞凋亡",
+          "看到抗体，先找浆细胞而不是巨噬细胞",
+          "看到分化程度与全能性，想二者通常反向"
+        ],
+        "think": "逐项回到细胞身份与功能：巨噬细胞=吞噬呈递，浆细胞=分泌抗体，干细胞=分化程度低、全能性高。",
+        "basis": [
+          "胞吞形成的囊泡与溶酶体融合，由水解酶消化",
+          "抗体只能由浆细胞合成分泌",
+          "分化程度越低通常全能性越高；组织液属于内环境"
+        ],
+        "order": [
+          "定每种细胞的身份与功能",
+          "逐项核对功能与来源",
+          "用“胞吞≠凋亡、巨噬≠浆细胞”排除",
+          "选出正确项"
+        ],
+        "interface": "细胞分化 → 细胞身份 → 功能/来源 → 选项判断",
+        "traps": [
+          "把胞吞后溶酶体消化误当细胞凋亡",
+          "误认为巨噬细胞能分泌抗体",
+          "把全能性高低与分化程度同向记忆"
+        ],
+        "status": "draft-待教师审定",
+        "boundary": "若题干只考「单核细胞分化」而无需通过「细胞分化 → 细胞身份 → 功能/来源 → 选项判断」进入后续步骤，就不是本复合，改走单点考法卡。",
+        "sentenceParts": {
+          "recognize": "看到「“胞吞消灭病原体”，先想溶酶体水解酶消化，不等同细胞凋亡」，先想「免疫细胞分化 × 胞吞消化 × 抗体产生」这一类多知识点复合。",
+          "judge": "发现题干同时出现「单核细胞分化、胞吞与溶酶体消化、内环境、免疫细胞功能与抗体来源」，并且靠「细胞分化 → 细胞身份 → 功能/来源 → 选项判断」接上，就判为「免疫细胞分化 × 胞吞消化 × 抗体产生」。",
+          "exclude": "若题干只考「单核细胞分化」而无需通过「细胞分化 → 细胞身份 → 功能/来源 → 选项判断」进入后续步骤，就不是本复合，改走单点考法卡。"
+        },
+        "logic": {
+          "signal": "看到“胞吞消灭病原体”，先想溶酶体水解酶消化，不等同细胞凋亡",
+          "candidate": "免疫细胞分化 × 胞吞消化 × 抗体产生",
+          "components": [
+            "单核细胞分化",
+            "胞吞与溶酶体消化",
+            "内环境",
+            "免疫细胞功能与抗体来源"
+          ],
+          "criterion": "以单核细胞入组织分化为巨噬细胞、胞吞消灭胞外病原体为材料，串起分化、胞吞、溶酶体、内环境信号、全能性与抗体来源多个概念。",
+          "interface": "细胞分化 → 细胞身份 → 功能/来源 → 选项判断",
+          "boundary": "若题干只考「单核细胞分化」而无需通过「细胞分化 → 细胞身份 → 功能/来源 → 选项判断」进入后续步骤，就不是本复合，改走单点考法卡。",
+          "check": "把胞吞后溶酶体消化误当细胞凋亡"
+        }
+      },
+      "after": {
+        "id": "CP-SW-02",
+        "subject": "生物",
+        "kind": "多知识点复合",
+        "name": "免疫细胞分化 × 胞吞消化 × 抗体产生",
+        "components": [
+          "单核细胞分化",
+          "胞吞与溶酶体消化",
+          "内环境",
+          "免疫细胞功能与抗体来源"
+        ],
+        "questionIds": [],
+        "physicsRefs": [],
+        "howCombine": "以单核细胞入组织分化为巨噬细胞、胞吞消灭胞外病原体为材料，串起分化、胞吞、溶酶体、内环境信号、全能性与抗体来源多个概念。",
+        "see": [
+          "看到“胞吞消灭病原体”，先想溶酶体水解酶消化，不等同细胞凋亡",
+          "看到抗体，先找浆细胞而不是巨噬细胞",
+          "看到分化程度与全能性，想二者通常反向"
+        ],
+        "think": "逐项回到细胞身份与功能：巨噬细胞=吞噬呈递，浆细胞=分泌抗体，干细胞=分化程度低、全能性高。",
+        "basis": [
+          "胞吞形成的囊泡与溶酶体融合，由水解酶消化",
+          "抗体只能由浆细胞合成分泌",
+          "分化程度越低通常全能性越高；组织液属于内环境"
+        ],
+        "order": [
+          "定每种细胞的身份与功能",
+          "逐项核对功能与来源",
+          "用“胞吞≠凋亡、巨噬≠浆细胞”排除",
+          "选出正确项"
+        ],
+        "interface": "细胞分化 → 细胞身份 → 功能/来源 → 选项判断",
+        "traps": [
+          "把胞吞后溶酶体消化误当细胞凋亡",
+          "误认为巨噬细胞能分泌抗体",
+          "把全能性高低与分化程度同向记忆"
+        ],
+        "status": "draft-待教师审定",
+        "boundary": "若题干只考「单核细胞分化」而无需通过「细胞分化 → 细胞身份 → 功能/来源 → 选项判断」进入后续步骤，就不是本复合，改走单点考法卡。",
+        "sentenceParts": {
+          "recognize": "看到「“胞吞消灭病原体”，先想溶酶体水解酶消化，不等同细胞凋亡」，先想「免疫细胞分化 × 胞吞消化 × 抗体产生」这一类多知识点复合。",
+          "judge": "发现题干同时出现「单核细胞分化、胞吞与溶酶体消化、内环境、免疫细胞功能与抗体来源」，并且靠「细胞分化 → 细胞身份 → 功能/来源 → 选项判断」接上，就判为「免疫细胞分化 × 胞吞消化 × 抗体产生」。",
+          "exclude": "若题干只考「单核细胞分化」而无需通过「细胞分化 → 细胞身份 → 功能/来源 → 选项判断」进入后续步骤，就不是本复合，改走单点考法卡。"
+        },
+        "logic": {
+          "signal": "看到“胞吞消灭病原体”，先想溶酶体水解酶消化，不等同细胞凋亡",
+          "candidate": "免疫细胞分化 × 胞吞消化 × 抗体产生",
+          "components": [
+            "单核细胞分化",
+            "胞吞与溶酶体消化",
+            "内环境",
+            "免疫细胞功能与抗体来源"
+          ],
+          "criterion": "以单核细胞入组织分化为巨噬细胞、胞吞消灭胞外病原体为材料，串起分化、胞吞、溶酶体、内环境信号、全能性与抗体来源多个概念。",
+          "interface": "细胞分化 → 细胞身份 → 功能/来源 → 选项判断",
+          "boundary": "若题干只考「单核细胞分化」而无需通过「细胞分化 → 细胞身份 → 功能/来源 → 选项判断」进入后续步骤，就不是本复合，改走单点考法卡。",
+          "check": "把胞吞后溶酶体消化误当细胞凋亡"
+        },
+        "disposition": "downgraded-plate-checklist",
+        "d2Ruling": {
+          "ruling": "D2",
+          "date": "2027-01-02",
+          "action": "revoke-cross-question-composite-downgrade-to-plate-checklist",
+          "route": "v33 fixRoute 推荐②：降级为「免疫细胞分化与功能」考点清单；GK2026-SW-06 各选项并列（细胞分化/内环境/胞吞溶酶体/全能性/抗体）。",
+          "source": "用户裁定 D2（MainAgent 落 v34 候选，待主线正式回写）"
+        },
+        "plateChecklist": {
+          "plateName": "免疫细胞分化与功能（板块考点清单）",
+          "plateCardId": null,
+          "sourceQuestionIds": [
+            "GK2026-SW-06"
+          ],
+          "entries": [
+            "单核细胞分化",
+            "胞吞与溶酶体消化",
+            "内环境",
+            "免疫细胞功能与抗体来源"
+          ],
+          "parallelPoints": [
+            {
+              "questionId": "GK2026-SW-06",
+              "n": 6,
+              "short": "免疫细胞·辨析",
+              "role": "整题级考点入口（D2 撤销跨题复合后保留为板块清单条目；无选项/小问级 id，不伪造小问挂接）",
+              "linkedKnowledgeId": null,
+              "status": "whole-question-entry"
+            }
+          ],
+          "knowledgeHints": [
+            {
+              "knowledgeId": "P206-EXAM-0053",
+              "label": "v33 建议",
+              "exists": true
+            },
+            {
+              "knowledgeId": "P206-EXAM-0151",
+              "label": "v33 建议",
+              "exists": true
+            },
+            {
+              "knowledgeId": "P206-EXAM-0079",
+              "label": "v33 建议",
+              "exists": true
+            },
+            {
+              "knowledgeId": "P206-EXAM-0040",
+              "label": "v33 建议",
+              "exists": true
+            },
+            {
+              "knowledgeId": "P206-EXAM-0043",
+              "label": "细胞全能性（v33 建议）",
+              "exists": true
+            },
+            {
+              "knowledgeId": "P206-EXAM-0162",
+              "label": "抗体（v33 建议）",
+              "exists": true
+            }
+          ],
+          "gaps": [
+            {
+              "gapId": "GAP-D2-CP-SW-02",
+              "kind": "single-point-card-or-subquestion-id",
+              "note": "选项级单点卡缺失；0053/0151/0079/0040/0043/0162 仅为 v33 建议候选，未做选项级挂载核验。"
+            }
+          ]
+        },
+        "sourceQuestionIds": [
+          "GK2026-SW-06"
+        ]
+      },
+      "note": "v33 fixRoute 推荐②：降级为「免疫细胞分化与功能」考点清单；GK2026-SW-06 各选项并列（细胞分化/内环境/胞吞溶酶体/全能性/抗体）。"
+    },
+    {
+      "cardId": "CP-SW-04",
+      "ruling": "D2",
+      "op": "move",
+      "from": "compositeCards",
+      "to": "plateChecklists",
+      "before": {
+        "id": "CP-SW-04",
+        "subject": "生物",
+        "kind": "多知识点复合",
+        "name": "群落演替 × 光合特性图表",
+        "components": [
+          "光饱和点与净光合速率",
+          "群落演替阶段",
+          "环境阻力与生物量积累"
+        ],
+        "questionIds": [
+          "GK2026-SW-10"
+        ],
+        "physicsRefs": [],
+        "howCombine": "三群落×三季柱形图给芒萁最大净光合与光饱和点，选项把光合特性、演替阶段和移栽后光照变化连在一起判断。",
+        "see": [
+          "先看图例、纵轴指标和三群落高低顺序，不凭印象",
+          "看到“疏灌草丛→常绿阔叶林”，先想光照减弱与演替阶段差异"
+        ],
+        "think": "图表题先读数据关系，再逐项把“生境—光合特性—生物量”连起来；选非题标记 D 这类跨环境推断。",
+        "basis": [
+          "最大净光合速率/光饱和点反映植物对光照的适应",
+          "演替初期环境阻力小、速度可快于顶极群落",
+          "林下弱光环境可能低于光饱和点，净光合下降"
+        ],
+        "order": [
+          "读图例与三群落高低顺序",
+          "把选项逐项对应图表数据",
+          "结合演替阶段与光照变化判断推断",
+          "圈出错误项"
+        ],
+        "interface": "柱形图数据 → 光合特性 → 生境/演替 → 生物量推断",
+        "traps": [
+          "图例高低顺序记反",
+          "把演替初期误认为演替慢",
+          "忽略常绿阔叶林林下光照弱"
+        ],
+        "status": "draft-待教师审定",
+        "boundary": "若题干只考「光饱和点与净光合速率」而无需通过「柱形图数据 → 光合特性 → 生境/演替 → 生物量推断」进入后续步骤，就不是本复合，改走单点考法卡。",
+        "sentenceParts": {
+          "recognize": "看到「先看图例、纵轴指标和三群落高低顺序，不凭印象」，先想「群落演替 × 光合特性图表」这一类多知识点复合。",
+          "judge": "发现题干同时出现「光饱和点与净光合速率、群落演替阶段、环境阻力与生物量积累」，并且靠「柱形图数据 → 光合特性 → 生境/演替 → 生物量推断」接上，就判为「群落演替 × 光合特性图表」。",
+          "exclude": "若题干只考「光饱和点与净光合速率」而无需通过「柱形图数据 → 光合特性 → 生境/演替 → 生物量推断」进入后续步骤，就不是本复合，改走单点考法卡。"
+        },
+        "logic": {
+          "signal": "先看图例、纵轴指标和三群落高低顺序，不凭印象",
+          "candidate": "群落演替 × 光合特性图表",
+          "components": [
+            "光饱和点与净光合速率",
+            "群落演替阶段",
+            "环境阻力与生物量积累"
+          ],
+          "criterion": "三群落×三季柱形图给芒萁最大净光合与光饱和点，选项把光合特性、演替阶段和移栽后光照变化连在一起判断。",
+          "interface": "柱形图数据 → 光合特性 → 生境/演替 → 生物量推断",
+          "boundary": "若题干只考「光饱和点与净光合速率」而无需通过「柱形图数据 → 光合特性 → 生境/演替 → 生物量推断」进入后续步骤，就不是本复合，改走单点考法卡。",
+          "check": "图例高低顺序记反"
+        }
+      },
+      "after": {
+        "id": "CP-SW-04",
+        "subject": "生物",
+        "kind": "多知识点复合",
+        "name": "群落演替 × 光合特性图表",
+        "components": [
+          "光饱和点与净光合速率",
+          "群落演替阶段",
+          "环境阻力与生物量积累"
+        ],
+        "questionIds": [],
+        "physicsRefs": [],
+        "howCombine": "三群落×三季柱形图给芒萁最大净光合与光饱和点，选项把光合特性、演替阶段和移栽后光照变化连在一起判断。",
+        "see": [
+          "先看图例、纵轴指标和三群落高低顺序，不凭印象",
+          "看到“疏灌草丛→常绿阔叶林”，先想光照减弱与演替阶段差异"
+        ],
+        "think": "图表题先读数据关系，再逐项把“生境—光合特性—生物量”连起来；选非题标记 D 这类跨环境推断。",
+        "basis": [
+          "最大净光合速率/光饱和点反映植物对光照的适应",
+          "演替初期环境阻力小、速度可快于顶极群落",
+          "林下弱光环境可能低于光饱和点，净光合下降"
+        ],
+        "order": [
+          "读图例与三群落高低顺序",
+          "把选项逐项对应图表数据",
+          "结合演替阶段与光照变化判断推断",
+          "圈出错误项"
+        ],
+        "interface": "柱形图数据 → 光合特性 → 生境/演替 → 生物量推断",
+        "traps": [
+          "图例高低顺序记反",
+          "把演替初期误认为演替慢",
+          "忽略常绿阔叶林林下光照弱"
+        ],
+        "status": "draft-待教师审定",
+        "boundary": "若题干只考「光饱和点与净光合速率」而无需通过「柱形图数据 → 光合特性 → 生境/演替 → 生物量推断」进入后续步骤，就不是本复合，改走单点考法卡。",
+        "sentenceParts": {
+          "recognize": "看到「先看图例、纵轴指标和三群落高低顺序，不凭印象」，先想「群落演替 × 光合特性图表」这一类多知识点复合。",
+          "judge": "发现题干同时出现「光饱和点与净光合速率、群落演替阶段、环境阻力与生物量积累」，并且靠「柱形图数据 → 光合特性 → 生境/演替 → 生物量推断」接上，就判为「群落演替 × 光合特性图表」。",
+          "exclude": "若题干只考「光饱和点与净光合速率」而无需通过「柱形图数据 → 光合特性 → 生境/演替 → 生物量推断」进入后续步骤，就不是本复合，改走单点考法卡。"
+        },
+        "logic": {
+          "signal": "先看图例、纵轴指标和三群落高低顺序，不凭印象",
+          "candidate": "群落演替 × 光合特性图表",
+          "components": [
+            "光饱和点与净光合速率",
+            "群落演替阶段",
+            "环境阻力与生物量积累"
+          ],
+          "criterion": "三群落×三季柱形图给芒萁最大净光合与光饱和点，选项把光合特性、演替阶段和移栽后光照变化连在一起判断。",
+          "interface": "柱形图数据 → 光合特性 → 生境/演替 → 生物量推断",
+          "boundary": "若题干只考「光饱和点与净光合速率」而无需通过「柱形图数据 → 光合特性 → 生境/演替 → 生物量推断」进入后续步骤，就不是本复合，改走单点考法卡。",
+          "check": "图例高低顺序记反"
+        },
+        "disposition": "downgraded-plate-checklist",
+        "d2Ruling": {
+          "ruling": "D2",
+          "date": "2027-01-02",
+          "action": "revoke-cross-question-composite-downgrade-to-plate-checklist",
+          "route": "v33 fixRoute 推荐②：降级为「群落演替与光合特性图表」考点清单；GK2026-SW-10 读图推断各选项并列（D 项林下弱光→净光合下降→生物量减少仅为选项内推断链）。",
+          "source": "用户裁定 D2（MainAgent 落 v34 候选，待主线正式回写）"
+        },
+        "plateChecklist": {
+          "plateName": "群落演替与光合特性图表（板块考点清单）",
+          "plateCardId": null,
+          "sourceQuestionIds": [
+            "GK2026-SW-10"
+          ],
+          "entries": [
+            "光饱和点与净光合速率",
+            "群落演替阶段",
+            "环境阻力与生物量积累"
+          ],
+          "parallelPoints": [
+            {
+              "questionId": "GK2026-SW-10",
+              "n": 10,
+              "short": "柱形图·对照",
+              "role": "整题级考点入口（D2 撤销跨题复合后保留为板块清单条目；无选项/小问级 id，不伪造小问挂接）",
+              "linkedKnowledgeId": null,
+              "status": "whole-question-entry"
+            }
+          ],
+          "knowledgeHints": [
+            {
+              "knowledgeId": "P206-EXAM-0213",
+              "label": "群落演替（v33 建议）",
+              "exists": true
+            }
+          ],
+          "gaps": [
+            {
+              "gapId": "GAP-D2-CP-SW-04",
+              "kind": "single-point-card-or-subquestion-id",
+              "note": "选项级单点卡缺失；0213 仅为 v33 建议，未做选项级核验。"
+            }
+          ]
+        },
+        "sourceQuestionIds": [
+          "GK2026-SW-10"
+        ]
+      },
+      "note": "v33 fixRoute 推荐②：降级为「群落演替与光合特性图表」考点清单；GK2026-SW-10 读图推断各选项并列（D 项林下弱光→净光合下降→生物量减少仅为选项内推断链）。"
+    },
+    {
+      "cardId": "CP-SW-06",
+      "ruling": "D2",
+      "op": "move",
+      "from": "compositeCards",
+      "to": "plateChecklists",
+      "before": {
+        "id": "CP-SW-06",
+        "subject": "生物",
+        "kind": "多知识点复合",
+        "name": "神经调节 × 语言中枢 × 脑机接口",
+        "components": [
+          "脑机接口信息通道",
+          "大脑皮层言语区（S/W 区）",
+          "神经电信号与胶质细胞",
+          "隐私保护"
+        ],
+        "questionIds": [
+          "GK2026-SW-16"
+        ],
+        "physicsRefs": [],
+        "howCombine": "脑机接口材料把“脑电信号解析→控制机械臂”与语言中枢、神经胶质细胞功能、数据隐私绑在同一题；选项分别考其中一层。",
+        "see": [
+          "看到 S 区/W 区，先写“S 说、W 写、H 听、V 看”",
+          "看到神经胶质细胞，想支持/营养/保护，不是主要产生电信号的细胞",
+          "看到脑电数据，先想到隐私"
+        ],
+        "think": "先定各结构功能，再逐项核对；材料题中“核心难点”优先回到材料所述的信号识别与解码。",
+        "basis": [
+          "S 区控制说话，W 区控制书写",
+          "神经元产生和传导神经冲动；胶质细胞主要支持营养保护",
+          "BCI 核心是识别/解码特异性脑电信号并转成控制指令"
+        ],
+        "order": [
+          "逐项标考点：隐私/言语区/信号解析/胶质细胞",
+          "回教材定功能",
+          "排除错位项",
+          "选出正确项"
+        ],
+        "interface": "脑电信号 → 语言中枢/神经元功能 → 工程控制与隐私",
+        "traps": [
+          "S 区与 W 区记反",
+          "认为胶质细胞主要产生电信号",
+          "忽略脑电数据隐私"
+        ],
+        "status": "draft-待教师审定",
+        "boundary": "若题干只考「脑机接口信息通道」而无需通过「脑电信号 → 语言中枢/神经元功能 → 工程控制与隐私」进入后续步骤，就不是本复合，改走单点考法卡。",
+        "sentenceParts": {
+          "recognize": "看到「S 区/W 区，先写“S 说、W 写、H 听、V 看”」，先想「神经调节 × 语言中枢 × 脑机接口」这一类多知识点复合。",
+          "judge": "发现题干同时出现「脑机接口信息通道、大脑皮层言语区（S/W 区）、神经电信号与胶质细胞、隐私保护」，并且靠「脑电信号 → 语言中枢/神经元功能 → 工程控制与隐私」接上，就判为「神经调节 × 语言中枢 × 脑机接口」。",
+          "exclude": "若题干只考「脑机接口信息通道」而无需通过「脑电信号 → 语言中枢/神经元功能 → 工程控制与隐私」进入后续步骤，就不是本复合，改走单点考法卡。"
+        },
+        "logic": {
+          "signal": "看到 S 区/W 区，先写“S 说、W 写、H 听、V 看”",
+          "candidate": "神经调节 × 语言中枢 × 脑机接口",
+          "components": [
+            "脑机接口信息通道",
+            "大脑皮层言语区（S/W 区）",
+            "神经电信号与胶质细胞",
+            "隐私保护"
+          ],
+          "criterion": "脑机接口材料把“脑电信号解析→控制机械臂”与语言中枢、神经胶质细胞功能、数据隐私绑在同一题；选项分别考其中一层。",
+          "interface": "脑电信号 → 语言中枢/神经元功能 → 工程控制与隐私",
+          "boundary": "若题干只考「脑机接口信息通道」而无需通过「脑电信号 → 语言中枢/神经元功能 → 工程控制与隐私」进入后续步骤，就不是本复合，改走单点考法卡。",
+          "check": "S 区与 W 区记反"
+        }
+      },
+      "after": {
+        "id": "CP-SW-06",
+        "subject": "生物",
+        "kind": "多知识点复合",
+        "name": "神经调节 × 语言中枢 × 脑机接口",
+        "components": [
+          "脑机接口信息通道",
+          "大脑皮层言语区（S/W 区）",
+          "神经电信号与胶质细胞",
+          "隐私保护"
+        ],
+        "questionIds": [],
+        "physicsRefs": [],
+        "howCombine": "脑机接口材料把“脑电信号解析→控制机械臂”与语言中枢、神经胶质细胞功能、数据隐私绑在同一题；选项分别考其中一层。",
+        "see": [
+          "看到 S 区/W 区，先写“S 说、W 写、H 听、V 看”",
+          "看到神经胶质细胞，想支持/营养/保护，不是主要产生电信号的细胞",
+          "看到脑电数据，先想到隐私"
+        ],
+        "think": "先定各结构功能，再逐项核对；材料题中“核心难点”优先回到材料所述的信号识别与解码。",
+        "basis": [
+          "S 区控制说话，W 区控制书写",
+          "神经元产生和传导神经冲动；胶质细胞主要支持营养保护",
+          "BCI 核心是识别/解码特异性脑电信号并转成控制指令"
+        ],
+        "order": [
+          "逐项标考点：隐私/言语区/信号解析/胶质细胞",
+          "回教材定功能",
+          "排除错位项",
+          "选出正确项"
+        ],
+        "interface": "脑电信号 → 语言中枢/神经元功能 → 工程控制与隐私",
+        "traps": [
+          "S 区与 W 区记反",
+          "认为胶质细胞主要产生电信号",
+          "忽略脑电数据隐私"
+        ],
+        "status": "draft-待教师审定",
+        "boundary": "若题干只考「脑机接口信息通道」而无需通过「脑电信号 → 语言中枢/神经元功能 → 工程控制与隐私」进入后续步骤，就不是本复合，改走单点考法卡。",
+        "sentenceParts": {
+          "recognize": "看到「S 区/W 区，先写“S 说、W 写、H 听、V 看”」，先想「神经调节 × 语言中枢 × 脑机接口」这一类多知识点复合。",
+          "judge": "发现题干同时出现「脑机接口信息通道、大脑皮层言语区（S/W 区）、神经电信号与胶质细胞、隐私保护」，并且靠「脑电信号 → 语言中枢/神经元功能 → 工程控制与隐私」接上，就判为「神经调节 × 语言中枢 × 脑机接口」。",
+          "exclude": "若题干只考「脑机接口信息通道」而无需通过「脑电信号 → 语言中枢/神经元功能 → 工程控制与隐私」进入后续步骤，就不是本复合，改走单点考法卡。"
+        },
+        "logic": {
+          "signal": "看到 S 区/W 区，先写“S 说、W 写、H 听、V 看”",
+          "candidate": "神经调节 × 语言中枢 × 脑机接口",
+          "components": [
+            "脑机接口信息通道",
+            "大脑皮层言语区（S/W 区）",
+            "神经电信号与胶质细胞",
+            "隐私保护"
+          ],
+          "criterion": "脑机接口材料把“脑电信号解析→控制机械臂”与语言中枢、神经胶质细胞功能、数据隐私绑在同一题；选项分别考其中一层。",
+          "interface": "脑电信号 → 语言中枢/神经元功能 → 工程控制与隐私",
+          "boundary": "若题干只考「脑机接口信息通道」而无需通过「脑电信号 → 语言中枢/神经元功能 → 工程控制与隐私」进入后续步骤，就不是本复合，改走单点考法卡。",
+          "check": "S 区与 W 区记反"
+        },
+        "disposition": "downgraded-plate-checklist",
+        "d2Ruling": {
+          "ruling": "D2",
+          "date": "2027-01-02",
+          "action": "revoke-cross-question-composite-downgrade-to-plate-checklist",
+          "route": "v33 fixRoute 推荐②：降级为「神经调节与脑机接口」考点清单；GK2026-SW-16 各选项并列（电信号采集/特异性信号解析/隐私/言语区/胶质细胞）。",
+          "source": "用户裁定 D2（MainAgent 落 v34 候选，待主线正式回写）"
+        },
+        "plateChecklist": {
+          "plateName": "神经调节与脑机接口（板块考点清单）",
+          "plateCardId": null,
+          "sourceQuestionIds": [
+            "GK2026-SW-16"
+          ],
+          "entries": [
+            "脑机接口信息通道",
+            "大脑皮层言语区（S/W 区）",
+            "神经电信号与胶质细胞",
+            "隐私保护"
+          ],
+          "parallelPoints": [
+            {
+              "questionId": "GK2026-SW-16",
+              "n": 16,
+              "short": "脑机接口·判断",
+              "role": "整题级考点入口（D2 撤销跨题复合后保留为板块清单条目；无选项/小问级 id，不伪造小问挂接）",
+              "linkedKnowledgeId": null,
+              "status": "whole-question-entry"
+            }
+          ],
+          "knowledgeHints": [],
+          "gaps": [
+            {
+              "gapId": "GAP-D2-CP-SW-06",
+              "kind": "single-point-card-or-subquestion-id",
+              "note": "言语区、胶质细胞等库内无同名知识卡；候选不补造，仅登记缺口。"
+            }
+          ]
+        },
+        "sourceQuestionIds": [
+          "GK2026-SW-16"
+        ]
+      },
+      "note": "v33 fixRoute 推荐②：降级为「神经调节与脑机接口」考点清单；GK2026-SW-16 各选项并列（电信号采集/特异性信号解析/隐私/言语区/胶质细胞）。"
+    },
+    {
+      "cardId": "CP-SW-11",
+      "ruling": "D2",
+      "op": "move",
+      "from": "compositeCards",
+      "to": "plateChecklists",
+      "before": {
+        "id": "CP-SW-11",
+        "subject": "生物",
+        "kind": "多知识点复合",
+        "name": "碱基编辑器 × 基因编辑 × 遗传病治疗",
+        "components": [
+          "碱基编辑器与向导 RNA",
+          "密码子与氨基酸对应",
+          "启动子组织特异性",
+          "血红蛋白基因突变与靶细胞选择"
+        ],
+        "questionIds": [
+          "GK2026-SW-22"
+        ],
+        "physicsRefs": [],
+        "howCombine": "ABE 在 sgRNA 引导下使特定位点 A→G，改变 Met→Val；选 sgRNA 要同时满足两个位点编辑效率，还要连到心肌特异性启动子与镰状细胞贫血的靶细胞选择。",
+        "see": [
+          "先圈编辑目标：同时改①②两个位点，再看哪个向导对两个位点都高效",
+          "看到 sgRNA 序列，先写 RNA 含 U 不含 T，且与模板链互补",
+          "看到组织特异性启动子，想限制表达部位、减少副作用"
+        ],
+        "think": "先读编辑目标与效率图选向导，再处理序列互补与化学本质；治疗题按“基因突变类型→蛋白异常→靶细胞应能分化成红细胞”。",
+        "basis": [
+          "sgRNA 与 DNA 模板链互补，RNA 用 U 代替 T",
+          "同时编辑两个位点需两个位点都高效的向导",
+          "心肌特异性启动子限定表达组织",
+          "镰状细胞贫血源于血红蛋白基因碱基对替换；造血干细胞可分化为红细胞"
+        ],
+        "order": [
+          "判 CaMKⅡδ 化学本质为蛋白质",
+          "说明心肌特异性启动子目的",
+          "写 sgRNA 序列（U 代 T、互补）",
+          "按两位点效率选 sgRNA6",
+          "答镰状细胞贫血机理与靶细胞"
+        ],
+        "interface": "编辑目标 → 向导效率/序列 → 组织特异表达 → 疾病与靶细胞",
+        "traps": [
+          "sgRNA 写成含 T 的 DNA 序列",
+          "只选对位点①高效的 sgRNA1",
+          "镰状细胞贫血答成染色体变异",
+          "靶细胞写成熟红细胞"
+        ],
+        "status": "draft-待教师审定",
+        "boundary": "若题干只考「碱基编辑器与向导 RNA」而无需通过「编辑目标 → 向导效率/序列 → 组织特异表达 → 疾病与靶细胞」进入后续步骤，就不是本复合，改走单点考法卡。",
+        "sentenceParts": {
+          "recognize": "看到「先圈编辑目标：同时改①②两个位点，再看哪个向导对两个位点都高效」，先想「碱基编辑器 × 基因编辑 × 遗传病治疗」这一类多知识点复合。",
+          "judge": "发现题干同时出现「碱基编辑器与向导 RNA、密码子与氨基酸对应、启动子组织特异性、血红蛋白基因突变与靶细胞选择」，并且靠「编辑目标 → 向导效率/序列 → 组织特异表达 → 疾病与靶细胞」接上，就判为「碱基编辑器 × 基因编辑 × 遗传病治疗」。",
+          "exclude": "若题干只考「碱基编辑器与向导 RNA」而无需通过「编辑目标 → 向导效率/序列 → 组织特异表达 → 疾病与靶细胞」进入后续步骤，就不是本复合，改走单点考法卡。"
+        },
+        "logic": {
+          "signal": "先圈编辑目标：同时改①②两个位点，再看哪个向导对两个位点都高效",
+          "candidate": "碱基编辑器 × 基因编辑 × 遗传病治疗",
+          "components": [
+            "碱基编辑器与向导 RNA",
+            "密码子与氨基酸对应",
+            "启动子组织特异性",
+            "血红蛋白基因突变与靶细胞选择"
+          ],
+          "criterion": "ABE 在 sgRNA 引导下使特定位点 A→G，改变 Met→Val；选 sgRNA 要同时满足两个位点编辑效率，还要连到心肌特异性启动子与镰状细胞贫血的靶细胞选择。",
+          "interface": "编辑目标 → 向导效率/序列 → 组织特异表达 → 疾病与靶细胞",
+          "boundary": "若题干只考「碱基编辑器与向导 RNA」而无需通过「编辑目标 → 向导效率/序列 → 组织特异表达 → 疾病与靶细胞」进入后续步骤，就不是本复合，改走单点考法卡。",
+          "check": "sgRNA 写成含 T 的 DNA 序列"
+        }
+      },
+      "after": {
+        "id": "CP-SW-11",
+        "subject": "生物",
+        "kind": "多知识点复合",
+        "name": "碱基编辑器 × 基因编辑 × 遗传病治疗",
+        "components": [
+          "碱基编辑器与向导 RNA",
+          "密码子与氨基酸对应",
+          "启动子组织特异性",
+          "血红蛋白基因突变与靶细胞选择"
+        ],
+        "questionIds": [],
+        "physicsRefs": [],
+        "howCombine": "ABE 在 sgRNA 引导下使特定位点 A→G，改变 Met→Val；选 sgRNA 要同时满足两个位点编辑效率，还要连到心肌特异性启动子与镰状细胞贫血的靶细胞选择。",
+        "see": [
+          "先圈编辑目标：同时改①②两个位点，再看哪个向导对两个位点都高效",
+          "看到 sgRNA 序列，先写 RNA 含 U 不含 T，且与模板链互补",
+          "看到组织特异性启动子，想限制表达部位、减少副作用"
+        ],
+        "think": "先读编辑目标与效率图选向导，再处理序列互补与化学本质；治疗题按“基因突变类型→蛋白异常→靶细胞应能分化成红细胞”。",
+        "basis": [
+          "sgRNA 与 DNA 模板链互补，RNA 用 U 代替 T",
+          "同时编辑两个位点需两个位点都高效的向导",
+          "心肌特异性启动子限定表达组织",
+          "镰状细胞贫血源于血红蛋白基因碱基对替换；造血干细胞可分化为红细胞"
+        ],
+        "order": [
+          "判 CaMKⅡδ 化学本质为蛋白质",
+          "说明心肌特异性启动子目的",
+          "写 sgRNA 序列（U 代 T、互补）",
+          "按两位点效率选 sgRNA6",
+          "答镰状细胞贫血机理与靶细胞"
+        ],
+        "interface": "编辑目标 → 向导效率/序列 → 组织特异表达 → 疾病与靶细胞",
+        "traps": [
+          "sgRNA 写成含 T 的 DNA 序列",
+          "只选对位点①高效的 sgRNA1",
+          "镰状细胞贫血答成染色体变异",
+          "靶细胞写成熟红细胞"
+        ],
+        "status": "draft-待教师审定",
+        "boundary": "若题干只考「碱基编辑器与向导 RNA」而无需通过「编辑目标 → 向导效率/序列 → 组织特异表达 → 疾病与靶细胞」进入后续步骤，就不是本复合，改走单点考法卡。",
+        "sentenceParts": {
+          "recognize": "看到「先圈编辑目标：同时改①②两个位点，再看哪个向导对两个位点都高效」，先想「碱基编辑器 × 基因编辑 × 遗传病治疗」这一类多知识点复合。",
+          "judge": "发现题干同时出现「碱基编辑器与向导 RNA、密码子与氨基酸对应、启动子组织特异性、血红蛋白基因突变与靶细胞选择」，并且靠「编辑目标 → 向导效率/序列 → 组织特异表达 → 疾病与靶细胞」接上，就判为「碱基编辑器 × 基因编辑 × 遗传病治疗」。",
+          "exclude": "若题干只考「碱基编辑器与向导 RNA」而无需通过「编辑目标 → 向导效率/序列 → 组织特异表达 → 疾病与靶细胞」进入后续步骤，就不是本复合，改走单点考法卡。"
+        },
+        "logic": {
+          "signal": "先圈编辑目标：同时改①②两个位点，再看哪个向导对两个位点都高效",
+          "candidate": "碱基编辑器 × 基因编辑 × 遗传病治疗",
+          "components": [
+            "碱基编辑器与向导 RNA",
+            "密码子与氨基酸对应",
+            "启动子组织特异性",
+            "血红蛋白基因突变与靶细胞选择"
+          ],
+          "criterion": "ABE 在 sgRNA 引导下使特定位点 A→G，改变 Met→Val；选 sgRNA 要同时满足两个位点编辑效率，还要连到心肌特异性启动子与镰状细胞贫血的靶细胞选择。",
+          "interface": "编辑目标 → 向导效率/序列 → 组织特异表达 → 疾病与靶细胞",
+          "boundary": "若题干只考「碱基编辑器与向导 RNA」而无需通过「编辑目标 → 向导效率/序列 → 组织特异表达 → 疾病与靶细胞」进入后续步骤，就不是本复合，改走单点考法卡。",
+          "check": "sgRNA 写成含 T 的 DNA 序列"
+        },
+        "disposition": "downgraded-plate-checklist",
+        "d2Ruling": {
+          "ruling": "D2",
+          "date": "2027-01-02",
+          "action": "revoke-cross-question-composite-downgrade-to-plate-checklist",
+          "route": "v33 fixRoute 推荐②：降级为「碱基编辑器与遗传病治疗」考点清单；GK2026-SW-22 各小问并列（编辑目标/效率比较/序列推导/启动子/造血干细胞/镰状突变）。",
+          "source": "用户裁定 D2（MainAgent 落 v34 候选，待主线正式回写）"
+        },
+        "plateChecklist": {
+          "plateName": "碱基编辑器与遗传病治疗（板块考点清单）",
+          "plateCardId": null,
+          "sourceQuestionIds": [
+            "GK2026-SW-22"
+          ],
+          "entries": [
+            "碱基编辑器与向导 RNA",
+            "密码子与氨基酸对应",
+            "启动子组织特异性",
+            "血红蛋白基因突变与靶细胞选择"
+          ],
+          "parallelPoints": [
+            {
+              "questionId": "GK2026-SW-22",
+              "n": 22,
+              "short": "碱基编辑·匹配",
+              "role": "整题级考点入口（D2 撤销跨题复合后保留为板块清单条目；无选项/小问级 id，不伪造小问挂接）",
+              "linkedKnowledgeId": null,
+              "status": "whole-question-entry"
+            }
+          ],
+          "knowledgeHints": [],
+          "gaps": [
+            {
+              "gapId": "GAP-D2-CP-SW-11",
+              "kind": "single-point-card-or-subquestion-id",
+              "note": "启动子、造血干细胞、镰状突变等库内无同名卡；候选不补造。"
+            }
+          ]
+        },
+        "sourceQuestionIds": [
+          "GK2026-SW-22"
+        ]
+      },
+      "note": "v33 fixRoute 推荐②：降级为「碱基编辑器与遗传病治疗」考点清单；GK2026-SW-22 各小问并列（编辑目标/效率比较/序列推导/启动子/造血干细胞/镰状突变）。"
+    },
+    {
+      "cardId": "CP-SW-12",
+      "ruling": "D2",
+      "op": "move",
+      "from": "compositeCards",
+      "to": "plateChecklists",
+      "before": {
+        "id": "CP-SW-12",
+        "subject": "生物",
+        "kind": "多知识点复合",
+        "name": "免疫治疗 × 特异性免疫（工程菌/新抗原）",
+        "components": [
+          "工程菌作为递送载体",
+          "肿瘤新抗原个体化",
+          "抗原呈递与特异性免疫",
+          "免疫监视与免疫清除"
+        ],
+        "questionIds": [
+          "GK2026-SW-12"
+        ],
+        "physicsRefs": [],
+        "howCombine": "把患者肿瘤新抗原基因导入益生菌、肠道表达新抗原以激活特异性免疫；选项把益生菌安全性、个体化、体内存活/免疫监视、树突状细胞呈递串在一起。",
+        "see": [
+          "看到工程菌治疗，先分“工程菌本身”与“人体免疫系统”各负责什么",
+          "看到新抗原，先想个体差异与抗原呈递",
+          "看到免疫监视，先确认主体是人体免疫系统，不是工程菌"
+        ],
+        "think": "按“载体—抗原—呈递—T/B 细胞—杀伤肿瘤”链条判断，每项核对主体与功能是否错位。",
+        "basis": [
+          "益生菌可作为外源基因载体，但作为外来异物会被免疫系统识别清除，不能长期存活",
+          "不同患者肿瘤新抗原不同，需个体化筛选",
+          "树突状细胞摄取加工新抗原并呈递给辅助性 T 细胞，激活特异性免疫"
+        ],
+        "order": [
+          "标工程菌与免疫系统各自角色",
+          "逐项核对安全性/个体化/存活/呈递",
+          "圈出错误项"
+        ],
+        "interface": "工程菌载体 → 新抗原表达 → 树突状细胞呈递 → 特异性免疫",
+        "traps": [
+          "把工程菌当可永久定植的正常菌群",
+          "把人体免疫监视安到工程菌身上",
+          "以为抗原只呈递给 B 细胞"
+        ],
+        "status": "draft-待教师审定",
+        "boundary": "若题干只考「工程菌作为递送载体」而无需通过「工程菌载体 → 新抗原表达 → 树突状细胞呈递 → 特异性免疫」进入后续步骤，就不是本复合，改走单点考法卡。",
+        "sentenceParts": {
+          "recognize": "看到「工程菌治疗，先分“工程菌本身”与“人体免疫系统”各负责什么」，先想「免疫治疗 × 特异性免疫（工程菌/新抗原）」这一类多知识点复合。",
+          "judge": "发现题干同时出现「工程菌作为递送载体、肿瘤新抗原个体化、抗原呈递与特异性免疫、免疫监视与免疫清除」，并且靠「工程菌载体 → 新抗原表达 → 树突状细胞呈递 → 特异性免疫」接上，就判为「免疫治疗 × 特异性免疫（工程菌/新抗原）」。",
+          "exclude": "若题干只考「工程菌作为递送载体」而无需通过「工程菌载体 → 新抗原表达 → 树突状细胞呈递 → 特异性免疫」进入后续步骤，就不是本复合，改走单点考法卡。"
+        },
+        "logic": {
+          "signal": "看到工程菌治疗，先分“工程菌本身”与“人体免疫系统”各负责什么",
+          "candidate": "免疫治疗 × 特异性免疫（工程菌/新抗原）",
+          "components": [
+            "工程菌作为递送载体",
+            "肿瘤新抗原个体化",
+            "抗原呈递与特异性免疫",
+            "免疫监视与免疫清除"
+          ],
+          "criterion": "把患者肿瘤新抗原基因导入益生菌、肠道表达新抗原以激活特异性免疫；选项把益生菌安全性、个体化、体内存活/免疫监视、树突状细胞呈递串在一起。",
+          "interface": "工程菌载体 → 新抗原表达 → 树突状细胞呈递 → 特异性免疫",
+          "boundary": "若题干只考「工程菌作为递送载体」而无需通过「工程菌载体 → 新抗原表达 → 树突状细胞呈递 → 特异性免疫」进入后续步骤，就不是本复合，改走单点考法卡。",
+          "check": "把工程菌当可永久定植的正常菌群"
+        }
+      },
+      "after": {
+        "id": "CP-SW-12",
+        "subject": "生物",
+        "kind": "多知识点复合",
+        "name": "免疫治疗 × 特异性免疫（工程菌/新抗原）",
+        "components": [
+          "工程菌作为递送载体",
+          "肿瘤新抗原个体化",
+          "抗原呈递与特异性免疫",
+          "免疫监视与免疫清除"
+        ],
+        "questionIds": [],
+        "physicsRefs": [],
+        "howCombine": "把患者肿瘤新抗原基因导入益生菌、肠道表达新抗原以激活特异性免疫；选项把益生菌安全性、个体化、体内存活/免疫监视、树突状细胞呈递串在一起。",
+        "see": [
+          "看到工程菌治疗，先分“工程菌本身”与“人体免疫系统”各负责什么",
+          "看到新抗原，先想个体差异与抗原呈递",
+          "看到免疫监视，先确认主体是人体免疫系统，不是工程菌"
+        ],
+        "think": "按“载体—抗原—呈递—T/B 细胞—杀伤肿瘤”链条判断，每项核对主体与功能是否错位。",
+        "basis": [
+          "益生菌可作为外源基因载体，但作为外来异物会被免疫系统识别清除，不能长期存活",
+          "不同患者肿瘤新抗原不同，需个体化筛选",
+          "树突状细胞摄取加工新抗原并呈递给辅助性 T 细胞，激活特异性免疫"
+        ],
+        "order": [
+          "标工程菌与免疫系统各自角色",
+          "逐项核对安全性/个体化/存活/呈递",
+          "圈出错误项"
+        ],
+        "interface": "工程菌载体 → 新抗原表达 → 树突状细胞呈递 → 特异性免疫",
+        "traps": [
+          "把工程菌当可永久定植的正常菌群",
+          "把人体免疫监视安到工程菌身上",
+          "以为抗原只呈递给 B 细胞"
+        ],
+        "status": "draft-待教师审定",
+        "boundary": "若题干只考「工程菌作为递送载体」而无需通过「工程菌载体 → 新抗原表达 → 树突状细胞呈递 → 特异性免疫」进入后续步骤，就不是本复合，改走单点考法卡。",
+        "sentenceParts": {
+          "recognize": "看到「工程菌治疗，先分“工程菌本身”与“人体免疫系统”各负责什么」，先想「免疫治疗 × 特异性免疫（工程菌/新抗原）」这一类多知识点复合。",
+          "judge": "发现题干同时出现「工程菌作为递送载体、肿瘤新抗原个体化、抗原呈递与特异性免疫、免疫监视与免疫清除」，并且靠「工程菌载体 → 新抗原表达 → 树突状细胞呈递 → 特异性免疫」接上，就判为「免疫治疗 × 特异性免疫（工程菌/新抗原）」。",
+          "exclude": "若题干只考「工程菌作为递送载体」而无需通过「工程菌载体 → 新抗原表达 → 树突状细胞呈递 → 特异性免疫」进入后续步骤，就不是本复合，改走单点考法卡。"
+        },
+        "logic": {
+          "signal": "看到工程菌治疗，先分“工程菌本身”与“人体免疫系统”各负责什么",
+          "candidate": "免疫治疗 × 特异性免疫（工程菌/新抗原）",
+          "components": [
+            "工程菌作为递送载体",
+            "肿瘤新抗原个体化",
+            "抗原呈递与特异性免疫",
+            "免疫监视与免疫清除"
+          ],
+          "criterion": "把患者肿瘤新抗原基因导入益生菌、肠道表达新抗原以激活特异性免疫；选项把益生菌安全性、个体化、体内存活/免疫监视、树突状细胞呈递串在一起。",
+          "interface": "工程菌载体 → 新抗原表达 → 树突状细胞呈递 → 特异性免疫",
+          "boundary": "若题干只考「工程菌作为递送载体」而无需通过「工程菌载体 → 新抗原表达 → 树突状细胞呈递 → 特异性免疫」进入后续步骤，就不是本复合，改走单点考法卡。",
+          "check": "把工程菌当可永久定植的正常菌群"
+        },
+        "disposition": "downgraded-plate-checklist",
+        "d2Ruling": {
+          "ruling": "D2",
+          "date": "2027-01-02",
+          "action": "revoke-cross-question-composite-downgrade-to-plate-checklist",
+          "route": "v33 fixRoute 推荐②：降级为「免疫治疗（工程菌/新抗原/免疫监视）」考点清单；GK2026-SW-12 各选项并列（工程菌免疫清除/免疫监视/抗原呈递）。",
+          "source": "用户裁定 D2（MainAgent 落 v34 候选，待主线正式回写）"
+        },
+        "plateChecklist": {
+          "plateName": "免疫治疗（工程菌/新抗原/免疫监视）（板块考点清单）",
+          "plateCardId": null,
+          "sourceQuestionIds": [
+            "GK2026-SW-12"
+          ],
+          "entries": [
+            "工程菌作为递送载体",
+            "肿瘤新抗原个体化",
+            "抗原呈递与特异性免疫",
+            "免疫监视与免疫清除"
+          ],
+          "parallelPoints": [
+            {
+              "questionId": "GK2026-SW-12",
+              "n": 12,
+              "short": "免疫治疗·选非",
+              "role": "整题级考点入口（D2 撤销跨题复合后保留为板块清单条目；无选项/小问级 id，不伪造小问挂接）",
+              "linkedKnowledgeId": null,
+              "status": "whole-question-entry"
+            }
+          ],
+          "knowledgeHints": [
+            {
+              "knowledgeId": "P206-EXAM-0164",
+              "label": "抗原呈递细胞（v33 建议）",
+              "exists": true
+            }
+          ],
+          "gaps": [
+            {
+              "gapId": "GAP-D2-CP-SW-12",
+              "kind": "single-point-card-or-subquestion-id",
+              "note": "选项级单点卡缺失；0164 仅为 v33 建议，未做选项级核验。"
+            }
+          ]
+        },
+        "sourceQuestionIds": [
+          "GK2026-SW-12"
+        ]
+      },
+      "note": "v33 fixRoute 推荐②：降级为「免疫治疗（工程菌/新抗原/免疫监视）」考点清单；GK2026-SW-12 各选项并列（工程菌免疫清除/免疫监视/抗原呈递）。"
+    },
+    {
+      "cardId": "CP-SW-14",
+      "ruling": "D2",
+      "op": "move",
+      "from": "compositeCards",
+      "to": "plateChecklists",
+      "before": {
+        "id": "CP-SW-14",
+        "subject": "生物",
+        "kind": "多知识点复合",
+        "name": "种间关系 × 生态位 × 种群调节",
+        "components": [
+          "捕食的生态学意义",
+          "密度制约因素",
+          "生态位（资源/空间/行为/种间关系）",
+          "濒危物种保护"
+        ],
+        "questionIds": [
+          "GK2026-SW-20"
+        ],
+        "physicsRefs": [],
+        "howCombine": "黑背鸥由啄食鲸尸转为攻击活体南露脊鲸幼崽，使鲸出生率、生殖间隔、行为改变；四问把捕食作用、密度制约、生态位变化与保护措施连成一条生态链。",
+        "see": [
+          "看到食物/捕食关系，先判密度制约因素，并说是在两个种群数量之间的调节",
+          "看到行为/生殖周期改变，生态位不只看空间，还要看行为与种间关系",
+          "保护措施优先就地保护，不写大量捕杀天敌"
+        ],
+        "think": "按“种间关系→种群数量/行为变化→生态位是否改变→可行保护措施”作答，每问先写判断词再给材料依据。",
+        "basis": [
+          "捕食调节两个种群数量，促进协同进化，维持生态系统稳定",
+          "食物/捕食属密度制约因素",
+          "生态位包括空间位置、占用资源、行为与种间关系",
+          "就地保护（自然保护区）是保护濒危物种的可行措施"
+        ],
+        "order": [
+          "答捕食的生态学意义",
+          "判密度制约并给原因",
+          "从行为与种间关系判断生态位改变",
+          "写自然保护区等保护措施"
+        ],
+        "interface": "种间关系变化 → 种群/行为 → 生态位 → 保护措施",
+        "traps": [
+          "把食物误判为非密度制约",
+          "生态位只写空间位置",
+          "保护措施写大量捕杀黑背鸥"
+        ],
+        "status": "draft-待教师审定",
+        "boundary": "若题干只考「捕食的生态学意义」而无需通过「种间关系变化 → 种群/行为 → 生态位 → 保护措施」进入后续步骤，就不是本复合，改走单点考法卡。",
+        "sentenceParts": {
+          "recognize": "看到「食物/捕食关系，先判密度制约因素，并说是在两个种群数量之间的调节」，先想「种间关系 × 生态位 × 种群调节」这一类多知识点复合。",
+          "judge": "发现题干同时出现「捕食的生态学意义、密度制约因素、生态位（资源/空间/行为/种间关系）、濒危物种保护」，并且靠「种间关系变化 → 种群/行为 → 生态位 → 保护措施」接上，就判为「种间关系 × 生态位 × 种群调节」。",
+          "exclude": "若题干只考「捕食的生态学意义」而无需通过「种间关系变化 → 种群/行为 → 生态位 → 保护措施」进入后续步骤，就不是本复合，改走单点考法卡。"
+        },
+        "logic": {
+          "signal": "看到食物/捕食关系，先判密度制约因素，并说是在两个种群数量之间的调节",
+          "candidate": "种间关系 × 生态位 × 种群调节",
+          "components": [
+            "捕食的生态学意义",
+            "密度制约因素",
+            "生态位（资源/空间/行为/种间关系）",
+            "濒危物种保护"
+          ],
+          "criterion": "黑背鸥由啄食鲸尸转为攻击活体南露脊鲸幼崽，使鲸出生率、生殖间隔、行为改变；四问把捕食作用、密度制约、生态位变化与保护措施连成一条生态链。",
+          "interface": "种间关系变化 → 种群/行为 → 生态位 → 保护措施",
+          "boundary": "若题干只考「捕食的生态学意义」而无需通过「种间关系变化 → 种群/行为 → 生态位 → 保护措施」进入后续步骤，就不是本复合，改走单点考法卡。",
+          "check": "把食物误判为非密度制约"
+        }
+      },
+      "after": {
+        "id": "CP-SW-14",
+        "subject": "生物",
+        "kind": "多知识点复合",
+        "name": "种间关系 × 生态位 × 种群调节",
+        "components": [
+          "捕食的生态学意义",
+          "密度制约因素",
+          "生态位（资源/空间/行为/种间关系）",
+          "濒危物种保护"
+        ],
+        "questionIds": [],
+        "physicsRefs": [],
+        "howCombine": "黑背鸥由啄食鲸尸转为攻击活体南露脊鲸幼崽，使鲸出生率、生殖间隔、行为改变；四问把捕食作用、密度制约、生态位变化与保护措施连成一条生态链。",
+        "see": [
+          "看到食物/捕食关系，先判密度制约因素，并说是在两个种群数量之间的调节",
+          "看到行为/生殖周期改变，生态位不只看空间，还要看行为与种间关系",
+          "保护措施优先就地保护，不写大量捕杀天敌"
+        ],
+        "think": "按“种间关系→种群数量/行为变化→生态位是否改变→可行保护措施”作答，每问先写判断词再给材料依据。",
+        "basis": [
+          "捕食调节两个种群数量，促进协同进化，维持生态系统稳定",
+          "食物/捕食属密度制约因素",
+          "生态位包括空间位置、占用资源、行为与种间关系",
+          "就地保护（自然保护区）是保护濒危物种的可行措施"
+        ],
+        "order": [
+          "答捕食的生态学意义",
+          "判密度制约并给原因",
+          "从行为与种间关系判断生态位改变",
+          "写自然保护区等保护措施"
+        ],
+        "interface": "种间关系变化 → 种群/行为 → 生态位 → 保护措施",
+        "traps": [
+          "把食物误判为非密度制约",
+          "生态位只写空间位置",
+          "保护措施写大量捕杀黑背鸥"
+        ],
+        "status": "draft-待教师审定",
+        "boundary": "若题干只考「捕食的生态学意义」而无需通过「种间关系变化 → 种群/行为 → 生态位 → 保护措施」进入后续步骤，就不是本复合，改走单点考法卡。",
+        "sentenceParts": {
+          "recognize": "看到「食物/捕食关系，先判密度制约因素，并说是在两个种群数量之间的调节」，先想「种间关系 × 生态位 × 种群调节」这一类多知识点复合。",
+          "judge": "发现题干同时出现「捕食的生态学意义、密度制约因素、生态位（资源/空间/行为/种间关系）、濒危物种保护」，并且靠「种间关系变化 → 种群/行为 → 生态位 → 保护措施」接上，就判为「种间关系 × 生态位 × 种群调节」。",
+          "exclude": "若题干只考「捕食的生态学意义」而无需通过「种间关系变化 → 种群/行为 → 生态位 → 保护措施」进入后续步骤，就不是本复合，改走单点考法卡。"
+        },
+        "logic": {
+          "signal": "看到食物/捕食关系，先判密度制约因素，并说是在两个种群数量之间的调节",
+          "candidate": "种间关系 × 生态位 × 种群调节",
+          "components": [
+            "捕食的生态学意义",
+            "密度制约因素",
+            "生态位（资源/空间/行为/种间关系）",
+            "濒危物种保护"
+          ],
+          "criterion": "黑背鸥由啄食鲸尸转为攻击活体南露脊鲸幼崽，使鲸出生率、生殖间隔、行为改变；四问把捕食作用、密度制约、生态位变化与保护措施连成一条生态链。",
+          "interface": "种间关系变化 → 种群/行为 → 生态位 → 保护措施",
+          "boundary": "若题干只考「捕食的生态学意义」而无需通过「种间关系变化 → 种群/行为 → 生态位 → 保护措施」进入后续步骤，就不是本复合，改走单点考法卡。",
+          "check": "把食物误判为非密度制约"
+        },
+        "disposition": "downgraded-plate-checklist",
+        "d2Ruling": {
+          "ruling": "D2",
+          "date": "2027-01-02",
+          "action": "revoke-cross-question-composite-downgrade-to-plate-checklist",
+          "route": "v33 fixRoute 推荐②：降级为「种间关系·密度制约·生态位·保护」考点清单；GK2026-SW-20 的 (2)(3) 为共享材料的并列推断（同材料双结论，非前后作答依赖），不构成因果复合。",
+          "source": "用户裁定 D2（MainAgent 落 v34 候选，待主线正式回写）"
+        },
+        "plateChecklist": {
+          "plateName": "种间关系·密度制约·生态位·保护（板块考点清单）",
+          "plateCardId": null,
+          "sourceQuestionIds": [
+            "GK2026-SW-20"
+          ],
+          "entries": [
+            "捕食的生态学意义",
+            "密度制约因素",
+            "生态位（资源/空间/行为/种间关系）",
+            "濒危物种保护"
+          ],
+          "parallelPoints": [
+            {
+              "questionId": "GK2026-SW-20",
+              "n": 20,
+              "short": "种群生态·作答",
+              "role": "整题级考点入口（D2 撤销跨题复合后保留为板块清单条目；无选项/小问级 id，不伪造小问挂接）",
+              "linkedKnowledgeId": null,
+              "status": "whole-question-entry"
+            }
+          ],
+          "knowledgeHints": [
+            {
+              "knowledgeId": "P206-EXAM-0197",
+              "label": "密度制约（v33 建议）",
+              "exists": true
+            },
+            {
+              "knowledgeId": "P206-EXAM-0218",
+              "label": "生态位（v33 建议）",
+              "exists": true
+            }
+          ],
+          "gaps": [
+            {
+              "gapId": "GAP-D2-CP-SW-14",
+              "kind": "single-point-card-or-subquestion-id",
+              "note": "小问级 id 与单点卡缺失；0197/0218 仅为 v33 建议，未做小问级挂载核验。"
+            }
+          ]
+        },
+        "sourceQuestionIds": [
+          "GK2026-SW-20"
+        ]
+      },
+      "note": "v33 fixRoute 推荐②：降级为「种间关系·密度制约·生态位·保护」考点清单；GK2026-SW-20 的 (2)(3) 为共享材料的并列推断（同材料双结论，非前后作答依赖），不构成因果复合。"
+    },
+    {
+      "cardId": "CP-YW-01",
+      "ruling": "D2",
+      "op": "move",
+      "from": "compositeCards",
+      "to": "plateChecklists",
+      "before": {
+        "id": "CP-YW-01",
+        "subject": "语文",
+        "kind": "多知识点复合",
+        "name": "信息类多材料阅读 × 筛选整合/逻辑推断/情境任务",
+        "components": [
+          "筛选并整合信息",
+          "信息比对与逻辑推断",
+          "新闻/论证特点分析",
+          "情境化概括与转述"
+        ],
+        "questionIds": [
+          "GK2026-YW-01",
+          "GK2026-YW-02",
+          "GK2026-YW-03",
+          "GK2026-YW-04",
+          "GK2026-YW-05"
+        ],
+        "physicsRefs": [],
+        "howCombine": "多则材料围绕同一主题（如深渊科考）从不同角度展开；选择题考信息比对与逻辑推断，简答题考概括要点与基于文本提出采访问题，所有题都要求把选项/设问回扣到对应材料。",
+        "see": [
+          "先标材料序号与每则材料的侧重点（人物通讯/科研报道）",
+          "选择题圈选是非、绝对词、时间范围词，回原文逐项比对",
+          "简答题圈问法：概括“表现”、提出“采访问题”并说明理由"
+        ],
+        "think": "选择题把选项拆成若干信息点逐一核对；简答题先定位区间再按角度分层概括，情境任务要带文本依据。",
+        "basis": [
+          "选项正确与否以原文信息与逻辑关系为准",
+          "概括题按“方面+依据”分点",
+          "采访问题须紧扣材料主题、对象与文本依据"
+        ],
+        "order": [
+          "读设问圈选是与限定",
+          "选择题回原文比对时间/范围/程度/因果",
+          "简答题分区间概括或设计问题",
+          "分点检查是否带文本依据"
+        ],
+        "interface": "多材料信息 → 选项比对/要点概括 → 情境任务",
+        "traps": [
+          "把“未曾报道”等同于“未曾探索”",
+          "把不同材料观点混在一起",
+          "简答只抄细节不概括成方面"
+        ],
+        "status": "draft-待教师审定",
+        "boundary": "若题干只考「筛选并整合信息」而无需通过「多材料信息 → 选项比对/要点概括 → 情境任务」进入后续步骤，就不是本复合，改走单点考法卡。",
+        "sentenceParts": {
+          "recognize": "看到「先标材料序号与每则材料的侧重点（人物通讯/科研报道）」，先想「信息类多材料阅读 × 筛选整合/逻辑推断/情境任务」这一类多知识点复合。",
+          "judge": "发现题干同时出现「筛选并整合信息、信息比对与逻辑推断、新闻/论证特点分析、情境化概括与转述」，并且靠「多材料信息 → 选项比对/要点概括 → 情境任务」接上，就判为「信息类多材料阅读 × 筛选整合/逻辑推断/情境任务」。",
+          "exclude": "若题干只考「筛选并整合信息」而无需通过「多材料信息 → 选项比对/要点概括 → 情境任务」进入后续步骤，就不是本复合，改走单点考法卡。"
+        },
+        "logic": {
+          "signal": "先标材料序号与每则材料的侧重点（人物通讯/科研报道）",
+          "candidate": "信息类多材料阅读 × 筛选整合/逻辑推断/情境任务",
+          "components": [
+            "筛选并整合信息",
+            "信息比对与逻辑推断",
+            "新闻/论证特点分析",
+            "情境化概括与转述"
+          ],
+          "criterion": "多则材料围绕同一主题（如深渊科考）从不同角度展开；选择题考信息比对与逻辑推断，简答题考概括要点与基于文本提出采访问题，所有题都要求把选项/设问回扣到对应材料。",
+          "interface": "多材料信息 → 选项比对/要点概括 → 情境任务",
+          "boundary": "若题干只考「筛选并整合信息」而无需通过「多材料信息 → 选项比对/要点概括 → 情境任务」进入后续步骤，就不是本复合，改走单点考法卡。",
+          "check": "把“未曾报道”等同于“未曾探索”"
+        }
+      },
+      "after": {
+        "id": "CP-YW-01",
+        "subject": "语文",
+        "kind": "多知识点复合",
+        "name": "信息类多材料阅读 × 筛选整合/逻辑推断/情境任务",
+        "components": [
+          "筛选并整合信息",
+          "信息比对与逻辑推断",
+          "新闻/论证特点分析",
+          "情境化概括与转述"
+        ],
+        "questionIds": [],
+        "physicsRefs": [],
+        "howCombine": "多则材料围绕同一主题（如深渊科考）从不同角度展开；选择题考信息比对与逻辑推断，简答题考概括要点与基于文本提出采访问题，所有题都要求把选项/设问回扣到对应材料。",
+        "see": [
+          "先标材料序号与每则材料的侧重点（人物通讯/科研报道）",
+          "选择题圈选是非、绝对词、时间范围词，回原文逐项比对",
+          "简答题圈问法：概括“表现”、提出“采访问题”并说明理由"
+        ],
+        "think": "选择题把选项拆成若干信息点逐一核对；简答题先定位区间再按角度分层概括，情境任务要带文本依据。",
+        "basis": [
+          "选项正确与否以原文信息与逻辑关系为准",
+          "概括题按“方面+依据”分点",
+          "采访问题须紧扣材料主题、对象与文本依据"
+        ],
+        "order": [
+          "读设问圈选是与限定",
+          "选择题回原文比对时间/范围/程度/因果",
+          "简答题分区间概括或设计问题",
+          "分点检查是否带文本依据"
+        ],
+        "interface": "多材料信息 → 选项比对/要点概括 → 情境任务",
+        "traps": [
+          "把“未曾报道”等同于“未曾探索”",
+          "把不同材料观点混在一起",
+          "简答只抄细节不概括成方面"
+        ],
+        "status": "draft-待教师审定",
+        "boundary": "若题干只考「筛选并整合信息」而无需通过「多材料信息 → 选项比对/要点概括 → 情境任务」进入后续步骤，就不是本复合，改走单点考法卡。",
+        "sentenceParts": {
+          "recognize": "看到「先标材料序号与每则材料的侧重点（人物通讯/科研报道）」，先想「信息类多材料阅读 × 筛选整合/逻辑推断/情境任务」这一类多知识点复合。",
+          "judge": "发现题干同时出现「筛选并整合信息、信息比对与逻辑推断、新闻/论证特点分析、情境化概括与转述」，并且靠「多材料信息 → 选项比对/要点概括 → 情境任务」接上，就判为「信息类多材料阅读 × 筛选整合/逻辑推断/情境任务」。",
+          "exclude": "若题干只考「筛选并整合信息」而无需通过「多材料信息 → 选项比对/要点概括 → 情境任务」进入后续步骤，就不是本复合，改走单点考法卡。"
+        },
+        "logic": {
+          "signal": "先标材料序号与每则材料的侧重点（人物通讯/科研报道）",
+          "candidate": "信息类多材料阅读 × 筛选整合/逻辑推断/情境任务",
+          "components": [
+            "筛选并整合信息",
+            "信息比对与逻辑推断",
+            "新闻/论证特点分析",
+            "情境化概括与转述"
+          ],
+          "criterion": "多则材料围绕同一主题（如深渊科考）从不同角度展开；选择题考信息比对与逻辑推断，简答题考概括要点与基于文本提出采访问题，所有题都要求把选项/设问回扣到对应材料。",
+          "interface": "多材料信息 → 选项比对/要点概括 → 情境任务",
+          "boundary": "若题干只考「筛选并整合信息」而无需通过「多材料信息 → 选项比对/要点概括 → 情境任务」进入后续步骤，就不是本复合，改走单点考法卡。",
+          "check": "把“未曾报道”等同于“未曾探索”"
+        },
+        "disposition": "downgraded-plate-checklist",
+        "d2Ruling": {
+          "ruling": "D2",
+          "date": "2027-01-02",
+          "action": "revoke-cross-question-composite-downgrade-to-plate-checklist",
+          "route": "v33 fixRoute 路线②（D2 采用）：撤销跨题 C 卡，降级为 QT-YW-INFO 信息类阅读板块考点清单；GK2026-YW-01—05 按筛选整合/推断/概括/情境任务各为单点。",
+          "source": "用户裁定 D2（MainAgent 落 v34 候选，待主线正式回写）"
+        },
+        "plateChecklist": {
+          "plateName": "QT-YW-INFO 信息类阅读板块考点清单",
+          "plateCardId": "QT-YW-INFO",
+          "sourceQuestionIds": [
+            "GK2026-YW-01",
+            "GK2026-YW-02",
+            "GK2026-YW-03",
+            "GK2026-YW-04",
+            "GK2026-YW-05"
+          ],
+          "entries": [
+            "筛选并整合信息",
+            "信息比对与逻辑推断",
+            "新闻/论证特点分析",
+            "情境化概括与转述"
+          ],
+          "parallelPoints": [
+            {
+              "questionId": "GK2026-YW-01",
+              "n": 1,
+              "short": "信息类·选非",
+              "role": "整题级考点入口（D2 撤销跨题复合后保留为板块清单条目；无选项/小问级 id，不伪造小问挂接）",
+              "linkedKnowledgeId": null,
+              "status": "whole-question-entry"
+            },
+            {
+              "questionId": "GK2026-YW-02",
+              "n": 2,
+              "short": "信息类·辨正",
+              "role": "整题级考点入口（D2 撤销跨题复合后保留为板块清单条目；无选项/小问级 id，不伪造小问挂接）",
+              "linkedKnowledgeId": null,
+              "status": "whole-question-entry"
+            },
+            {
+              "questionId": "GK2026-YW-03",
+              "n": 3,
+              "short": "新闻特点·选恰",
+              "role": "整题级考点入口（D2 撤销跨题复合后保留为板块清单条目；无选项/小问级 id，不伪造小问挂接）",
+              "linkedKnowledgeId": null,
+              "status": "whole-question-entry"
+            },
+            {
+              "questionId": "GK2026-YW-04",
+              "n": 4,
+              "short": "领跑表现·概括",
+              "role": "整题级考点入口（D2 撤销跨题复合后保留为板块清单条目；无选项/小问级 id，不伪造小问挂接）",
+              "linkedKnowledgeId": null,
+              "status": "whole-question-entry"
+            },
+            {
+              "questionId": "GK2026-YW-05",
+              "n": 5,
+              "short": "采访问题·设计",
+              "role": "整题级考点入口（D2 撤销跨题复合后保留为板块清单条目；无选项/小问级 id，不伪造小问挂接）",
+              "linkedKnowledgeId": null,
+              "status": "whole-question-entry"
+            }
+          ],
+          "knowledgeHints": [],
+          "gaps": [
+            {
+              "gapId": "GAP-D2-CP-YW-01",
+              "kind": "single-point-card-or-subquestion-id",
+              "note": "q1—q5 题级单点化与小问/题型卡挂载由语文 owner 与 P-203/P-206 流程定；候选不补造。"
+            }
+          ]
+        },
+        "sourceQuestionIds": [
+          "GK2026-YW-01",
+          "GK2026-YW-02",
+          "GK2026-YW-03",
+          "GK2026-YW-04",
+          "GK2026-YW-05"
+        ]
+      },
+      "note": "v33 fixRoute 路线②（D2 采用）：撤销跨题 C 卡，降级为 QT-YW-INFO 信息类阅读板块考点清单；GK2026-YW-01—05 按筛选整合/推断/概括/情境任务各为单点。"
+    },
+    {
+      "cardId": "CP-YW-02",
+      "ruling": "D2",
+      "op": "move",
+      "from": "compositeCards",
+      "to": "plateChecklists",
+      "before": {
+        "id": "CP-YW-02",
+        "subject": "语文",
+        "kind": "多知识点复合",
+        "name": "文学类小说阅读 × 内容鉴赏/画线句/表达效果/语境补写",
+        "components": [
+          "小说内容与艺术特色",
+          "画线句理解",
+          "表达效果分析",
+          "语境补写"
+        ],
+        "questionIds": [
+          "GK2026-YW-06",
+          "GK2026-YW-07",
+          "GK2026-YW-08",
+          "GK2026-YW-09"
+        ],
+        "physicsRefs": [],
+        "howCombine": "同一篇小说的人物、场景与细节贯穿四题：选择题考内容与艺术特色、画线句理解；简答题考描写真切感的表达方式与符合人物情境的补写。",
+        "see": [
+          "先定人物关系、场景与情感基调",
+          "选择题每项回原文找依据；跨文本比较先核对人物动机",
+          "简答题看限定：表达方式/画线句/补写符合谁与什么情境"
+        ],
+        "think": "把“细节—人物心理/性格—情节作用—主题”连成解释链；补写题先锁人物身份与现场语气，再写符合语境的文字。",
+        "basis": [
+          "文学鉴赏以文本细节与语境为依据，术语要落到具体句段",
+          "表达效果需说明对人物、情节、主题或读者的作用",
+          "补写要符合人物、情境与上下文语气"
+        ],
+        "order": [
+          "读题干圈对象与选是非",
+          "选择题回原文核对细节/动机",
+          "简答按“手法/细节—内容—效果”作答",
+          "补写先列人物情境要点再成文"
+        ],
+        "interface": "文本细节 → 人物/情感 → 手法效果 → 情境表达",
+        "traps": [
+          "凭名著印象判断人物动机",
+          "把“没有人开口”直接读成抗议",
+          "补写脱离人物身份与现场情境"
+        ],
+        "status": "draft-待教师审定",
+        "boundary": "若题干只考「小说内容与艺术特色」而无需通过「文本细节 → 人物/情感 → 手法效果 → 情境表达」进入后续步骤，就不是本复合，改走单点考法卡。",
+        "sentenceParts": {
+          "recognize": "看到「先定人物关系、场景与情感基调」，先想「文学类小说阅读 × 内容鉴赏/画线句/表达效果/语境补写」这一类多知识点复合。",
+          "judge": "发现题干同时出现「小说内容与艺术特色、画线句理解、表达效果分析、语境补写」，并且靠「文本细节 → 人物/情感 → 手法效果 → 情境表达」接上，就判为「文学类小说阅读 × 内容鉴赏/画线句/表达效果/语境补写」。",
+          "exclude": "若题干只考「小说内容与艺术特色」而无需通过「文本细节 → 人物/情感 → 手法效果 → 情境表达」进入后续步骤，就不是本复合，改走单点考法卡。"
+        },
+        "logic": {
+          "signal": "先定人物关系、场景与情感基调",
+          "candidate": "文学类小说阅读 × 内容鉴赏/画线句/表达效果/语境补写",
+          "components": [
+            "小说内容与艺术特色",
+            "画线句理解",
+            "表达效果分析",
+            "语境补写"
+          ],
+          "criterion": "同一篇小说的人物、场景与细节贯穿四题：选择题考内容与艺术特色、画线句理解；简答题考描写真切感的表达方式与符合人物情境的补写。",
+          "interface": "文本细节 → 人物/情感 → 手法效果 → 情境表达",
+          "boundary": "若题干只考「小说内容与艺术特色」而无需通过「文本细节 → 人物/情感 → 手法效果 → 情境表达」进入后续步骤，就不是本复合，改走单点考法卡。",
+          "check": "凭名著印象判断人物动机"
+        }
+      },
+      "after": {
+        "id": "CP-YW-02",
+        "subject": "语文",
+        "kind": "多知识点复合",
+        "name": "文学类小说阅读 × 内容鉴赏/画线句/表达效果/语境补写",
+        "components": [
+          "小说内容与艺术特色",
+          "画线句理解",
+          "表达效果分析",
+          "语境补写"
+        ],
+        "questionIds": [],
+        "physicsRefs": [],
+        "howCombine": "同一篇小说的人物、场景与细节贯穿四题：选择题考内容与艺术特色、画线句理解；简答题考描写真切感的表达方式与符合人物情境的补写。",
+        "see": [
+          "先定人物关系、场景与情感基调",
+          "选择题每项回原文找依据；跨文本比较先核对人物动机",
+          "简答题看限定：表达方式/画线句/补写符合谁与什么情境"
+        ],
+        "think": "把“细节—人物心理/性格—情节作用—主题”连成解释链；补写题先锁人物身份与现场语气，再写符合语境的文字。",
+        "basis": [
+          "文学鉴赏以文本细节与语境为依据，术语要落到具体句段",
+          "表达效果需说明对人物、情节、主题或读者的作用",
+          "补写要符合人物、情境与上下文语气"
+        ],
+        "order": [
+          "读题干圈对象与选是非",
+          "选择题回原文核对细节/动机",
+          "简答按“手法/细节—内容—效果”作答",
+          "补写先列人物情境要点再成文"
+        ],
+        "interface": "文本细节 → 人物/情感 → 手法效果 → 情境表达",
+        "traps": [
+          "凭名著印象判断人物动机",
+          "把“没有人开口”直接读成抗议",
+          "补写脱离人物身份与现场情境"
+        ],
+        "status": "draft-待教师审定",
+        "boundary": "若题干只考「小说内容与艺术特色」而无需通过「文本细节 → 人物/情感 → 手法效果 → 情境表达」进入后续步骤，就不是本复合，改走单点考法卡。",
+        "sentenceParts": {
+          "recognize": "看到「先定人物关系、场景与情感基调」，先想「文学类小说阅读 × 内容鉴赏/画线句/表达效果/语境补写」这一类多知识点复合。",
+          "judge": "发现题干同时出现「小说内容与艺术特色、画线句理解、表达效果分析、语境补写」，并且靠「文本细节 → 人物/情感 → 手法效果 → 情境表达」接上，就判为「文学类小说阅读 × 内容鉴赏/画线句/表达效果/语境补写」。",
+          "exclude": "若题干只考「小说内容与艺术特色」而无需通过「文本细节 → 人物/情感 → 手法效果 → 情境表达」进入后续步骤，就不是本复合，改走单点考法卡。"
+        },
+        "logic": {
+          "signal": "先定人物关系、场景与情感基调",
+          "candidate": "文学类小说阅读 × 内容鉴赏/画线句/表达效果/语境补写",
+          "components": [
+            "小说内容与艺术特色",
+            "画线句理解",
+            "表达效果分析",
+            "语境补写"
+          ],
+          "criterion": "同一篇小说的人物、场景与细节贯穿四题：选择题考内容与艺术特色、画线句理解；简答题考描写真切感的表达方式与符合人物情境的补写。",
+          "interface": "文本细节 → 人物/情感 → 手法效果 → 情境表达",
+          "boundary": "若题干只考「小说内容与艺术特色」而无需通过「文本细节 → 人物/情感 → 手法效果 → 情境表达」进入后续步骤，就不是本复合，改走单点考法卡。",
+          "check": "凭名著印象判断人物动机"
+        },
+        "disposition": "downgraded-plate-checklist",
+        "d2Ruling": {
+          "ruling": "D2",
+          "date": "2027-01-02",
+          "action": "revoke-cross-question-composite-downgrade-to-plate-checklist",
+          "route": "v33 fixRoute 路线②（D2 采用）：撤销跨题 C 卡，降级为 QT-YW-LIT 小说阅读板块考点清单；GK2026-YW-06—09 各为单点（手法识别与补写迁移仅为弱链，q9 评分口径未要求手法，不成立跨题复合）。",
+          "source": "用户裁定 D2（MainAgent 落 v34 候选，待主线正式回写）"
+        },
+        "plateChecklist": {
+          "plateName": "QT-YW-LIT 小说阅读板块考点清单",
+          "plateCardId": "QT-YW-LIT",
+          "sourceQuestionIds": [
+            "GK2026-YW-06",
+            "GK2026-YW-07",
+            "GK2026-YW-08",
+            "GK2026-YW-09"
+          ],
+          "entries": [
+            "小说内容与艺术特色",
+            "画线句理解",
+            "表达效果分析",
+            "语境补写"
+          ],
+          "parallelPoints": [
+            {
+              "questionId": "GK2026-YW-06",
+              "n": 6,
+              "short": "小说鉴赏·选非",
+              "role": "整题级考点入口（D2 撤销跨题复合后保留为板块清单条目；无选项/小问级 id，不伪造小问挂接）",
+              "linkedKnowledgeId": null,
+              "status": "whole-question-entry"
+            },
+            {
+              "questionId": "GK2026-YW-07",
+              "n": 7,
+              "short": "画线句·理解",
+              "role": "整题级考点入口（D2 撤销跨题复合后保留为板块清单条目；无选项/小问级 id，不伪造小问挂接）",
+              "linkedKnowledgeId": null,
+              "status": "whole-question-entry"
+            },
+            {
+              "questionId": "GK2026-YW-08",
+              "n": 8,
+              "short": "真切感·分析",
+              "role": "整题级考点入口（D2 撤销跨题复合后保留为板块清单条目；无选项/小问级 id，不伪造小问挂接）",
+              "linkedKnowledgeId": null,
+              "status": "whole-question-entry"
+            },
+            {
+              "questionId": "GK2026-YW-09",
+              "n": 9,
+              "short": "语境补写·列文",
+              "role": "整题级考点入口（D2 撤销跨题复合后保留为板块清单条目；无选项/小问级 id，不伪造小问挂接）",
+              "linkedKnowledgeId": null,
+              "status": "whole-question-entry"
+            }
+          ],
+          "knowledgeHints": [],
+          "gaps": [
+            {
+              "gapId": "GAP-D2-CP-YW-02",
+              "kind": "single-point-card-or-subquestion-id",
+              "note": "q6—q9 题级单点化由语文 owner 定；候选不补造。"
+            }
+          ]
+        },
+        "sourceQuestionIds": [
+          "GK2026-YW-06",
+          "GK2026-YW-07",
+          "GK2026-YW-08",
+          "GK2026-YW-09"
+        ]
+      },
+      "note": "v33 fixRoute 路线②（D2 采用）：撤销跨题 C 卡，降级为 QT-YW-LIT 小说阅读板块考点清单；GK2026-YW-06—09 各为单点（手法识别与补写迁移仅为弱链，q9 评分口径未要求手法，不成立跨题复合）。"
+    },
+    {
+      "cardId": "CP-YW-03",
+      "ruling": "D2",
+      "op": "move",
+      "from": "compositeCards",
+      "to": "plateChecklists",
+      "before": {
+        "id": "CP-YW-03",
+        "subject": "语文",
+        "kind": "多知识点复合",
+        "name": "文言文阅读 × 断句/实词/概述/翻译/多材料论证",
+        "components": [
+          "断句",
+          "实词与课内比较",
+          "内容概述与细节比对",
+          "翻译（留删换调补）",
+          "多材料观点论证"
+        ],
+        "questionIds": [
+          "GK2026-YW-10",
+          "GK2026-YW-11",
+          "GK2026-YW-12",
+          "GK2026-YW-13",
+          "GK2026-YW-14"
+        ],
+        "physicsRefs": [],
+        "howCombine": "文言文五题共享同一文本与课内知识：断句靠句意与语法，实词与课内比较，概述题回原文比对细节，翻译落实关键词/句式，多材料题用原文事实印证观点。",
+        "see": [
+          "先通读全文知人论事",
+          "断句圈断句数量、主谓、假设/反问句",
+          "翻译先圈关键词（通假、活用、句式）并补主语",
+          "多材料题先释观点关键词，再找材料事实"
+        ],
+        "think": "断句先译成现代句子再切；翻译字字落实、以直译为主；多材料题先亮观点再给两条原文依据，确保方向一致。",
+        "basis": [
+          "断句以句意完整与语法结构为据",
+          "翻译以原文字词、句式与语境为据",
+          "多材料论证以材料事实能支撑观点为据"
+        ],
+        "order": [
+          "通读全文",
+          "断句并核对数量",
+          "逐题回原文对实词/概述",
+          "翻译圈关键词补主语调语序",
+          "多材料题亮观点+两条依据"
+        ],
+        "interface": "文言词句 → 句意/文意 → 观点与材料互证",
+        "traps": [
+          "断句只凭虚词或节奏",
+          "翻译漏通假/活用/主语",
+          "多材料题观点与理由矛盾"
+        ],
+        "status": "draft-待教师审定",
+        "boundary": "若题干只考「断句」而无需通过「文言词句 → 句意/文意 → 观点与材料互证」进入后续步骤，就不是本复合，改走单点考法卡。",
+        "sentenceParts": {
+          "recognize": "看到「先通读全文知人论事」，先想「文言文阅读 × 断句/实词/概述/翻译/多材料论证」这一类多知识点复合。",
+          "judge": "发现题干同时出现「断句、实词与课内比较、内容概述与细节比对、翻译（留删换调补）、多材料观点论证」，并且靠「文言词句 → 句意/文意 → 观点与材料互证」接上，就判为「文言文阅读 × 断句/实词/概述/翻译/多材料论证」。",
+          "exclude": "若题干只考「断句」而无需通过「文言词句 → 句意/文意 → 观点与材料互证」进入后续步骤，就不是本复合，改走单点考法卡。"
+        },
+        "logic": {
+          "signal": "先通读全文知人论事",
+          "candidate": "文言文阅读 × 断句/实词/概述/翻译/多材料论证",
+          "components": [
+            "断句",
+            "实词与课内比较",
+            "内容概述与细节比对",
+            "翻译（留删换调补）",
+            "多材料观点论证"
+          ],
+          "criterion": "文言文五题共享同一文本与课内知识：断句靠句意与语法，实词与课内比较，概述题回原文比对细节，翻译落实关键词/句式，多材料题用原文事实印证观点。",
+          "interface": "文言词句 → 句意/文意 → 观点与材料互证",
+          "boundary": "若题干只考「断句」而无需通过「文言词句 → 句意/文意 → 观点与材料互证」进入后续步骤，就不是本复合，改走单点考法卡。",
+          "check": "断句只凭虚词或节奏"
+        }
+      },
+      "after": {
+        "id": "CP-YW-03",
+        "subject": "语文",
+        "kind": "多知识点复合",
+        "name": "文言文阅读 × 断句/实词/概述/翻译/多材料论证",
+        "components": [
+          "断句",
+          "实词与课内比较",
+          "内容概述与细节比对",
+          "翻译（留删换调补）",
+          "多材料观点论证"
+        ],
+        "questionIds": [],
+        "physicsRefs": [],
+        "howCombine": "文言文五题共享同一文本与课内知识：断句靠句意与语法，实词与课内比较，概述题回原文比对细节，翻译落实关键词/句式，多材料题用原文事实印证观点。",
+        "see": [
+          "先通读全文知人论事",
+          "断句圈断句数量、主谓、假设/反问句",
+          "翻译先圈关键词（通假、活用、句式）并补主语",
+          "多材料题先释观点关键词，再找材料事实"
+        ],
+        "think": "断句先译成现代句子再切；翻译字字落实、以直译为主；多材料题先亮观点再给两条原文依据，确保方向一致。",
+        "basis": [
+          "断句以句意完整与语法结构为据",
+          "翻译以原文字词、句式与语境为据",
+          "多材料论证以材料事实能支撑观点为据"
+        ],
+        "order": [
+          "通读全文",
+          "断句并核对数量",
+          "逐题回原文对实词/概述",
+          "翻译圈关键词补主语调语序",
+          "多材料题亮观点+两条依据"
+        ],
+        "interface": "文言词句 → 句意/文意 → 观点与材料互证",
+        "traps": [
+          "断句只凭虚词或节奏",
+          "翻译漏通假/活用/主语",
+          "多材料题观点与理由矛盾"
+        ],
+        "status": "draft-待教师审定",
+        "boundary": "若题干只考「断句」而无需通过「文言词句 → 句意/文意 → 观点与材料互证」进入后续步骤，就不是本复合，改走单点考法卡。",
+        "sentenceParts": {
+          "recognize": "看到「先通读全文知人论事」，先想「文言文阅读 × 断句/实词/概述/翻译/多材料论证」这一类多知识点复合。",
+          "judge": "发现题干同时出现「断句、实词与课内比较、内容概述与细节比对、翻译（留删换调补）、多材料观点论证」，并且靠「文言词句 → 句意/文意 → 观点与材料互证」接上，就判为「文言文阅读 × 断句/实词/概述/翻译/多材料论证」。",
+          "exclude": "若题干只考「断句」而无需通过「文言词句 → 句意/文意 → 观点与材料互证」进入后续步骤，就不是本复合，改走单点考法卡。"
+        },
+        "logic": {
+          "signal": "先通读全文知人论事",
+          "candidate": "文言文阅读 × 断句/实词/概述/翻译/多材料论证",
+          "components": [
+            "断句",
+            "实词与课内比较",
+            "内容概述与细节比对",
+            "翻译（留删换调补）",
+            "多材料观点论证"
+          ],
+          "criterion": "文言文五题共享同一文本与课内知识：断句靠句意与语法，实词与课内比较，概述题回原文比对细节，翻译落实关键词/句式，多材料题用原文事实印证观点。",
+          "interface": "文言词句 → 句意/文意 → 观点与材料互证",
+          "boundary": "若题干只考「断句」而无需通过「文言词句 → 句意/文意 → 观点与材料互证」进入后续步骤，就不是本复合，改走单点考法卡。",
+          "check": "断句只凭虚词或节奏"
+        },
+        "disposition": "downgraded-plate-checklist",
+        "d2Ruling": {
+          "ruling": "D2",
+          "date": "2027-01-02",
+          "action": "revoke-cross-question-composite-downgrade-to-plate-checklist",
+          "route": "v33 fixRoute 路线②（D2 采用）：撤销跨题 C 卡，降级为 QT-YW-CLASSICAL 文言文板块考点清单；GK2026-YW-10—14 各为单点（翻译落实与论证调用为弱链，q14 另有击鼓聚民主论据）。",
+          "source": "用户裁定 D2（MainAgent 落 v34 候选，待主线正式回写）"
+        },
+        "plateChecklist": {
+          "plateName": "QT-YW-CLASSICAL 文言文板块考点清单",
+          "plateCardId": "QT-YW-CLASSICAL",
+          "sourceQuestionIds": [
+            "GK2026-YW-10",
+            "GK2026-YW-11",
+            "GK2026-YW-12",
+            "GK2026-YW-13",
+            "GK2026-YW-14"
+          ],
+          "entries": [
+            "断句",
+            "实词与课内比较",
+            "内容概述与细节比对",
+            "翻译（留删换调补）",
+            "多材料观点论证"
+          ],
+          "parallelPoints": [
+            {
+              "questionId": "GK2026-YW-10",
+              "n": 10,
+              "short": "文言·断句",
+              "role": "整题级考点入口（D2 撤销跨题复合后保留为板块清单条目；无选项/小问级 id，不伪造小问挂接）",
+              "linkedKnowledgeId": null,
+              "status": "whole-question-entry"
+            },
+            {
+              "questionId": "GK2026-YW-11",
+              "n": 11,
+              "short": "文言实词·比较",
+              "role": "整题级考点入口（D2 撤销跨题复合后保留为板块清单条目；无选项/小问级 id，不伪造小问挂接）",
+              "linkedKnowledgeId": null,
+              "status": "whole-question-entry"
+            },
+            {
+              "questionId": "GK2026-YW-12",
+              "n": 12,
+              "short": "文言概述·选非",
+              "role": "整题级考点入口（D2 撤销跨题复合后保留为板块清单条目；无选项/小问级 id，不伪造小问挂接）",
+              "linkedKnowledgeId": null,
+              "status": "whole-question-entry"
+            },
+            {
+              "questionId": "GK2026-YW-13",
+              "n": 13,
+              "short": "文言翻译·落实",
+              "role": "整题级考点入口（D2 撤销跨题复合后保留为板块清单条目；无选项/小问级 id，不伪造小问挂接）",
+              "linkedKnowledgeId": null,
+              "status": "whole-question-entry"
+            },
+            {
+              "questionId": "GK2026-YW-14",
+              "n": 14,
+              "short": "材料印证·观点",
+              "role": "整题级考点入口（D2 撤销跨题复合后保留为板块清单条目；无选项/小问级 id，不伪造小问挂接）",
+              "linkedKnowledgeId": null,
+              "status": "whole-question-entry"
+            }
+          ],
+          "knowledgeHints": [],
+          "gaps": [
+            {
+              "gapId": "GAP-D2-CP-YW-03",
+              "kind": "single-point-card-or-subquestion-id",
+              "note": "q10—q14 题级单点化由语文 owner 定；候选不补造。"
+            }
+          ]
+        },
+        "sourceQuestionIds": [
+          "GK2026-YW-10",
+          "GK2026-YW-11",
+          "GK2026-YW-12",
+          "GK2026-YW-13",
+          "GK2026-YW-14"
+        ]
+      },
+      "note": "v33 fixRoute 路线②（D2 采用）：撤销跨题 C 卡，降级为 QT-YW-CLASSICAL 文言文板块考点清单；GK2026-YW-10—14 各为单点（翻译落实与论证调用为弱链，q14 另有击鼓聚民主论据）。"
+    },
+    {
+      "cardId": "CP-YW-05",
+      "ruling": "D2",
+      "op": "move",
+      "from": "compositeCards",
+      "to": "plateChecklists",
+      "before": {
+        "id": "CP-YW-05",
+        "subject": "语文",
+        "kind": "多知识点复合",
+        "name": "语言文字运用 × 错别字/衔接/病句/词义释义",
+        "components": [
+          "错别字辨析",
+          "语句复位与语序衔接",
+          "病句辨析与修改",
+          "词语语境义与造句"
+        ],
+        "questionIds": [
+          "GK2026-YW-18",
+          "GK2026-YW-19",
+          "GK2026-YW-20",
+          "GK2026-YW-21"
+        ],
+        "physicsRefs": [],
+        "howCombine": "同一语段承载四类语用任务：字词书写、语句衔接、语法病句、词义演变；每类都要回到语境，不靠孤立背诵。",
+        "see": [
+          "圈题干范围（哪段、几处）与任务（找/改/排序/释义）",
+          "错别字看词义与同音形近；衔接看前后句与关联词；病句先缩主干",
+          "释义题回原文找不同语境义，区分词性"
+        ],
+        "think": "先回语境，再按各题判据操作；修改病句以“不改原意、改对为止”为限，排序要把选项放回原文通读。",
+        "basis": [
+          "错别字以词义与固定写法为据",
+          "语句衔接看话题一致、关联词、指代与首尾呼应",
+          "病句以语法结构与逻辑为据",
+          "词语释义要区分语境中的词性与义项"
+        ],
+        "order": [
+          "明确每题范围与任务",
+          "错别字逐词回句义判断",
+          "排序先看横线前后句与关联词",
+          "病句缩主干找杂糅/缺主语",
+          "释义回原文找两个语境义并造句"
+        ],
+        "interface": "语段语境 → 字词/句式/逻辑 → 修改与表达",
+        "traps": [
+          "超出限定范围找错别字",
+          "病句改多/改少/改原意",
+          "排序只看单句通顺",
+          "两个义项没有区别"
+        ],
+        "status": "draft-待教师审定",
+        "boundary": "若题干只考「错别字辨析」而无需通过「语段语境 → 字词/句式/逻辑 → 修改与表达」进入后续步骤，就不是本复合，改走单点考法卡。",
+        "sentenceParts": {
+          "recognize": "看到「圈题干范围（哪段、几处）与任务（找/改/排序/释义）」，先想「语言文字运用 × 错别字/衔接/病句/词义释义」这一类多知识点复合。",
+          "judge": "发现题干同时出现「错别字辨析、语句复位与语序衔接、病句辨析与修改、词语语境义与造句」，并且靠「语段语境 → 字词/句式/逻辑 → 修改与表达」接上，就判为「语言文字运用 × 错别字/衔接/病句/词义释义」。",
+          "exclude": "若题干只考「错别字辨析」而无需通过「语段语境 → 字词/句式/逻辑 → 修改与表达」进入后续步骤，就不是本复合，改走单点考法卡。"
+        },
+        "logic": {
+          "signal": "圈题干范围（哪段、几处）与任务（找/改/排序/释义）",
+          "candidate": "语言文字运用 × 错别字/衔接/病句/词义释义",
+          "components": [
+            "错别字辨析",
+            "语句复位与语序衔接",
+            "病句辨析与修改",
+            "词语语境义与造句"
+          ],
+          "criterion": "同一语段承载四类语用任务：字词书写、语句衔接、语法病句、词义演变；每类都要回到语境，不靠孤立背诵。",
+          "interface": "语段语境 → 字词/句式/逻辑 → 修改与表达",
+          "boundary": "若题干只考「错别字辨析」而无需通过「语段语境 → 字词/句式/逻辑 → 修改与表达」进入后续步骤，就不是本复合，改走单点考法卡。",
+          "check": "超出限定范围找错别字"
+        }
+      },
+      "after": {
+        "id": "CP-YW-05",
+        "subject": "语文",
+        "kind": "多知识点复合",
+        "name": "语言文字运用 × 错别字/衔接/病句/词义释义",
+        "components": [
+          "错别字辨析",
+          "语句复位与语序衔接",
+          "病句辨析与修改",
+          "词语语境义与造句"
+        ],
+        "questionIds": [],
+        "physicsRefs": [],
+        "howCombine": "同一语段承载四类语用任务：字词书写、语句衔接、语法病句、词义演变；每类都要回到语境，不靠孤立背诵。",
+        "see": [
+          "圈题干范围（哪段、几处）与任务（找/改/排序/释义）",
+          "错别字看词义与同音形近；衔接看前后句与关联词；病句先缩主干",
+          "释义题回原文找不同语境义，区分词性"
+        ],
+        "think": "先回语境，再按各题判据操作；修改病句以“不改原意、改对为止”为限，排序要把选项放回原文通读。",
+        "basis": [
+          "错别字以词义与固定写法为据",
+          "语句衔接看话题一致、关联词、指代与首尾呼应",
+          "病句以语法结构与逻辑为据",
+          "词语释义要区分语境中的词性与义项"
+        ],
+        "order": [
+          "明确每题范围与任务",
+          "错别字逐词回句义判断",
+          "排序先看横线前后句与关联词",
+          "病句缩主干找杂糅/缺主语",
+          "释义回原文找两个语境义并造句"
+        ],
+        "interface": "语段语境 → 字词/句式/逻辑 → 修改与表达",
+        "traps": [
+          "超出限定范围找错别字",
+          "病句改多/改少/改原意",
+          "排序只看单句通顺",
+          "两个义项没有区别"
+        ],
+        "status": "draft-待教师审定",
+        "boundary": "若题干只考「错别字辨析」而无需通过「语段语境 → 字词/句式/逻辑 → 修改与表达」进入后续步骤，就不是本复合，改走单点考法卡。",
+        "sentenceParts": {
+          "recognize": "看到「圈题干范围（哪段、几处）与任务（找/改/排序/释义）」，先想「语言文字运用 × 错别字/衔接/病句/词义释义」这一类多知识点复合。",
+          "judge": "发现题干同时出现「错别字辨析、语句复位与语序衔接、病句辨析与修改、词语语境义与造句」，并且靠「语段语境 → 字词/句式/逻辑 → 修改与表达」接上，就判为「语言文字运用 × 错别字/衔接/病句/词义释义」。",
+          "exclude": "若题干只考「错别字辨析」而无需通过「语段语境 → 字词/句式/逻辑 → 修改与表达」进入后续步骤，就不是本复合，改走单点考法卡。"
+        },
+        "logic": {
+          "signal": "圈题干范围（哪段、几处）与任务（找/改/排序/释义）",
+          "candidate": "语言文字运用 × 错别字/衔接/病句/词义释义",
+          "components": [
+            "错别字辨析",
+            "语句复位与语序衔接",
+            "病句辨析与修改",
+            "词语语境义与造句"
+          ],
+          "criterion": "同一语段承载四类语用任务：字词书写、语句衔接、语法病句、词义演变；每类都要回到语境，不靠孤立背诵。",
+          "interface": "语段语境 → 字词/句式/逻辑 → 修改与表达",
+          "boundary": "若题干只考「错别字辨析」而无需通过「语段语境 → 字词/句式/逻辑 → 修改与表达」进入后续步骤，就不是本复合，改走单点考法卡。",
+          "check": "超出限定范围找错别字"
+        },
+        "disposition": "downgraded-plate-checklist",
+        "d2Ruling": {
+          "ruling": "D2",
+          "date": "2027-01-02",
+          "action": "revoke-cross-question-composite-downgrade-to-plate-checklist",
+          "route": "v33 fixRoute 降级路线①（D2 明确按此处理）：撤销跨题 C 卡，改为 QT-YW-LANGUAGE 语言文字运用板块考点清单；GK2026-YW-18 错别字、19 语句衔接排序、20 病句修改、21 词语语境义释义与造句各为单点（四题仅共享语段，彼此无输入输出）。",
+          "source": "用户裁定 D2（MainAgent 落 v34 候选，待主线正式回写）"
+        },
+        "plateChecklist": {
+          "plateName": "QT-YW-LANGUAGE 语言文字运用板块考点清单",
+          "plateCardId": "QT-YW-LANGUAGE",
+          "sourceQuestionIds": [
+            "GK2026-YW-18",
+            "GK2026-YW-19",
+            "GK2026-YW-20",
+            "GK2026-YW-21"
+          ],
+          "entries": [
+            "错别字辨析",
+            "语句复位与语序衔接",
+            "病句辨析与修改",
+            "词语语境义与造句"
+          ],
+          "parallelPoints": [
+            {
+              "questionId": "GK2026-YW-18",
+              "n": 18,
+              "short": "错别字·辨析",
+              "role": "整题级考点入口（D2 撤销跨题复合后保留为板块清单条目；无选项/小问级 id，不伪造小问挂接）",
+              "linkedKnowledgeId": null,
+              "status": "whole-question-entry"
+            },
+            {
+              "questionId": "GK2026-YW-19",
+              "n": 19,
+              "short": "语句复位·排序",
+              "role": "整题级考点入口（D2 撤销跨题复合后保留为板块清单条目；无选项/小问级 id，不伪造小问挂接）",
+              "linkedKnowledgeId": null,
+              "status": "whole-question-entry"
+            },
+            {
+              "questionId": "GK2026-YW-20",
+              "n": 20,
+              "short": "病句·修改",
+              "role": "整题级考点入口（D2 撤销跨题复合后保留为板块清单条目；无选项/小问级 id，不伪造小问挂接）",
+              "linkedKnowledgeId": null,
+              "status": "whole-question-entry"
+            },
+            {
+              "questionId": "GK2026-YW-21",
+              "n": 21,
+              "short": "热词释义·造句",
+              "role": "整题级考点入口（D2 撤销跨题复合后保留为板块清单条目；无选项/小问级 id，不伪造小问挂接）",
+              "linkedKnowledgeId": null,
+              "status": "whole-question-entry"
+            }
+          ],
+          "knowledgeHints": [],
+          "gaps": [
+            {
+              "gapId": "GAP-D2-CP-YW-05",
+              "kind": "single-point-card-or-subquestion-id",
+              "note": "q18—q21 题级单点化（q20 病句诊断链/q21 义项归纳链若要保留单题内部复合，需语文 owner 另开候选）；候选不补造。"
+            }
+          ]
+        },
+        "sourceQuestionIds": [
+          "GK2026-YW-18",
+          "GK2026-YW-19",
+          "GK2026-YW-20",
+          "GK2026-YW-21"
+        ]
+      },
+      "note": "v33 fixRoute 降级路线①（D2 明确按此处理）：撤销跨题 C 卡，改为 QT-YW-LANGUAGE 语言文字运用板块考点清单；GK2026-YW-18 错别字、19 语句衔接排序、20 病句修改、21 词语语境义释义与造句各为单点（四题仅共享语段，彼此无输入输出）。"
+    },
+    {
+      "cardId": "CP-SW-09",
+      "ruling": "D2",
+      "op": "set",
+      "path": "name",
+      "before": "基因定位 × 体细胞杂交 × 荧光原位杂交",
+      "after": "体细胞杂交交集法基因定位",
+      "note": "D2 更名聚焦真链"
+    },
+    {
+      "cardId": "CP-SW-09",
+      "ruling": "D2",
+      "op": "set",
+      "path": "components",
+      "before": [
+        "细胞融合诱导剂",
+        "电泳条带与融合细胞染色体表",
+        "交集法定位",
+        "有丝分裂中期与姐妹染色单体",
+        "表观遗传"
+      ],
+      "after": [
+        "体细胞杂交：人—鼠细胞融合获得含人染色体的融合细胞（实验一）",
+        "电泳条带与融合细胞人染色体表：阳性克隆 A/C/F 共有、阴性克隆 B/D/E 共有缺",
+        "交集法定位：A/C/F 均含人 2 号染色体、B/D/E 均不含 → L 基因定位于人 2 号染色体（SW-19(2)→(3)）"
+      ],
+      "note": "仅保留 (2)(3) 真链组件；(1)(4)(5) 移出为并列单点"
+    },
+    {
+      "cardId": "CP-SW-09",
+      "ruling": "D2",
+      "op": "set",
+      "path": "howCombine",
+      "before": "实验一用电泳与融合细胞人染色体表做交集定位 L 基因；实验二用荧光探针在同一染色体出现两个信号点，连到 DNA 复制与姐妹染色单体；最后一问连到甲基化表观遗传。",
+      "after": "仅 SW-19(2)→(3) 构成真实答案传递：(2) 由电泳条带确定含 L 基因的阳性融合细胞为 A、C、F；(3) 结合图 2 融合细胞人染色体表，取「阳性组共有、阴性组共有缺」的交集，推出 L 基因位于人 2 号染色体。其余小问不消费该定位结论：(1) PEG 诱导剂为并列单点；(4) 实验二荧光原位杂交双信号（姐妹染色单体）为独立图 3 情境；(5) 甲基化表观遗传为并列单点（可挂 P206-EXAM-0111），均不进入本复合接口。",
+      "note": "整卡同步：仅 (2)(3) 构成复合，其余小问并列"
+    },
+    {
+      "cardId": "CP-SW-09",
+      "ruling": "D2",
+      "op": "set",
+      "path": "interface",
+      "before": "细胞融合/电泳 → 交集定位 → 染色体复制 → 表观遗传",
+      "after": "SW-19(2) 阳性细胞集合 {A,C,F}（电泳 L 基因条带）→ SW-19(3) 与融合细胞人染色体表取交集 → 人 2 号染色体（L 基因定位结论）。仅 (2)→(3) 有输入输出传递；(1)(4)(5) 为同题并列单点，不接在本链上。",
+      "note": "接口收窄为 (2)→(3) 答案传递"
+    },
+    {
+      "cardId": "CP-SW-09",
+      "ruling": "D2",
+      "op": "set",
+      "path": "boundary",
+      "before": "若题干只考「细胞融合诱导剂」而无需通过「细胞融合/电泳 → 交集定位 → 染色体复制 → 表观遗传」进入后续步骤，就不是本复合，改走单点考法卡。",
+      "after": "仅当题目同时要求「由电泳确定阳性细胞」并「结合染色体表用交集法定位基因」、且后一问消费前一问的阳性细胞集合时，才是本复合（SW-19(2)→(3)）。若只考 (1) 融合诱导剂、(4) 荧光信号/姐妹染色单体、(5) 表观遗传，或不要求交集定位，就不是本复合，按同题并列单点处理（无现成单点卡时只登记缺口，不补造卡、不伪造指针）。",
+      "note": "边界同步"
+    },
+    {
+      "cardId": "CP-SW-09",
+      "ruling": "D2",
+      "op": "set",
+      "path": "think",
+      "before": "先按实验一找阳性克隆共同含的人染色体，再按实验二解释信号点，最后按“序列未变、表达变”判表观遗传。",
+      "after": "先做 SW-19(2)：由电泳条带确定含 L 基因的阳性融合细胞 A、C、F；再做 (3)：与图 2 人染色体表取交集，A/C/F 均含 2 号、B/D/E 均不含，定位 L 基因在人 2 号染色体。注意 (1) PEG 诱导剂、(4) 双信号=姐妹染色单体、(5) 甲基化表观遗传是并列单点，不构成 (2)→(3) 链。",
+      "note": ""
+    },
+    {
+      "cardId": "CP-SW-09",
+      "ruling": "D2",
+      "op": "set",
+      "path": "see",
+      "before": [
+        "看到“阳性细胞共有、阴性细胞共有缺”，先做交集定位",
+        "看到一条染色体两个荧光信号，不是两条同源染色体，而是复制后的两条姐妹染色单体",
+        "看到甲基化/表达降低而序列未变→表观遗传"
+      ],
+      "after": [
+        "看到「阳性细胞共有、阴性细胞共有缺」，先做交集定位（SW-19(2)→(3)）",
+        "看到电泳 L 基因条带：先圈出 A、C、F 等阳性细胞，再与染色体表逐行核对",
+        "看到 (1) 诱导剂、(4) 荧光双信号、(5) 甲基化，按并列单点处理，不并入交集链"
+      ],
+      "note": ""
+    },
+    {
+      "cardId": "CP-SW-09",
+      "ruling": "D2",
+      "op": "set",
+      "path": "basis",
+      "before": [
+        "PEG 可诱导动物细胞融合；灭活病毒不是化学试剂",
+        "交集法：阳性细胞共有的人染色体=目的基因所在",
+        "有丝分裂中期染色体形态数目最清晰",
+        "每条染色体复制后有两条姐妹染色单体，都可结合探针"
+      ],
+      "after": [
+        "交集法：阳性细胞共有的人染色体 = 目的基因所在染色体；本题为 A/C/F 共有 2 号、B/D/E 均无 2 号",
+        "SW-19(2) 输出阳性细胞集合 {A,C,F}，是 (3) 交集定位的输入",
+        "并列单点 (1)：PEG 是化学诱导剂，灭活病毒不是化学试剂（库内暂无同名卡，缺口 GAP-D2-CP-SW-09-1）",
+        "并列单点 (4)：有丝分裂中期染色体形态数目最清晰；复制后每条染色体含两条姐妹染色单体，各结合探针（库内无 FISH/姐妹染色单体同名卡，缺口 GAP-D2-CP-SW-09-4；P206-EXAM-0115《基因重组》仅顺带提及，不挂为对应卡）",
+        "并列单点 (5)：甲基化修饰增加、表达降低而 DNA 序列未变→表观遗传，挂 P206-EXAM-0111《表观遗传》"
+      ],
+      "note": ""
+    },
+    {
+      "cardId": "CP-SW-09",
+      "ruling": "D2",
+      "op": "set",
+      "path": "order",
+      "before": [
+        "写融合诱导剂 PEG",
+        "由电泳阳性和染色体表取交集定位",
+        "判断观察时期与双信号原因",
+        "由甲基化判表观遗传"
+      ],
+      "after": [
+        "(2) 由电泳条带确定阳性融合细胞 A、C、F",
+        "(3) 与图 2 染色体表取交集：A/C/F 均含 2 号、B/D/E 均不含 → L 基因定位 2 号染色体",
+        "（并列单点，不属本链）(1) 写 PEG；(4) 解释中期双信号；(5) 判表观遗传"
+      ],
+      "note": ""
+    },
+    {
+      "cardId": "CP-SW-09",
+      "ruling": "D2",
+      "op": "set",
+      "path": "traps",
+      "before": [
+        "诱导剂写灭活病毒（题问化学试剂）",
+        "双信号解释成两条同源染色体或基因扩增",
+        "把表观遗传写成基因突变/染色体变异"
+      ],
+      "after": [
+        "交集只看阳性组、未与阴性组逐一排除（须同时满足阳性共有、阴性共有缺）",
+        "把 (4) 荧光双信号解释成两条同源染色体或基因扩增（实为复制后的两条姐妹染色单体）——该点为并列单点，不在本复合内",
+        "把 (5) 表观遗传写成基因突变/染色体变异——并列单点，见 P206-EXAM-0111"
+      ],
+      "note": ""
+    },
+    {
+      "cardId": "CP-SW-09",
+      "ruling": "D2",
+      "op": "set",
+      "path": "sentenceParts.recognize",
+      "before": "看到「“阳性细胞共有、阴性细胞共有缺”，先做交集定位」，先想「基因定位 × 体细胞杂交 × 荧光原位杂交」这一类多知识点复合。",
+      "after": "看到「阳性细胞共有、阴性细胞共有缺」的电泳+染色体表情境，先想「体细胞杂交交集法基因定位」这一复合考法（SW-19(2)→(3)）。",
+      "note": ""
+    },
+    {
+      "cardId": "CP-SW-09",
+      "ruling": "D2",
+      "op": "set",
+      "path": "sentenceParts.judge",
+      "before": "发现题干同时出现「细胞融合诱导剂、电泳条带与融合细胞染色体表、交集法定位、有丝分裂中期与姐妹染色单体、表观遗传」，并且靠「细胞融合/电泳 → 交集定位 → 染色体复制 → 表观遗传」接上，就判为「基因定位 × 体细胞杂交 × 荧光原位杂交」。",
+      "after": "发现 (2) 已确定阳性细胞 A、C、F，且 (3) 要求结合染色体表取交集，A/C/F 均含人 2 号染色体、B/D/E 均不含，就判为「体细胞杂交交集法基因定位」；接口是阳性细胞集合→染色体表交集→定位结论。",
+      "note": ""
+    },
+    {
+      "cardId": "CP-SW-09",
+      "ruling": "D2",
+      "op": "set",
+      "path": "sentenceParts.exclude",
+      "before": "若题干只考「细胞融合诱导剂」而无需通过「细胞融合/电泳 → 交集定位 → 染色体复制 → 表观遗传」进入后续步骤，就不是本复合，改走单点考法卡。",
+      "after": "仅当题目同时要求「由电泳确定阳性细胞」并「结合染色体表用交集法定位基因」、且后一问消费前一问的阳性细胞集合时，才是本复合（SW-19(2)→(3)）。若只考 (1) 融合诱导剂、(4) 荧光信号/姐妹染色单体、(5) 表观遗传，或不要求交集定位，就不是本复合，按同题并列单点处理（无现成单点卡时只登记缺口，不补造卡、不伪造指针）。",
+      "note": ""
+    },
+    {
+      "cardId": "CP-SW-09",
+      "ruling": "D2",
+      "op": "set",
+      "path": "logic.signal",
+      "before": "看到“阳性细胞共有、阴性细胞共有缺”，先做交集定位",
+      "after": "阳性细胞共有、阴性细胞共有缺；电泳条带 + 融合细胞人染色体表（SW-19(2)→(3)）",
+      "note": ""
+    },
+    {
+      "cardId": "CP-SW-09",
+      "ruling": "D2",
+      "op": "set",
+      "path": "logic.candidate",
+      "before": "基因定位 × 体细胞杂交 × 荧光原位杂交",
+      "after": "体细胞杂交交集法基因定位",
+      "note": ""
+    },
+    {
+      "cardId": "CP-SW-09",
+      "ruling": "D2",
+      "op": "set",
+      "path": "logic.components",
+      "before": [
+        "细胞融合诱导剂",
+        "电泳条带与融合细胞染色体表",
+        "交集法定位",
+        "有丝分裂中期与姐妹染色单体",
+        "表观遗传"
+      ],
+      "after": [
+        "体细胞杂交：人—鼠细胞融合获得含人染色体的融合细胞（实验一）",
+        "电泳条带与融合细胞人染色体表：阳性克隆 A/C/F 共有、阴性克隆 B/D/E 共有缺",
+        "交集法定位：A/C/F 均含人 2 号染色体、B/D/E 均不含 → L 基因定位于人 2 号染色体（SW-19(2)→(3)）"
+      ],
+      "note": ""
+    },
+    {
+      "cardId": "CP-SW-09",
+      "ruling": "D2",
+      "op": "set",
+      "path": "logic.criterion",
+      "before": "实验一用电泳与融合细胞人染色体表做交集定位 L 基因；实验二用荧光探针在同一染色体出现两个信号点，连到 DNA 复制与姐妹染色单体；最后一问连到甲基化表观遗传。",
+      "after": "仅 SW-19(2)→(3) 构成真实答案传递：(2) 由电泳条带确定含 L 基因的阳性融合细胞为 A、C、F；(3) 结合图 2 融合细胞人染色体表，取「阳性组共有、阴性组共有缺」的交集，推出 L 基因位于人 2 号染色体。其余小问不消费该定位结论：(1) PEG 诱导剂为并列单点；(4) 实验二荧光原位杂交双信号（姐妹染色单体）为独立图 3 情境；(5) 甲基化表观遗传为并列单点（可挂 P206-EXAM-0111），均不进入本复合接口。",
+      "note": ""
+    },
+    {
+      "cardId": "CP-SW-09",
+      "ruling": "D2",
+      "op": "set",
+      "path": "logic.interface",
+      "before": "细胞融合/电泳 → 交集定位 → 染色体复制 → 表观遗传",
+      "after": "SW-19(2) 阳性细胞集合 {A,C,F}（电泳 L 基因条带）→ SW-19(3) 与融合细胞人染色体表取交集 → 人 2 号染色体（L 基因定位结论）。仅 (2)→(3) 有输入输出传递；(1)(4)(5) 为同题并列单点，不接在本链上。",
+      "note": ""
+    },
+    {
+      "cardId": "CP-SW-09",
+      "ruling": "D2",
+      "op": "set",
+      "path": "logic.boundary",
+      "before": "若题干只考「细胞融合诱导剂」而无需通过「细胞融合/电泳 → 交集定位 → 染色体复制 → 表观遗传」进入后续步骤，就不是本复合，改走单点考法卡。",
+      "after": "仅当题目同时要求「由电泳确定阳性细胞」并「结合染色体表用交集法定位基因」、且后一问消费前一问的阳性细胞集合时，才是本复合（SW-19(2)→(3)）。若只考 (1) 融合诱导剂、(4) 荧光信号/姐妹染色单体、(5) 表观遗传，或不要求交集定位，就不是本复合，按同题并列单点处理（无现成单点卡时只登记缺口，不补造卡、不伪造指针）。",
+      "note": ""
+    },
+    {
+      "cardId": "CP-SW-09",
+      "ruling": "D2",
+      "op": "set",
+      "path": "logic.check",
+      "before": "诱导剂写灭活病毒（题问化学试剂）",
+      "after": "交集取错染色体：未逐行核对阳性 A/C/F 与阴性 B/D/E 的 2 号染色体有无",
+      "note": ""
+    },
+    {
+      "cardId": "CP-SW-09",
+      "ruling": "D2",
+      "op": "addField",
+      "path": "scopeNote",
+      "before": null,
+      "after": {
+        "compositeSubQuestions": [
+          "GK2026-SW-19(2)",
+          "GK2026-SW-19(3)"
+        ],
+        "questionIdGranularity": "仅有整题级 questionId=GK2026-SW-19，无小问级 id；复合挂接仍到整题，小问范围在本字段与 howCombine/interface 显式标注。",
+        "parallelSinglePoints": [
+          {
+            "subQuestion": "GK2026-SW-19(1)",
+            "topic": "化学诱导剂 PEG（灭活病毒不是化学试剂）",
+            "linkedKnowledgeId": null,
+            "status": "gap-no-card",
+            "gapId": "GAP-D2-CP-SW-09-1"
+          },
+          {
+            "subQuestion": "GK2026-SW-19(4)",
+            "topic": "有丝分裂中期观察时期；同一染色体双信号=复制后两条姐妹染色单体（FISH，独立图 3）",
+            "linkedKnowledgeId": null,
+            "status": "gap-no-dedicated-card",
+            "gapId": "GAP-D2-CP-SW-09-4",
+            "note": "P206-EXAM-0115《基因重组》仅顺带提及姐妹染色单体，不构成对应卡，不挂载。"
+          },
+          {
+            "subQuestion": "GK2026-SW-19(5)",
+            "topic": "甲基化修饰增加、表达降低而 DNA 序列未变→表观遗传",
+            "linkedKnowledgeId": "P206-EXAM-0111",
+            "status": "existing-card-mounted",
+            "note": "既有《表观遗传》卡，作为同题并列单点挂载，不进入 (2)→(3) 复合接口。"
+          }
+        ]
+      },
+      "note": "D2：其他小问列并列单点/缺口，不补造缺失单点卡"
+    },
+    {
+      "cardId": "CP-SW-09",
+      "ruling": "D2",
+      "op": "addField",
+      "path": "linkedRoutes",
+      "before": null,
+      "after": [
+        {
+          "targetId": "P206-EXAM-0111",
+          "relation": "parallel-single-point",
+          "status": "resolved",
+          "note": "SW-19(5) 表观遗传并列单点（非复合接口）"
+        },
+        {
+          "targetName": "PEG 细胞融合化学诱导剂",
+          "relation": "parallel-single-point",
+          "status": "gap",
+          "gapId": "GAP-D2-CP-SW-09-1"
+        },
+        {
+          "targetName": "FISH 荧光原位杂交/姐妹染色单体",
+          "relation": "parallel-single-point",
+          "status": "gap",
+          "gapId": "GAP-D2-CP-SW-09-4"
+        }
+      ],
+      "note": "D2 并列单点路由：有卡挂卡，无卡只登记缺口"
+    },
+    {
+      "cardId": "P206-EXAM-0343",
+      "ruling": "D3",
+      "op": "set",
+      "path": "think",
+      "before": "先想「作用力」：抓「先锁定研究对象、找出该力的施力物体，再按「性质相同、分处两物体、同时产生同时消失」三条逐一对号」作为入口；题面若更像「平衡力」先改道。",
+      "after": "先想「作用力」：抓「先锁定研究对象、找出该力的施力物体，再按「性质相同、分处两物体、同时产生同时消失」三条逐一对号」作为入口；平衡力与作用力/反作用力的区分见本卡对比，共点力平衡列式走 P206-EXAM-0379《共点力平衡的条件》（结构化路由见 linkedRoutes），不做互斥改道。",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0343",
+      "ruling": "D3",
+      "op": "set",
+      "path": "sentenceParts.judge",
+      "before": "若两力性质相同、分别作用在两个物体上、同时产生同时消失，则是一对作用力与反作用力（不能相互抵消）；若两力作用在同一物体上、性质可不同、合力为零，则为平衡力，改走平衡力。",
+      "after": "若两力性质相同、分别作用在两个物体上、同时产生同时消失，则是一对作用力与反作用力（不能相互抵消）；若两力作用在同一物体上、性质可不同、合力为零，则为平衡力（区分见本卡对比，平衡列式走 P206-EXAM-0379）。",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0343",
+      "ruling": "D3",
+      "op": "set",
+      "path": "sentenceParts.exclude",
+      "before": "若两力作用在同一物体上、可相互抵消、合力为零，则为平衡力，改走「平衡力」卡；作用力与反作用力作用在两个物体上，不能相互抵消。",
+      "after": "若两力作用在同一物体上、可相互抵消、合力为零，则为平衡力，不是作用力与反作用力；平衡力区分见本卡对比，共点力平衡列式走 P206-EXAM-0379《共点力平衡的条件》（库内无独立「平衡力」卡，缺口 GAP-D3-PINGHENG-LI，不伪造跳转）；作用力与反作用力作用在两个物体上，不能相互抵消。",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0343",
+      "ruling": "D3",
+      "op": "set",
+      "path": "sentence",
+      "before": "看到「甲对乙的力」，先想「作用力」这一考法。若两力性质相同、分别作用在两个物体上、同时产生同时消失，则是一对作用力与反作用力（不能相互抵消）；若两力作用在同一物体上、性质可不同、合力为零，则为平衡力，改走平衡力。若两力作用在同一物体上、可相互抵消、合力为零，则为平衡力，改走「平衡力」卡；作用力与反作用力作用在两个物体上，不能相互抵消。",
+      "after": "看到「甲对乙的力」，先想「作用力」这一考法。若两力性质相同、分别作用在两个物体上、同时产生同时消失，则是一对作用力与反作用力（不能相互抵消）；若两力作用在同一物体上、性质可不同、合力为零，则为平衡力（区分见本卡对比，平衡列式走 P206-EXAM-0379）。若两力作用在同一物体上、可相互抵消、合力为零，则为平衡力，不是作用力与反作用力；平衡力区分见本卡对比，共点力平衡列式走 P206-EXAM-0379《共点力平衡的条件》（库内无独立「平衡力」卡，缺口 GAP-D3-PINGHENG-LI，不伪造跳转）；作用力与反作用力作用在两个物体上，不能相互抵消。",
+      "note": "sentence 随三句判据重建（整卡一致）"
+    },
+    {
+      "cardId": "P206-EXAM-0343",
+      "ruling": "D3",
+      "op": "addField",
+      "path": "linkedRoutes",
+      "before": null,
+      "after": [
+        {
+          "targetId": "P206-EXAM-0379",
+          "relation": "balance-equation",
+          "status": "resolved",
+          "note": "共点力平衡列式/正交分解"
+        },
+        {
+          "targetName": "平衡力",
+          "relation": "contrast-only-no-card",
+          "status": "gap",
+          "gapId": "GAP-D3-PINGHENG-LI",
+          "note": "库内无独立「平衡力」知识卡；保留 basisParts 对比，不伪造指针"
+        }
+      ],
+      "note": "结构化联动路由（有卡挂 id，无卡 status=gap）"
+    },
+    {
+      "cardId": "P206-EXAM-0344",
+      "ruling": "D3",
+      "op": "set",
+      "path": "think",
+      "before": "先想「共点力」：抓「先判断各力作用线是否交于一点、确认能否直接用于共点力平衡：交于一点时按平行四边形定则合成并可列共点力平衡方程；不交于一点（刚体转动情形，如杠杆）时改走力矩平衡，不能直接按共点力平衡列式」作为入口；题面若更像「合力」先改道。",
+      "after": "先想「共点力」：抓「先判断各力作用线是否交于一点、确认能否直接用于共点力平衡：交于一点时按平行四边形定则合成并可列共点力平衡方程；不交于一点（刚体转动情形，如杠杆）时改走力矩平衡，不能直接按共点力平衡列式」作为入口；「合力」是矢量合成结果而非互斥考法：动力学中由合力求加速度走 P206-EXAM-0395《物体所受的合力》，合力冲量语境见 P206-EXAM-0442《合力的冲量》；库内无独立「合力」合成卡（GAP-D3-HELI），不做互斥改道。",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0344",
+      "ruling": "D3",
+      "op": "set",
+      "path": "sentenceParts.judge",
+      "before": "发现关键落点「先判断各力作用线是否交于一点、确认能否直接用于共点力平衡：交于一点时按平行四边形定则合成并可列共点力平衡方程；不交于一点（刚体转动情形，如杠杆）时改走力矩平衡，不能直接按共点力平衡列式」，并且符合边界「共点力描述的是几个力作用线的位置关系，合力是这些力矢量合成的结果，平行四边形定则是矢量合成的通则；共点力合成时合力作用线过公共点，才能直接用于共点力平衡，非共点力（如杠杆）须另计力矩或力偶」，就判为「共点力」（不是「合力」）。",
+      "after": "发现关键落点「先判断各力作用线是否交于一点、确认能否直接用于共点力平衡：交于一点时按平行四边形定则合成并可列共点力平衡方程；不交于一点（刚体转动情形，如杠杆）时改走力矩平衡，不能直接按共点力平衡列式」，并且符合边界「共点力描述的是几个力作用线的位置关系，合力是这些力矢量合成的结果，平行四边形定则是矢量合成的通则；共点力合成时合力作用线过公共点，才能直接用于共点力平衡，非共点力（如杠杆）须另计力矩或力偶」，就判为「共点力」；「合力」是矢量合成的结果，与共点力不是互斥考法。",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0344",
+      "ruling": "D3",
+      "op": "set",
+      "path": "sentenceParts.exclude",
+      "before": "若题干更像「合力」（共点力描述的是几个力作用线的位置关系，合力是这些力矢量合成的结果，平行四边形定则是矢量合成的通则；共点力合成时合力作用线过公共点，才能直接用于共点力平衡，非共点力（如杠杆）须另计力矩或力偶），就不是「共点力」，改走「合力」。",
+      "after": "若设问聚焦合力本身的计算或动力学应用，按语境走 P206-EXAM-0395《物体所受的合力》（由合力求加速度）或 P206-EXAM-0442《合力的冲量》（冲量语境）；库内无独立「合力」合成卡（GAP-D3-HELI），不得把概念对比当成互斥改道。",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0344",
+      "ruling": "D3",
+      "op": "set",
+      "path": "sentence",
+      "before": "看到「以斜面、悬绳、三力杆件的受力图与平行四边形（或矢量三角形）示意图为载体，题干给出 F1、F2 大小与夹角要求求合力，或给出三力平衡反求某一力的大小方向」，先想「共点力」这一考法。发现关键落点「先判断各力作用线是否交于一点、确认能否直接用于共点力平衡：交于一点时按平行四边形定则合成并可列共点力平衡方程；不交于一点（刚体转动情形，如杠杆）时改走力矩平衡，不能直接按共点力平衡列式」，并且符合边界「共点力描述的是几个力作用线的位置关系，合力是这些力矢量合成的结果，平行四边形定则是矢量合成的通则；共点力合成时合力作用线过公共点，才能直接用于共点力平衡，非共点力（如杠杆）须另计力矩或力偶」，就判为「共点力」（不是「合力」）。若题干更像「合力」（共点力描述的是几个力作用线的位置关系，合力是这些力矢量合成的结果，平行四边形定则是矢量合成的通则；共点力合成时合力作用线过公共点，才能直接用于共点力平衡，非共点力（如杠杆）须另计力矩或力偶），就不是「共点力」，改走「合力」。",
+      "after": "看到「以斜面、悬绳、三力杆件的受力图与平行四边形（或矢量三角形）示意图为载体，题干给出 F1、F2 大小与夹角要求求合力，或给出三力平衡反求某一力的大小方向」，先想「共点力」这一考法。发现关键落点「先判断各力作用线是否交于一点、确认能否直接用于共点力平衡：交于一点时按平行四边形定则合成并可列共点力平衡方程；不交于一点（刚体转动情形，如杠杆）时改走力矩平衡，不能直接按共点力平衡列式」，并且符合边界「共点力描述的是几个力作用线的位置关系，合力是这些力矢量合成的结果，平行四边形定则是矢量合成的通则；共点力合成时合力作用线过公共点，才能直接用于共点力平衡，非共点力（如杠杆）须另计力矩或力偶」，就判为「共点力」；「合力」是矢量合成的结果，与共点力不是互斥考法。若设问聚焦合力本身的计算或动力学应用，按语境走 P206-EXAM-0395《物体所受的合力》（由合力求加速度）或 P206-EXAM-0442《合力的冲量》（冲量语境）；库内无独立「合力」合成卡（GAP-D3-HELI），不得把概念对比当成互斥改道。",
+      "note": "sentence 随三句判据重建（整卡一致）"
+    },
+    {
+      "cardId": "P206-EXAM-0344",
+      "ruling": "D3",
+      "op": "addField",
+      "path": "linkedRoutes",
+      "before": null,
+      "after": [
+        {
+          "targetId": "P206-EXAM-0395",
+          "relation": "context-route-dynamics",
+          "status": "resolved",
+          "note": "动力学语境：矢量合成得合力后 a=F合/m"
+        },
+        {
+          "targetId": "P206-EXAM-0442",
+          "relation": "context-route-impulse",
+          "status": "resolved",
+          "note": "冲量语境：合力的冲量"
+        },
+        {
+          "targetName": "合力（矢量合成通则/独立合成考法）",
+          "relation": "concept-contrast-only-no-card",
+          "status": "gap",
+          "gapId": "GAP-D3-HELI",
+          "note": "库内无独立「合力」合成卡；0395/0442 为特定语境卡，不冒充合成通则卡；basisParts 对比保留"
+        }
+      ],
+      "note": "结构化联动路由（有卡挂 id，无卡 status=gap）"
+    },
+    {
+      "cardId": "P206-EXAM-0465",
+      "ruling": "D3",
+      "op": "set",
+      "path": "sentenceParts.judge",
+      "before": "先判断是否受迫振动（存在周期性驱动力），再比较驱动力频率 f驱 与固有频率 f固：二者相等且振幅最大时为共振；不匹配的一般受迫振动走受迫振动卡。",
+      "after": "先判断是否受迫振动（存在周期性驱动力），再比较驱动力频率 f驱 与固有频率 f固：二者相等且振幅最大时为共振；不满足共振条件的一般受迫振动，其频率由驱动力决定；库内暂无独立「受迫振动」卡（GAP-D3-SHOUPUO），仅保留本卡概念对比，不伪造跳转。",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0465",
+      "ruling": "D3",
+      "op": "set",
+      "path": "sentence",
+      "before": "看到「驱动频率与固有频率相等时振幅最大」，先想「共振」这一考法。先判断是否受迫振动（存在周期性驱动力），再比较驱动力频率 f驱 与固有频率 f固：二者相等且振幅最大时为共振；不匹配的一般受迫振动走受迫振动卡。共振是受迫振动的特殊情形，不是与受迫振动互斥的两类；不能因“是受迫振动”就排除共振。",
+      "after": "看到「驱动频率与固有频率相等时振幅最大」，先想「共振」这一考法。先判断是否受迫振动（存在周期性驱动力），再比较驱动力频率 f驱 与固有频率 f固：二者相等且振幅最大时为共振；不满足共振条件的一般受迫振动，其频率由驱动力决定；库内暂无独立「受迫振动」卡（GAP-D3-SHOUPUO），仅保留本卡概念对比，不伪造跳转。共振是受迫振动的特殊情形，不是与受迫振动互斥的两类；不能因“是受迫振动”就排除共振。",
+      "note": "sentence 随三句判据重建（整卡一致）"
+    },
+    {
+      "cardId": "P206-EXAM-0465",
+      "ruling": "D3",
+      "op": "addField",
+      "path": "linkedRoutes",
+      "before": null,
+      "after": [
+        {
+          "targetName": "受迫振动（一般规律）",
+          "relation": "concept-contrast-only-no-card",
+          "status": "gap",
+          "gapId": "GAP-D3-SHOUPUO",
+          "note": "0465 basisParts 已含受迫振动概念对比；无独立卡，不伪造跳转"
+        }
+      ],
+      "note": "结构化联动路由（有卡挂 id，无卡 status=gap）"
+    },
+    {
+      "cardId": "P206-EXAM-0001",
+      "ruling": "D3",
+      "op": "set",
+      "path": "think",
+      "before": "先想「分散系」：抓「先按分散质粒子直径区间定名（小于1 nm为溶液、1–100 nm为胶体、大于100 nm为浊液），再用丁达尔效应、能否透过…」作为入口；若专考溶液的定义、判据或性质，可转「溶液」子卡，但溶液是分散系的子集，二者不互斥。",
+      "after": "先想「分散系」：抓「先按分散质粒子直径区间定名（小于1 nm为溶液、1–100 nm为胶体、大于100 nm为浊液），再用丁达尔效应、能否透过…」作为入口；若专考溶液的定义、判据或性质，先用本卡直径区间与丁达尔判据；库内暂无独立「溶液」卡（GAP-D3-RONGYE），不伪造子卡指针；溶液是分散系的子集，二者不互斥。",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0001",
+      "ruling": "D3",
+      "op": "set",
+      "path": "sentenceParts.judge",
+      "before": "发现关键落点「先按分散质粒子直径区间定名（小于1 nm为溶液、1–100 nm为胶体、大于100 nm为浊液），再用丁达尔效应、能否透过滤纸与半透膜做二次验证」，并且符合边界「溶液是分散质粒子直径小于1 nm的分散系，属分散系的子集，二者是上下位关系而非并列」，就判为「分散系」；若设问专考溶液定义，可转「溶液」子卡，但溶液是分散系的子集，二者不互斥。",
+      "after": "发现关键落点「先按分散质粒子直径区间定名（小于1 nm为溶液、1–100 nm为胶体、大于100 nm为浊液），再用丁达尔效应、能否透过滤纸与半透膜做二次验证」，并且符合边界「溶液是分散质粒子直径小于1 nm的分散系，属分散系的子集，二者是上下位关系而非并列」，就判为「分散系」；若设问专考溶液定义，先用本卡直径区间与丁达尔判据；库内暂无独立「溶液」卡（GAP-D3-RONGYE），不伪造子卡跳转；溶液是分散系的子集，二者不互斥。",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0001",
+      "ruling": "D3",
+      "op": "set",
+      "path": "sentenceParts.exclude",
+      "before": "若题干专问溶液的判据或性质，可转「溶液」卡；本卡直径区间与丁达尔判据对溶液题同样适用，不能说溶液不是分散系。",
+      "after": "若题干专问溶液的判据或性质，本卡直径区间与丁达尔判据同样适用；库内暂无独立「溶液」卡（GAP-D3-RONGYE），不得伪称已转卡；不能说溶液不是分散系。",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0001",
+      "ruling": "D3",
+      "op": "set",
+      "path": "sentence",
+      "before": "看到「下列分散系中……正确的是」，先想「分散系」这一考法。发现关键落点「先按分散质粒子直径区间定名（小于1 nm为溶液、1–100 nm为胶体、大于100 nm为浊液），再用丁达尔效应、能否透过滤纸与半透膜做二次验证」，并且符合边界「溶液是分散质粒子直径小于1 nm的分散系，属分散系的子集，二者是上下位关系而非并列」，就判为「分散系」；若设问专考溶液的定义、判据或性质，可转「溶液」子卡；但溶液是分散系的子集，本卡直径区间与丁达尔判据对溶液题同样适用，二者不互斥。",
+      "after": "看到「下列分散系中……正确的是」，先想「分散系」这一考法。发现关键落点「先按分散质粒子直径区间定名（小于1 nm为溶液、1–100 nm为胶体、大于100 nm为浊液），再用丁达尔效应、能否透过滤纸与半透膜做二次验证」，并且符合边界「溶液是分散质粒子直径小于1 nm的分散系，属分散系的子集，二者是上下位关系而非并列」，就判为「分散系」；若设问专考溶液定义，先用本卡直径区间与丁达尔判据；库内暂无独立「溶液」卡（GAP-D3-RONGYE），不伪造子卡跳转；溶液是分散系的子集，二者不互斥。若题干专问溶液的判据或性质，本卡直径区间与丁达尔判据同样适用；库内暂无独立「溶液」卡（GAP-D3-RONGYE），不得伪称已转卡；不能说溶液不是分散系。",
+      "note": "sentence 随三句判据重建（整卡一致）"
+    },
+    {
+      "cardId": "P206-EXAM-0001",
+      "ruling": "D3",
+      "op": "addField",
+      "path": "linkedRoutes",
+      "before": null,
+      "after": [
+        {
+          "targetName": "溶液（子卡）",
+          "relation": "subset-name-route-no-card",
+          "status": "gap",
+          "gapId": "GAP-D3-RONGYE",
+          "note": "溶液是分散系子集；本卡边界/对比已承载定义，独立子卡缺失"
+        }
+      ],
+      "note": "结构化联动路由（有卡挂 id，无卡 status=gap）"
+    },
+    {
+      "cardId": "P206-EXAM-0007",
+      "ruling": "D3",
+      "op": "set",
+      "path": "think",
+      "before": "先想「气体摩尔体积」：抓「先统一参与比较的各气体的温度与压强，再用体积除以气体摩尔体积换成物质的量，混合气体按总物质的量整体折算」作为入口；气体摩尔体积是摩尔体积在气体条件下的特例，若考固体或液体的摩尔体积、一般定义，可转「摩尔体积」卡，二者不互斥。",
+      "after": "先想「气体摩尔体积」：抓「先统一参与比较的各气体的温度与压强，再用体积除以气体摩尔体积换成物质的量，混合气体按总物质的量整体折算」作为入口；气体摩尔体积是摩尔体积在气体条件下的特例；摩尔体积一般定义 Vₘ=V/n 见本卡边界，库内暂无独立「摩尔体积」卡（GAP-D3-MOER-TIJI），不伪造跳转，二者不互斥。",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0007",
+      "ruling": "D3",
+      "op": "set",
+      "path": "sentenceParts.judge",
+      "before": "发现关键落点「先统一参与比较的各气体的温度与压强，再用体积除以气体摩尔体积换成物质的量，混合气体按总物质的量整体折算」，并且符合边界「摩尔体积的定义 Vₘ=V/n 对固、液、气通用，但固、液摩尔体积随物质而异、并非常数；气体摩尔体积专指气体，且只在指定温压下才是定值」，就判为「气体摩尔体积」；它是摩尔体积在气体条件下的特例，若考固液气一般摩尔体积概念，可转「摩尔体积」卡。",
+      "after": "发现关键落点「先统一参与比较的各气体的温度与压强，再用体积除以气体摩尔体积换成物质的量，混合气体按总物质的量整体折算」，并且符合边界「摩尔体积的定义 Vₘ=V/n 对固、液、气通用，但固、液摩尔体积随物质而异、并非常数；气体摩尔体积专指气体，且只在指定温压下才是定值」，就判为「气体摩尔体积」；它是摩尔体积在气体条件下的特例，一般定义 Vₘ=V/n 见本卡边界；库内暂无独立「摩尔体积」卡（GAP-D3-MOER-TIJI），不伪造跳转。",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0007",
+      "ruling": "D3",
+      "op": "set",
+      "path": "sentenceParts.exclude",
+      "before": "若题干考固体/液体的摩尔体积或一般定义，转「摩尔体积」卡；不能说气体摩尔体积不是摩尔体积。",
+      "after": "若题干考固体/液体的摩尔体积或一般定义，用本卡 Vₘ=V/n 通用定义核对；库内暂无独立「摩尔体积」卡（GAP-D3-MOER-TIJI），不得伪称转卡；不能说气体摩尔体积不是摩尔体积。",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0007",
+      "ruling": "D3",
+      "op": "set",
+      "path": "sentence",
+      "before": "看到「以Vₘ=V/n定义式的正用与反用、同温同压下气体体积比与物质的量比的换算、由气体密度或相对密度反求摩尔质量的填空为载体」，先想「气体摩尔体积」这一考法。发现关键落点「先统一参与比较的各气体的温度与压强，再用体积除以气体摩尔体积换成物质的量，混合气体按总物质的量整体折算」，并且符合边界「摩尔体积的定义 Vₘ=V/n 对固、液、气通用，但固、液摩尔体积随物质而异、并非常数；气体摩尔体积专指气体，且只在指定温压下才是定值」，就判为「气体摩尔体积」；它是摩尔体积在气体条件下的特例，若考固液气一般摩尔体积概念，可转「摩尔体积」卡。若题干考固体/液体的摩尔体积或一般定义，转「摩尔体积」卡；不能说气体摩尔体积不是摩尔体积。",
+      "after": "看到「以Vₘ=V/n定义式的正用与反用、同温同压下气体体积比与物质的量比的换算、由气体密度或相对密度反求摩尔质量的填空为载体」，先想「气体摩尔体积」这一考法。发现关键落点「先统一参与比较的各气体的温度与压强，再用体积除以气体摩尔体积换成物质的量，混合气体按总物质的量整体折算」，并且符合边界「摩尔体积的定义 Vₘ=V/n 对固、液、气通用，但固、液摩尔体积随物质而异、并非常数；气体摩尔体积专指气体，且只在指定温压下才是定值」，就判为「气体摩尔体积」；它是摩尔体积在气体条件下的特例，一般定义 Vₘ=V/n 见本卡边界；库内暂无独立「摩尔体积」卡（GAP-D3-MOER-TIJI），不伪造跳转。若题干考固体/液体的摩尔体积或一般定义，用本卡 Vₘ=V/n 通用定义核对；库内暂无独立「摩尔体积」卡（GAP-D3-MOER-TIJI），不得伪称转卡；不能说气体摩尔体积不是摩尔体积。",
+      "note": "sentence 随三句判据重建（整卡一致）"
+    },
+    {
+      "cardId": "P206-EXAM-0007",
+      "ruling": "D3",
+      "op": "addField",
+      "path": "linkedRoutes",
+      "before": null,
+      "after": [
+        {
+          "targetName": "摩尔体积（一般定义卡）",
+          "relation": "general-concept-name-route-no-card",
+          "status": "gap",
+          "gapId": "GAP-D3-MOER-TIJI",
+          "note": "Vₘ=V/n 通用定义已在本卡 boundary；独立一般摩尔体积卡缺失"
+        }
+      ],
+      "note": "结构化联动路由（有卡挂 id，无卡 status=gap）"
+    },
+    {
+      "cardId": "P206-EXAM-0825",
+      "ruling": "D3",
+      "op": "set",
+      "path": "think",
+      "before": "先想「惯性系」：抓「先判断所选参考系能否直接套用牛顿定律（能即惯性系），再据此决定是否改用相对速度或引入非惯性处理」作为入口；「惯性系」与「惯性参考系」是同一概念的简称与全称，判据完全相同，不做互斥改道；若系统另有全称定位卡（WL-C-0032），仅按术语检索定位。",
+      "after": "先想「惯性系」：抓「先判断所选参考系能否直接套用牛顿定律（能即惯性系），再据此决定是否改用相对速度或引入非惯性处理」作为入口；「惯性系」与「惯性参考系」是同一概念的简称与全称，判据完全相同，不做互斥改道；全称定位卡已核为 P206-EXAM-0367《惯性参考系》（外部术语号 WL-C-0032，见 linkedRoutes），简称/全称同一概念，不做互斥改道。",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0825",
+      "ruling": "D3",
+      "op": "set",
+      "path": "sentenceParts.exclude",
+      "before": "若系统另有全称定位卡（WL-C-0032），仅按术语检索定位到该卡；全称与简称是同一对象，不得当作不同考法或互斥关系。",
+      "after": "全称定位卡为 P206-EXAM-0367《惯性参考系》（外部术语号 WL-C-0032，见 linkedRoutes），可按该卡定位；全称与简称是同一对象，不得当作不同考法或互斥关系。",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0825",
+      "ruling": "D3",
+      "op": "set",
+      "path": "sentence",
+      "before": "看到「取地面为参考系」，先想「惯性系」这一考法。发现关键落点「先判断所选参考系能否直接套用牛顿定律（能即惯性系），再据此决定是否改用相对速度或引入非惯性处理」，并且符合边界「惯性系是惯性参考系的规范简称，指称同一对象，区别仅在书写的繁简，不是两个不同的参考系类别」，就判为「惯性系」；「惯性系」与「惯性参考系」是同一概念的简称与全称，判据完全相同，不互斥。若系统另有全称定位卡（WL-C-0032），仅按术语检索定位到该卡；全称与简称是同一对象，不得当作不同考法或互斥关系。",
+      "after": "看到「取地面为参考系」，先想「惯性系」这一考法。发现关键落点「先判断所选参考系能否直接套用牛顿定律（能即惯性系），再据此决定是否改用相对速度或引入非惯性处理」，并且符合边界「惯性系是惯性参考系的规范简称，指称同一对象，区别仅在书写的繁简，不是两个不同的参考系类别」，就判为「惯性系」；「惯性系」与「惯性参考系」是同一概念的简称与全称，判据完全相同，不互斥。全称定位卡为 P206-EXAM-0367《惯性参考系》（外部术语号 WL-C-0032，见 linkedRoutes），可按该卡定位；全称与简称是同一对象，不得当作不同考法或互斥关系。",
+      "note": "sentence 随三句判据重建（整卡一致）"
+    },
+    {
+      "cardId": "P206-EXAM-0825",
+      "ruling": "D3",
+      "op": "addField",
+      "path": "termAliases",
+      "before": null,
+      "after": [
+        "WL-C-0032"
+      ],
+      "note": "外部内容术语号 → 正式卡 0367（D3 核验映射）"
+    },
+    {
+      "cardId": "P206-EXAM-0825",
+      "ruling": "D3",
+      "op": "addField",
+      "path": "linkedRoutes",
+      "before": null,
+      "after": [
+        {
+          "targetId": "P206-EXAM-0367",
+          "relation": "same-concept-full-name",
+          "externalRef": "WL-C-0032",
+          "status": "resolved",
+          "note": "惯性系（简称）↔ 惯性参考系（全称）；WL-C-0032 映射经 D3 核验"
+        }
+      ],
+      "note": "结构化联动路由（有卡挂 id，无卡 status=gap）"
+    },
+    {
+      "cardId": "P206-EXAM-0367",
+      "ruling": "D3",
+      "op": "addField",
+      "path": "linkedRoutes",
+      "before": null,
+      "after": [
+        {
+          "targetId": "P206-EXAM-0825",
+          "relation": "same-concept-short-name",
+          "status": "resolved",
+          "note": "简称「惯性系」，外部术语 WL-C-0032 全称定位即本卡（D3 双向登记）"
+        },
+        {
+          "targetId": "P206-EXAM-0397",
+          "relation": "contrast-route",
+          "status": "resolved",
+          "note": "非惯性系对照卡；现网排除句「改走非惯性系」目标存在"
+        }
+      ],
+      "note": "结构化联动路由（有卡挂 id，无卡 status=gap）"
+    },
+    {
+      "cardId": "GK2026-YW-15",
+      "ruling": "D3",
+      "op": "derived-noop",
+      "path": "compositeIds",
+      "before": [],
+      "after": [],
+      "note": "D1 CP-YW-04 收窄为仅挂 GK2026-YW-16 后，compositeIds 由 build.mjs 6.7 反向索引派生；v34 候选在 6.7 后复核应为 []，不手写该派生字段。"
+    },
+    {
+      "cardId": "P206-EXAM-0286",
+      "ruling": "D5",
+      "op": "set",
+      "path": "howTested",
+      "before": "以抽象符号 f(x)、f(x+1) 的解析式求解、「下列对应关系能否构成函数」的选项判断为载体，也出现在定义域与对应关系的辨析题中；题型为选择题第 1–5 题、解答题第（1）问",
+      "after": "以抽象符号 f(x)、f(x+1) 的解析式求解、「下列对应关系能否构成函数」的选项判断为载体，也出现在定义域与对应关系的辨析题中；题型为选择题第 1–5 题、解答题第（1）问 表格对应关系判定信号（D5 路线②由 P206-EXAM-0276 并入）：题干给出 x 与 y 的对应表（含分数、无理数与负数），要求先填表再判断。",
+      "note": "D5 并入表格判定信号"
+    },
+    {
+      "cardId": "P206-EXAM-0286",
+      "ruling": "D5",
+      "op": "set",
+      "path": "angles[0]",
+      "before": "以抽象符号 f(x)、f(x+1) 的解析式求解、「下列对应关系能否构成函数」的选项判断为载体，也出现在定义域与对应关系的辨析题中",
+      "after": "以抽象符号 f(x)、f(x+1) 的解析式求解、「下列对应关系能否构成函数」的选项判断为载体，也出现在定义域与对应关系的辨析题中 表格对应关系判定信号（D5 路线②由 P206-EXAM-0276 并入）：题干给出 x 与 y 的对应表（含分数、无理数与负数），要求先填表再判断。",
+      "note": "howTested 与 angles[0] 同源同步"
+    },
+    {
+      "cardId": "P206-EXAM-0286",
+      "ruling": "D5",
+      "op": "set",
+      "path": "see[0]",
+      "before": "题干信号：以抽象符号 f(x)、f(x+1) 的解析式求解、「下列对应关系能否构成函数」的选项判断为载体，也出现在定义域与对应关系的辨析题中",
+      "after": "题干信号：以抽象符号 f(x)、f(x+1) 的解析式求解、「下列对应关系能否构成函数」的选项判断为载体，也出现在定义域与对应关系的辨析题中；表格对应判定信号：题干给出 x 与 y 的对应表（含分数、无理数与负数），要求先填表再判断。",
+      "note": "see 信号同步"
+    },
+    {
+      "cardId": "P206-EXAM-0286",
+      "ruling": "D5",
+      "op": "insert",
+      "path": "steps",
+      "index": 1,
+      "before": [
+        "核对「集合 A 中任意一个 x 都有唯一确定的 y 与之对应」",
+        "谈解析式、图象与定义域"
+      ],
+      "after": [
+        "核对「集合 A 中任意一个 x 都有唯一确定的 y 与之对应」",
+        "表格题逐行验证：对表中每个 x 检查是否都有唯一确定的 y 与之对应；多对一允许、一对多不允许，不能只看表中列出的几个数就下结论（并入自 P206-EXAM-0276 steps[0] 表格判定口径）。",
+        "谈解析式、图象与定义域"
+      ],
+      "note": "D5 并入 0276 steps[0]（改写为表格逐行验证步，插在通用核对步之后）"
+    },
+    {
+      "cardId": "P206-EXAM-0286",
+      "ruling": "D5",
+      "op": "push",
+      "path": "pitfalls",
+      "index": 3,
+      "before": [
+        "把「唯一确定」降格成「有对应」（多对一允许、一对多不允许）",
+        "把函数等同于解析式而否认列表与图象是函数",
+        "对分段函数怀疑它不是函数"
+      ],
+      "after": [
+        "把「唯一确定」降格成「有对应」（多对一允许、一对多不允许）",
+        "把函数等同于解析式而否认列表与图象是函数",
+        "对分段函数怀疑它不是函数",
+        "只看表格中列出的几个数就下结论（表格对应判定，D5 并入自 P206-EXAM-0276）"
+      ],
+      "note": "D5 并入表格特有易错（多对一坑 0286 已有，不重复）"
+    },
+    {
+      "cardId": "P206-EXAM-0286",
+      "ruling": "D5",
+      "op": "push",
+      "path": "motherQuestions",
+      "index": 1,
+      "before": [
+        "下列对应关系能否构成函数"
+      ],
+      "after": [
+        "下列对应关系能否构成函数",
+        "判断下列对应关系是否为函数（表格对应表，D5 并入自 P206-EXAM-0276）"
+      ],
+      "note": "D5 并入母题"
+    },
+    {
+      "cardId": "P206-EXAM-0286",
+      "ruling": "D5",
+      "op": "set",
+      "path": "basis",
+      "before": "考法依据：函数概念辨析与抽象函数求解析式小题；关键一步：先核对「集合 A 中任意一个 x 都有唯一确定的 y 与之对应」，再谈解析式、图象与定义域；边界：函数是两个非空数集之间的对应：定义域 A 与值域 f(A) 都是实数集的子集，值域是陪域 B 的子集、未必等于 R（如 f(x)=x² 的值域为 [0,+∞)）；中学阶段只研究数集之间的对应",
+      "after": "考法依据：函数概念辨析与抽象函数求解析式小题；关键一步：先核对「集合 A 中任意一个 x 都有唯一确定的 y 与之对应」，再谈解析式、图象与定义域；边界：函数是两个非空数集之间的对应：定义域 A 与值域 f(A) 都是实数集的子集，值域是陪域 B 的子集、未必等于 R（如 f(x)=x² 的值域为 [0,+∞)）；中学阶段只研究数集之间的对应；D5 路线②并入（2027-01-02 用户裁定）：原 P206-EXAM-0276 旧名「取整函数」名实不符（其题境是函数对应关系判定表格），表格判定信号（含分数、无理数、负数的 x-y 对应表，先填表再判断）与 steps[0] 逐行唯一对应验证并入本卡；其 [x]≤x<[x]+1 区间步属高斯取整函数 P206-EXAM-0307，且 0307 已有等价步骤，不重复并入。",
+      "note": "判断依据追加并入说明"
+    },
+    {
+      "cardId": "P206-EXAM-0286",
+      "ruling": "D5",
+      "op": "set",
+      "path": "basisParts.keyStep",
+      "before": "先核对「集合 A 中任意一个 x 都有唯一确定的 y 与之对应」，再谈解析式、图象与定义域",
+      "after": "先核对「集合 A 中任意一个 x 都有唯一确定的 y 与之对应」，再谈解析式、图象与定义域；表格题逐行核对表中每个 x 是否有唯一确定的 y（多对一允许、一对多不允许，不能只看列出的几个数）",
+      "note": "关键一步同步"
+    },
+    {
+      "cardId": "P206-EXAM-0286",
+      "ruling": "D5",
+      "op": "set",
+      "path": "basisParts.criterion",
+      "before": "先核对「集合 A 中任意一个 x 都有唯一确定的 y 与之对应」，再谈解析式、图象与定义域",
+      "after": "先核对「集合 A 中任意一个 x 都有唯一确定的 y 与之对应」，再谈解析式、图象与定义域；表格题逐行核对表中每个 x 是否有唯一确定的 y（多对一允许、一对多不允许，不能只看列出的几个数）",
+      "note": "判据同步"
+    },
+    {
+      "cardId": "P206-EXAM-0286",
+      "ruling": "D5",
+      "op": "set",
+      "path": "sentence",
+      "before": "看到「下列对应关系能否构成函数」，先想「函数」这一考法。发现关键落点「先核对「集合 A 中任意一个 x 都有唯一确定的 y 与之对应」，再谈解析式、图象与定义域」，并且符合边界「函数是两个非空数集之间的对应：定义域 A 与值域 f(A) 都是实数集的子集，值域是陪域 B 的子集、未必等于 R（如 f(x)=x² 的值域为 [0,+∞)）；中学阶段只研究数集之间的对应」，就判为「函数」（不是「映射」）。若题干更像「映射」（函数是两个非空数集之间的对应：定义域 A 与值域 f(A) 都是实数集的子集，值域是陪域 B 的子集、未必等于 R（如 f(x)=x² 的值域为 [0,+∞)）；中学阶段只研究数集之间的对应），就不是「函数」，改走「映射」。",
+      "after": "看到「下列对应关系能否构成函数」，先想「函数」这一考法。发现关键落点「先核对「集合 A 中任意一个 x 都有唯一确定的 y 与之对应」，再谈解析式、图象与定义域」，并且符合边界「函数是两个非空数集之间的对应：定义域 A 与值域 f(A) 都是实数集的子集，值域是陪域 B 的子集、未必等于 R（如 f(x)=x² 的值域为 [0,+∞)）；中学阶段只研究数集之间的对应」，就判为「函数」（不是「映射」）。若题干更像「映射」（函数是两个非空数集之间的对应：定义域 A 与值域 f(A) 都是实数集的子集，值域是陪域 B 的子集、未必等于 R（如 f(x)=x² 的值域为 [0,+∞)）；中学阶段只研究数集之间的对应），就不是「函数」，改走「映射」。表格对应题则逐行验证表中每个 x 都有唯一确定的 y（多对一允许、一对多不允许，不能只看列出的几个数）；该表格判定信号与逐行验证步骤由 P206-EXAM-0276 按 D5 路线②并入。",
+      "note": "判定句连读同步追加"
+    },
+    {
+      "cardId": "P206-EXAM-0286",
+      "ruling": "D5",
+      "op": "set",
+      "path": "sentenceParts.judge",
+      "before": "发现关键落点「先核对「集合 A 中任意一个 x 都有唯一确定的 y 与之对应」，再谈解析式、图象与定义域」，并且符合边界「函数是两个非空数集之间的对应：定义域 A 与值域 f(A) 都是实数集的子集，值域是陪域 B 的子集、未必等于 R（如 f(x)=x² 的值域为 [0,+∞)）；中学阶段只研究数集之间的对应」，就判为「函数」（不是「映射」）。",
+      "after": "发现关键落点「先核对「集合 A 中任意一个 x 都有唯一确定的 y 与之对应」，再谈解析式、图象与定义域」，并且符合边界「函数是两个非空数集之间的对应：定义域 A 与值域 f(A) 都是实数集的子集，值域是陪域 B 的子集、未必等于 R（如 f(x)=x² 的值域为 [0,+∞)）；中学阶段只研究数集之间的对应」，就判为「函数」（不是「映射」）。表格对应题则逐行验证表中每个 x 都有唯一确定的 y（多对一允许、一对多不允许，不能只看列出的几个数）；该表格判定信号与逐行验证步骤由 P206-EXAM-0276 按 D5 路线②并入。",
+      "note": "判定句同步"
+    },
+    {
+      "cardId": "P206-EXAM-0286",
+      "ruling": "D5",
+      "op": "set",
+      "path": "logic.criterion",
+      "before": "先核对「集合 A 中任意一个 x 都有唯一确定的 y 与之对应」，再谈解析式、图象与定义域",
+      "after": "先核对「集合 A 中任意一个 x 都有唯一确定的 y 与之对应」，再谈解析式、图象与定义域；表格题逐行核对表中每个 x 是否有唯一确定的 y（多对一允许、一对多不允许，不能只看列出的几个数）",
+      "note": "判定链 criterion 同步"
+    },
+    {
+      "cardId": "P206-EXAM-0286",
+      "ruling": "D5",
+      "op": "addField",
+      "path": "mergedFrom",
+      "before": null,
+      "after": [
+        {
+          "cardId": "P206-EXAM-0276",
+          "ruling": "D5 路线②",
+          "date": "2027-01-02",
+          "leaves": [
+            "howTested",
+            "angles[0]",
+            "see[0]",
+            "steps[0]（改写为表格逐行验证步并插入 steps[1]）",
+            "pitfalls（表格列数坑）",
+            "motherQuestions[0]",
+            "basis",
+            "basisParts.keyStep",
+            "basisParts.criterion",
+            "sentence",
+            "sentenceParts.judge",
+            "logic.criterion"
+          ],
+          "notMerged": [
+            {
+              "leaf": "steps[1] [x]≤x<[x]+1 区间步",
+              "reason": "属取整函数方法，P206-EXAM-0307 已有等价步骤（steps[1]），不重复并入 0286"
+            }
+          ]
+        }
+      ],
+      "note": "D5 合并溯源"
+    },
+    {
+      "cardId": "P206-EXAM-0286",
+      "ruling": "D5",
+      "op": "addField",
+      "path": "linkedRoutes",
+      "before": null,
+      "after": [
+        {
+          "targetId": "P206-EXAM-0276",
+          "relation": "merged-from-alias-card",
+          "status": "resolved",
+          "note": "0276 已重定向到本卡，旧名取整函数名实不符"
+        },
+        {
+          "targetId": "P206-EXAM-0307",
+          "relation": "floor-function-master",
+          "status": "resolved",
+          "note": "[x] 取整概念与区间不等式的规范主卡"
+        }
+      ],
+      "note": "D5 联动"
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "addField",
+      "path": "archivedCardBeforeV34",
+      "before": null,
+      "after": {
+        "id": "P206-EXAM-0276",
+        "subject": "数学",
+        "subjectCode": "SX",
+        "boardId": "SX-B01",
+        "boardName": "集合、逻辑与数系",
+        "cardId": "SX-GN-049",
+        "name": "取整函数",
+        "howTested": "以「判断下列对应关系是否为函数」的表格题为载体，题干给出 x 与 y 的对应表（含分数、无理数与负数），要求先填表再判断；题型为选择题第 2–5 题、填空题",
+        "angles": [
+          "以「判断下列对应关系是否为函数」的表格题为载体，题干给出 x 与 y 的对应表（含分数、无理数与负数），要求先填表再判断",
+          "题型为选择题第 2–5 题、填空题"
+        ],
+        "steps": [
+          "逐行验证「任意一个实数 x 都有唯一确定的 y 与之对应」",
+          "用 [x]≤x<[x]+1 说明每个实数必落在某个区间内"
+        ],
+        "stepsSource": "original-fields",
+        "pitfalls": [
+          "把「多对一」误判为非函数",
+          "把取整函数的值域写成实数集",
+          "对负数取整方向判错",
+          "只看表格中列出的几个数就下结论"
+        ],
+        "motherQuestions": [
+          "判断下列对应关系是否为函数"
+        ],
+        "see": [
+          "题干信号：以「判断下列对应关系是否为函数」的表格题为载体，题干给出 x 与 y 的对应表（含分数、无理数与负数），要求先填表再判断",
+          "题型/设问：题型为选择题第 2–5 题、填空题"
+        ],
+        "think": "先想「取整函数」：抓「逐行验证「任意一个实数 x 都有唯一确定的 y 与之对应」，再用 [x]≤x<[x]+1 说明每个实数必落在某个区间内」作为入口；题面若更像「高斯取整函数」先改道。",
+        "basis": "考法依据：对应关系是否构成函数的判定题；关键一步：逐行验证「任意一个实数 x 都有唯一确定的 y 与之对应」，再用 [x]≤x<[x]+1 说明每个实数必落在某个区间内；边界：两个名称指同一对象，本条出现在判定对应关系是否为函数的前置环节、尚在验证阶段，命名与来历在后文交代",
+        "basisParts": {
+          "note": "考法依据：对应关系是否构成函数的判定题",
+          "keyStep": "逐行验证「任意一个实数 x 都有唯一确定的 y 与之对应」，再用 [x]≤x<[x]+1 说明每个实数必落在某个区间内",
+          "criterion": "逐行验证「任意一个实数 x 都有唯一确定的 y 与之对应」，再用 [x]≤x<[x]+1 说明每个实数必落在某个区间内",
+          "contrastName": "高斯取整函数",
+          "contrasts": [
+            {
+              "name": "高斯取整函数",
+              "text": "两个名称指同一对象，本条出现在判定对应关系是否为函数的前置环节、尚在验证阶段，命名与来历在后文交代"
+            },
+            {
+              "name": "分段函数",
+              "text": "取整函数可写成无限多段的分段形式，分段点是所有整数"
+            }
+          ],
+          "boundary": "两个名称指同一对象，本条出现在判定对应关系是否为函数的前置环节、尚在验证阶段，命名与来历在后文交代",
+          "sourceName": "人教B版必修第一册第三章3.1取整函数判定原文；《高考数学函数与方程必考考点》新定义与对应关系条"
+        },
+        "boundary": "两个名称指同一对象，本条出现在判定对应关系是否为函数的前置环节、尚在验证阶段，命名与来历在后文交代",
+        "sentence": "看到「判断下列对应关系是否为函数」，先想「取整函数」这一考法。发现关键落点「逐行验证「任意一个实数 x 都有唯一确定的 y 与之对应」，再用 [x]≤x<[x]+1 说明每个实数必落在某个区间内」，并且符合边界「两个名称指同一对象，本条出现在判定对应关系是否为函数的前置环节、尚在验证阶段，命名与来历在后文交代」，就判为「取整函数」（不是「高斯取整函数」）。若题干更像「高斯取整函数」（两个名称指同一对象，本条出现在判定对应关系是否为函数的前置环节、尚在验证阶段，命名与来历在后文交代），就不是「取整函数」，改走「高斯取整函数」。",
+        "sentenceParts": {
+          "recognize": "看到「判断下列对应关系是否为函数」，先想「取整函数」这一考法。",
+          "judge": "发现关键落点「逐行验证「任意一个实数 x 都有唯一确定的 y 与之对应」，再用 [x]≤x<[x]+1 说明每个实数必落在某个区间内」，并且符合边界「两个名称指同一对象，本条出现在判定对应关系是否为函数的前置环节、尚在验证阶段，命名与来历在后文交代」，就判为「取整函数」（不是「高斯取整函数」）。",
+          "exclude": "若题干更像「高斯取整函数」（两个名称指同一对象，本条出现在判定对应关系是否为函数的前置环节、尚在验证阶段，命名与来历在后文交代），就不是「取整函数」，改走「高斯取整函数」。"
+        },
+        "logic": {
+          "signal": "判断下列对应关系是否为函数",
+          "candidate": "取整函数",
+          "criterion": "逐行验证「任意一个实数 x 都有唯一确定的 y 与之对应」，再用 [x]≤x<[x]+1 说明每个实数必落在某个区间内",
+          "boundary": "两个名称指同一对象，本条出现在判定对应关系是否为函数的前置环节、尚在验证阶段，命名与来历在后文交代",
+          "contrast": "高斯取整函数",
+          "check": "把「多对一」误判为非函数"
+        },
+        "reviewStatus": "待核",
+        "derivation": "原卡字段抽取，待教师审定",
+        "sourceRefs": [
+          {
+            "file": "content/knowledge/exam-structured/SX.json",
+            "id": "P206-EXAM-0276",
+            "cardId": "SX-GN-049"
+          }
+        ]
+      },
+      "note": "D5 改写前整卡快照（逐叶原文可追溯）"
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "set",
+      "path": "name",
+      "before": "取整函数",
+      "after": "函数概念·对应关系判定",
+      "note": "D5 改名（用户裁定）"
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "set",
+      "path": "reviewStatus",
+      "before": "待核",
+      "after": "merged-redirect-v34候选-待教师审定",
+      "note": "候选状态：已合并重定向，待主线/教师审定"
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "set",
+      "path": "howTested",
+      "before": "以「判断下列对应关系是否为函数」的表格题为载体，题干给出 x 与 y 的对应表（含分数、无理数与负数），要求先填表再判断；题型为选择题第 2–5 题、填空题",
+      "after": "【D5 路线②·别名/重定向卡】本卡原承载「判断下列对应关系是否为函数」的表格题信号（x-y 对应表含分数、无理数与负数，先填表再判断），该信号与逐行验证步骤已并入 P206-EXAM-0286《函数》；本卡保留别名与溯源，不再作为独立考法。旧名「取整函数」名实不符，取整/高斯取整的规范主卡为 P206-EXAM-0307《高斯取整函数》。",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "set",
+      "path": "angles",
+      "before": [
+        "以「判断下列对应关系是否为函数」的表格题为载体，题干给出 x 与 y 的对应表（含分数、无理数与负数），要求先填表再判断",
+        "题型为选择题第 2–5 题、填空题"
+      ],
+      "after": [
+        "【D5 路线②·别名/重定向卡】本卡原承载「判断下列对应关系是否为函数」的表格题信号（x-y 对应表含分数、无理数与负数，先填表再判断），该信号与逐行验证步骤已并入 P206-EXAM-0286《函数》；本卡保留别名与溯源，不再作为独立考法。旧名「取整函数」名实不符，取整/高斯取整的规范主卡为 P206-EXAM-0307《高斯取整函数》。"
+      ],
+      "note": "angles 与 howTested 同步为重定向说明（原 angles 已整卡快照）"
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "set",
+      "path": "steps",
+      "before": [
+        "逐行验证「任意一个实数 x 都有唯一确定的 y 与之对应」",
+        "用 [x]≤x<[x]+1 说明每个实数必落在某个区间内"
+      ],
+      "after": [
+        "改走 P206-EXAM-0286《函数》：表格题逐行验证每个 x 有唯一确定的 y（D5 路线②已并入）。",
+        "取整函数 [x] 的定义域/值域/区间不等式等内容归 P206-EXAM-0307《高斯取整函数》（原 steps[1] [x]≤x<[x]+1 已由该卡等价步骤承载）。"
+      ],
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "set",
+      "path": "pitfalls",
+      "before": [
+        "把「多对一」误判为非函数",
+        "把取整函数的值域写成实数集",
+        "对负数取整方向判错",
+        "只看表格中列出的几个数就下结论"
+      ],
+      "after": [
+        "【已并入 0286】表格对应判定不能只看列出的几个数；多对一允许、一对多不允许。",
+        "【归 0307】取整值域写成实数集、负数取整方向判错等坑见 P206-EXAM-0307。"
+      ],
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "set",
+      "path": "motherQuestions",
+      "before": [
+        "判断下列对应关系是否为函数"
+      ],
+      "after": [
+        "判断下列对应关系是否为函数（表格对应表；已并入 P206-EXAM-0286）"
+      ],
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "set",
+      "path": "see",
+      "before": [
+        "题干信号：以「判断下列对应关系是否为函数」的表格题为载体，题干给出 x 与 y 的对应表（含分数、无理数与负数），要求先填表再判断",
+        "题型/设问：题型为选择题第 2–5 题、填空题"
+      ],
+      "after": [
+        "题干信号：x 与 y 的对应表（含分数、无理数与负数），要求先填表再判断——该考法已并入 P206-EXAM-0286《函数》。"
+      ],
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "set",
+      "path": "think",
+      "before": "先想「取整函数」：抓「逐行验证「任意一个实数 x 都有唯一确定的 y 与之对应」，再用 [x]≤x<[x]+1 说明每个实数必落在某个区间内」作为入口；题面若更像「高斯取整函数」先改道。",
+      "after": "本卡为 D5 路线②重定向别名卡：函数概念·对应关系判定（表格信号与 steps[0]）已并入 P206-EXAM-0286《函数》，请改走 0286；旧名「取整函数」的规范主卡是 P206-EXAM-0307《高斯取整函数》，不要把本卡当取整考法。",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "set",
+      "path": "basis",
+      "before": "考法依据：对应关系是否构成函数的判定题；关键一步：逐行验证「任意一个实数 x 都有唯一确定的 y 与之对应」，再用 [x]≤x<[x]+1 说明每个实数必落在某个区间内；边界：两个名称指同一对象，本条出现在判定对应关系是否为函数的前置环节、尚在验证阶段，命名与来历在后文交代",
+      "after": "D5 路线②（2027-01-02 用户裁定）：0276 旧名「取整函数」与题境不符——原题是函数对应关系判定表格题；表格判定信号与 steps[0] 逐行唯一对应验证并入 P206-EXAM-0286；[x] 区间步与取整概念归 P206-EXAM-0307。本卡保留为别名/重定向，完整旧字段见 archivedCardBeforeV34。",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "set",
+      "path": "basisParts.note",
+      "before": "考法依据：对应关系是否构成函数的判定题",
+      "after": "D5 路线②重定向卡：内容并入 P206-EXAM-0286，取整主卡 P206-EXAM-0307",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "set",
+      "path": "basisParts.keyStep",
+      "before": "逐行验证「任意一个实数 x 都有唯一确定的 y 与之对应」，再用 [x]≤x<[x]+1 说明每个实数必落在某个区间内",
+      "after": "改走 P206-EXAM-0286：逐行验证表中每个 x 有唯一确定的 y；取整问题改走 P206-EXAM-0307。",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "set",
+      "path": "basisParts.criterion",
+      "before": "逐行验证「任意一个实数 x 都有唯一确定的 y 与之对应」，再用 [x]≤x<[x]+1 说明每个实数必落在某个区间内",
+      "after": "改走 P206-EXAM-0286：逐行验证表中每个 x 有唯一确定的 y；取整问题改走 P206-EXAM-0307。",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "set",
+      "path": "basisParts.contrastName",
+      "before": "高斯取整函数",
+      "after": "P206-EXAM-0286 函数（合并目标）",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "set",
+      "path": "basisParts.contrasts[0].name",
+      "before": "高斯取整函数",
+      "after": "P206-EXAM-0286 函数（合并目标）",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "set",
+      "path": "basisParts.contrasts[0].text",
+      "before": "两个名称指同一对象，本条出现在判定对应关系是否为函数的前置环节、尚在验证阶段，命名与来历在后文交代",
+      "after": "表格对应关系判定信号与逐行验证步骤已并入 0286；本卡仅保留别名与重定向。",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "set",
+      "path": "basisParts.contrasts[1].name",
+      "before": "分段函数",
+      "after": "P206-EXAM-0307 高斯取整函数（术语主卡）",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "set",
+      "path": "basisParts.contrasts[1].text",
+      "before": "取整函数可写成无限多段的分段形式，分段点是所有整数",
+      "after": "旧名「取整函数」指称的 [x] 取整概念与方法由 0307 规范承载；本卡不再以取整为考法。",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "set",
+      "path": "basisParts.boundary",
+      "before": "两个名称指同一对象，本条出现在判定对应关系是否为函数的前置环节、尚在验证阶段，命名与来历在后文交代",
+      "after": "本卡不是独立考法：函数对应关系判定走 P206-EXAM-0286；取整函数概念与 [x] 运算走 P206-EXAM-0307。",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "set",
+      "path": "boundary",
+      "before": "两个名称指同一对象，本条出现在判定对应关系是否为函数的前置环节、尚在验证阶段，命名与来历在后文交代",
+      "after": "本卡不是独立考法：函数对应关系判定走 P206-EXAM-0286；取整函数概念与 [x] 运算走 P206-EXAM-0307。若 0286/0307 未覆盖表格判定，由主线按缺口流程补，不得把本别名卡重新当正文卡。",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "set",
+      "path": "sentenceParts.recognize",
+      "before": "看到「判断下列对应关系是否为函数」，先想「取整函数」这一考法。",
+      "after": "看到「判断下列对应关系是否为函数」的表格题（含分数、无理数、负数），先改走 P206-EXAM-0286《函数》。",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "set",
+      "path": "sentenceParts.judge",
+      "before": "发现关键落点「逐行验证「任意一个实数 x 都有唯一确定的 y 与之对应」，再用 [x]≤x<[x]+1 说明每个实数必落在某个区间内」，并且符合边界「两个名称指同一对象，本条出现在判定对应关系是否为函数的前置环节、尚在验证阶段，命名与来历在后文交代」，就判为「取整函数」（不是「高斯取整函数」）。",
+      "after": "表格逐行唯一对应验证已并入 0286；本卡（函数概念·对应关系判定，旧名取整函数）为 D5 重定向别名卡，不再独立判定。",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "set",
+      "path": "sentenceParts.exclude",
+      "before": "若题干更像「高斯取整函数」（两个名称指同一对象，本条出现在判定对应关系是否为函数的前置环节、尚在验证阶段，命名与来历在后文交代），就不是「取整函数」，改走「高斯取整函数」。",
+      "after": "若题干是 [x] 取整函数的定义域、值域或不等式，改走 P206-EXAM-0307《高斯取整函数》；不要把旧名「取整函数」误当本卡考法。",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "set",
+      "path": "sentence",
+      "before": "看到「判断下列对应关系是否为函数」，先想「取整函数」这一考法。发现关键落点「逐行验证「任意一个实数 x 都有唯一确定的 y 与之对应」，再用 [x]≤x<[x]+1 说明每个实数必落在某个区间内」，并且符合边界「两个名称指同一对象，本条出现在判定对应关系是否为函数的前置环节、尚在验证阶段，命名与来历在后文交代」，就判为「取整函数」（不是「高斯取整函数」）。若题干更像「高斯取整函数」（两个名称指同一对象，本条出现在判定对应关系是否为函数的前置环节、尚在验证阶段，命名与来历在后文交代），就不是「取整函数」，改走「高斯取整函数」。",
+      "after": "看到「判断下列对应关系是否为函数」的表格题（含分数、无理数、负数），先改走 P206-EXAM-0286《函数》。表格逐行唯一对应验证已并入 0286；本卡（函数概念·对应关系判定，旧名取整函数）为 D5 重定向别名卡，不再独立判定。若题干是 [x] 取整函数的定义域、值域或不等式，改走 P206-EXAM-0307《高斯取整函数》；不要把旧名「取整函数」误当本卡考法。",
+      "note": "三句连读随 sentenceParts 重建"
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "set",
+      "path": "logic.signal",
+      "before": "判断下列对应关系是否为函数",
+      "after": "判断下列对应关系是否为函数（表格对应表）→ 路由 P206-EXAM-0286",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "set",
+      "path": "logic.candidate",
+      "before": "取整函数",
+      "after": "函数概念·对应关系判定（已并入 P206-EXAM-0286；别名重定向卡）",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "set",
+      "path": "logic.criterion",
+      "before": "逐行验证「任意一个实数 x 都有唯一确定的 y 与之对应」，再用 [x]≤x<[x]+1 说明每个实数必落在某个区间内",
+      "after": "改走 0286 逐行验证唯一对应；取整问题走 0307",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "set",
+      "path": "logic.boundary",
+      "before": "两个名称指同一对象，本条出现在判定对应关系是否为函数的前置环节、尚在验证阶段，命名与来历在后文交代",
+      "after": "函数对应判定归 0286；取整概念与 [x] 运算归 0307；本卡仅别名重定向。",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "set",
+      "path": "logic.contrast",
+      "before": "高斯取整函数",
+      "after": "P206-EXAM-0307 高斯取整函数（术语主卡）",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "set",
+      "path": "logic.check",
+      "before": "把「多对一」误判为非函数",
+      "after": "不要把别名卡当独立考法；不要把表格对应判定误路由到取整函数",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "set",
+      "path": "boardId",
+      "before": "SX-B01",
+      "after": "SX-B02",
+      "note": "D5 跨板：内容并入 SX-B02 函数与分析；上游 SX-GN-049 归属待主线回写"
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "set",
+      "path": "boardName",
+      "before": "集合、逻辑与数系",
+      "after": "函数与分析（D5 合并后归属；原 SX-B01 集合、逻辑与数系）",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "addField",
+      "path": "disposition",
+      "before": null,
+      "after": "merged-redirect-alias",
+      "note": "D5 路线②：废弃为别名重定向卡（保留卡片与全部旧字段快照）"
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "addField",
+      "path": "redirectTo",
+      "before": null,
+      "after": "P206-EXAM-0286",
+      "note": "主重定向目标：函数概念·对应关系判定内容"
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "addField",
+      "path": "aliasOf",
+      "before": null,
+      "after": "P206-EXAM-0286",
+      "note": "别名归属（内容）"
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "addField",
+      "path": "termMaster",
+      "before": null,
+      "after": "P206-EXAM-0307",
+      "note": "旧术语「取整函数/高斯取整函数」规范主卡"
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "addField",
+      "path": "aliases",
+      "before": null,
+      "after": [
+        "取整函数（旧卡名·名实不符，术语主卡 P206-EXAM-0307）",
+        "高斯取整函数（旧对比名，术语主卡 P206-EXAM-0307）",
+        "函数概念·对应关系判定（D5 新名）"
+      ],
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "addField",
+      "path": "boardMigration",
+      "before": null,
+      "after": {
+        "fromBoardId": "SX-B01",
+        "fromBoardName": "集合、逻辑与数系",
+        "toBoardId": "SX-B02",
+        "toBoardName": "函数与分析",
+        "upstreamCardId": "SX-GN-049",
+        "upstreamFile": "content/knowledge/exam-structured/SX.json",
+        "upstreamSourceFile": "content/knowledge/boards/SX-B01.json",
+        "action": "候选仅改判断库副本；上游 SX.json/SX-B01.json 的 SX-GN-049 板块归属与名称/合并处置须由主线回写（P-402/P-206 owner），候选不改 content/",
+        "status": "pending-mainline-writeback"
+      },
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "ruling": "D5",
+      "op": "addField",
+      "path": "linkedRoutes",
+      "before": null,
+      "after": [
+        {
+          "targetId": "P206-EXAM-0286",
+          "relation": "merged-into",
+          "status": "resolved",
+          "note": "函数概念·对应关系判定正文与表格信号并入"
+        },
+        {
+          "targetId": "P206-EXAM-0307",
+          "relation": "term-master",
+          "status": "resolved",
+          "note": "取整函数术语规范主卡"
+        },
+        {
+          "targetId": "SX-GN-049",
+          "relation": "upstream-source-ref",
+          "status": "pending-mainline",
+          "note": "上游内容卡 id；SX-B01→SX-B02 与合并处置待主线回写 content/"
+        }
+      ],
+      "note": "D5 联动"
+    },
+    {
+      "cardId": "P206-EXAM-0307",
+      "ruling": "D5",
+      "op": "set",
+      "path": "basis",
+      "before": "考法依据：新定义概念题的定域定值设问；关键一步：借助定义写出 [x] 的取值只可能是整数，再用 [x]≤x<[x]+1 把含 [x] 的条件转成关于 x 的双侧不等式；边界：两个名称指同一对象，教材先用符号 [x] 引出、再交代高斯命名，答题时用哪一个称呼都可以；因此“取整函数”是别名而非另一考法，排除时应与真正近邻“四舍五入”区分",
+      "after": "考法依据：新定义概念题的定域定值设问；关键一步：借助定义写出 [x] 的取值只可能是整数，再用 [x]≤x<[x]+1 把含 [x] 的条件转成关于 x 的双侧不等式；边界：两个名称指同一对象，教材先用符号 [x] 引出、再交代高斯命名，答题时用哪一个称呼都可以；因此“取整函数”是别名而非另一考法，排除时应与真正近邻“四舍五入”区分 D5 主从裁定（2027-01-02）：P206-EXAM-0276 旧名「取整函数」名实不符，其函数对应关系判定内容已并入 P206-EXAM-0286；「取整函数」作为 [x] 概念的别名仍归本卡（高斯取整函数），本卡为该术语唯一规范主卡。",
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0307",
+      "ruling": "D5",
+      "op": "addField",
+      "path": "masterSlave",
+      "before": null,
+      "after": {
+        "term": "取整函数 / 高斯取整函数",
+        "masterCardId": "P206-EXAM-0307",
+        "deprecatedAliasCardId": "P206-EXAM-0276",
+        "mergedTargetCardId": "P206-EXAM-0286",
+        "note": "0276 旧名「取整函数」但题境为函数对应关系判定，已按 D5 路线②并入 0286；取整术语别名保留在 0307，0276 仅作重定向别名卡。"
+      },
+      "note": ""
+    },
+    {
+      "cardId": "P206-EXAM-0307",
+      "ruling": "D5",
+      "op": "addField",
+      "path": "linkedRoutes",
+      "before": null,
+      "after": [
+        {
+          "targetId": "P206-EXAM-0276",
+          "relation": "deprecated-misnamed-alias-card",
+          "status": "merged-to-0286",
+          "note": "旧名取整函数的 0276 已重定向至 0286；本卡为术语主卡"
+        },
+        {
+          "targetId": "P206-EXAM-0286",
+          "relation": "function-concept-sibling",
+          "status": "resolved",
+          "note": "函数概念/对应关系判定主卡，表格信号并入处"
+        }
+      ],
+      "note": "D5 主从联动"
+    }
+  ]
+}

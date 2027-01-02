@@ -1,0 +1,23 @@
+{
+  "schemaFile": "schema/question-sample-v2.schema.json",
+  "schemaSha256": "248286e27200f5a9c79f6e79350dd64becbfc620b7fb3ba065e32dc3da9da6e6",
+  "bundledMeta": {
+    "metaPath": "node_modules/ajv/dist/refs/json-schema-2020-12/schema.json",
+    "metaId": "https://json-schema.org/draft/2020-12/schema",
+    "metaSchema": "https://json-schema.org/draft/2020-12/schema",
+    "sha256": "5333c7df76bceee098e865881d0808238dea836126c6c60b49299ec85c6c7a56"
+  },
+  "validateSchema": {
+    "method": "Ajv2020.validateSchema(schema)（按 schema.$schema 选择 meta-schema）",
+    "valid": true,
+    "errorCount": 0,
+    "errors": []
+  },
+  "examSchemaMeta": {
+    "schemaFile": "schema/exam-model-v1.schema.json",
+    "method": "Ajv2020.validateSchema(examSchema)",
+    "valid": true,
+    "errorCount": 0,
+    "errors": []
+  }
+}

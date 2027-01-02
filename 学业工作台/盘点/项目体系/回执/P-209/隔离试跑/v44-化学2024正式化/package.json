@@ -1,0 +1,16 @@
+{
+  "name": "p209-v44-chem2024-formalization-candidate",
+  "version": "0.1.0-candidate",
+  "private": true,
+  "type": "module",
+  "description": "P-209 D4 候选工程：2024 化学 HB-016 分阶段正式化（外部 meta 校验 + v1 兼容层 + HB-016 样板接入候选）。candidate-not-formal，不接正式链路。",
+  "scripts": {
+    "validate:external": "node src/external-validate.mjs",
+    "selftest:v1": "node src/v1-compat-selftest.mjs",
+    "build:sample": "node src/build-sample.mjs",
+    "verify": "node src/verify.mjs"
+  },
+  "dependencies": {
+    "ajv": "8.17.1"
+  }
+}

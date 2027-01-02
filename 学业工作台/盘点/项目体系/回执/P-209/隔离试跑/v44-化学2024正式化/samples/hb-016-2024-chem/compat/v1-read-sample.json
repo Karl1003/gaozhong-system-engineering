@@ -1,0 +1,210 @@
+{
+  "sampleId": "HB-016-2024-chem",
+  "generatedAt": "2027-01-02",
+  "purpose": "v1 兼容读取层样例（摘录）：演示 v36 异构 v1 文档经 readQuestionSample 归一后的读取接口；完整 19 题与 325 图仍以只读源 v36/v37 为准。",
+  "sourceV1": {
+    "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v36-化学2024整卷合并/data/question-sample-v1.json",
+    "bytes": 401532,
+    "sha256": "97d5d2b9f6b01efdc48ebb8cbb794909c8ebea8fc5006ebe29bfbc422c75187b",
+    "schema": "p209/question-sample/v1",
+    "version": "v1-fullpaper"
+  },
+  "sourceV2": {
+    "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v37-化学2024整卷schema统一/data/question-sample-v2.json",
+    "bytes": 421958,
+    "sha256": "5187f9938690cf6408e46e72c28d27c259d9f9370d7d239970d0e356cbc8413d",
+    "schema": "p209/question-sample/v2-candidate",
+    "version": "v2-candidate-1"
+  },
+  "readInterface": {
+    "entry": "src/v1-compat.mjs#readQuestionSample(path)",
+    "returns": "{ format, schemaId, version, doc, readView, compatibility }",
+    "downstreamSurface": "readView.questions[] 与 question.subQuestions[]，块字段 stemBlocks/answerBlocks/analysisBlocks 与 v2 同名；v1 异构小问以 adapter.attachMode 标注保真级别。"
+  },
+  "examples": {
+    "choiceQ1": {
+      "question": 1,
+      "type": "单选题",
+      "score": 3,
+      "answer": "C",
+      "selectedChoice": "C",
+      "answerKind": "single-choice",
+      "optionsKind": "image-table",
+      "stemBlockCount": 1,
+      "answerBlockCount": 1,
+      "analysisBlockCount": 7,
+      "firstStemText": "劳动人民的发明创造是中华优秀传统文化的组成部分。下列化学原理描述错误的是（ ）",
+      "subQuestions": [],
+      "adapter": {
+        "subQuestionSourceKey": "subQuestions(camelCase)",
+        "countsPresent": false,
+        "answerKindDerived": true,
+        "selectedChoiceNormalized": "as-is"
+      }
+    },
+    "freeQ16LabelOnly": {
+      "question": 16,
+      "type": "简答题",
+      "score": 13,
+      "answer": null,
+      "selectedChoice": null,
+      "answerKind": "reference-answer",
+      "optionsKind": null,
+      "stemBlockCount": 35,
+      "answerBlockCount": 10,
+      "analysisBlockCount": 26,
+      "firstStemText": "铍用于宇航器件的构筑。一种从其铝硅酸盐",
+      "subQuestions": [
+        {
+          "no": 1,
+          "label": "（1）",
+          "attachMode": "label-only",
+          "stemBlockCount": 0,
+          "answerBlockCount": 0,
+          "analysisBlockCount": 0,
+          "note": "v1 该题小问仅保存标签字符串；题面/答案/解析块仍在题目级 stemBlocks/answerBlocks/analysisBlocks，读取方不得把空块解释为“无内容”。"
+        },
+        {
+          "no": 2,
+          "label": "（2）",
+          "attachMode": "label-only",
+          "stemBlockCount": 0,
+          "answerBlockCount": 0,
+          "analysisBlockCount": 0,
+          "note": "v1 该题小问仅保存标签字符串；题面/答案/解析块仍在题目级 stemBlocks/answerBlocks/analysisBlocks，读取方不得把空块解释为“无内容”。"
+        },
+        {
+          "no": 3,
+          "label": "（3）",
+          "attachMode": "label-only",
+          "stemBlockCount": 0,
+          "answerBlockCount": 0,
+          "analysisBlockCount": 0,
+          "note": "v1 该题小问仅保存标签字符串；题面/答案/解析块仍在题目级 stemBlocks/answerBlocks/analysisBlocks，读取方不得把空块解释为“无内容”。"
+        },
+        {
+          "no": 4,
+          "label": "（4）",
+          "attachMode": "label-only",
+          "stemBlockCount": 0,
+          "answerBlockCount": 0,
+          "analysisBlockCount": 0,
+          "note": "v1 该题小问仅保存标签字符串；题面/答案/解析块仍在题目级 stemBlocks/answerBlocks/analysisBlocks，读取方不得把空块解释为“无内容”。"
+        },
+        {
+          "no": 5,
+          "label": "（5）",
+          "attachMode": "label-only",
+          "stemBlockCount": 0,
+          "answerBlockCount": 0,
+          "analysisBlockCount": 0,
+          "note": "v1 该题小问仅保存标签字符串；题面/答案/解析块仍在题目级 stemBlocks/answerBlocks/analysisBlocks，读取方不得把空块解释为“无内容”。"
+        },
+        {
+          "no": 6,
+          "label": "（6）",
+          "attachMode": "label-only",
+          "stemBlockCount": 0,
+          "answerBlockCount": 0,
+          "analysisBlockCount": 0,
+          "note": "v1 该题小问仅保存标签字符串；题面/答案/解析块仍在题目级 stemBlocks/answerBlocks/analysisBlocks，读取方不得把空块解释为“无内容”。"
+        }
+      ],
+      "adapter": {
+        "subQuestionSourceKey": "subquestions(lowercase)",
+        "countsPresent": true,
+        "answerKindDerived": false,
+        "selectedChoiceNormalized": "undefined->null"
+      }
+    },
+    "freeQ19StemOnly": {
+      "question": 19,
+      "type": "简答题",
+      "score": 14,
+      "answer": null,
+      "selectedChoice": null,
+      "answerKind": "reference-answer",
+      "optionsKind": null,
+      "stemBlockCount": 3,
+      "answerBlockCount": 8,
+      "analysisBlockCount": 7,
+      "firstStemText": "某研究小组按以下路线对内酰胺F的合成进行了探索：",
+      "subQuestions": [
+        {
+          "no": 1,
+          "label": "（1）",
+          "attachMode": "stem-blocks-only",
+          "stemBlockCount": 1,
+          "answerBlockCount": 0,
+          "analysisBlockCount": 0,
+          "note": "v1 Q19 小问对象仅含 {no, blocks} 题面块；答案/解析块在题目级 answerBlocks/analysisBlocks，未按小问切分。"
+        },
+        {
+          "no": 2,
+          "label": "（2）",
+          "attachMode": "stem-blocks-only",
+          "stemBlockCount": 1,
+          "answerBlockCount": 0,
+          "analysisBlockCount": 0,
+          "note": "v1 Q19 小问对象仅含 {no, blocks} 题面块；答案/解析块在题目级 answerBlocks/analysisBlocks，未按小问切分。"
+        },
+        {
+          "no": 3,
+          "label": "（3）",
+          "attachMode": "stem-blocks-only",
+          "stemBlockCount": 1,
+          "answerBlockCount": 0,
+          "analysisBlockCount": 0,
+          "note": "v1 Q19 小问对象仅含 {no, blocks} 题面块；答案/解析块在题目级 answerBlocks/analysisBlocks，未按小问切分。"
+        },
+        {
+          "no": 4,
+          "label": "（4）",
+          "attachMode": "stem-blocks-only",
+          "stemBlockCount": 1,
+          "answerBlockCount": 0,
+          "analysisBlockCount": 0,
+          "note": "v1 Q19 小问对象仅含 {no, blocks} 题面块；答案/解析块在题目级 answerBlocks/analysisBlocks，未按小问切分。"
+        },
+        {
+          "no": 5,
+          "label": "（5）",
+          "attachMode": "stem-blocks-only",
+          "stemBlockCount": 5,
+          "answerBlockCount": 0,
+          "analysisBlockCount": 0,
+          "note": "v1 Q19 小问对象仅含 {no, blocks} 题面块；答案/解析块在题目级 answerBlocks/analysisBlocks，未按小问切分。"
+        },
+        {
+          "no": 6,
+          "label": "（6）",
+          "attachMode": "stem-blocks-only",
+          "stemBlockCount": 3,
+          "answerBlockCount": 0,
+          "analysisBlockCount": 0,
+          "note": "v1 Q19 小问对象仅含 {no, blocks} 题面块；答案/解析块在题目级 answerBlocks/analysisBlocks，未按小问切分。"
+        }
+      ],
+      "adapter": {
+        "subQuestionSourceKey": "subQuestions(camelCase)",
+        "countsPresent": false,
+        "answerKindDerived": true,
+        "selectedChoiceNormalized": "as-is"
+      }
+    }
+  },
+  "dualRead": {
+    "ok": true,
+    "summary": {
+      "checkCount": 7,
+      "passed": 7,
+      "failed": 0,
+      "choiceSharedSurfaceEqual": 15,
+      "images": {
+        "v1": 325,
+        "v2": 325
+      }
+    },
+    "scope": "v1 只读兼容双读：身份/题号/试卷元数据、Q1—Q15 九字段深等、Q16—Q19 小问标签序列、19 题图片多重集（325 张）、答案序列。不声称简答块在 v1/v2 间逐块相等（v37 做了标签抽取与重分块）。"
+  }
+}

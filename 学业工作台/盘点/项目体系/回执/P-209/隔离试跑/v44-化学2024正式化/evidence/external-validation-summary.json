@@ -1,0 +1,46 @@
+{
+  "baseDate": "2027-01-02",
+  "overallPass": true,
+  "gates": {
+    "ajvMetaSchema": true,
+    "ajvV37Instance": true,
+    "ajvV39Instance": true,
+    "ajvV40Instance": true,
+    "pythonMetaAndInstances": true,
+    "examDeepEqualV37": true,
+    "artifactPins": true
+  },
+  "toolVersions": {
+    "baseDate": "2027-01-02",
+    "node": "v22.23.2",
+    "npm": "",
+    "platform": "win32",
+    "arch": "x64",
+    "ajv": "8.17.1",
+    "ajvDraft": "2020-12",
+    "python": "python",
+    "pythonRuntime": "Python 3.13.16",
+    "pythonJsonschema": "4.23.0"
+  },
+  "counts": {
+    "ajvV37Errors": 0,
+    "ajvV39Errors": 0,
+    "ajvV40Errors": 0,
+    "pythonErrors": 0,
+    "pinFailures": 0,
+    "deepequalMismatchesV39": 0,
+    "deepequalMismatchesV40": 0,
+    "omittedSubQuestionCountsV39": 19,
+    "omittedSubQuestionCountsV40": 19
+  },
+  "evidence": [
+    "tool-versions.json",
+    "ajv-meta-validation.json",
+    "ajv-v37-instance.json",
+    "ajv-v39-instance.json",
+    "ajv-v40-instance.json",
+    "python-jsonschema-validation.json",
+    "exam-deepequal-v37.json",
+    "artifact-pins.json"
+  ]
+}

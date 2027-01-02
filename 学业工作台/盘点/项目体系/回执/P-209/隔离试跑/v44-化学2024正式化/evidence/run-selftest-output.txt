@@ -1,0 +1,12 @@
+P209_V44_V1_COMPAT_SELFTEST PASS cases=11/11
+  [PASS] detect-v1-v2-and-reject-unknown
+  [PASS] read-v1-adapter-normalizes-heterogeneous-subquestions
+  [PASS] adapter-is-lossless-against-raw-document
+  [PASS] fail-closed-on-unknown-subquestion-shape
+  [PASS] reject-malformed-document
+  [PASS] dual-read-check-on-real-v1-v2-passes
+  [PASS] negative-tampered-v1-answer-is-detected
+  [PASS] negative-tampered-v2-image-is-detected
+  [PASS] v2-native-read-bypasses-adapter
+  [PASS] v2-shape-draft-is-gap-annotated-and-honestly-non-conformant
+  [PASS] converter-is-deterministic

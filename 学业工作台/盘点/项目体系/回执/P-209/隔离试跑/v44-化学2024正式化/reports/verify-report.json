@@ -1,0 +1,127 @@
+{
+  "baseDate": "2027-01-02",
+  "startedAt": "2027-01-02T09:37:51.269Z",
+  "finishedAt": "2027-01-02T09:37:53.616Z",
+  "suite": "P209_V44_VERIFY",
+  "overallPass": true,
+  "gates": {
+    "A_externalMetaAndInstances": true,
+    "B_v1CompatSelftest": true,
+    "C_hb016SampleIntegrity": true
+  },
+  "external": {
+    "overallPass": true,
+    "gates": {
+      "ajvMetaSchema": true,
+      "ajvV37Instance": true,
+      "ajvV39Instance": true,
+      "ajvV40Instance": true,
+      "pythonMetaAndInstances": true,
+      "examDeepEqualV37": true,
+      "artifactPins": true
+    },
+    "counts": {
+      "ajvV37Errors": 0,
+      "ajvV39Errors": 0,
+      "ajvV40Errors": 0,
+      "pythonErrors": 0,
+      "pinFailures": 0,
+      "deepequalMismatchesV39": 0,
+      "deepequalMismatchesV40": 0,
+      "omittedSubQuestionCountsV39": 19,
+      "omittedSubQuestionCountsV40": 19
+    },
+    "toolVersions": {
+      "baseDate": "2027-01-02",
+      "node": "v22.23.2",
+      "npm": "",
+      "platform": "win32",
+      "arch": "x64",
+      "ajv": "8.17.1",
+      "ajvDraft": "2020-12",
+      "python": "python",
+      "pythonRuntime": "Python 3.13.16",
+      "pythonJsonschema": "4.23.0"
+    }
+  },
+  "v1CompatSelftest": {
+    "passed": 11,
+    "total": 11,
+    "failed": 0,
+    "cases": [
+      {
+        "id": "detect-v1-v2-and-reject-unknown",
+        "ok": true,
+        "error": null,
+        "code": null
+      },
+      {
+        "id": "read-v1-adapter-normalizes-heterogeneous-subquestions",
+        "ok": true,
+        "error": null,
+        "code": null
+      },
+      {
+        "id": "adapter-is-lossless-against-raw-document",
+        "ok": true,
+        "error": null,
+        "code": null
+      },
+      {
+        "id": "fail-closed-on-unknown-subquestion-shape",
+        "ok": true,
+        "error": null,
+        "code": null
+      },
+      {
+        "id": "reject-malformed-document",
+        "ok": true,
+        "error": null,
+        "code": null
+      },
+      {
+        "id": "dual-read-check-on-real-v1-v2-passes",
+        "ok": true,
+        "error": null,
+        "code": null
+      },
+      {
+        "id": "negative-tampered-v1-answer-is-detected",
+        "ok": true,
+        "error": null,
+        "code": null
+      },
+      {
+        "id": "negative-tampered-v2-image-is-detected",
+        "ok": true,
+        "error": null,
+        "code": null
+      },
+      {
+        "id": "v2-native-read-bypasses-adapter",
+        "ok": true,
+        "error": null,
+        "code": null
+      },
+      {
+        "id": "v2-shape-draft-is-gap-annotated-and-honestly-non-conformant",
+        "ok": true,
+        "error": null,
+        "code": null
+      },
+      {
+        "id": "converter-is-deterministic",
+        "ok": true,
+        "error": null,
+        "code": null
+      }
+    ]
+  },
+  "hb016Sample": {
+    "sampleDir": "samples/hb-016-2024-chem",
+    "manifestSha256": "5c6a2cce9a454c736541d0bf12c240a5dc455900e42e09cdb3fa4a1211432038",
+    "allArtifactsIntact": true,
+    "artifactCount": 6
+  },
+  "scope": "仅候选目录 v44 与本报告；未改 v36/v37/v38/v39/v40 及任何正式源/状态/回执/缺口账/接力入口；无 git、无部署、无打包。"
+}

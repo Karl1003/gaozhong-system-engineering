@@ -1,0 +1,45 @@
+{
+  "available": true,
+  "attempts": [
+    {
+      "cmd": "python E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v44-化学2024正式化\\src\\meta_check_jsonschema.py E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v44-化学2024正式化\\evidence\\python-jsonschema-validation.json E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v44-化学2024正式化\\schema\\question-sample-v2.schema.json E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v37-化学2024整卷schema统一\\data\\question-sample-v2.json E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v44-化学2024正式化\\schema\\exam-model-v1.schema.json E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v39-化学2024限时模考闭环\\data\\exam-model-v1.json E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v40-化学2024回炉复测闭环\\data\\exam-model-v1.json",
+      "status": 0,
+      "error": null,
+      "stdout": "{\"overallPass\": true, \"v2Meta\": true, \"v37\": true, \"examMeta\": true, \"v39\": true, \"v40\": true}",
+      "stderr": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v44-化学2024正式化\\src\\meta_check_jsonschema.py:72: DeprecationWarning: Accessing jsonschema.__version__ is deprecated and will be removed in a future release. Use importlib.metadata directly to query for jsonschema's version.\r\n  \"jsonschemaVersion\": jsonschema.__version__,"
+    }
+  ],
+  "report": {
+    "validator": "python-jsonschema",
+    "jsonschemaVersion": "4.23.0",
+    "draft": "2020-12",
+    "checks": {
+      "v2SchemaMeta": {
+        "valid": true,
+        "errorCount": 0,
+        "errors": []
+      },
+      "v2InstanceV37": {
+        "valid": true,
+        "errorCount": 0,
+        "errors": []
+      },
+      "examSchemaMeta": {
+        "valid": true,
+        "errorCount": 0,
+        "errors": []
+      },
+      "v39ExamInstance": {
+        "valid": true,
+        "errorCount": 0,
+        "errors": []
+      },
+      "v40ExamInstance": {
+        "valid": true,
+        "errorCount": 0,
+        "errors": []
+      }
+    },
+    "overallPass": true
+  }
+}

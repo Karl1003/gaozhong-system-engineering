@@ -5,7 +5,7 @@
 
 ## 一句话
 
-v1 把 164 题 / 1234 回忆单元整理成学习吸收层；v2 只做 v1 没做的「接口那一半」——让 P-200 / P-201 / P-203 / P-204 / P-206 / P-401 按 `questionId` 直接拿到 P-209 的内容锚与关系就绪度。
+v1 把 164 题 / 1223 回忆单元整理成学习吸收层；v2 只做 v1 没做的「接口那一半」——让 P-200 / P-201 / P-203 / P-204 / P-206 / P-401 按 `questionId` 直接拿到 P-209 的内容锚与关系就绪度。
 
 ## 快速开始
 
@@ -32,7 +32,7 @@ node lookup-v2.mjs question GK2026-SX-06
 
 ## 关键数字（现网实测，2027-01-01 09:00 生成）
 
-- 164 题（客观 113 = choice 107 + multi 6；主观 51 = fill 22 + subjective 29）；回忆单元 1234（type 30 / knowledge 825 / composite 51 / question 164 / model 164）。
+- 164 题（客观 113 = choice 107 + multi 6；主观 51 = fill 22 + subjective 29）；回忆单元 1223（type 30 / knowledge 825 / composite 40 / question 164 / model 164）。
 - 题级回忆单元指针：type 164、composite 99、question 164、model 164、**knowledge 0（无正式外键，不伪造）**。
 - P-401 关系就绪：active 3（GK2026-SX-06 / SX-13 / SX-19）、unmapped 72、absent 89、blocked-on-p401 161。
 - 候选关系 163（P-200 隔离包）= 160 候选-only + 3 与 live active 重合，一律 `candidate-not-official`；唯一无候选题 GK2026-WL-07。

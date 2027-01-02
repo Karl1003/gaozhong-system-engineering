@@ -1,0 +1,4 @@
+CHANNEL_BUILD_OK 学业工作台/盘点/项目体系/回执/P-209/互通/v2/channels/p200-p201/channel.json
+bytes= 69616
+sources= 17 entries= 7 routes= 10 adapters= 11 gaps= 8 proposals= 6
+summary= {"icdsTotal":14,"icdsForP209":7,"icdRowsForP209":3,"icdProposalsForP209":4,"routesTotal":13,"routesForP209":10,"sharedKeysTotal":10,"sharedKeysForP209":10,"busesTotal":6,"busesForP209":5,"adaptersCount":11,"sourcesCount":17,"entriesCount":7,"gapsCount":8,"proposalsCount":6,"todayPlanCarriesQuestionIds":false,"p401LiveActiveRelations":"3/163","p209ExamBridgesBlockedOnP401":["v15 英语 65/65 客观草约 E_QUESTION_RELATION（fixture 单条 1/65）","v16 语文 10/10 客观草约 E_QUESTION_RELATION（fixture 单条 1/10）"],"endToEndReadyRoutes":0,"note":"icdsTotal=P-501 ICD v0.3 对齐文件 summary.icdTotal（14）；icdsForP209=本通道收录条目（3 条正式 ICD 行 ICD-01/02/04 + 4 条 ICD-P 提案）；routesForP209 从 13 条路由中收录 10 条（排除 P-205 深链 R04/R05 与 P-208 六科采用 R11，R03 已覆盖阶段包→todayPlan）。"}

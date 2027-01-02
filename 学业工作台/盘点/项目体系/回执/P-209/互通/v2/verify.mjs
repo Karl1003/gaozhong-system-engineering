@@ -135,7 +135,7 @@ const qids = v1Actual.idx.questions.map((q) => q.questionId);
 ck('5.1 byQuestionId 164 题全覆盖', Object.keys(idx.byQuestionId).length === 164 && qids.every((q) => q in idx.byQuestionId), 'n=' + Object.keys(idx.byQuestionId).length);
 ck('5.2 byQuestionId 内所有回忆单元 id 真实存在', Object.values(idx.byQuestionId).every((e) => Object.values(e.recallUnitIds).flat().every((id) => units.has(id))), 'bad unit');
 ck('5.3 知识层无外键：所有 knowledge 数组为空', Object.values(idx.byQuestionId).every((e) => Array.isArray(e.recallUnitIds.knowledge) && e.recallUnitIds.knowledge.length === 0), 'non-empty knowledge');
-ck('5.4 summary.questions=164 / recallUnits=1234', idx.summary.questions === 164 && idx.summary.recallUnits === 1234 && eq(idx.summary.recallUnitsByLayer, { type: 30, knowledge: 825, composite: 51, question: 164, model: 164 }), JSON.stringify(idx.summary.recallUnitsByLayer));
+ck('5.4 summary.questions=164 / recallUnits=1223', idx.summary.questions === 164 && idx.summary.recallUnits === 1223 && eq(idx.summary.recallUnitsByLayer, { type: 30, knowledge: 825, composite: 40, question: 164, model: 164 }), JSON.stringify(idx.summary.recallUnitsByLayer));
 const rc = idx.summary.relation;
 ck('5.5 关系就绪：active=3 / unmapped=72 / absent=89 / blocked=161 / evidenceReady=3', rc.active === 3 && rc.unmapped === 72 && rc.absent === 89 && rc.blockedOnP401 === 161 && rc.evidenceReady === 3, JSON.stringify(rc));
 const liveActiveExpected = ['GK2026-SX-06', 'GK2026-SX-13', 'GK2026-SX-19'];

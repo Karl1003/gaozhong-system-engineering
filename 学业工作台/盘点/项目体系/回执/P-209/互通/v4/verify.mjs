@@ -163,7 +163,7 @@ ck('4.13', '164 题均有 type/question/model 回忆单元；题→knowledge 层
 const unitIdsLayer = new Set(v1l.judgmentRecallUnits.map((x) => x.id));
 const badPtr = [];
 for (const v of qvals) for (const p of v.recallUnitPointers) if (!unitIdsLayer.has(p.id) || !p.inLayer) badPtr.push(v.questionId + ':' + p.id);
-ck('4.14', 'recallUnitPointers 全部落在 v1 学习吸收层 1234 单元内', badPtr.length === 0 && v1l.judgmentRecallUnits.length === 1234, badPtr.slice(0, 5));
+ck('4.14', 'recallUnitPointers 全部落在 v1 学习吸收层 1223 单元内', badPtr.length === 0 && v1l.judgmentRecallUnits.length === 1223, badPtr.slice(0, 5));
 ck('4.15', '回炉资格 113、客观证据资格 113（与 v2 一致）', qvals.filter((v) => v.relearn.eligibleForObjectiveRelearn).length === 113 && qvals.filter((v) => v.evidence.evidenceEligible).length === 113);
 const us44 = u.byUnitId['SX-4-4'];
 ck('4.16', 'SX-4-4：links 5 / clickable 2 / 有卡 / 在阶段包 / targets 5', us44.p205.linkCount === 5 && us44.deepLinks.clickable === 2 && !!us44.sixCard && us44.stage.inScope === true && us44.targets.length === 5, { l: us44.p205.linkCount, c: us44.deepLinks.clickable, t: us44.targets.length });

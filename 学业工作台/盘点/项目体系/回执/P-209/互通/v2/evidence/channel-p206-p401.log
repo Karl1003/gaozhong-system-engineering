@@ -1,0 +1,22 @@
+{
+  "bytes": 775345,
+  "sha256": "effb27b7a192525ac6ded22952a87847fbd4aa91e757e0aa8b4107d6c990973f",
+  "entries": 825,
+  "readiness": 164,
+  "readinessCounts": {
+    "active": 3,
+    "unmapped": 72,
+    "absent": 89,
+    "candidateCount": 163,
+    "candidateOnlyNotOfficial": 160,
+    "candidateOverlapLiveActive": 3,
+    "candidateNone": 1,
+    "evidenceReady": 3,
+    "blockedOnP401": 161,
+    "evidenceReadyForObjective": 1
+  },
+  "sources": 18,
+  "gaps": 8,
+  "proposals": 5,
+  "nameDiffs": 13
+}

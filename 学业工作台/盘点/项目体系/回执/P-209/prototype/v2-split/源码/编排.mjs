@@ -58,6 +58,35 @@ async function optionalImport(specifier) {
   }
 }
 
+function summarizeHb016(sample) {
+  const value = sample || {};
+  return {
+    enabled: true,
+    ok: value.ok === true,
+    reason: value.reason || '',
+    formalStatus: value.formalStatus || '',
+    sampleId: value.sampleId || '',
+    title: value.title || '',
+    stage: value.stage || '',
+    scope: value.scope || '',
+    manifestPath: value.manifestPath || '',
+    manifestSha256: value.manifestSha256 || '',
+    entry: value.entry || '',
+    questionCount: value.questionCount || 0,
+    objectiveCount: value.objectiveCount || 0,
+    subjectiveCount: value.subjectiveCount || 0,
+    totalScore: value.totalScore || 0,
+    objectiveScore: value.objectiveScore || 0,
+    subjectiveScore: value.subjectiveScore || 0,
+    timeLimitSeconds: value.timeLimitSeconds || 0,
+    timedMock: value.timedMock === true,
+    relearn: value.relearn || null,
+    sampleHtmlSha256: value.sampleHtmlSha256 || '',
+    assetCount: value.assetCount || 0,
+    checks: Object.keys(value.checks || {}).length
+  };
+}
+
 async function loadExamModule(workspace) {
   const [dataModule, gradeModule, storageModule, viewModule] = await Promise.all([
     optionalImport('./应试/数据.mjs'),
@@ -212,13 +241,23 @@ async function loadExamModule(workspace) {
     const englishJudgment = loadEnglishJudgment(workspace, packs[4]);
     const chineseJudgment = loadChineseJudgment(workspace, packs[5]);
     const judgments = [judgment, physicsJudgment, chemistryJudgment, biologyJudgment, englishJudgment, chineseJudgment];
+    let hb016Sample;
+    try {
+      hb016Sample = typeof dataModule.loadHb016Sample === 'function'
+        ? dataModule.loadHb016Sample(workspace)
+        : { ok: false, reason: 'M1 数据模块缺少 HB-016 正式样板加载入口' };
+    } catch (error) {
+      hb016Sample = { ok: false, reason: 'M1 HB-016 正式样板读取异常：' + error.message };
+    }
     const clientHtml = renderExamClient({
       packs: packs.map((pack, index) => ({ pack, judgment: judgments[index] || judgment })),
       grade: gradeModule,
       storage: storageModule
     });
-    const cardHtml = renderExamCard({ packs });
-    return { enabled: true, ok: true, reason: '', cardHtml, clientHtml, css, judgment, physicsJudgment, chemistryJudgment, biologyJudgment, englishJudgment, chineseJudgment, report: makeReport(true, '', packs) };
+    const cardHtml = renderExamCard({ packs, hb016Sample });
+    const report = makeReport(true, '', packs);
+    report.hb016Sample = summarizeHb016(hb016Sample);
+    return { enabled: true, ok: true, reason: '', cardHtml, clientHtml, css, judgment, physicsJudgment, chemistryJudgment, biologyJudgment, englishJudgment, chineseJudgment, hb016Sample, report };
   } catch (error) {
     return degraded('M4 渲染异常：' + error.message, packs);
   }

@@ -15,14 +15,14 @@
     "v1": {
       "数据互通索引": {
         "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json",
-        "bytes": 1504079,
-        "sha256": "4ccf26f0e70a510d07084592fd68fbf5d5cc6a6afc3ac4a8d431c4aeea9f5b2f",
+        "bytes": 1499760,
+        "sha256": "8ebba47255c83f0762923e516e454a27bdb48d72c722d289e4b52b151fd090db",
         "role": "v1"
       },
       "学习吸收层": {
         "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json",
-        "bytes": 3334629,
-        "sha256": "a93ca4451da7b70b04466a45f717888d51f646aa1139e2926f2c67dd7cadf77f",
+        "bytes": 3318095,
+        "sha256": "03a050b4816732b5c6c2c976bd44e6f8f768b59ae4380a743dff8391c8c1bd2c",
         "role": "v1"
       }
     },
@@ -31,7 +31,7 @@
         "channel": "p200-p201",
         "file": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/channels/p200-p201/channel.json",
         "bytes": 69616,
-        "sha256": "10e0200a1094b2e52150e8adb393a8d96af2c0fe64b6fa1175e666f47be5cd7f",
+        "sha256": "896c9b36beff7f8da1a7c46a4d2598ad5047c53c4b203b3cd36290a9d287851b",
         "title": "P-200 学习运行 / P-201 todayPlan 接口侧只读消费与对齐（ICD·路由·既有桥·今日计划字段级核对）",
         "entries": 7,
         "gaps": 8,
@@ -41,7 +41,7 @@
         "channel": "p204-relearn",
         "file": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/channels/p204-relearn/channel.json",
         "bytes": 52003,
-        "sha256": "9bb2b46a8d9bae6b9bb8336b5a73c58dffd59f51c8f73980865acb5f94e21ea2",
+        "sha256": "345162521cfe0e08bc95900da42165ce6699a9de2ae2f808fee30ae6418ba1e2",
         "title": "P-204 回炉与次日变化接口侧只读消费：relearnTask / dueQueue / R1 复习任务形状与 R2→todayPlan 映射",
         "entries": 5,
         "gaps": 8,
@@ -51,7 +51,7 @@
         "channel": "p203-evidence",
         "file": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/channels/p203-evidence/channel.json",
         "bytes": 52902,
-        "sha256": "794b12c6d9a7a8e89f2bab4e4dd80defb570aa72b067f4265582b795e585abb5",
+        "sha256": "6b452c45efe3302ca9e92fb48fee85ab4551197fcb368bbce88ebeb2233b6eb4",
         "title": "P-203 客观题与学习证据接口侧只读消费与锚定规则（quiz_attempt/G6 门槛/自评隔离/按题号内容锚）",
         "entries": 4,
         "gaps": 8,
@@ -61,7 +61,7 @@
         "channel": "p206-p401",
         "file": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/channels/p206-p401/channel.json",
         "bytes": 775345,
-        "sha256": "6577a17d75ace84aad687dfc5d05e41e13123ee60f0a6b731630479c90b490a7",
+        "sha256": "effb27b7a192525ac6ded22952a87847fbd4aa91e757e0aa8b4107d6c990973f",
         "title": "P-206 考法记录索引（825）× P-401 题关系就绪度（164）只读通道",
         "entries": 825,
         "gaps": 8,
@@ -93,16 +93,16 @@
   },
   "summary": {
     "questions": 164,
-    "recallUnits": 1234,
+    "recallUnits": 1223,
     "recallUnitsByLayer": {
       "type": 30,
       "knowledge": 825,
-      "composite": 51,
+      "composite": 40,
       "question": 164,
       "model": 164
     },
     "questionsWithTypeUnit": 164,
-    "questionsWithCompositeUnit": 98,
+    "questionsWithCompositeUnit": 73,
     "questionsWithModelUnit": 164,
     "knowledgeLayerUnits": 0,
     "knowledgeLayerNote": "题→考点/知识层回忆单元无正式外键（v1 pending-official）；v2 不伪造，留空",
@@ -2138,18 +2138,14 @@
       "methodCardId": "M-SW-04",
       "methodCardMissing": false,
       "typeCardId": "QT-SW-CHOICE",
-      "compositeIds": [
-        "CP-SW-01"
-      ],
+      "compositeIds": [],
       "modelCardId": "MD-SW-04",
       "recallUnitIds": {
         "type": [
           "QT-SW-CHOICE"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-SW-01"
-        ],
+        "composite": [],
         "question": [
           "GK2026-SW-04"
         ],
@@ -2234,18 +2230,14 @@
       "methodCardId": "M-SW-06",
       "methodCardMissing": false,
       "typeCardId": "QT-SW-CHOICE",
-      "compositeIds": [
-        "CP-SW-02"
-      ],
+      "compositeIds": [],
       "modelCardId": "MD-SW-06",
       "recallUnitIds": {
         "type": [
           "QT-SW-CHOICE"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-SW-02"
-        ],
+        "composite": [],
         "question": [
           "GK2026-SW-06"
         ],
@@ -2426,18 +2418,14 @@
       "methodCardId": "M-SW-10",
       "methodCardMissing": false,
       "typeCardId": "QT-SW-CHOICE",
-      "compositeIds": [
-        "CP-SW-04"
-      ],
+      "compositeIds": [],
       "modelCardId": "MD-SW-10",
       "recallUnitIds": {
         "type": [
           "QT-SW-CHOICE"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-SW-04"
-        ],
+        "composite": [],
         "question": [
           "GK2026-SW-10"
         ],
@@ -2522,18 +2510,14 @@
       "methodCardId": "M-SW-12",
       "methodCardMissing": false,
       "typeCardId": "QT-SW-CHOICE",
-      "compositeIds": [
-        "CP-SW-12"
-      ],
+      "compositeIds": [],
       "modelCardId": "MD-SW-12",
       "recallUnitIds": {
         "type": [
           "QT-SW-CHOICE"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-SW-12"
-        ],
+        "composite": [],
         "question": [
           "GK2026-SW-12"
         ],
@@ -2718,18 +2702,14 @@
       "methodCardId": "M-SW-16",
       "methodCardMissing": false,
       "typeCardId": "QT-SW-CHOICE",
-      "compositeIds": [
-        "CP-SW-06"
-      ],
+      "compositeIds": [],
       "modelCardId": "MD-SW-16",
       "recallUnitIds": {
         "type": [
           "QT-SW-CHOICE"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-SW-06"
-        ],
+        "composite": [],
         "question": [
           "GK2026-SW-16"
         ],
@@ -2918,18 +2898,14 @@
       "methodCardId": "M-SW-20",
       "methodCardMissing": false,
       "typeCardId": "QT-SW-FILL",
-      "compositeIds": [
-        "CP-SW-14"
-      ],
+      "compositeIds": [],
       "modelCardId": "MD-SW-20",
       "recallUnitIds": {
         "type": [
           "QT-SW-FILL"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-SW-14"
-        ],
+        "composite": [],
         "question": [
           "GK2026-SW-20"
         ],
@@ -3018,18 +2994,14 @@
       "methodCardId": "M-SW-22",
       "methodCardMissing": false,
       "typeCardId": "QT-SW-EXPLAB",
-      "compositeIds": [
-        "CP-SW-11"
-      ],
+      "compositeIds": [],
       "modelCardId": "MD-SW-22",
       "recallUnitIds": {
         "type": [
           "QT-SW-EXPLAB"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-SW-11"
-        ],
+        "composite": [],
         "question": [
           "GK2026-SW-22"
         ],
@@ -6306,18 +6278,14 @@
       "methodCardId": "M-YW-01",
       "methodCardMissing": false,
       "typeCardId": "QT-YW-INFO",
-      "compositeIds": [
-        "CP-YW-01"
-      ],
+      "compositeIds": [],
       "modelCardId": "MD-YW-01",
       "recallUnitIds": {
         "type": [
           "QT-YW-INFO"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-01"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-01"
         ],
@@ -6356,18 +6324,14 @@
       "methodCardId": "M-YW-02",
       "methodCardMissing": false,
       "typeCardId": "QT-YW-INFO",
-      "compositeIds": [
-        "CP-YW-01"
-      ],
+      "compositeIds": [],
       "modelCardId": "MD-YW-02",
       "recallUnitIds": {
         "type": [
           "QT-YW-INFO"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-01"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-02"
         ],
@@ -6406,18 +6370,14 @@
       "methodCardId": "M-YW-03",
       "methodCardMissing": false,
       "typeCardId": "QT-YW-INFO",
-      "compositeIds": [
-        "CP-YW-01"
-      ],
+      "compositeIds": [],
       "modelCardId": "MD-YW-03",
       "recallUnitIds": {
         "type": [
           "QT-YW-INFO"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-01"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-03"
         ],
@@ -6456,18 +6416,14 @@
       "methodCardId": "M-YW-04",
       "methodCardMissing": false,
       "typeCardId": "QT-YW-INFO",
-      "compositeIds": [
-        "CP-YW-01"
-      ],
+      "compositeIds": [],
       "modelCardId": "MD-YW-04",
       "recallUnitIds": {
         "type": [
           "QT-YW-INFO"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-01"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-04"
         ],
@@ -6506,18 +6462,14 @@
       "methodCardId": "M-YW-05",
       "methodCardMissing": false,
       "typeCardId": "QT-YW-INFO",
-      "compositeIds": [
-        "CP-YW-01"
-      ],
+      "compositeIds": [],
       "modelCardId": "MD-YW-05",
       "recallUnitIds": {
         "type": [
           "QT-YW-INFO"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-01"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-05"
         ],
@@ -6556,18 +6508,14 @@
       "methodCardId": "M-YW-06",
       "methodCardMissing": false,
       "typeCardId": "QT-YW-LIT",
-      "compositeIds": [
-        "CP-YW-02"
-      ],
+      "compositeIds": [],
       "modelCardId": "MD-YW-06",
       "recallUnitIds": {
         "type": [
           "QT-YW-LIT"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-02"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-06"
         ],
@@ -6606,18 +6554,14 @@
       "methodCardId": "M-YW-07",
       "methodCardMissing": false,
       "typeCardId": "QT-YW-LIT",
-      "compositeIds": [
-        "CP-YW-02"
-      ],
+      "compositeIds": [],
       "modelCardId": "MD-YW-07",
       "recallUnitIds": {
         "type": [
           "QT-YW-LIT"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-02"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-07"
         ],
@@ -6656,18 +6600,14 @@
       "methodCardId": "M-YW-08",
       "methodCardMissing": false,
       "typeCardId": "QT-YW-LIT",
-      "compositeIds": [
-        "CP-YW-02"
-      ],
+      "compositeIds": [],
       "modelCardId": "MD-YW-08",
       "recallUnitIds": {
         "type": [
           "QT-YW-LIT"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-02"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-08"
         ],
@@ -6706,18 +6646,14 @@
       "methodCardId": "M-YW-09",
       "methodCardMissing": false,
       "typeCardId": "QT-YW-LIT",
-      "compositeIds": [
-        "CP-YW-02"
-      ],
+      "compositeIds": [],
       "modelCardId": "MD-YW-09",
       "recallUnitIds": {
         "type": [
           "QT-YW-LIT"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-02"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-09"
         ],
@@ -6756,18 +6692,14 @@
       "methodCardId": "M-YW-10",
       "methodCardMissing": false,
       "typeCardId": "QT-YW-CLASSICAL",
-      "compositeIds": [
-        "CP-YW-03"
-      ],
+      "compositeIds": [],
       "modelCardId": "MD-YW-10",
       "recallUnitIds": {
         "type": [
           "QT-YW-CLASSICAL"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-03"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-10"
         ],
@@ -6806,18 +6738,14 @@
       "methodCardId": "M-YW-11",
       "methodCardMissing": false,
       "typeCardId": "QT-YW-CLASSICAL",
-      "compositeIds": [
-        "CP-YW-03"
-      ],
+      "compositeIds": [],
       "modelCardId": "MD-YW-11",
       "recallUnitIds": {
         "type": [
           "QT-YW-CLASSICAL"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-03"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-11"
         ],
@@ -6856,18 +6784,14 @@
       "methodCardId": "M-YW-12",
       "methodCardMissing": false,
       "typeCardId": "QT-YW-CLASSICAL",
-      "compositeIds": [
-        "CP-YW-03"
-      ],
+      "compositeIds": [],
       "modelCardId": "MD-YW-12",
       "recallUnitIds": {
         "type": [
           "QT-YW-CLASSICAL"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-03"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-12"
         ],
@@ -6906,18 +6830,14 @@
       "methodCardId": "M-YW-13",
       "methodCardMissing": false,
       "typeCardId": "QT-YW-CLASSICAL",
-      "compositeIds": [
-        "CP-YW-03"
-      ],
+      "compositeIds": [],
       "modelCardId": "MD-YW-13",
       "recallUnitIds": {
         "type": [
           "QT-YW-CLASSICAL"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-03"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-13"
         ],
@@ -6956,18 +6876,14 @@
       "methodCardId": "M-YW-14",
       "methodCardMissing": false,
       "typeCardId": "QT-YW-CLASSICAL",
-      "compositeIds": [
-        "CP-YW-03"
-      ],
+      "compositeIds": [],
       "modelCardId": "MD-YW-14",
       "recallUnitIds": {
         "type": [
           "QT-YW-CLASSICAL"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-03"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-14"
         ],
@@ -7148,18 +7064,14 @@
       "methodCardId": "M-YW-18",
       "methodCardMissing": false,
       "typeCardId": "QT-YW-LANGUAGE",
-      "compositeIds": [
-        "CP-YW-05"
-      ],
+      "compositeIds": [],
       "modelCardId": "MD-YW-18",
       "recallUnitIds": {
         "type": [
           "QT-YW-LANGUAGE"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-05"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-18"
         ],
@@ -7198,18 +7110,14 @@
       "methodCardId": "M-YW-19",
       "methodCardMissing": false,
       "typeCardId": "QT-YW-LANGUAGE",
-      "compositeIds": [
-        "CP-YW-05"
-      ],
+      "compositeIds": [],
       "modelCardId": "MD-YW-19",
       "recallUnitIds": {
         "type": [
           "QT-YW-LANGUAGE"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-05"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-19"
         ],
@@ -7248,18 +7156,14 @@
       "methodCardId": "M-YW-20",
       "methodCardMissing": false,
       "typeCardId": "QT-YW-LANGUAGE",
-      "compositeIds": [
-        "CP-YW-05"
-      ],
+      "compositeIds": [],
       "modelCardId": "MD-YW-20",
       "recallUnitIds": {
         "type": [
           "QT-YW-LANGUAGE"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-05"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-20"
         ],
@@ -7298,18 +7202,14 @@
       "methodCardId": "M-YW-21",
       "methodCardMissing": false,
       "typeCardId": "QT-YW-LANGUAGE",
-      "compositeIds": [
-        "CP-YW-05"
-      ],
+      "compositeIds": [],
       "modelCardId": "MD-YW-21",
       "recallUnitIds": {
         "type": [
           "QT-YW-LANGUAGE"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-05"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-21"
         ],
@@ -8186,9 +8086,9 @@
     "P206-EXAM-0276": {
       "recordId": "P206-EXAM-0276",
       "knowledgeCardId": "SX-GN-049",
-      "name": "取整函数",
+      "name": "函数概念·对应关系判定",
       "subjectCode": "SX",
-      "boardId": "SX-B01",
+      "boardId": "SX-B02",
       "recallUnitId": "P206-EXAM-0276",
       "inChannel": true
     },
@@ -15533,7 +15433,7 @@
       "channel": "p200-p201",
       "file": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/channels/p200-p201/channel.json",
       "bytes": 69616,
-      "sha256": "10e0200a1094b2e52150e8adb393a8d96af2c0fe64b6fa1175e666f47be5cd7f",
+      "sha256": "896c9b36beff7f8da1a7c46a4d2598ad5047c53c4b203b3cd36290a9d287851b",
       "title": "P-200 学习运行 / P-201 todayPlan 接口侧只读消费与对齐（ICD·路由·既有桥·今日计划字段级核对）",
       "entries": 7,
       "gaps": 8,
@@ -15543,7 +15443,7 @@
       "channel": "p204-relearn",
       "file": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/channels/p204-relearn/channel.json",
       "bytes": 52003,
-      "sha256": "9bb2b46a8d9bae6b9bb8336b5a73c58dffd59f51c8f73980865acb5f94e21ea2",
+      "sha256": "345162521cfe0e08bc95900da42165ce6699a9de2ae2f808fee30ae6418ba1e2",
       "title": "P-204 回炉与次日变化接口侧只读消费：relearnTask / dueQueue / R1 复习任务形状与 R2→todayPlan 映射",
       "entries": 5,
       "gaps": 8,
@@ -15553,7 +15453,7 @@
       "channel": "p203-evidence",
       "file": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/channels/p203-evidence/channel.json",
       "bytes": 52902,
-      "sha256": "794b12c6d9a7a8e89f2bab4e4dd80defb570aa72b067f4265582b795e585abb5",
+      "sha256": "6b452c45efe3302ca9e92fb48fee85ab4551197fcb368bbce88ebeb2233b6eb4",
       "title": "P-203 客观题与学习证据接口侧只读消费与锚定规则（quiz_attempt/G6 门槛/自评隔离/按题号内容锚）",
       "entries": 4,
       "gaps": 8,
@@ -15563,7 +15463,7 @@
       "channel": "p206-p401",
       "file": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/channels/p206-p401/channel.json",
       "bytes": 775345,
-      "sha256": "6577a17d75ace84aad687dfc5d05e41e13123ee60f0a6b731630479c90b490a7",
+      "sha256": "effb27b7a192525ac6ded22952a87847fbd4aa91e757e0aa8b4107d6c990973f",
       "title": "P-206 考法记录索引（825）× P-401 题关系就绪度（164）只读通道",
       "entries": 825,
       "gaps": 8,

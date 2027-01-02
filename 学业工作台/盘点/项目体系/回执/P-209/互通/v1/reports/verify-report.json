@@ -16,22 +16,22 @@
     {
       "name": "01 输出哈希一致:ownership",
       "pass": true,
-      "detail": "2ad40088c634c657708ff8f8a31a9ff01f9e90d61d6768b82dec71a8b13db0ab"
+      "detail": "62def0387d3202202ff6ce20652db08855c66f8cfc8ae472be6120cffa0414cd"
     },
     {
       "name": "01 输出哈希一致:interop",
       "pass": true,
-      "detail": "4ccf26f0e70a510d07084592fd68fbf5d5cc6a6afc3ac4a8d431c4aeea9f5b2f"
+      "detail": "8ebba47255c83f0762923e516e454a27bdb48d72c722d289e4b52b151fd090db"
     },
     {
       "name": "01 输出哈希一致:learning",
       "pass": true,
-      "detail": "a93ca4451da7b70b04466a45f717888d51f646aa1139e2926f2c67dd7cadf77f"
+      "detail": "03a050b4816732b5c6c2c976bd44e6f8f768b59ae4380a743dff8391c8c1bd2c"
     },
     {
       "name": "01 输出哈希一致:alignment",
       "pass": true,
-      "detail": "0cf3692eacfee230d0df8a4d2406fc3ed8fae942f591db153ecdedc95c75f21d"
+      "detail": "cce24740dcc427aacb3c6fe8df8f8ea880c83671920e7f9c14f2cffe59ee98eb"
     },
     {
       "name": "02 源文件台账全部存在且哈希一致",
@@ -44,12 +44,12 @@
       "detail": ""
     },
     {
-      "name": "04 判断卡=1070（题型30/考点825/复合51/真题164）",
+      "name": "04 判断卡=1059（题型30/考点825/复合40/真题164）",
       "pass": true,
-      "detail": "{\"subjects\":6,\"questions\":164,\"judgmentCards\":1070,\"modelCards\":164,\"totalCardsWithModels\":1234,\"typeCards\":30,\"knowledgeCards\":825,\"compositeCards\":51,\"questionJudgmentCards\":164,\"modelFamilies\":86,\"methodCards\":164,\"methodCardsMissing\":0,\"p206Records\":825,\"p206LinkedKnowledgeCards\":825,\"directQuestionKnowledgeLinks\":0,\"pendingP401\":true,\"objectiveQuestions\":113,\"subjectiveQuestions\":51,\"reviewStatusCounts\":{\"unknown\":81,\"待核\":825,\"draft\":328}}"
+      "detail": "{\"subjects\":6,\"questions\":164,\"judgmentCards\":1059,\"modelCards\":164,\"totalCardsWithModels\":1223,\"typeCards\":30,\"knowledgeCards\":825,\"compositeCards\":40,\"questionJudgmentCards\":164,\"modelFamilies\":86,\"methodCards\":164,\"methodCardsMissing\":0,\"p206Records\":825,\"p206LinkedKnowledgeCards\":825,\"directQuestionKnowledgeLinks\":0,\"pendingP401\":true,\"objectiveQuestions\":113,\"subjectiveQuestions\":51,\"reviewStatusCounts\":{\"unknown\":70,\"待核\":824,\"merged-redirect-v34-待教师审定\":1,\"draft\":328}}"
     },
     {
-      "name": "05 模型卡=164，总卡=1234",
+      "name": "05 模型卡=164，总卡=1223",
       "pass": true,
       "detail": ""
     },
@@ -79,9 +79,9 @@
       "detail": ""
     },
     {
-      "name": "11 审阅状态统计：draft328/待核825/未标81",
+      "name": "11 审阅状态统计：draft328/待核824/合并重定向1/未标70",
       "pass": true,
-      "detail": "{\"unknown\":81,\"待核\":825,\"draft\":328}"
+      "detail": "{\"unknown\":70,\"待核\":824,\"merged-redirect-v34-待教师审定\":1,\"draft\":328}"
     },
     {
       "name": "12 分科计数 SX=19",
@@ -159,7 +159,7 @@
       "detail": ""
     },
     {
-      "name": "22 主动回忆单元=1234（题型30/考点825/复合51/真题164/模型164）",
+      "name": "22 主动回忆单元=1223（题型30/考点825/复合40/真题164/模型164）",
       "pass": true,
       "detail": ""
     },
@@ -301,20 +301,20 @@
   ],
   "outputHashes": {
     "ownership": {
-      "sha256": "2ad40088c634c657708ff8f8a31a9ff01f9e90d61d6768b82dec71a8b13db0ab",
+      "sha256": "62def0387d3202202ff6ce20652db08855c66f8cfc8ae472be6120cffa0414cd",
       "bytes": 3532
     },
     "interop": {
-      "sha256": "4ccf26f0e70a510d07084592fd68fbf5d5cc6a6afc3ac4a8d431c4aeea9f5b2f",
-      "bytes": 1504079
+      "sha256": "8ebba47255c83f0762923e516e454a27bdb48d72c722d289e4b52b151fd090db",
+      "bytes": 1499760
     },
     "learning": {
-      "sha256": "a93ca4451da7b70b04466a45f717888d51f646aa1139e2926f2c67dd7cadf77f",
-      "bytes": 3334629
+      "sha256": "03a050b4816732b5c6c2c976bd44e6f8f768b59ae4380a743dff8391c8c1bd2c",
+      "bytes": 3318095
     },
     "alignment": {
-      "sha256": "0cf3692eacfee230d0df8a4d2406fc3ed8fae942f591db153ecdedc95c75f21d",
-      "bytes": 52144
+      "sha256": "cce24740dcc427aacb3c6fe8df8f8ea880c83671920e7f9c14f2cffe59ee98eb",
+      "bytes": 52232
     }
   }
 }

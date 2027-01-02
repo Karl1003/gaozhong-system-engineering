@@ -1,0 +1,93 @@
+{
+  "suite": "P209_D4_FORMAL_VERIFY",
+  "ajv": "8.17.1",
+  "checks": {
+    "v2Meta": true,
+    "examMeta": true,
+    "v2Instance": true,
+    "v39Instance": true,
+    "v40Instance": true,
+    "compatDetect": true,
+    "compatRead": true,
+    "dualRead": true,
+    "draftNonConformant": true
+  },
+  "dualRead": {
+    "ok": true,
+    "checks": [
+      {
+        "id": "both-schema-identity",
+        "ok": true,
+        "detail": {
+          "v1": "p209/question-sample/v1",
+          "v2": "p209/question-sample/v2"
+        }
+      },
+      {
+        "id": "question-count-and-sequence",
+        "ok": true,
+        "detail": {
+          "v1": 19,
+          "v2": 19
+        }
+      },
+      {
+        "id": "paper-identity",
+        "ok": true,
+        "detail": {
+          "v1": {
+            "id": "HB-016",
+            "subject": "化学",
+            "year": 2024,
+            "totalScore": 100
+          },
+          "v2": {
+            "id": "HB-016",
+            "subject": "化学",
+            "year": 2024,
+            "totalScore": 100
+          }
+        }
+      },
+      {
+        "id": "choice-q1-q15-shared-surface-deep-equal",
+        "ok": true,
+        "detail": {
+          "equal": 15,
+          "total": 15,
+          "mismatches": []
+        }
+      },
+      {
+        "id": "free-q16-q19-subquestion-labels-equal",
+        "ok": true,
+        "detail": {
+          "mismatches": []
+        }
+      },
+      {
+        "id": "per-question-image-multiset-conserved",
+        "ok": true,
+        "detail": {
+          "totalV1": 325,
+          "totalV2": 325,
+          "mismatches": []
+        }
+      },
+      {
+        "id": "choice-answer-key-equal",
+        "ok": true,
+        "detail": {
+          "answerKey": "C,D,B,B,A,B,A,B,D,C,C,D,C,B,B"
+        }
+      }
+    ]
+  },
+  "compatFormal": {
+    "v2SchemaId": "p209/question-sample/v2",
+    "v2Version": "v2-formal-1",
+    "v2Status": "formal",
+    "draftGaps": 6
+  },
+  "overallPass": true
+}

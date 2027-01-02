@@ -1,0 +1,3 @@
+P209_INTEROP_V3_CHANNEL_OK p205-deeplink entries=7 sources=10 gaps=8 proposals=6
+SUMMARY links=64 byTargetType={"lab":7,"lab-anchor":15,"tool":25,"resource":12,"model":5} byStatus={"可用":24,"待修":25,"无配套":14,"待接":1} p401Matched=5/7 activeUnits=["SX-4-2","SX-5-4","SX-3-2"] intersection=[] questionsWithLinks=0
+CROSSCHECK totals=true byUnit=true exportLinks=true exportSummary=true baselineDrift=3 readmeLines=53

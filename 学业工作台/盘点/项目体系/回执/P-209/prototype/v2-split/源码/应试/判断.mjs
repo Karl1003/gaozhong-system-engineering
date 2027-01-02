@@ -3,9 +3,9 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 
 export const JUDGMENT_REL_PATH = '盘点/项目体系/回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json';
-export const EXPECTED_JUDGMENT_SHA256 = '61937bab4c7c12a6ad9c42332fb050aa41a7cb0166996ed35f7ab0d3716081e7';
+export const EXPECTED_JUDGMENT_SHA256 = '8180b2c8be229eb31ed59c5c4ccf98c11baaec759e20a62fd50ef6a9b5bcdaa3';
 export const EXPECTED_JUDGMENT_SCHEMA = 'p209/exam-judgment-library/v2.1';
-export const EXPECTED_JUDGMENT_VERSION = 'v2.1.3';
+export const EXPECTED_JUDGMENT_VERSION = 'v2.1.4';
 export const PHYSICS_JUDGMENT_REL_PATH = '盘点/项目体系/回执/P-209/隔离试跑/物理15题判断卡-v1/data/物理15题判断卡-v1.json';
 export const EXPECTED_PHYSICS_JUDGMENT_SHA256 = '88f81e1875fb19ad0dd02f0bab40d6cd489d555de25d5b3ce501751acec5a537';
 export const EXPECTED_PHYSICS_JUDGMENT_SCHEMA = 'p209-physics-judgment-cards/v1';
@@ -45,7 +45,7 @@ const SUBJECTS = Object.freeze({
     name: '生物',
     judgment: { relPath: JUDGMENT_REL_PATH, sha: EXPECTED_JUDGMENT_SHA256, schema: EXPECTED_JUDGMENT_SCHEMA, version: EXPECTED_JUDGMENT_VERSION, label: '生物' },
     types: 3,
-    composites: 14,
+    composites: 7,
     requireAllDraft: true
   },
   english: {
@@ -61,7 +61,7 @@ const SUBJECTS = Object.freeze({
     name: '语文',
     judgment: { relPath: JUDGMENT_REL_PATH, sha: EXPECTED_JUDGMENT_SHA256, schema: EXPECTED_JUDGMENT_SCHEMA, version: EXPECTED_JUDGMENT_VERSION, label: '语文' },
     types: 7,
-    composites: 6,
+    composites: 2,
     requireAllDraft: true
   }
 });

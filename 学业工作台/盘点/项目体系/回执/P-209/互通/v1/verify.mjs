@@ -59,14 +59,14 @@ check('02 源文件台账全部存在且哈希一致', ledgerBad.length === 0, l
 
 const s = interop.summary;
 check('03 题目=164', s.questions === 164 && interop.questions.length === 164);
-check('04 判断卡=1070（题型30/考点825/复合51/真题164）', s.judgmentCards === 1070 && s.typeCards === 30 && s.knowledgeCards === 825 && s.compositeCards === 51 && s.questionJudgmentCards === 164, JSON.stringify(s));
-check('05 模型卡=164，总卡=1234', s.modelCards === 164 && s.totalCardsWithModels === 1234);
+check('04 判断卡=1059（题型30/考点825/复合40/真题164）', s.judgmentCards === 1059 && s.typeCards === 30 && s.knowledgeCards === 825 && s.compositeCards === 40 && s.questionJudgmentCards === 164, JSON.stringify(s));
+check('05 模型卡=164，总卡=1223', s.modelCards === 164 && s.totalCardsWithModels === 1223);
 check('06 模型族=86', s.modelFamilies === 86 && interop.modelFamilies.length === 86);
 check('07 方法卡=164，六科全覆盖（物理15张补齐草案已入）', s.methodCards === 164 && s.methodCardsMissing === 0 && interop.methodCards.length === 164 && interop.questions.every((q) => q.source.methodCardId && !q.source.methodCardMissing));
 check('08 P206=825 全量互链', s.p206Records === 825 && s.p206LinkedKnowledgeCards === 825 && interop.knowledgeCards.length === 825 && interop.knowledgeCards.every((k) => k.p206 && k.p206.recordId && k.p206.cardId === k.knowledgeCardId));
 check('09 题→考点未伪造直链', s.directQuestionKnowledgeLinks === 0 && s.pendingP401 === true && interop.questions.every((q) => q.links.p401QuestionRelation.status === 'pending-official'));
 check('10 客观/主观口径 113/51', s.objectiveQuestions === 113 && s.subjectiveQuestions === 51);
-check('11 审阅状态统计：draft328/待核825/未标81', eq(s.reviewStatusCounts, { unknown: 81, 待核: 825, draft: 328 }), JSON.stringify(s.reviewStatusCounts));
+check('11 审阅状态统计：draft328/待核824/合并重定向1/未标70', eq(s.reviewStatusCounts, { unknown: 70, 待核: 824, 'merged-redirect-v34-待教师审定': 1, draft: 328 }), JSON.stringify(s.reviewStatusCounts));
 
 const expectedSubjectCounts = { SX: 19, WL: 15, HX: 19, SW: 22, YY: 67, YW: 22 };
 for (const [code, n] of Object.entries(expectedSubjectCounts)) {
@@ -97,7 +97,7 @@ for (const q of interop.questions) {
 }
 check('14 题目→模型/模型族/题型/复合/方法链接完整', linkBad.length === 0, linkBad.slice(0, 8).join('; '));
 check('15 164 题均覆盖且唯一', qids.size === 164 && interop.questions.length === 164);
-check('16 题型/复合/模型/方法/模型族 ID 唯一', typeIds.size === 30 && compIds.size === 51 && modelIds.size === 164 && methodIds.size === 164 && familyIds.size === 86);
+check('16 题型/复合/模型/方法/模型族 ID 唯一', typeIds.size === 30 && compIds.size === 40 && modelIds.size === 164 && methodIds.size === 164 && familyIds.size === 86);
 check('17 索引字典与数组自洽', Object.keys(interop.indexes.byQuestionId).length === 164 && Object.keys(interop.indexes.byKnowledgeCardId).length === 825 && Object.keys(interop.indexes.byP206RecordId).length === 825);
 let revBad = [];
 for (const m of interop.modelCards) for (const qid of m.questionIds) if (!qids.has(qid)) revBad.push(`${m.id}->${qid}`);
@@ -129,14 +129,14 @@ for (const c of learning.questionLearningCards) {
   if (!c.fiveStepScaffold || !c.fiveStepScaffold.execute || !c.fiveStepScaffold.check) learnBad.push(`${c.questionId}:scaffold`);
 }
 check('21 164 张学习卡字段完整（回忆4/渐隐3/错因/间隔/交错/校准）', learnBad.length === 0, learnBad.slice(0, 8).join('; '));
-check('22 主动回忆单元=1234（题型30/考点825/复合51/真题164/模型164）', learning.judgmentRecallUnits.length === 1234 && eq(learning.judgmentRecallUnits.reduce((a, u) => { a[u.layer] = (a[u.layer] || 0) + 1; return a; }, {}), { type: 30, knowledge: 825, composite: 51, question: 164, model: 164 }));
+check('22 主动回忆单元=1223（题型30/考点825/复合40/真题164/模型164）', learning.judgmentRecallUnits.length === 1223 && eq(learning.judgmentRecallUnits.reduce((a, u) => { a[u.layer] = (a[u.layer] || 0) + 1; return a; }, {}), { type: 30, knowledge: 825, composite: 40, question: 164, model: 164 }));
 check('23 每个回忆单元 4 条提示，答案非空', learning.judgmentRecallUnits.every((u) => u.prompts.length === 4 && u.prompts.every((p) => p.prompt && p.answer && String(p.answer).trim())));
 check('24 考点卡 check 语义标注为 pitfall-check', learning.judgmentRecallUnits.filter((u) => u.layer === 'knowledge').every((u) => u.prompts.find((p) => p.kind === 'pitfall-check')?.checkSemantics === 'pitfall-check'));
 check('25 交错组=35，覆盖164题且组内不连续同族', learning.interleavedSets.length === 35 && new Set(learning.interleavedSets.flatMap((x) => x.questionIds)).size === 164 && learning.interleavedSets.every((set) => set.questionIds.length <= 5 && set.familyIds.every((f, i) => i === 0 || f !== set.familyIds[i - 1])));
 check('26 学习层不写掌握：自评非掌握声明存在', learning.design.masteryPolicy.selfReportIsNotMastery === true && learning.design.spacingProtocol.notMastery === true);
 
 const a = alignment;
-check('27 考标审计状态与范围', a.schema === 'p209/assessment-alignment/v1' && a.status === 'audit-draft-proxy' && a.summary.questions === 164 && a.summary.cardsTotal === 1234 && a.summary.cardsNonReviewed === 1234 && a.summary.officialItemLevelCoding === false);
+check('27 考标审计状态与范围', a.schema === 'p209/assessment-alignment/v1' && a.status === 'audit-draft-proxy' && a.summary.questions === 164 && a.summary.cardsTotal === 1223 && a.summary.cardsNonReviewed === 1223 && a.summary.officialItemLevelCoding === false);
 check('28 六科官方核心素养齐全', Object.keys(a.bySubject).length === 6 && a.bySubject.WL.competencies.map((x) => x.competency).join(',') === '物理观念,科学思维,科学探究,科学态度与责任' && a.bySubject.SX.competencies.length === 6 && a.bySubject.HX.competencies.length === 5);
 let alignBad = [];
 for (const [code, v] of Object.entries(a.bySubject)) {
@@ -159,7 +159,7 @@ const runCli = (...args) => spawnSync(process.execPath, [cli, ...args], { encodi
   const r = runCli('--stats');
   let j = null;
   try { j = JSON.parse(r.stdout); } catch {}
-  check('34 CLI --stats 正常', r.status === 0 && j && j.ok && j.summary.questions === 164 && j.summary.totalCardsWithModels === 1234, r.stderr.slice(0, 200));
+  check('34 CLI --stats 正常', r.status === 0 && j && j.ok && j.summary.questions === 164 && j.summary.totalCardsWithModels === 1223, r.stderr.slice(0, 200));
 }
 {
   const r = runCli('question', 'GK2026-WL-07');

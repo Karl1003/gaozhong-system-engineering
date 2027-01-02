@@ -74,10 +74,10 @@ const assert = (cond, msg) => {
 };
 assert(typeCards.length === 30, `typeCards merged expected 30, got ${typeCards.length}`);
 assert(knowledgeCards.length === 825, `knowledgeCards expected 825, got ${knowledgeCards.length}`);
-assert(compositeCards.length === 51, `compositeCards merged expected 51, got ${compositeCards.length}`);
+assert(compositeCards.length === 40, `compositeCards merged expected 40, got ${compositeCards.length}`);
 assert(questionCards.length === 164, `questions expected 164, got ${questionCards.length}`);
 assert(modelCards.length === 164, `modelCards expected 164, got ${modelCards.length}`);
-assert(allJudgmentCards.length + modelCards.length === 1234, 'judgment+model total expected 1234');
+assert(allJudgmentCards.length + modelCards.length === 1223, 'judgment+model total expected 1223');
 const qidSet = new Set(questionCards.map((q) => q.id));
 assert(qidSet.size === 164, 'question ids must be unique');
 
@@ -325,7 +325,7 @@ const ownershipBoundary = {
   p209Owns: [
     '六科整卷与题目源数据（164 题，六卷）',
     '题目模型层与模型族（164 张模型卡，86 族）',
-    '判断逻辑库（题型 30／考点 825／复合 51／真题 164 张判断卡）',
+    '判断逻辑库（题型 30／考点 825／复合 40／真题 164 张判断卡）',
     '做题方法卡（M-*，164 张；物理 15 张 v32 正式源已入互通索引，规则草案待审定）',
     '考标对齐审计、学习吸收层、应试数据导出（互通/v1）',
   ],
@@ -489,7 +489,7 @@ const interopCatalog = {
   candidateBaseline: false,
   ownership: ownershipBoundary,
   baseline: {
-    note: '基于正式 v19 应试判断逻辑库 v2.1.3（v2.1.3，1,055 卡；含 v33 72 条修订与 CP-YW-04 收窄联动）+ 正式物理 15 题判断卡 v1.0.2 + 正式 v32 物理 15 题方法卡 v1.0（规则草案）+ v26 统一模型层（v33 6 条回写后）+ 六科 v1.13 整卷/题库 + P-206 v0.2 考法结构化只读汇总；未改任何源件。',
+    note: '基于正式 v19 应试判断逻辑库 v2.1.4（v2.1.4，1,059 判断卡含复合 40；含 v33 72 条修订、v34 分层路由/联动/取整函数/语境分流与信号卡第 5 层独立层）+ 正式物理 15 题判断卡 v1.0.2 + 正式 v32 物理 15 题方法卡 v1.0（规则草案）+ v26 统一模型层（v33 6 条回写后）+ 六科 v1.13 整卷/题库 + P-206 v0.2 考法结构化只读汇总；未改任何源件。',
     v32PhysicsMethodCardPack: '隔离试跑/v32-物理方法卡补齐/data/物理15题方法卡-v1.json（正式源；15 张 draft；15/15 与题库答案逐题一致）',
     sourceFiles: sourceLedger,
   },
@@ -711,7 +711,7 @@ const learningAbsorption = {
   schema: 'p209/learning-absorption/v1',
   version: VERSION,
   generatedAt: GENERATED_AT,
-  sourceBaseline: 'v19 应试判断逻辑库 v2.1.3 正式 + 物理判断卡 v1.0.2 正式 + v32 物理方法卡 v1.0 正式源（15 张 draft） + v26 模型层（v33 回写后） + 六科整卷（v1.13）',
+  sourceBaseline: 'v19 应试判断逻辑库 v2.1.4 正式（含 v34 修订与 signalCards 独立层）+ 物理判断卡 v1.0.2 正式 + v32 物理方法卡 v1.0 正式源（15 张 draft） + v26 模型层（v33 回写后） + 六科整卷（v1.13）',
   design: {
     coreLoop: ['判读（识别信号）', '选路（工具与排除）', '执行（步骤）', '作答与检查', '回顾（错因→间隔→再测）'],
     principles: [
@@ -942,7 +942,7 @@ const alignmentAudit = {
   version: VERSION,
   generatedAt: GENERATED_AT,
   status: 'audit-draft-proxy',
-  scope: '六科 164 题 × 1234 张判断/模型卡 × 825 张 P-206 考法卡',
+  scope: '六科 164 题 × 1223 张判断/模型卡 × 825 张 P-206 考法卡',
   officialFramework: OFFICIAL_FRAMEWORK,
   curriculumStandards: {
     revision: '2017年版2025年修订',
@@ -1019,7 +1019,7 @@ const alignmentAudit = {
   },
   gaps: [
     { id: 'G-01', gap: '物理 15 题方法卡补齐草案已入（M-WL-01—15，draft），待逐题审定后才算正式清账', evidence: 'methodCards=164, questions=164, missing=0, reviewStatus=draft; 15/15 verifiedAnswer 与题库一致', owner: 'P-209', priority: 'P1' },
-    { id: 'G-02', gap: `判断/模型卡 1234 张均未审定：draft 328（真题判断 164＋模型 164）、待核 825（考点）、未标状态 81（题型 30＋复合 51）`, evidence: `reviewStatusCounts=${JSON.stringify(reviewStatusCounts)}; nonReviewed=${nonReviewedCount}/${allCardsWithModels.length}`, owner: 'P-209', priority: 'P0' },
+    { id: 'G-02', gap: `判断/模型卡 1223 张均未审定：draft 328（真题判断 164＋模型 164）、待核 825（考点）、未标状态 70（题型 30＋复合 40）`, evidence: `reviewStatusCounts=${JSON.stringify(reviewStatusCounts)}; nonReviewed=${nonReviewedCount}/${allCardsWithModels.length}`, owner: 'P-209', priority: 'P0' },
     { id: 'G-03', gap: '题→考点正式关系 pending：P-209 题卡与 825 考点卡无直接外键', evidence: 'P-401 2026-12-30 快照 3/149 active（不含 WL-07）；本索引不伪造', owner: 'P-401（P-209 出需求）', priority: 'P1' },
     { id: 'G-04', gap: '官方逐题考标编码未开始：本审计仅到学科×素养/四翼代理', evidence: 'itemLevelOfficialCoding.status=not-started', owner: 'P-209', priority: 'P1' },
     { id: 'G-05', gap: '化学考点卡仅 15 张，六科最薄', evidence: `HX knowledgeCards=${knowledgeCards.filter((k) => k.subjectCode === 'HX').length}`, owner: 'P-209', priority: 'P1' },

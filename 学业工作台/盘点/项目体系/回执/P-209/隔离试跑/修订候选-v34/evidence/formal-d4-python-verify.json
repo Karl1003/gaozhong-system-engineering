@@ -1,0 +1,33 @@
+{
+  "validator": "python-jsonschema",
+  "jsonschemaVersion": "4.23.0",
+  "draft": "2020-12",
+  "checks": {
+    "v2SchemaMeta": {
+      "valid": true,
+      "errorCount": 0,
+      "errors": []
+    },
+    "v2InstanceV37": {
+      "valid": true,
+      "errorCount": 0,
+      "errors": []
+    },
+    "examSchemaMeta": {
+      "valid": true,
+      "errorCount": 0,
+      "errors": []
+    },
+    "v39ExamInstance": {
+      "valid": true,
+      "errorCount": 0,
+      "errors": []
+    },
+    "v40ExamInstance": {
+      "valid": true,
+      "errorCount": 0,
+      "errors": []
+    }
+  },
+  "overallPass": true
+}

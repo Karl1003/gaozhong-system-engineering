@@ -45,8 +45,8 @@ node 学业工作台/盘点/项目体系/回执/P-209/互通/v2/channels/p203-ev
 ## 自检数字
 
 - entries：4（eventShape / selfEventPolicy / anchorRules / evidenceToReviewLoop）；fields 26；rejectReasons 21。
-- 锚定：直接 question 164 + model 164（164 链/缺 0）；v1 归因 type 164 题、composite 98 题/98 链；不可锚 knowledge 825（题号外键 0）。
-- 回忆单元合计 1234（type 30/knowledge 825/composite 51/question 164/model 164）；学习卡 164；qlc↔索引 modelCardIds 不一致 0。
+- 锚定：直接 question 164 + model 164（164 链/缺 0）；v1 归因 type 164 题、composite 73 题/73 链；不可锚 knowledge 825（题号外键 0）。
+- 回忆单元合计 1223（type 30/knowledge 825/composite 40/question 164/model 164）；学习卡 164；qlc↔索引 modelCardIds 不一致 0。
 - sources：7 个，其中 4 个与 `_基线-pins.json` 字节/SHA256 完全一致；3 个 pins 未收录的只读消费源现场哈希（role 已标注）。
 - fixtures：4 个事件全部 `fixtureOnly:true`；构建实测 correct/wrong 过 G6、self 被 G6 拒（self_report）、auto+self:true 报 EVIDENCE_MODE_AUTO_WITH_SELF_TRUE。
 - 写入边界：仅本目录 `channel.json` 与 `README.md`（构建脚本自身）；未改 P-203/v1/P-200/状态/content/应用，未 git。

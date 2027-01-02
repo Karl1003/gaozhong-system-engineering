@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "generatedAt": "2026-12-31T21:21:10+08:00",
   "status": "audit-draft-proxy",
-  "scope": "六科 164 题 × 1234 张判断/模型卡 × 825 张 P-206 考法卡",
+  "scope": "六科 164 题 × 1223 张判断/模型卡 × 825 张 P-206 考法卡",
   "officialFramework": {
     "notice": "教育部关于印发中小学课程方案和课程标准日常修订版的通知（教材〔2025〕1号）",
     "noticeUrl": "https://yun.jyyzjk.cn/index.php?id=91769&r=space%2Forg%2Fcontent%2Fview",
@@ -806,17 +806,18 @@
     "questions": 164,
     "objectiveQuestions": 113,
     "subjectiveQuestions": 51,
-    "compositeLinkedQuestions": 98,
-    "compositeCoverageRatio": 0.598,
+    "compositeLinkedQuestions": 73,
+    "compositeCoverageRatio": 0.445,
     "methodCardsMissing": 0,
-    "cardsTotal": 1234,
-    "cardsNonReviewed": 1234,
+    "cardsTotal": 1223,
+    "cardsNonReviewed": 1223,
     "reviewStatusCounts": {
-      "unknown": 81,
-      "待核": 825,
+      "unknown": 70,
+      "待核": 824,
+      "merged-redirect-v34-待教师审定": 1,
       "draft": 328
     },
-    "judgmentCards": 1070,
+    "judgmentCards": 1059,
     "modelCards": 164,
     "knowledgeCards": 825,
     "officialItemLevelCoding": false
@@ -1124,7 +1125,7 @@
       "typeCardCount": 0,
       "knowledgeCardCount": 251,
       "compositeCardCount": 0,
-      "compositeLinkedQuestions": 14,
+      "compositeLinkedQuestions": 7,
       "methodCardCount": 22,
       "methodCardMissing": 0,
       "competencies": [
@@ -1175,13 +1176,13 @@
       ],
       "fourWingsProxy": {
         "基础性": {
-          "proxyCount": 8,
-          "ratio": 0.364,
+          "proxyCount": 15,
+          "ratio": 0.682,
           "basis": "未挂复合卡的题（单点/基础练）"
         },
         "综合性": {
-          "proxyCount": 14,
-          "ratio": 0.636,
+          "proxyCount": 7,
+          "ratio": 0.318,
           "basis": "挂了复合卡的题（多重复合考法）"
         },
         "应用性": {
@@ -1303,7 +1304,7 @@
       "typeCardCount": 0,
       "knowledgeCardCount": 46,
       "compositeCardCount": 0,
-      "compositeLinkedQuestions": 20,
+      "compositeLinkedQuestions": 2,
       "methodCardCount": 22,
       "methodCardMissing": 0,
       "competencies": [
@@ -1354,13 +1355,13 @@
       ],
       "fourWingsProxy": {
         "基础性": {
-          "proxyCount": 2,
-          "ratio": 0.091,
+          "proxyCount": 20,
+          "ratio": 0.909,
           "basis": "未挂复合卡的题（单点/基础练）"
         },
         "综合性": {
-          "proxyCount": 20,
-          "ratio": 0.909,
+          "proxyCount": 2,
+          "ratio": 0.091,
           "basis": "挂了复合卡的题（多重复合考法）"
         },
         "应用性": {
@@ -1414,8 +1415,8 @@
     },
     {
       "id": "G-02",
-      "gap": "判断/模型卡 1234 张均未审定：draft 328（真题判断 164＋模型 164）、待核 825（考点）、未标状态 81（题型 30＋复合 51）",
-      "evidence": "reviewStatusCounts={\"unknown\":81,\"待核\":825,\"draft\":328}; nonReviewed=1234/1234",
+      "gap": "判断/模型卡 1223 张均未审定：draft 328（真题判断 164＋模型 164）、待核 825（考点）、未标状态 70（题型 30＋复合 40）",
+      "evidence": "reviewStatusCounts={\"unknown\":70,\"待核\":824,\"merged-redirect-v34-待教师审定\":1,\"draft\":328}; nonReviewed=1223/1223",
       "owner": "P-209",
       "priority": "P0"
     },

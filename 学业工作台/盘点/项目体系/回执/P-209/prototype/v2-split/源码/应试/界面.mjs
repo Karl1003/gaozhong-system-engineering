@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const temml = require('../../vendor/temml.cjs');
 
-export const EXAM_VERSION = 'v2split-exam-v1.16';
+export const EXAM_VERSION = 'v2split-exam-v1.17';
 
 function esc(value) {
   return String(value == null ? '' : value)
@@ -180,7 +180,7 @@ function paperIdOf(pack) {
   return 'SX';
 }
 
-export function renderExamCard({ packs, pack }) {
+export function renderExamCard({ packs, pack, hb016Sample }) {
   const list = Array.isArray(packs) && packs.length ? packs : (pack ? [pack] : []);
   const ready = list.filter((item) => item && item.ok);
   if (!ready.length) {
@@ -207,11 +207,15 @@ export function renderExamCard({ packs, pack }) {
     <button type="button" class="p2-btn${id === 'SX' ? ' p2-btn--primary' : ''} p2-exam-open" data-exam-open="${id}">开始 ${esc(item.subjectName)} ${item.questionCount} 题整卷</button>
   </div>`;
   }).join('\n  ');
+  const hb016Entry = hb016Sample && hb016Sample.ok
+    ? `<div class="p2-exam-hbsample" data-hb016-sample="formal"><a class="p2-btn p2-exam-hb016-open" href="${esc(hb016Sample.entry)}" data-hb016-open="1">打开化学 HB-016 正式样板（限时模考 + 回炉复测 · ${esc(Math.round((hb016Sample.timeLimitSeconds || 4500) / 60))} 分钟）</a><span class="p2-exam-hbsample-note">首个正式样板 · 仅化学 HB-016 · 回炉复测只写本地记录（R2_RELEARN）</span></div>`
+    : '';
   return `<div class="p2-ovcard p2-exam-card" data-exam-card="ready" data-exam-source="${esc(primary.source)}" data-exam-paper-count="${ready.length}">
   <div class="p2-ovcard-head"><h3>今日应试 · ${esc(subjectTitle)}整卷</h3><span class="p2-ovskey">v2-split 应试 · 离线</span></div>
   <p class="p2-ovnote">${esc(title)} · ${esc(notes)}。提交后错题进回炉，回炉通过排下次复测。</p>
   <div class="p2-exam-meta"><span>${dateLine}</span>${limits}</div>
   ${papers}
+  ${hb016Entry}
 </div>`;
 }
 

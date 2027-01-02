@@ -1,0 +1,139 @@
+{
+  "manifestVersion": "2.0.0-formal",
+  "schema": "p209/hb-016-formal-sample/v1",
+  "sampleId": "HB-016-2024-chem",
+  "title": "2024 湖北化学 HB-016 首个正式样板（限时模考 + 回炉复测）",
+  "formalStatus": "formal",
+  "stage": "first-formal-sample-hb-016-only",
+  "scope": "仅化学 HB-016（2024 湖北卷）；不铺开到其他科或其他卷；v25 2026 化学整卷继续双读，不删除。",
+  "baseDate": "2027-01-02",
+  "schemas": {
+    "questionSample": {
+      "id": "urn:p209:question-sample:v2:1",
+      "name": "p209/question-sample/v2",
+      "version": "v2-formal-1",
+      "status": "formal",
+      "path": "question-sample-v2.schema.json",
+      "bytes": 28702,
+      "sha256": "73388945bb9cb8632fa5351ac26a00abec7f02bb33117962657bd82376601b50"
+    },
+    "examModel": {
+      "id": "urn:p209:exam-model:v1:1",
+      "name": "p209/exam-model/v1",
+      "path": "exam-model-v1.schema.json",
+      "bytes": 14855,
+      "sha256": "e0eb42647dc429d5353d5529ccb67186f608784acbe919a47416dd674ee0ed9b"
+    }
+  },
+  "compatLayer": {
+    "path": "v1-compat.mjs",
+    "bytes": 16814,
+    "sha256": "78019a8cdbbb7d73d111313a234248adbe5260fad3d71925d686a639391f5a6e",
+    "api": [
+      "detectFormat",
+      "readQuestionSample",
+      "dualReadCheck",
+      "buildV2ShapeDraft"
+    ]
+  },
+  "artifacts": {
+    "questionSample": {
+      "path": "hb-016-2024-chem/question-sample-v2.json",
+      "bytes": 422248,
+      "sha256": "1aeb1485c7982d03336c4a49b604836f9f64bcae51cdf2f50b4a0e4c05fa09ec",
+      "questions": 19,
+      "objectiveCount": 15,
+      "subjectiveCount": 4,
+      "totalScore": 100,
+      "objectiveScore": 45,
+      "subjectiveScore": 55,
+      "durationMinutes": 75,
+      "sourceAudit": "v37 冻结候选状态提升副本；题目内容不改写"
+    },
+    "v39ExamModel": {
+      "path": "hb-016-2024-chem/v39-exam-model-v1.json",
+      "bytes": 189671,
+      "sha256": "8c25fb86c5b6686900c825bb30fd8bd81193f02717291a2f942620a5e179fe44",
+      "role": "限时模考（75 分钟 / 交卷即停）"
+    },
+    "v40ExamModel": {
+      "path": "hb-016-2024-chem/v40-exam-model-v1.json",
+      "bytes": 189984,
+      "sha256": "149e3adaab91bb41dbbdd7d82a1b4de36bc5161c216f7babab0277ca1cdb4342",
+      "role": "限时模考 + 回炉复测（R2_RELEARN）"
+    },
+    "sampleHtml": {
+      "path": "hb-016-2024-chem/sample.html",
+      "bytes": 284437,
+      "sha256": "f510167e291438e1ac18f7f531ff262c53fdd4e1772ebe93ead0c5253b15514b",
+      "role": "正式样板离线闭环页（限时模考 + 回炉复测）",
+      "storage": "localStorage-only"
+    },
+    "assets": {
+      "fileCount": 325,
+      "totalBytes": 706475,
+      "manifestSha256": "44cc9a8d015ccfb03cf2d71baa6005c37c953b883d65eb4dd9990ac8431e57f0"
+    }
+  },
+  "closure": {
+    "durationMinutes": 75,
+    "durationSeconds": 4500,
+    "totalScore": 100,
+    "objectiveScore": 45,
+    "subjectiveScore": 55,
+    "objectiveCount": 15,
+    "subjectiveCount": 4,
+    "answerKey": "C,D,B,B,A,B,A,B,D,C,C,D,C,B,B",
+    "timedMock": true,
+    "relearn": {
+      "rule": "R2_RELEARN",
+      "label": "本地回炉复测",
+      "dueOffsetHours": 24,
+      "storage": "localStorage-only",
+      "writeP204": false,
+      "note": "只写浏览器 localStorage；不写 P-204，不等于官方掌握。"
+    }
+  },
+  "provenance": {
+    "candidateRoot": "隔离试跑/v44-化学2024正式化（候选验收通过，保持原样只读）",
+    "upstream": {
+      "v36": {
+        "path": "v36-化学2024整卷合并/data/question-sample-v1.json",
+        "bytes": 401532,
+        "sha256": "97d5d2b9f6b01efdc48ebb8cbb794909c8ebea8fc5006ebe29bfbc422c75187b"
+      },
+      "v37": {
+        "path": "v37-化学2024整卷schema统一/data/question-sample-v2.json",
+        "bytes": 421958,
+        "sha256": "5187f9938690cf6408e46e72c28d27c259d9f9370d7d239970d0e356cbc8413d"
+      },
+      "v38": {
+        "path": "v38-题卷schema评审包/schema/question-sample-v2.schema.json",
+        "bytes": 21751,
+        "sha256": "248286e27200f5a9c79f6e79350dd64becbfc620b7fb3ba065e32dc3da9da6e6"
+      },
+      "v39": {
+        "path": "v39-化学2024限时模考闭环/data/exam-model-v1.json",
+        "bytes": 189730,
+        "sha256": "edd03083d3a9e4532788b08c27002b307a3c9805e8dc25bb84cc0067eaa1ef02"
+      },
+      "v40": {
+        "path": "v40-化学2024回炉复测闭环/data/exam-model-v1.json",
+        "bytes": 190043,
+        "sha256": "ca3fff2442433c1b7e73a76d1f5d7ba7f0a5c5d292a22367434e6abfdb1436bf"
+      },
+      "v39Html": {
+        "path": "v39-化学2024限时模考闭环/index.html",
+        "bytes": 276763,
+        "sha256": "5def166a1577e0e832704e7b8613511147c56d9606479945c89fbd461598e8cc"
+      },
+      "v40Html": {
+        "path": "v40-化学2024回炉复测闭环/index.html",
+        "bytes": 284510,
+        "sha256": "7392cc4cd94c13fb6a891e8f70d2490fe05b5171c39abd7f24d18a579969c9b5"
+      }
+    },
+    "promotion": "v38 候选 schema 去候选化发布；v37 冻结候选做状态提升副本（不改原件）；v39/v40 实例只提升 source/durationNote 元数据，题块与答案深等不变；v40 离线闭环页替换身份文案并嵌入正式 source 元数据。",
+    "writeBoundary": "仅写 prototype/v2-split/源码/应试/schemas/、数据.mjs/编排.mjs/界面.mjs 入口与校验；不改 v36–v40 原件与 v44 候选，不写 P-204，不写 content/"
+  }
+}

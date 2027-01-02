@@ -1,4 +1,4 @@
-export const PACKAGE_VERSION = 'v2.1.3';
+export const PACKAGE_VERSION = 'v2.1.4';
 
 export const KEYSTEP_IDS = [
   'P206-EXAM-0096', 'P206-EXAM-0097', 'P206-EXAM-0114', 'P206-EXAM-0115',

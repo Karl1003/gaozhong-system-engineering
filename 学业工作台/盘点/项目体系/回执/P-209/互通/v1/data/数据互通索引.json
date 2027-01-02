@@ -30,7 +30,7 @@
     "p209Owns": [
       "六科整卷与题目源数据（164 题，六卷）",
       "题目模型层与模型族（164 张模型卡，86 族）",
-      "判断逻辑库（题型 30／考点 825／复合 51／真题 164 张判断卡）",
+      "判断逻辑库（题型 30／考点 825／复合 40／真题 164 张判断卡）",
       "做题方法卡（M-*，164 张；物理 15 张 v32 正式源已入互通索引，规则草案待审定）",
       "考标对齐审计、学习吸收层、应试数据导出（互通/v1）"
     ],
@@ -103,14 +103,14 @@
     "pendingForTotal": "请总装在调度/解行相应-大项目.md 或接力入口插记；提案：项目体系/提案/P-209-20261231-P200停止重复P209与数据互通.md"
   },
   "baseline": {
-    "note": "基于正式 v19 应试判断逻辑库 v2.1.3（v2.1.3，1,055 卡；含 v33 72 条修订与 CP-YW-04 收窄联动）+ 正式物理 15 题判断卡 v1.0.2 + 正式 v32 物理 15 题方法卡 v1.0（规则草案）+ v26 统一模型层（v33 6 条回写后）+ 六科 v1.13 整卷/题库 + P-206 v0.2 考法结构化只读汇总；未改任何源件。",
+    "note": "基于正式 v19 应试判断逻辑库 v2.1.4（v2.1.4，1,059 判断卡含复合 40；含 v33 72 条修订、v34 分层路由/联动/取整函数/语境分流与信号卡第 5 层独立层）+ 正式物理 15 题判断卡 v1.0.2 + 正式 v32 物理 15 题方法卡 v1.0（规则草案）+ v26 统一模型层（v33 6 条回写后）+ 六科 v1.13 整卷/题库 + P-206 v0.2 考法结构化只读汇总；未改任何源件。",
     "v32PhysicsMethodCardPack": "隔离试跑/v32-物理方法卡补齐/data/物理15题方法卡-v1.json（正式源；15 张 draft；15/15 与题库答案逐题一致）",
     "sourceFiles": [
       {
         "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
         "exists": true,
-        "bytes": 6310677,
-        "sha256": "61937bab4c7c12a6ad9c42332fb050aa41a7cb0166996ed35f7ab0d3716081e7"
+        "bytes": 6391460,
+        "sha256": "8180b2c8be229eb31ed59c5c4ccf98c11baaec759e20a62fd50ef6a9b5bcdaa3"
       },
       {
         "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/物理15题判断卡-v1/data/物理15题判断卡-v1.json",
@@ -291,12 +291,12 @@
   "summary": {
     "subjects": 6,
     "questions": 164,
-    "judgmentCards": 1070,
+    "judgmentCards": 1059,
     "modelCards": 164,
-    "totalCardsWithModels": 1234,
+    "totalCardsWithModels": 1223,
     "typeCards": 30,
     "knowledgeCards": 825,
-    "compositeCards": 51,
+    "compositeCards": 40,
     "questionJudgmentCards": 164,
     "modelFamilies": 86,
     "methodCards": 164,
@@ -308,8 +308,9 @@
     "objectiveQuestions": 113,
     "subjectiveQuestions": 51,
     "reviewStatusCounts": {
-      "unknown": 81,
-      "待核": 825,
+      "unknown": 70,
+      "待核": 824,
+      "merged-redirect-v34-待教师审定": 1,
       "draft": 328
     }
   },
@@ -477,7 +478,7 @@
       "modelFamilyCount": 22,
       "methodCardCount": 22,
       "methodCardMissing": 0,
-      "compositeLinkedQuestions": 14
+      "compositeLinkedQuestions": 7
     },
     "YY": {
       "subject": "英语",
@@ -505,7 +506,7 @@
       "modelFamilyCount": 21,
       "methodCardCount": 22,
       "methodCardMissing": 0,
-      "compositeLinkedQuestions": 20
+      "compositeLinkedQuestions": 2
     }
   },
   "questions": [
@@ -2084,9 +2085,7 @@
         "methodCardId": "M-SW-04",
         "methodCardMissing": false,
         "typeCardId": "QT-SW-CHOICE",
-        "compositeIds": [
-          "CP-SW-01"
-        ]
+        "compositeIds": []
       },
       "links": {
         "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-SW-04",
@@ -2160,9 +2159,7 @@
         "methodCardId": "M-SW-06",
         "methodCardMissing": false,
         "typeCardId": "QT-SW-CHOICE",
-        "compositeIds": [
-          "CP-SW-02"
-        ]
+        "compositeIds": []
       },
       "links": {
         "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-SW-06",
@@ -2312,9 +2309,7 @@
         "methodCardId": "M-SW-10",
         "methodCardMissing": false,
         "typeCardId": "QT-SW-CHOICE",
-        "compositeIds": [
-          "CP-SW-04"
-        ]
+        "compositeIds": []
       },
       "links": {
         "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-SW-10",
@@ -2388,9 +2383,7 @@
         "methodCardId": "M-SW-12",
         "methodCardMissing": false,
         "typeCardId": "QT-SW-CHOICE",
-        "compositeIds": [
-          "CP-SW-12"
-        ]
+        "compositeIds": []
       },
       "links": {
         "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-SW-12",
@@ -2542,9 +2535,7 @@
         "methodCardId": "M-SW-16",
         "methodCardMissing": false,
         "typeCardId": "QT-SW-CHOICE",
-        "compositeIds": [
-          "CP-SW-06"
-        ]
+        "compositeIds": []
       },
       "links": {
         "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-SW-16",
@@ -2698,9 +2689,7 @@
         "methodCardId": "M-SW-20",
         "methodCardMissing": false,
         "typeCardId": "QT-SW-FILL",
-        "compositeIds": [
-          "CP-SW-14"
-        ]
+        "compositeIds": []
       },
       "links": {
         "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-SW-20",
@@ -2776,9 +2765,7 @@
         "methodCardId": "M-SW-22",
         "methodCardMissing": false,
         "typeCardId": "QT-SW-EXPLAB",
-        "compositeIds": [
-          "CP-SW-11"
-        ]
+        "compositeIds": []
       },
       "links": {
         "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-SW-22",
@@ -5372,9 +5359,7 @@
         "methodCardId": "M-YW-01",
         "methodCardMissing": false,
         "typeCardId": "QT-YW-INFO",
-        "compositeIds": [
-          "CP-YW-01"
-        ]
+        "compositeIds": []
       },
       "links": {
         "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-01",
@@ -5411,9 +5396,7 @@
         "methodCardId": "M-YW-02",
         "methodCardMissing": false,
         "typeCardId": "QT-YW-INFO",
-        "compositeIds": [
-          "CP-YW-01"
-        ]
+        "compositeIds": []
       },
       "links": {
         "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-02",
@@ -5450,9 +5433,7 @@
         "methodCardId": "M-YW-03",
         "methodCardMissing": false,
         "typeCardId": "QT-YW-INFO",
-        "compositeIds": [
-          "CP-YW-01"
-        ]
+        "compositeIds": []
       },
       "links": {
         "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-03",
@@ -5489,9 +5470,7 @@
         "methodCardId": "M-YW-04",
         "methodCardMissing": false,
         "typeCardId": "QT-YW-INFO",
-        "compositeIds": [
-          "CP-YW-01"
-        ]
+        "compositeIds": []
       },
       "links": {
         "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-04",
@@ -5528,9 +5507,7 @@
         "methodCardId": "M-YW-05",
         "methodCardMissing": false,
         "typeCardId": "QT-YW-INFO",
-        "compositeIds": [
-          "CP-YW-01"
-        ]
+        "compositeIds": []
       },
       "links": {
         "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-05",
@@ -5567,9 +5544,7 @@
         "methodCardId": "M-YW-06",
         "methodCardMissing": false,
         "typeCardId": "QT-YW-LIT",
-        "compositeIds": [
-          "CP-YW-02"
-        ]
+        "compositeIds": []
       },
       "links": {
         "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-06",
@@ -5606,9 +5581,7 @@
         "methodCardId": "M-YW-07",
         "methodCardMissing": false,
         "typeCardId": "QT-YW-LIT",
-        "compositeIds": [
-          "CP-YW-02"
-        ]
+        "compositeIds": []
       },
       "links": {
         "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-07",
@@ -5645,9 +5618,7 @@
         "methodCardId": "M-YW-08",
         "methodCardMissing": false,
         "typeCardId": "QT-YW-LIT",
-        "compositeIds": [
-          "CP-YW-02"
-        ]
+        "compositeIds": []
       },
       "links": {
         "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-08",
@@ -5684,9 +5655,7 @@
         "methodCardId": "M-YW-09",
         "methodCardMissing": false,
         "typeCardId": "QT-YW-LIT",
-        "compositeIds": [
-          "CP-YW-02"
-        ]
+        "compositeIds": []
       },
       "links": {
         "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-09",
@@ -5723,9 +5692,7 @@
         "methodCardId": "M-YW-10",
         "methodCardMissing": false,
         "typeCardId": "QT-YW-CLASSICAL",
-        "compositeIds": [
-          "CP-YW-03"
-        ]
+        "compositeIds": []
       },
       "links": {
         "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-10",
@@ -5762,9 +5729,7 @@
         "methodCardId": "M-YW-11",
         "methodCardMissing": false,
         "typeCardId": "QT-YW-CLASSICAL",
-        "compositeIds": [
-          "CP-YW-03"
-        ]
+        "compositeIds": []
       },
       "links": {
         "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-11",
@@ -5801,9 +5766,7 @@
         "methodCardId": "M-YW-12",
         "methodCardMissing": false,
         "typeCardId": "QT-YW-CLASSICAL",
-        "compositeIds": [
-          "CP-YW-03"
-        ]
+        "compositeIds": []
       },
       "links": {
         "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-12",
@@ -5840,9 +5803,7 @@
         "methodCardId": "M-YW-13",
         "methodCardMissing": false,
         "typeCardId": "QT-YW-CLASSICAL",
-        "compositeIds": [
-          "CP-YW-03"
-        ]
+        "compositeIds": []
       },
       "links": {
         "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-13",
@@ -5879,9 +5840,7 @@
         "methodCardId": "M-YW-14",
         "methodCardMissing": false,
         "typeCardId": "QT-YW-CLASSICAL",
-        "compositeIds": [
-          "CP-YW-03"
-        ]
+        "compositeIds": []
       },
       "links": {
         "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-14",
@@ -6031,9 +5990,7 @@
         "methodCardId": "M-YW-18",
         "methodCardMissing": false,
         "typeCardId": "QT-YW-LANGUAGE",
-        "compositeIds": [
-          "CP-YW-05"
-        ]
+        "compositeIds": []
       },
       "links": {
         "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-18",
@@ -6070,9 +6027,7 @@
         "methodCardId": "M-YW-19",
         "methodCardMissing": false,
         "typeCardId": "QT-YW-LANGUAGE",
-        "compositeIds": [
-          "CP-YW-05"
-        ]
+        "compositeIds": []
       },
       "links": {
         "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-19",
@@ -6109,9 +6064,7 @@
         "methodCardId": "M-YW-20",
         "methodCardMissing": false,
         "typeCardId": "QT-YW-LANGUAGE",
-        "compositeIds": [
-          "CP-YW-05"
-        ]
+        "compositeIds": []
       },
       "links": {
         "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-20",
@@ -6148,9 +6101,7 @@
         "methodCardId": "M-YW-21",
         "methodCardMissing": false,
         "typeCardId": "QT-YW-LANGUAGE",
-        "compositeIds": [
-          "CP-YW-05"
-        ]
+        "compositeIds": []
       },
       "links": {
         "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-21",
@@ -7005,11 +6956,11 @@
       "knowledgeCardId": "SX-GN-049",
       "subject": "数学",
       "subjectCode": "SX",
-      "boardId": "SX-B01",
-      "boardName": "集合、逻辑与数系",
-      "name": "取整函数",
-      "howTested": "以「判断下列对应关系是否为函数」的表格题为载体，题干给出 x 与 y 的对应表（含分数、无理数与负数），要求先填表再判断；题型为选择题第 2–5 题、填空题",
-      "reviewStatus": "待核",
+      "boardId": "SX-B02",
+      "boardName": "函数与分析（D5 合并后归属；原 SX-B01 集合、逻辑与数系）",
+      "name": "函数概念·对应关系判定",
+      "howTested": "【D5 路线②·别名/重定向卡】本卡原承载「判断下列对应关系是否为函数」的表格题信号（x-y 对应表含分数、无理数与负数，先填表再判断），该信号与逐行验证步骤已并入 P206-EXAM-0286《函数》；本卡保留别名与溯源，不再作为独立考法。旧名「取整函数」名实不符，取整/高斯取整的规范主卡为 P206-EXAM-0307《高斯取整函数》。",
+      "reviewStatus": "merged-redirect-v34-待教师审定",
       "p206": {
         "recordId": "P206-EXAM-0276",
         "cardId": "SX-GN-049",
@@ -7258,7 +7209,7 @@
       "boardId": "SX-B02",
       "boardName": "函数与分析",
       "name": "函数",
-      "howTested": "以抽象符号 f(x)、f(x+1) 的解析式求解、「下列对应关系能否构成函数」的选项判断为载体，也出现在定义域与对应关系的辨析题中；题型为选择题第 1–5 题、解答题第（1）问",
+      "howTested": "以抽象符号 f(x)、f(x+1) 的解析式求解、「下列对应关系能否构成函数」的选项判断为载体，也出现在定义域与对应关系的辨析题中；题型为选择题第 1–5 题、解答题第（1）问 表格对应关系判定信号（D5 路线②由 P206-EXAM-0276 并入）：题干给出 x 与 y 的对应表（含分数、无理数与负数），要求先填表再判断。",
       "reviewStatus": "待核",
       "p206": {
         "recordId": "P206-EXAM-0286",
@@ -27923,22 +27874,6 @@
       ]
     },
     {
-      "id": "CP-SW-01",
-      "subject": "生物",
-      "name": "光合作用光反应/暗反应 × 生物固碳",
-      "questionIds": [
-        "GK2026-SW-04"
-      ]
-    },
-    {
-      "id": "CP-SW-02",
-      "subject": "生物",
-      "name": "免疫细胞分化 × 胞吞消化 × 抗体产生",
-      "questionIds": [
-        "GK2026-SW-06"
-      ]
-    },
-    {
       "id": "CP-SW-03",
       "subject": "生物",
       "name": "基因表达调控 × 乙烯与果实成熟",
@@ -27947,27 +27882,11 @@
       ]
     },
     {
-      "id": "CP-SW-04",
-      "subject": "生物",
-      "name": "群落演替 × 光合特性图表",
-      "questionIds": [
-        "GK2026-SW-10"
-      ]
-    },
-    {
       "id": "CP-SW-05",
       "subject": "生物",
       "name": "染色体结构变异（易位）× 细胞分裂图像",
       "questionIds": [
         "GK2026-SW-14"
-      ]
-    },
-    {
-      "id": "CP-SW-06",
-      "subject": "生物",
-      "name": "神经调节 × 语言中枢 × 脑机接口",
-      "questionIds": [
-        "GK2026-SW-16"
       ]
     },
     {
@@ -27989,7 +27908,7 @@
     {
       "id": "CP-SW-09",
       "subject": "生物",
-      "name": "基因定位 × 体细胞杂交 × 荧光原位杂交",
+      "name": "体细胞杂交交集法基因定位",
       "questionIds": [
         "GK2026-SW-19"
       ]
@@ -28003,22 +27922,6 @@
       ]
     },
     {
-      "id": "CP-SW-11",
-      "subject": "生物",
-      "name": "碱基编辑器 × 基因编辑 × 遗传病治疗",
-      "questionIds": [
-        "GK2026-SW-22"
-      ]
-    },
-    {
-      "id": "CP-SW-12",
-      "subject": "生物",
-      "name": "免疫治疗 × 特异性免疫（工程菌/新抗原）",
-      "questionIds": [
-        "GK2026-SW-12"
-      ]
-    },
-    {
       "id": "CP-SW-13",
       "subject": "生物",
       "name": "植物系统获得性抗性 × 嫁接实验对照",
@@ -28027,65 +27930,11 @@
       ]
     },
     {
-      "id": "CP-SW-14",
-      "subject": "生物",
-      "name": "种间关系 × 生态位 × 种群调节",
-      "questionIds": [
-        "GK2026-SW-20"
-      ]
-    },
-    {
-      "id": "CP-YW-01",
-      "subject": "语文",
-      "name": "信息类多材料阅读 × 筛选整合/逻辑推断/情境任务",
-      "questionIds": [
-        "GK2026-YW-01",
-        "GK2026-YW-02",
-        "GK2026-YW-03",
-        "GK2026-YW-04",
-        "GK2026-YW-05"
-      ]
-    },
-    {
-      "id": "CP-YW-02",
-      "subject": "语文",
-      "name": "文学类小说阅读 × 内容鉴赏/画线句/表达效果/语境补写",
-      "questionIds": [
-        "GK2026-YW-06",
-        "GK2026-YW-07",
-        "GK2026-YW-08",
-        "GK2026-YW-09"
-      ]
-    },
-    {
-      "id": "CP-YW-03",
-      "subject": "语文",
-      "name": "文言文阅读 × 断句/实词/概述/翻译/多材料论证",
-      "questionIds": [
-        "GK2026-YW-10",
-        "GK2026-YW-11",
-        "GK2026-YW-12",
-        "GK2026-YW-13",
-        "GK2026-YW-14"
-      ]
-    },
-    {
       "id": "CP-YW-04",
       "subject": "语文",
       "name": "古代诗歌比较鉴赏 × 诗意理解/手法求同",
       "questionIds": [
         "GK2026-YW-16"
-      ]
-    },
-    {
-      "id": "CP-YW-05",
-      "subject": "语文",
-      "name": "语言文字运用 × 错别字/衔接/病句/词义释义",
-      "questionIds": [
-        "GK2026-YW-18",
-        "GK2026-YW-19",
-        "GK2026-YW-20",
-        "GK2026-YW-21"
       ]
     },
     {
@@ -35389,9 +35238,7 @@
           "methodCardId": "M-SW-04",
           "methodCardMissing": false,
           "typeCardId": "QT-SW-CHOICE",
-          "compositeIds": [
-            "CP-SW-01"
-          ]
+          "compositeIds": []
         },
         "links": {
           "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-SW-04",
@@ -35465,9 +35312,7 @@
           "methodCardId": "M-SW-06",
           "methodCardMissing": false,
           "typeCardId": "QT-SW-CHOICE",
-          "compositeIds": [
-            "CP-SW-02"
-          ]
+          "compositeIds": []
         },
         "links": {
           "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-SW-06",
@@ -35617,9 +35462,7 @@
           "methodCardId": "M-SW-10",
           "methodCardMissing": false,
           "typeCardId": "QT-SW-CHOICE",
-          "compositeIds": [
-            "CP-SW-04"
-          ]
+          "compositeIds": []
         },
         "links": {
           "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-SW-10",
@@ -35693,9 +35536,7 @@
           "methodCardId": "M-SW-12",
           "methodCardMissing": false,
           "typeCardId": "QT-SW-CHOICE",
-          "compositeIds": [
-            "CP-SW-12"
-          ]
+          "compositeIds": []
         },
         "links": {
           "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-SW-12",
@@ -35847,9 +35688,7 @@
           "methodCardId": "M-SW-16",
           "methodCardMissing": false,
           "typeCardId": "QT-SW-CHOICE",
-          "compositeIds": [
-            "CP-SW-06"
-          ]
+          "compositeIds": []
         },
         "links": {
           "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-SW-16",
@@ -36003,9 +35842,7 @@
           "methodCardId": "M-SW-20",
           "methodCardMissing": false,
           "typeCardId": "QT-SW-FILL",
-          "compositeIds": [
-            "CP-SW-14"
-          ]
+          "compositeIds": []
         },
         "links": {
           "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-SW-20",
@@ -36081,9 +35918,7 @@
           "methodCardId": "M-SW-22",
           "methodCardMissing": false,
           "typeCardId": "QT-SW-EXPLAB",
-          "compositeIds": [
-            "CP-SW-11"
-          ]
+          "compositeIds": []
         },
         "links": {
           "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-SW-22",
@@ -38677,9 +38512,7 @@
           "methodCardId": "M-YW-01",
           "methodCardMissing": false,
           "typeCardId": "QT-YW-INFO",
-          "compositeIds": [
-            "CP-YW-01"
-          ]
+          "compositeIds": []
         },
         "links": {
           "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-01",
@@ -38716,9 +38549,7 @@
           "methodCardId": "M-YW-02",
           "methodCardMissing": false,
           "typeCardId": "QT-YW-INFO",
-          "compositeIds": [
-            "CP-YW-01"
-          ]
+          "compositeIds": []
         },
         "links": {
           "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-02",
@@ -38755,9 +38586,7 @@
           "methodCardId": "M-YW-03",
           "methodCardMissing": false,
           "typeCardId": "QT-YW-INFO",
-          "compositeIds": [
-            "CP-YW-01"
-          ]
+          "compositeIds": []
         },
         "links": {
           "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-03",
@@ -38794,9 +38623,7 @@
           "methodCardId": "M-YW-04",
           "methodCardMissing": false,
           "typeCardId": "QT-YW-INFO",
-          "compositeIds": [
-            "CP-YW-01"
-          ]
+          "compositeIds": []
         },
         "links": {
           "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-04",
@@ -38833,9 +38660,7 @@
           "methodCardId": "M-YW-05",
           "methodCardMissing": false,
           "typeCardId": "QT-YW-INFO",
-          "compositeIds": [
-            "CP-YW-01"
-          ]
+          "compositeIds": []
         },
         "links": {
           "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-05",
@@ -38872,9 +38697,7 @@
           "methodCardId": "M-YW-06",
           "methodCardMissing": false,
           "typeCardId": "QT-YW-LIT",
-          "compositeIds": [
-            "CP-YW-02"
-          ]
+          "compositeIds": []
         },
         "links": {
           "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-06",
@@ -38911,9 +38734,7 @@
           "methodCardId": "M-YW-07",
           "methodCardMissing": false,
           "typeCardId": "QT-YW-LIT",
-          "compositeIds": [
-            "CP-YW-02"
-          ]
+          "compositeIds": []
         },
         "links": {
           "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-07",
@@ -38950,9 +38771,7 @@
           "methodCardId": "M-YW-08",
           "methodCardMissing": false,
           "typeCardId": "QT-YW-LIT",
-          "compositeIds": [
-            "CP-YW-02"
-          ]
+          "compositeIds": []
         },
         "links": {
           "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-08",
@@ -38989,9 +38808,7 @@
           "methodCardId": "M-YW-09",
           "methodCardMissing": false,
           "typeCardId": "QT-YW-LIT",
-          "compositeIds": [
-            "CP-YW-02"
-          ]
+          "compositeIds": []
         },
         "links": {
           "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-09",
@@ -39028,9 +38845,7 @@
           "methodCardId": "M-YW-10",
           "methodCardMissing": false,
           "typeCardId": "QT-YW-CLASSICAL",
-          "compositeIds": [
-            "CP-YW-03"
-          ]
+          "compositeIds": []
         },
         "links": {
           "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-10",
@@ -39067,9 +38882,7 @@
           "methodCardId": "M-YW-11",
           "methodCardMissing": false,
           "typeCardId": "QT-YW-CLASSICAL",
-          "compositeIds": [
-            "CP-YW-03"
-          ]
+          "compositeIds": []
         },
         "links": {
           "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-11",
@@ -39106,9 +38919,7 @@
           "methodCardId": "M-YW-12",
           "methodCardMissing": false,
           "typeCardId": "QT-YW-CLASSICAL",
-          "compositeIds": [
-            "CP-YW-03"
-          ]
+          "compositeIds": []
         },
         "links": {
           "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-12",
@@ -39145,9 +38956,7 @@
           "methodCardId": "M-YW-13",
           "methodCardMissing": false,
           "typeCardId": "QT-YW-CLASSICAL",
-          "compositeIds": [
-            "CP-YW-03"
-          ]
+          "compositeIds": []
         },
         "links": {
           "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-13",
@@ -39184,9 +38993,7 @@
           "methodCardId": "M-YW-14",
           "methodCardMissing": false,
           "typeCardId": "QT-YW-CLASSICAL",
-          "compositeIds": [
-            "CP-YW-03"
-          ]
+          "compositeIds": []
         },
         "links": {
           "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-14",
@@ -39336,9 +39143,7 @@
           "methodCardId": "M-YW-18",
           "methodCardMissing": false,
           "typeCardId": "QT-YW-LANGUAGE",
-          "compositeIds": [
-            "CP-YW-05"
-          ]
+          "compositeIds": []
         },
         "links": {
           "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-18",
@@ -39375,9 +39180,7 @@
           "methodCardId": "M-YW-19",
           "methodCardMissing": false,
           "typeCardId": "QT-YW-LANGUAGE",
-          "compositeIds": [
-            "CP-YW-05"
-          ]
+          "compositeIds": []
         },
         "links": {
           "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-19",
@@ -39414,9 +39217,7 @@
           "methodCardId": "M-YW-20",
           "methodCardMissing": false,
           "typeCardId": "QT-YW-LANGUAGE",
-          "compositeIds": [
-            "CP-YW-05"
-          ]
+          "compositeIds": []
         },
         "links": {
           "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-20",
@@ -39453,9 +39254,7 @@
           "methodCardId": "M-YW-21",
           "methodCardMissing": false,
           "typeCardId": "QT-YW-LANGUAGE",
-          "compositeIds": [
-            "CP-YW-05"
-          ]
+          "compositeIds": []
         },
         "links": {
           "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-21",
@@ -43012,23 +42811,11 @@
       "CP-HX-08": [
         "GK2026-HX-19"
       ],
-      "CP-SW-01": [
-        "GK2026-SW-04"
-      ],
-      "CP-SW-02": [
-        "GK2026-SW-06"
-      ],
       "CP-SW-03": [
         "GK2026-SW-08"
       ],
-      "CP-SW-04": [
-        "GK2026-SW-10"
-      ],
       "CP-SW-05": [
         "GK2026-SW-14"
-      ],
-      "CP-SW-06": [
-        "GK2026-SW-16"
       ],
       "CP-SW-07": [
         "GK2026-SW-17"
@@ -43042,46 +42829,11 @@
       "CP-SW-10": [
         "GK2026-SW-21"
       ],
-      "CP-SW-11": [
-        "GK2026-SW-22"
-      ],
-      "CP-SW-12": [
-        "GK2026-SW-12"
-      ],
       "CP-SW-13": [
         "GK2026-SW-15"
       ],
-      "CP-SW-14": [
-        "GK2026-SW-20"
-      ],
-      "CP-YW-01": [
-        "GK2026-YW-01",
-        "GK2026-YW-02",
-        "GK2026-YW-03",
-        "GK2026-YW-04",
-        "GK2026-YW-05"
-      ],
-      "CP-YW-02": [
-        "GK2026-YW-06",
-        "GK2026-YW-07",
-        "GK2026-YW-08",
-        "GK2026-YW-09"
-      ],
-      "CP-YW-03": [
-        "GK2026-YW-10",
-        "GK2026-YW-11",
-        "GK2026-YW-12",
-        "GK2026-YW-13",
-        "GK2026-YW-14"
-      ],
       "CP-YW-04": [
         "GK2026-YW-16"
-      ],
-      "CP-YW-05": [
-        "GK2026-YW-18",
-        "GK2026-YW-19",
-        "GK2026-YW-20",
-        "GK2026-YW-21"
       ],
       "CP-YW-06": [
         "GK2026-YW-22"

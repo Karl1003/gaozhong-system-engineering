@@ -5,11 +5,11 @@
   "stats": {
     "knowledgeCards": 825,
     "typeCards": 30,
-    "compositeCards": 51,
+    "compositeCards": 40,
     "questionCards": 149,
     "physicsIndexed": 15,
-    "compositeLinkedQuestions": 91,
-    "compositeCoveragePct": 61.1,
+    "compositeLinkedQuestions": 66,
+    "compositeCoveragePct": 44.3,
     "typeQuestionCoveragePct": 100,
     "knowledgeWithContrasts": 825,
     "knowledgeContrastPairs": 935,
@@ -17,11 +17,11 @@
     "questionToolChoiceTotal": 596,
     "questionWithToolExclusions": 149,
     "typeWithSentenceParts": 30,
-    "compositeWithSentenceParts": 51,
+    "compositeWithSentenceParts": 40,
     "judgmentCoverage": {
-      "totalCards": 1055,
-      "withSentenceParts": 1055,
-      "withLogic": 1055,
+      "totalCards": 1044,
+      "withSentenceParts": 1044,
+      "withLogic": 1044,
       "layers": {
         "type": {
           "total": 30,
@@ -34,9 +34,9 @@
           "logic": 825
         },
         "composite": {
-          "total": 51,
-          "sentenceParts": 51,
-          "logic": 51
+          "total": 40,
+          "sentenceParts": 40,
+          "logic": 40
         },
         "question": {
           "total": 149,
@@ -83,9 +83,9 @@
       "生物": {
         "knowledgeCards": 251,
         "typeCards": 3,
-        "compositeCards": 14,
+        "compositeCards": 7,
         "questionCards": 22,
-        "compositeLinkedQuestions": 14,
+        "compositeLinkedQuestions": 7,
         "physicsIndexed": 0
       },
       "英语": {
@@ -99,9 +99,9 @@
       "语文": {
         "knowledgeCards": 46,
         "typeCards": 7,
-        "compositeCards": 6,
+        "compositeCards": 2,
         "questionCards": 22,
-        "compositeLinkedQuestions": 20,
+        "compositeLinkedQuestions": 2,
         "physicsIndexed": 0
       },
       "物理": {
@@ -120,7 +120,11 @@
         "compositeLinkedQuestions": 0,
         "physicsIndexed": 0
       }
-    }
+    },
+    "plateChecklistCards": 11,
+    "candidateRelations": 19,
+    "candidateGaps": 19,
+    "candidateDispositions": 13
   },
   "checks": {
     "knowledge825": true,
@@ -176,16 +180,31 @@
       "questionCards": 30
     }
   },
+  "signalLayer": {
+    "version": "v0.1.0-draft",
+    "status": "草案·未审定",
+    "cards": 5,
+    "aliases": 3,
+    "validation": "pass",
+    "fourLayerCountsUnchanged": {
+      "knowledgeCards": 825,
+      "typeCards": 30,
+      "compositeCards": 40,
+      "questionCards": 149
+    },
+    "sourceDraft": "data/signal-cards-draft.json",
+    "sourceReview": "隔离试跑/v33-命题信号卡审阅与并入候选/data/命题信号卡审阅-v1.json"
+  },
   "artifacts": {
     "json": {
       "path": "data/应试判断逻辑库.json",
-      "bytes": 6310677,
-      "sha256": "61937bab4c7c12a6ad9c42332fb050aa41a7cb0166996ed35f7ab0d3716081e7"
+      "bytes": 6391460,
+      "sha256": "8180b2c8be229eb31ed59c5c4ccf98c11baaec759e20a62fd50ef6a9b5bcdaa3"
     },
     "html": {
       "path": "index.html",
-      "bytes": 5642903,
-      "sha256": "0ce5426b7f5da9171d7b2b8f75cf0a296034635c2aa25a9c9b5df5121a8856e2"
+      "bytes": 5724211,
+      "sha256": "824bc5f8a62e09dcccdde3fad9fb9d4d191c93edc0e6d9f8879800b5434f2786"
     }
   },
   "sourceSha": {

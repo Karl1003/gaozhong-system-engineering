@@ -4,6 +4,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { applyPriorityPatch, PACKAGE_VERSION } from './priority-patch.mjs';
 import { applyAuditPatch } from './audit-patch.mjs';
+import { applyV34Candidate, V34_META } from './v34-candidate-patch.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const RUNS_DIR = path.dirname(HERE);
@@ -17,6 +18,8 @@ const DATA_DIR = path.join(HERE, 'data');
 const SUPP_DIR = path.join(DATA_DIR, '补编');
 const OUT_JSON = path.join(DATA_DIR, '应试判断逻辑库.json');
 const OUT_HTML = path.join(HERE, 'index.html');
+const SIGNAL_DRAFT_FILE = path.join(DATA_DIR, 'signal-cards-draft.json');
+const SIGNAL_LAYER_VERSION = 'v0.1.0-draft';
 
 const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -451,7 +454,12 @@ const priorityPatchStats = applyPriorityPatch(knowledgeCards, knowledgeMissing);
 // 6.6 AI 审定修订回写（v2.1.2：v32 逐条审定 924 条；v2.1.3：v33 抽检遗留叶 72 条追加为 seq 925–996；按卡按路径顺序应用，before 必须与生成值逐字一致）
 const auditPatchStats = applyAuditPatch({ typeCards, knowledgeCards, compositeCards, questionCards });
 
-// 6.7 反向索引（复合卡 → 真题）：在 priority/audit 补丁之后派生，保证与补丁后的复合卡 questionIds 双向闭合（v2.1.3 起；修「先派生后补丁」导致真题 compositeIds 残留旧复合引用）
+// 6.65 v34 正式补丁（D2 结构卡分层路由 / D3 联动卡 / D5 0276 别名重定向）：在 audit 之后、6.7 反向索引之前做结构迁移；
+// 降级卡移入 plateChecklists 且清空 questionIds，6.7 只对保留的 compositeCards 派生，保证双向闭合。v2.1.4 正式回写链，逐卡逐叶变更见 data/changes.json。
+const v34 = applyV34Candidate({ knowledgeCards, compositeCards, questionCards });
+const { plateChecklists, relations: candidateRelations, gaps: candidateGaps, changes: candidateChanges, dispositions: candidateDispositions } = v34;
+
+// 6.7 反向索引（复合卡 → 真题）：在 priority/audit/v34 补丁之后派生，保证与补丁后的复合卡 questionIds 双向闭合（v2.1.3 起；修「先派生后补丁」导致真题 compositeIds 残留旧复合引用）
 for (const q of questionCards) q.compositeIds = [];
 for (const c of compositeCards) {
   const ids = [...c.questionIds, ...c.physicsRefs];
@@ -473,7 +481,7 @@ const PRINCIPLES = {
   layers: [
     { id: 'type', name: '题型层', question: '这道题长什么样、怎么设问、怎么作答？', output: '题型判断卡（30 张）', covers: '2026 湖北新高考 I 卷五科 149 题 + 物理 15 题结构索引' },
     { id: 'knowledge', name: '知识点考法层', question: '这个知识点在高考里怎么考？看到什么信号想到它？判据和边界是什么？', output: '考点考法卡（825 张）', covers: '数学 76 / 化学 15 / 生物 251 / 语文 46 / 英语 68 / 物理 363 / 未分科 6' },
-    { id: 'composite', name: '复合考法层', question: '两个以上知识点通过什么接口耦合？先做什么后做什么？', output: '复合考法卡（51 张）', covers: '五科 149 题中成组耦合的题型 44 张 + 物理 7 张复合判断卡（来自正式物理判断卡 v1.0.1）' },
+    { id: 'composite', name: '复合考法层', question: '两个以上知识点通过什么接口耦合？先做什么后做什么？', output: `复合考法卡（${compositeCards.length} 张；v2.1.4 D2 另列 ${plateChecklists.length} 张降级板块考点清单）`, covers: `v2.1.3 基线 51 张（五科 44 + 物理 7）；v2.1.4 D2 撤销 11 张跨题复合（CP-SW-01/02/04/06/11/12/14、CP-YW-01/02/03/05）并把 CP-SW-09 收窄为 SW-19(2)→(3) 真链，余 ${compositeCards.length} 张（五科 ${compositeCards.filter((c) => c.subject !== '物理').length} + 物理 ${compositeCards.filter((c) => c.subject === '物理').length}）；降级卡整体移入 plateChecklists，不占复合层计数` },
     { id: 'question', name: '真题实例层', question: '这一道真题具体怎么判、怎么走、怎么验？', output: '题级判断卡（149 张）', covers: '数学 19 / 化学 19 / 生物 22 / 英语 67 / 语文 22；物理 15 题题级判断卡与方法卡见正式源' }
   ],
   sentenceTemplates: [
@@ -588,7 +596,69 @@ const stats = {
   judgmentCoverage,
   knowledgeMissing,
   knowledgeBySubject,
-  bySubject
+  bySubject,
+  // v34 候选新增口径（D2 降级清单不计入四层 judgmentCoverage，单独计数）
+  plateChecklistCards: plateChecklists.length,
+  candidateRelations: candidateRelations.length,
+  candidateGaps: candidateGaps.length,
+  candidateDispositions: candidateDispositions.length
+};
+
+// 8.5 第 5 层：命题信号卡 signalCards（独立顶层；卡片状态草案·未审定；不计入四层计数；3 别名仅索引）
+const signalDraft = readJson(SIGNAL_DRAFT_FILE);
+const SIGNAL_CARD_IDS = ['SIG-2026-YW-01', 'SIG-2026-SX-01', 'SIG-2026-SX-03', 'SIG-2026-HX-01', 'SIG-2026-SW-02'];
+const SIGNAL_ALIAS_IDS = ['SIG-2026-SX-02', 'SIG-2026-HX-03', 'SIG-2026-SW-03'];
+const fourLayerIdSet = new Set([
+  ...typeCards.map((c) => c.id),
+  ...knowledgeCards.map((c) => c.id),
+  ...compositeCards.map((c) => c.id),
+  ...questionCards.map((q) => q.id)
+]);
+const relatedIdSet = new Set([...fourLayerIdSet, ...plateChecklists.map((p) => p.id)]);
+const signalErrors = [];
+const sameIdSet = (arr, expected) => arr.length === expected.length && expected.every((id) => arr.includes(id));
+if (signalDraft.schema !== 'p209/signal-cards-draft/v1') signalErrors.push('草稿 schema 不符：' + signalDraft.schema);
+if (signalDraft.version !== SIGNAL_LAYER_VERSION) signalErrors.push('草稿版本不符：' + signalDraft.version);
+if (signalDraft.status !== '草案·未审定' || signalDraft.statusCode !== 'draft-unreviewed' || signalDraft.draft !== true) signalErrors.push('草案身份标记缺失（须为 草案·未审定 / draft-unreviewed）');
+if (!Array.isArray(signalDraft.cards) || !sameIdSet(signalDraft.cards.map((c) => c.id), SIGNAL_CARD_IDS)) signalErrors.push('5 张新卡 id 集合不符：' + JSON.stringify((signalDraft.cards || []).map((c) => c.id)));
+if (!Array.isArray(signalDraft.aliases) || !sameIdSet(signalDraft.aliases.map((a) => a.aliasId), SIGNAL_ALIAS_IDS)) signalErrors.push('3 个别名 id 集合不符');
+const signalRequiredText = ['name', 'subject', 'subjectCode', 'signal', 'see', 'think', 'criterion', 'trap', 'action', 'sentence', 'boundary'];
+for (const card of signalDraft.cards || []) {
+  if (card.kind !== 'signalCard' || card.layer !== 'signalCards') signalErrors.push(card.id + ' kind/layer 标记错误');
+  if (card.status !== '草案·未审定' || card.statusCode !== 'draft-unreviewed') signalErrors.push(card.id + ' 缺草案状态');
+  for (const field of signalRequiredText) if (!String(card[field] || '').trim()) signalErrors.push(card.id + ' 缺字段 ' + field);
+  if (!Array.isArray(card.evidenceQuestionIds) || !card.evidenceQuestionIds.length) signalErrors.push(card.id + ' 缺 evidenceQuestionIds');
+  if (!Array.isArray(card.relatedCardIds) || !card.relatedCardIds.length) signalErrors.push(card.id + ' 缺 relatedCardIds');
+  for (const qid of card.evidenceQuestionIds || []) if (!questionCards.some((q) => q.id === qid)) signalErrors.push(card.id + ' 证据真题不存在：' + qid);
+  for (const rid of card.relatedCardIds || []) if (!relatedIdSet.has(rid)) signalErrors.push(card.id + ' 关联卡不在四层或板块清单：' + rid);
+  if (fourLayerIdSet.has(card.id)) signalErrors.push(card.id + ' 与四层卡撞号');
+}
+for (const alias of signalDraft.aliases || []) {
+  if (alias.kind !== 'signalCardAlias' || alias.layer !== 'signalCards') signalErrors.push(alias.aliasId + ' 别名 kind/layer 错误');
+  if (alias.disposition !== 'index-only-alias-to-existing') signalErrors.push(alias.aliasId + ' 必须为 index-only-alias-to-existing');
+  if (!Array.isArray(alias.aliasKeywords) || !alias.aliasKeywords.length) signalErrors.push(alias.aliasId + ' 缺 aliasKeywords');
+  if (!Array.isArray(alias.targetCardIds) || !alias.targetCardIds.length) signalErrors.push(alias.aliasId + ' 缺 targetCardIds');
+  for (const tid of alias.targetCardIds || []) if (!fourLayerIdSet.has(tid)) signalErrors.push(alias.aliasId + ' 别名目标不存在：' + tid);
+  if (SIGNAL_CARD_IDS.includes(alias.aliasId)) signalErrors.push(alias.aliasId + ' 不能同时是新卡与别名');
+}
+if (signalDraft.counts && signalDraft.counts.fourLayerCounts) {
+  const expect = { knowledgeCards: knowledgeCards.length, typeCards: typeCards.length, compositeCards: compositeCards.length, questionCards: questionCards.length };
+  if (JSON.stringify(signalDraft.counts.fourLayerCounts) !== JSON.stringify(expect)) signalErrors.push('草稿登记的四层计数与构建结果不符：' + JSON.stringify(expect));
+}
+if (signalErrors.length) throw new Error('信号卡第 5 层校验失败：' + signalErrors.join('；'));
+const signalCards = signalDraft.cards;
+const signalCardAliases = signalDraft.aliases;
+const signalLayer = {
+  schema: 'p209/signal-cards-layer/v1',
+  version: SIGNAL_LAYER_VERSION,
+  status: '草案·未审定',
+  statusCode: 'draft-unreviewed',
+  independentLayer: true,
+  counts: { cards: signalCards.length, aliases: signalCardAliases.length },
+  fourLayerCountsUnchanged: { knowledgeCards: knowledgeCards.length, typeCards: typeCards.length, compositeCards: compositeCards.length, questionCards: questionCards.length },
+  source: signalDraft.source,
+  ruling: signalDraft.ruling,
+  note: '独立第 5 层（命题信号卡）：卡片自身状态为「草案·未审定」，不写入 stats、不计入四层判断链覆盖 1044；5 张新卡待教师审定，3 个别名仅做检索索引映射，不改四层任何卡字段。'
 };
 
 const library = {
@@ -603,8 +673,52 @@ const library = {
   knowledgeCards,
   compositeCards,
   questionCards,
-  physicsIndex
+  physicsIndex,
+  // v34 候选一等结构：D2 板块考点清单（降级卡全量保留）/ D3+D5 结构化联动与缺口 / 处置台账
+  plateChecklists,
+  candidateRelations,
+  candidateGaps,
+  candidateDispositions,
+  candidateMeta: V34_META,
+  signalLayer,
+  signalCards,
+  signalCardAliases
 };
+
+// 8.5 v34 逐卡逐叶变更台账（data/changes.json；正式回写对照，不参与门禁）
+const BASELINE_STATS_V213 = {
+  compositeCards: 51, compositeLinkedQuestions: 91, judgmentCoverageTotalCards: 1055,
+  bySubject: {
+    生物: { compositeCards: 14, compositeLinkedQuestions: 14 },
+    语文: { compositeCards: 6, compositeLinkedQuestions: 20 }
+  }
+};
+const changesDoc = {
+  schema: 'p209/v34-changes/v1',
+  candidate: '正式回写-v34',
+  ...V34_META,
+  generatedAt: new Date().toISOString(),
+  baseline: { version: 'v2.1.3', stats: BASELINE_STATS_V213, auditPatch: { edits: 996, applied: 993, alreadyApplied: 3 } },
+  afterStats: {
+    knowledgeCards: stats.knowledgeCards, typeCards: stats.typeCards, compositeCards: stats.compositeCards,
+    questionCards: stats.questionCards, compositeLinkedQuestions: stats.compositeLinkedQuestions,
+    judgmentCoverage: stats.judgmentCoverage, bySubject: stats.bySubject,
+    plateChecklistCards: stats.plateChecklistCards, candidateRelations: stats.candidateRelations, candidateGaps: stats.candidateGaps
+  },
+  summary: v34.counts,
+  cardDispositions: candidateDispositions,
+  gaps: candidateGaps,
+  relations: candidateRelations,
+  pendingMainline: [
+    '正式状态：v19 已升 v2.1.4，v34-candidate-patch.mjs 作为一等补丁链挂在 audit-patch 之后、6.7 反向索引之前；v2-split 已同步升 v1.17 并通过 67/245 门禁；互通 v1–v4 随源重建。',
+    '上游 content/knowledge/exam-structured/SX.json（只读源，尚未改）：SX-GN-049 / P206-EXAM-0276 板块归属 SX-B01→SX-B02，名称按 D5 改为「函数概念·对应关系判定」并与 SX-GN-006 / P206-EXAM-0286 合并、与 SX-GN-029 / P206-EXAM-0307 建立主从；需 P-402/P-206 owner 确认上游卡身份、sourceRef 与溯源（SX-B01.json 源文件同改）。',
+    '缺口登记待内容 owner：D3 五个名称路由缺口（平衡力/合力合成/受迫振动/溶液/摩尔体积）；D2 十一张降级清单的选项/小问级单点卡与小问级 questionId（SW-19 仅有整题 id，(2)→(3) 精确挂接受限）；CP-YW-05 已按路线①降级为板块考点清单，语文 q18—q21 单点化仍登记 gap。',
+    '0276 正式形态已确认：保留全字段别名/重定向卡（不物理删除、不双主卡）+ redirectTo/termMaster + archivedCardBeforeV34 快照；知识卡总数仍 825，别名可搜索。',
+    'D3 中 0344→0395/0442 为语境分流（非同名卡），0343→0379 为平衡列式路由；已随 v2.1.4 正式回写，语境适配由物理/化学 owner 后续审定确认。'
+  ],
+  changes: candidateChanges
+};
+fs.writeFileSync(path.join(DATA_DIR, 'changes.json'), JSON.stringify(changesDoc, null, 2), 'utf8');
 
 // 9. 构建校验
 const checks = {
@@ -662,6 +776,16 @@ const report = {
   checks,
   priorityPatch: priorityPatchStats,
   auditPatch: auditPatchStats,
+  signalLayer: {
+    version: SIGNAL_LAYER_VERSION,
+    status: signalLayer.status,
+    cards: signalCards.length,
+    aliases: signalCardAliases.length,
+    validation: 'pass',
+    fourLayerCountsUnchanged: signalLayer.fourLayerCountsUnchanged,
+    sourceDraft: path.relative(HERE, SIGNAL_DRAFT_FILE).replace(/\\/g, '/'),
+    sourceReview: signalDraft.source.reviewFile
+  },
   artifacts: {
     json: { path: path.relative(HERE, OUT_JSON).replace(/\\/g, '/'), bytes: fs.statSync(OUT_JSON).size, sha256: sha256(fs.readFileSync(OUT_JSON)) },
     html: { path: 'index.html', bytes: fs.statSync(OUT_HTML).size, sha256: sha256(fs.readFileSync(OUT_HTML)) }
@@ -677,6 +801,7 @@ const report = {
 fs.writeFileSync(path.join(HERE, 'build-report.json'), JSON.stringify(report, null, 2), 'utf8');
 console.log(`P209_V19_LOGIC_LIBRARY_BUILD_PASS knowledge=${stats.knowledgeCards} types=${stats.typeCards} composite=${stats.compositeCards} questions=${stats.questionCards} linked=${stats.compositeLinkedQuestions}/${stats.questionCards} physicsIndexed=${stats.physicsIndexed} contrast=${knowledgeWithContrasts}/825 toolExclusions=${questionWithToolExclusions}/149 judgment=${judgmentCoverage.withSentenceParts}/${judgmentCoverage.totalCards}`);
 console.log(JSON.stringify({ htmlBytes: report.artifacts.html.bytes, jsonBytes: report.artifacts.json.bytes, checks: Object.keys(checks).length }, null, 0));
+console.log(`P209_V19_SIGNAL_LAYER_BUILD_DRAFT_PASS version=${SIGNAL_LAYER_VERSION} status=草案·未审定 cards=${signalCards.length} aliases=${signalCardAliases.length} fourLayerUnchanged=${knowledgeCards.length}/${typeCards.length}/${compositeCards.length}/${questionCards.length}`);
 
 function buildHtml(dataJson) {
   return `<!DOCTYPE html>
@@ -684,7 +809,7 @@ function buildHtml(dataJson) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>应试判断逻辑库 v2.1.3 · P-209</title>
+<title>应试判断逻辑库 v2.1.4 · P-209</title>
 <style>
 :root{--paper:#f6f3ec;--card:#fffdf8;--ink:#1b2533;--muted:#596579;--line:#ded6c7;--accent:#0f766e;--accent2:#b45309;--shadow:0 8px 24px rgba(27,37,51,.08);--radius:14px}
 *{box-sizing:border-box}
@@ -801,12 +926,52 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:22px 16px 36p
 .kv{display:grid;grid-template-columns:72px 1fr;gap:4px 8px;font-size:13px}
 .kv b{color:var(--muted);font-size:11.5px;letter-spacing:.04em;padding-top:2px}
 mark{background:#fde68a;padding:0 2px;border-radius:2px}
+.signal-entry{border:1px dashed #b45309;background:#fff7ed;color:#9a3412;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:800;cursor:pointer;margin-top:2px}
+.signal-entry:hover{background:#ffedd5;border-color:#c2410c}
+.signal-draft-banner{border:1px dashed #d97706;background:#fffbeb;border-radius:12px;padding:12px 15px;color:#78350f;font-size:13.5px;margin-bottom:14px}
+.signal-draft-banner b{color:#92400e}
+.signal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.signal-grid{grid-template-columns:1fr}}
+.signal-card{background:var(--card);border:1.5px dashed #d97706;border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 17px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.signal-card .signal-head{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.signal-card h3{margin:0;font-family:"Songti SC","STSong","SimSun",serif;font-size:19px}
+.signal-badge{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800;white-space:nowrap;border:1px solid #d97706;background:#fef3c7;color:#92400e}
+.signal-alias{background:#faf7f0;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:18px}
+.signal-alias h3{margin:0 0 10px;font-size:16px;color:#7c3a0b}
+.signal-alias table{width:100%;border-collapse:collapse;font-size:13px}
+.signal-alias th,.signal-alias td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.signal-alias th{background:#f2ede3}
+.signal-alias code{background:#f0ece3;padding:1px 5px;border-radius:4px;font-size:11.5px}
+.signal-related{display:flex;flex-wrap:wrap;gap:5px}
+.signal-related .comp-chip{background:#f2ede3;color:#4b5563}
+.signal-guide-cta{margin-top:12px}
+.signal-card .sentence::before{content:"信号句 "}
+.v34-banner{background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1px solid #f0d488;border-radius:12px;padding:14px 16px;margin:14px 0;font-size:13.5px;color:#5b4310}
+.v34-banner h3{margin:0 0 8px;font-size:16px;color:#92400e}
+.v34-banner table{border-collapse:collapse;width:100%;font-size:12.5px;margin-top:8px;background:#fffdf5}
+.v34-banner th,.v34-banner td{border:1px solid #ecd9a8;padding:5px 8px;text-align:left;vertical-align:top}
+.v34-banner th{background:#f7ecc9}
+.plate-section{margin-top:24px}
+.plate-section>h2{font-family:"Songti SC","STSong","SimSun",serif;font-size:21px;margin:0 0 4px}
+.plate-section .plate-note{font-size:12.5px;color:#7c6a3f;margin:0 0 12px}
+.plate-checklist{background:#fbf7ee;border:1px dashed #c9b489;border-radius:14px;padding:14px 16px;margin-bottom:14px;display:flex;flex-direction:column;gap:8px}
+.plate-checklist h3{margin:0;font-size:17px;font-family:"Songti SC","STSong","SimSun",serif}
+.plate-badge{display:inline-block;background:#fef3c7;color:#92400e;border:1px solid #f0d488;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:800;margin-right:6px}
+.plate-checklist .pc-q{font-size:12.5px;color:#596579}
+.plate-checklist ul{margin:2px 0;padding-left:19px;font-size:13px}
+.route-box{margin-top:8px;border:1px solid #cfe3dd;background:#f2faf7;border-radius:9px;padding:8px 10px;font-size:12.5px}
+.route-box .rt-title{font-weight:800;color:#0f5d56;font-size:11.5px;letter-spacing:.05em;display:block;margin-bottom:4px}
+.route-box .rt{display:inline-block;margin:2px 6px 2px 0;padding:2px 9px;border-radius:999px;background:#e0f2ec;color:#0f5d56;border:1px solid #bfe0d6;font-size:11.5px}
+.route-box .rt.gap{background:#fdecec;color:#9f1239;border-color:#f3c6c6}
+.route-box .rt.pending{background:#fff7ed;color:#9a3412;border-color:#f0b47a}
+.redirect-banner{background:#fff7ed;border:1px solid #f0b47a;color:#7c3a0b;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:700;margin-bottom:4px}
+.merge-banner{background:#eef8f5;border:1px solid #bfe3d8;color:#12433d;border-radius:10px;padding:8px 11px;font-size:12.5px;margin-bottom:4px}
 </style>
 </head>
 <body>
 <header class="hero">
   <div class="hero-inner">
-    <div class="eyebrow">守中致通 · P-209 应试专项 · 隔离试跑 v19 · 判断逻辑库 v2.1.3</div>
+    <div class="eyebrow">守中致通 · P-209 应试专项 · 隔离试跑 v19 · 判断逻辑库 v2.1.4（D2 分层路由 / D3 联动 / D5 0276 别名重定向 · 正式回写）</div>
     <h1>应试判断逻辑库</h1>
     <p>把每一种题型、每一个知识点考法、每一类多知识点复合考法写清：<b>怎么考 → 看到什么 → 先想什么 → 判定句 / 排除句 → 判断依据 → 怎么走</b>。看到信号只负责想到候选，判据和边界负责确认或排除；逻辑验收，系统工程拆清。</p>
     <div class="stats" id="heroStats"></div>
@@ -815,6 +980,7 @@ mark{background:#fde68a;padding:0 2px;border-radius:2px}
 <div class="topbar">
   <div class="topbar-inner">
     <nav class="tabs" id="tabs" aria-label="视图切换"></nav>
+    <button type="button" id="signalEntry" class="signal-entry" data-view="signals">第 5 层 · 命题信号卡（5 张草案·未审定 + 3 个别名索引，独立版本 v0.1.0-draft，不计入四层）</button>
     <div class="filters" id="filters">
       <input id="search" type="search" placeholder="搜索：题型、知识点、看到什么、依据、题号、关键词…" aria-label="搜索判断逻辑库">
       <div class="chips" id="subjectChips"></div>
@@ -851,6 +1017,70 @@ function cardLinks(ids, label='关联真题') {
 }
 function qSearch(q) { return norm(q); }
 
+function routesHtml(c) {
+  const routes = c.linkedRoutes || [];
+  if (!routes.length && !c.redirectTo && !(c.mergedFrom || []).length && !(c.termAliases || []).length) return '';
+  const nameOf = (id) => { const k = (DATA.knowledgeCards || []).find((x) => x.id === id); return k ? k.name : ''; };
+  let html = '';
+  if (c.redirectTo) {
+    html += '<div class="redirect-banner">↪ D5 重定向别名卡：正文已并入 <b>' + esc(c.redirectTo) + '</b>《' + esc(nameOf(c.redirectTo)) + '》' + (c.termMaster ? '；旧术语「取整函数」规范主卡 <b>' + esc(c.termMaster) + '</b>《' + esc(nameOf(c.termMaster)) + '》' : '') + '</div>';
+  }
+  if (c.boardMigration) {
+    const bm = c.boardMigration;
+    html += '<div class="route-box"><span class="rt-title">D5 跨板迁移（判断库 v2.1.4 已改；上游 content 待 P-402/P-206 回写）</span><span class="rt pending">' + esc(bm.fromBoardId) + '《' + esc(bm.fromBoardName || '') + '》 → ' + esc(bm.toBoardId) + '《' + esc(bm.toBoardName || '') + '》</span><span class="rt pending">上游 sourceRef ' + esc(bm.upstreamCardId) + ' · ' + esc(bm.status) + '</span></div>';
+  }
+  if ((c.mergedFrom || []).length) {
+    html += '<div class="merge-banner">D5 合并来源：' + c.mergedFrom.map((m) => esc(m.cardId) + '（' + esc(m.ruling) + '）').join('、') + '；完整逐叶对照见 data/changes.json</div>';
+  }
+  if ((c.termAliases || []).length) {
+    html += '<div class="route-box"><span class="rt-title">术语别名（外部术语号/曾用名，检索可命中）</span>' + c.termAliases.map((a) => '<span class="rt">' + esc(a) + '</span>').join('') + '</div>';
+  }
+  if (routes.length) {
+    html += '<div class="route-box"><span class="rt-title">结构化联动路由（D3/D5；gap=无现成卡只登记缺口，pending=待主线回写）</span>' + routes.map((r) => {
+      const cls = r.status === 'gap' ? 'rt gap' : (String(r.status).indexOf('pending') >= 0 ? 'rt pending' : 'rt');
+      const label = (r.targetId ? esc(r.targetId) + ' ' : '') + esc(r.targetName || nameOf(r.targetId) || '');
+      return '<span class="' + cls + '">' + label + ' · ' + esc(r.relation) + ' · ' + esc(r.status) + (r.gapId ? ' · ' + esc(r.gapId) : '') + '</span>';
+    }).join('') + '</div>';
+  }
+  return html;
+}
+function plateSectionHtml(items) {
+  if (!items.length) return '';
+  return '<div class="plate-section"><h2>板块考点清单（D2 降级 · 非复合卡，不计复合层计数）</h2>' +
+    '<p class="plate-note">下列卡片原挂跨题复合，D2 裁定撤销复合身份、整体降级为板块考点清单 / 题级单点入口；原题号保留在 sourceQuestionIds，复合 questionIds 已清空，不构成复合指针；无现成单点卡处只登记缺口，不补造。</p>' +
+    items.map((c) => {
+      const pc = c.plateChecklist || {};
+      const pts = (pc.parallelPoints || []).map((p) => '<li><code>' + esc(p.questionId) + '</code>' + (p.short ? '《' + esc(p.short) + '》' : '') + '：' + esc(p.role) + '</li>').join('');
+      const entries = (pc.entries || []).map((x) => '<li>' + esc(x) + '</li>').join('');
+      const hints = (pc.knowledgeHints || []).map((h) => '<span class="rt' + (h.exists ? '' : ' gap') + '">' + esc(h.knowledgeId) + (h.exists ? ' 既有·建议待核' : ' 缺失') + '</span>').join('');
+      const gaps = (pc.gaps || []).map((g) => '<span class="rt gap">' + esc(g.gapId) + '</span>').join('');
+      return '<article class="plate-checklist" data-id="' + esc(c.id) + '"><div><span class="plate-badge">D2 板块清单</span><b style="font-size:16px">' + esc(c.name) + '</b> <code>' + esc(c.id) + '</code> <span class="meta">' + esc(c.subject) + ' · ' + esc(pc.plateName || '') + '</span></div>' +
+        '<div class="pc-q">来源真题（原题号，非复合挂接）：' + (c.sourceQuestionIds || []).map(esc).join('、') + '</div>' +
+        (entries ? '<div><b>清单条目（原 components）：</b><ul>' + entries + '</ul></div>' : '') +
+        (pts ? '<div><b>题级单点入口：</b><ul>' + pts + '</ul></div>' : '') +
+        (hints ? '<div class="route-box"><span class="rt-title">v33 建议知识卡（未做选项级挂载，不写指针）</span>' + hints + '</div>' : '') +
+        '<div class="route-box"><span class="rt-title">缺口登记</span>' + gaps + '</div>' +
+        '<details><summary>原复合卡完整字段（howCombine / interface / boundary / 三句判据等已整体保留）</summary><div class="detail-body">' +
+        block('怎么复合（降级前原文）', '', '<p>' + esc(c.howCombine || '') + '</p>') +
+        block('接口（降级前原文）', 'basis', '<p>' + esc(c.interface || '') + '</p>') +
+        block('边界（降级前原文）', 'warn', '<p>' + esc(c.boundary || '') + '</p>') +
+        block('识别句', 'see', '<p>' + esc(c.sentenceParts && c.sentenceParts.recognize || '') + '</p>') +
+        block('判定句', 'think', '<p>' + esc(c.sentenceParts && c.sentenceParts.judge || '') + '</p>') +
+        block('排除句', 'warn', '<p>' + esc(c.sentenceParts && c.sentenceParts.exclude || '') + '</p>') +
+        '</div></details></article>';
+    }).join('') + '</div>';
+}
+function v34PanelHtml() {
+  const d = DATA.candidateDispositions || [];
+  const rows = d.map((x) => '<tr><td><code>' + esc(x.cardId) + '</code></td><td>' + esc(x.action) + '</td><td>' + esc(x.newName || x.plate || x.name || '') + '</td><td>' + esc((x.sourceQuestionIds || x.questionIds || []).join('、')) + '</td></tr>').join('');
+  const gaps = (DATA.candidateGaps || []).map((g) => '<li><code>' + esc(g.gapId) + '</code> [' + esc(g.ruling || '') + '] ' + esc(g.cardId || '') + ' · ' + esc(g.term || g.kind || '') + '：' + esc(g.note || '') + '</li>').join('');
+  return '<section class="panel"><h2>v2.1.4 正式修订：D2 分层路由 + D3 联动 + D5 0276 别名重定向</h2>' +
+    '<div class="v34-banner">本页由 v19 原生 build <b>正式回写 v34</b> 生成（版本 ' + esc(DATA.version) + '）。D2：11 张跨题复合撤销并降级为板块考点清单（复合卡 51→' + DATA.stats.compositeCards + '，挂题 91→' + DATA.stats.compositeLinkedQuestions + '），CP-SW-09 收窄为 SW-19(2)→(3) 真链；D3：0343/0344/0465/0001/0007 悬空名路由改为「有卡挂卡、无卡缺口」，0825 WL-C-0032→0367，GK2026-YW-15 反向索引派生复核为空；D5：0276 改名「函数概念·对应关系判定」，表格信号与 steps[0] 并入 0286，0276 保留别名重定向，0307 为取整术语主卡，SX-B01→SX-B02 登记上游待回写。</div>' +
+    '<table><thead><tr><th>卡号</th><th>处置</th><th>新名 / 板块</th><th>题号</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    '<h3>缺口与上游待回写（' + (DATA.candidateGaps || []).length + ' 项）</h3><ul style="font-size:12.5px;color:#7f1d1d;padding-left:20px">' + gaps + '</ul>' +
+    '<p style="font-size:12.5px;color:#7c6a3f">逐卡逐叶 before/after 见 <code>data/changes.json</code>；构建与验收口径见 <code>README.md</code>。本页为 v2.1.4 正式回写，不改动上游 content 源。</p></section>';
+}
+
 const TABS = [
   ['guide', '总纲 · 判据模板'],
   ['types', '题型判断卡'],
@@ -864,14 +1094,14 @@ function renderChrome() {
   $('#heroStats').innerHTML = [
     [DATA.stats.knowledgeCards, '考点考法卡'],
     [DATA.stats.typeCards, '题型判断卡'],
-    [DATA.stats.compositeCards, '复合考法卡'],
+    [DATA.stats.compositeCards + '（清单' + (DATA.stats.plateChecklistCards || 0) + '）', '复合卡 / D2降级清单'],
     [DATA.stats.questionCards, '真题判断卡'],
     [DATA.stats.compositeLinkedQuestions + '/' + DATA.stats.questionCards, '多知识点/多线索挂接'],
     ['6+1', '科目（含未分科）']
   ].map(([n, l]) => '<div class="stat"><b>' + esc(n) + '</b><span>' + esc(l) + '</span></div>').join('');
   $('#filters').style.display = state.view === 'guide' ? 'none' : 'flex';
   $('#subjectChips').innerHTML = ['全部', ...SUBJECTS].map((s) => '<button class="chip ' + (state.subject === s ? 'active' : '') + '" data-subject="' + esc(s) + '">' + esc(s) + '</button>').join('');
-  $('#foot').textContent = '离线单文件 · v2.1.3 判断链全覆盖：四层 ' + DATA.stats.judgmentCoverage.totalCards.toLocaleString('en-US') + ' 张卡（' + DATA.stats.typeCards + ' 题型 + ' + DATA.stats.knowledgeCards + ' 考法 + ' + DATA.stats.compositeCards + ' 复合 + ' + DATA.stats.questionCards + ' 真题）均含三句判据与判定链 · 物理 15 题题级卡与方法卡见正式源 · 生成于 ' + DATA.generatedAt.replace('T', ' ').slice(0, 16);
+  $('#foot').textContent = '离线单文件 · v2.1.4 判断链全覆盖：四层 ' + DATA.stats.judgmentCoverage.totalCards.toLocaleString('en-US') + ' 张卡（' + DATA.stats.typeCards + ' 题型 + ' + DATA.stats.knowledgeCards + ' 考法 + ' + DATA.stats.compositeCards + ' 复合 + ' + DATA.stats.questionCards + ' 真题）均含三句判据与判定链 · 物理 15 题题级卡与方法卡见正式源 · 第 5 层 signalCards v0.1.0-draft（草案·未审定，独立版本，不计入四层计数）· 生成于 ' + DATA.generatedAt.replace('T', ' ').slice(0, 16);
 }
 function setView(v) { state.view = v; state.limitK = 48; state.limitQ = 36; renderChrome(); render(); window.scrollTo({top: 0, behavior:'smooth'}); }
 function setQuery(q) { state.q = q; state.limitK = 48; state.limitQ = 36; render(); }
@@ -890,6 +1120,7 @@ function renderGuide() {
   const rows = SUBJECTS.map((s) => { const b = DATA.stats.bySubject[s] || {}; return '<tr><td>' + esc(s) + '</td><td>' + (b.knowledgeCards||0) + '</td><td>' + (b.typeCards||0) + '</td><td>' + (b.compositeCards||0) + '</td><td>' + (b.questionCards||0) + '</td><td>' + (b.compositeLinkedQuestions||0) + '</td><td>' + (b.physicsIndexed||0) + '</td></tr>'; }).join('');
   $('#resultMeta').innerHTML = '<span>先看总纲与四句判据模板，再按“题型→考点→复合→真题”查卡。</span><span>所有卡片均标注状态：draft / 待教师审定。</span>';
   $('#app').innerHTML = '<div class="guide">' +
+    v34PanelHtml() +
     '<section class="panel"><h2>一句话总纲</h2><div class="one-line">' + esc(p.oneLine) + '</div>' +
     '<p style="margin-top:12px">“看到什么就想什么”不是背口诀，而是<b>可证伪的做题判断链</b>：信号触发候选，判据确认或排除，边界与反例防止用错，复合卡写清接口与先后顺序。</p>' +
     '<p><b>v2.1.3 抽检遗留叶小补丁：</b>按修订候选 v33（D1=A）把 72 条判断库字段级修订追加进 audit-patch（seq 925–996，硬伤修复 62 / 表述修复 10，覆盖 17 张卡：考点 15 / 复合 1 / 真题 1），补齐 v32 抽检中「单叶改对、同卡其他叶残留旧表述/旧互斥路由/叠句」的遗留；其中 CP-YW-04 按真题收窄为 GK2026-YW-16 单题内部真链（questionIds 只留 GK2026-YW-16）。模型层 6 条修订同步落在 v26 统一题目模型层；物理 15 题判断卡 v1.0.2 不动。</p>' +
@@ -897,6 +1128,10 @@ function renderGuide() {
     '<p><b>v2.1.1 深化：</b>三句判据（识别句 → 判定句 → 排除句）与判定链已覆盖四层 <b>' + DATA.stats.judgmentCoverage.totalCards + '</b> 张卡：30 张题型卡 + 825 张考点卡 + ' + DATA.stats.compositeCards + ' 张复合卡 + 149 张真题卡；题型卡与复合卡补齐“题型/接口边界”，并去掉生成时的截断省略号；v2.1.1 完成优先队列修订：13 张考点卡回填关键一步、18 张卡改写 153 处绝对化措辞。</p>' +
     '<p><b>v2.0 基础：</b>825 张考点卡解析出 ' + DATA.stats.knowledgeWithContrasts + ' 张卡的 ' + DATA.stats.knowledgeContrastPairs + ' 组对比边界；149 张真题卡补齐每题 4 个工具选项与 3 条错项排除。</p>' +
     '<h3>四层结构：每层只回答一个问题</h3><div class="layer-grid">' + layers + '</div></section>' +
+    '<section class="panel signal-guide-panel"><h2>第 5 层：命题信号卡 signalCards（正式独立层 · 卡片草案·未审定）</h2>' +
+    '<div class="signal-draft-banner"><b>层级身份：</b>signalCards ' + esc(DATA.signalLayer.version) + ' 已作为独立第 5 层正式接入 v2.1.4，<b>卡片状态「草案·未审定」</b>；收录 5 张新建卡与 3 个别名索引，<b>不改变 825 / 30 / 40 / 149 四层计数与 1,044 张判断链覆盖</b>；3 个别名只补检索索引、不改既有卡任何字段。5 张新卡待教师逐条审定。</div>' +
+    '<p>命题信号卡横跨题型与考点（如题序变化、图像三读、阶梯设问），只负责“看到什么 → 先想什么”的触发；候选确认与排除仍走题型/考点/复合/真题四层判据卡。</p>' +
+    '<button type="button" class="signal-entry signal-guide-cta" data-view="signals">打开第 5 层信号卡（5 张草案 + 3 个别名）</button></section>' +
     '<section class="panel"><h2>四句判据模板</h2><p>所有题型卡、考点卡、复合卡、真题卡都按这四句展开；缺“依据”或“边界”的句子不算判据。</p><div class="tpl-grid">' + tpls + '</div></section>' +
     '<section class="panel"><h2>逻辑与思维：产出前过速查八环节</h2><div class="checklist">' + checklist + '</div></section>' +
     '<section class="panel"><h2>系统工程：五步三刀落在做题上</h2><div class="se">' + se + '</div></section>' +
@@ -934,6 +1169,7 @@ function renderKnowledge() {
       (c.basisParts.sourceName ? '<b>来源</b><span>' + highlight(c.basisParts.sourceName, state.q) + '</span>' : '') + '</div>';
     const sentenceAll = '<div class="detail-body">' + block('识别句', 'see', '<p>' + highlight(c.sentenceParts.recognize, state.q) + '</p>') + block('判定句', 'think', '<p>' + highlight(c.sentenceParts.judge, state.q) + '</p>') + block('排除句（全部）', 'warn', list(excludes)) + '</div>';
     return '<article class="card" data-id="' + esc(c.id) + '"><div class="card-head"><div><h3>' + highlight(c.name, state.q) + '</h3><div class="meta">' + subjTag(c.subject) + '<span>' + esc(c.boardName) + '</span><code>' + esc(c.id) + '</code><span>' + esc(c.reviewStatus) + '</span></div></div></div>' +
+    routesHtml(c) +
     block('怎么考', '', '<p>' + highlight(c.angles.join('；'), state.q) + '</p>') +
     block('看到什么（识别句）', 'see', '<ul>' + c.see.map((x) => '<li>' + highlight(x, state.q) + '</li>').join('') + '</ul>') +
     block('先想什么', 'think', '<p>' + highlight(c.think, state.q) + '</p>') +
@@ -946,9 +1182,12 @@ function renderKnowledge() {
 }
 function renderComposites() {
   let items = DATA.compositeCards.filter((x) => matchSubject(x) && matchText(x));
-  $('#resultMeta').innerHTML = '<span>复合考法卡：筛选后 <b>' + items.length + '</b> / ' + DATA.compositeCards.length + ' 张</span><span>每张：识别句 → 判定句 → 排除句 · 接口边界；英语“多线索复合”看同时满足的线索；物理 7 张复合卡同源于正式「物理15题判断卡-v1」v1.0.1。</span>';
-  if (!items.length) { $('#app').innerHTML = '<div class="empty">当前筛选下没有复合考法卡。</div>'; return; }
+  let plates = (DATA.plateChecklists || []).filter((x) => matchSubject(x) && matchText(x));
+  $('#resultMeta').innerHTML = '<span>复合考法卡：筛选后 <b>' + items.length + '</b> / ' + DATA.compositeCards.length + ' 张；D2 板块考点清单 <b>' + plates.length + '</b> / ' + (DATA.plateChecklists || []).length + ' 张（不计复合层）</span><span>每张：识别句 → 判定句 → 排除句 · 接口边界；英语“多线索复合”看同时满足的线索；物理 7 张复合卡同源于正式「物理15题判断卡-v1」v1.0.1。</span>';
+  if (!items.length && !plates.length) { $('#app').innerHTML = '<div class="empty">当前筛选下没有复合考法卡或板块清单。</div>'; return; }
   $('#app').innerHTML = '<div class="grid">' + items.map((c) => '<article class="card" data-id="' + esc(c.id) + '"><div class="card-head"><div><h3>' + highlight(c.name, state.q) + '</h3><div class="meta">' + subjTag(c.subject) + '<span class="tag" style="background:#fff7ed;color:#9a3412">' + esc(c.kind) + '</span><code>' + esc(c.id) + '</code></div></div></div>' +
+    routesHtml(c) +
+    (c.scopeNote ? '<div class="merge-banner">D2 收窄范围：仅 ' + esc((c.scopeNote.compositeSubQuestions || []).join('、')) + ' 构成复合；其余小问为并列单点/缺口（见卡内路由与缺口登记）。</div>' : '') +
     '<div class="comp-chips">' + c.components.map((x) => '<span class="comp-chip">' + highlight(x, state.q) + '</span>').join('') + '</div>' +
     block('怎么复合', '', '<p>' + highlight(c.howCombine, state.q) + '</p>') +
     block('识别句 · 看到什么', 'see', '<p>' + highlight(c.sentenceParts.recognize, state.q) + '</p>') +
@@ -957,7 +1196,7 @@ function renderComposites() {
     block('判断依据', 'basis', list(c.basis)) +
     '<div class="interface"><b>接口：</b>' + highlight(c.interface, state.q) + '</div>' +
     '<details open><summary>先后顺序 · 常见坑 · 关联题</summary><div class="detail-body">' + block('看到信号（原卡清单）', 'see', list(c.see)) + block('先想什么', 'think', '<p>' + highlight(c.think, state.q) + '</p>') + block('先后顺序', 'think', list(c.order, true)) + block('常见坑', 'warn', list(c.traps)) +
-    '<div class="meta">关联真题 ' + c.questionIds.length + ' 题' + (c.physicsRefs.length ? ' · 物理结构 ' + c.physicsRefs.map(esc).join('、') : '') + ' · ' + esc(c.status || '') + '</div>' + cardLinks(c.questionIds) + '</div></details></article>').join('') + '</div>';
+    '<div class="meta">关联真题 ' + c.questionIds.length + ' 题' + (c.physicsRefs.length ? ' · 物理结构 ' + c.physicsRefs.map(esc).join('、') : '') + ' · ' + esc(c.status || '') + '</div>' + cardLinks(c.questionIds) + '</div></details></article>').join('') + '</div>' + plateSectionHtml(plates);
 }
 function renderQuestions() {
   const all = DATA.questionCards.filter((x) => matchSubject(x) && matchText(x));
@@ -978,12 +1217,46 @@ function renderQuestions() {
     (q.compositeIds.length ? '<div class="links">' + q.compositeIds.map((id) => '<button class="link-btn" data-comp="' + esc(id) + '">' + esc(id) + '</button>').join('') + '</div>' : '') + '</div></details></article>';
   }).join('') + '</div>' + (shown.length < all.length ? '<button class="load-more" data-more="questions">再显示 40 题（剩余 ' + (all.length - shown.length) + '）</button>' : '');
 }
+function renderSignalAliasTable(aliases) {
+  if (!aliases.length) return '<div class="signal-alias"><h3>别名索引（仅映射，不新建卡）</h3><p class="meta">当前筛选下无别名。</p></div>';
+  const rows = aliases.map((a) => '<tr><td><code>' + esc(a.aliasId) + '</code><br><span class="signal-badge" style="margin-top:4px">别名·草案</span></td><td>' + (a.aliasKeywords || []).map((k) => '<span class="comp-chip">' + highlight(k, state.q) + '</span>').join(' ') + '</td><td>' + (a.targetCardIds || []).map((id) => '<code>' + esc(id) + '</code>').join(' ') + '</td><td>' + esc(a.rationale) + '</td></tr>').join('');
+  return '<div class="signal-alias"><h3>别名索引：只补检索映射，不新建卡、不改四层（当前显示 ' + aliases.length + ' 条）</h3><table><thead><tr><th>别名 ID</th><th>检索词</th><th>映射到既有卡</th><th>审阅理由</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+}
+function renderSignals() {
+  const meta = DATA.signalLayer;
+  const all = DATA.signalCards.filter((x) => matchSubject(x) && matchText(x));
+  const aliases = DATA.signalCardAliases.filter((a) => matchSubject(a) && matchText(a));
+  $('#resultMeta').innerHTML = '<span>命题信号卡第 5 层（独立层 ' + esc(meta.version) + ' · 草案·未审定）：筛选后 <b>' + all.length + '</b> / ' + DATA.signalCards.length + ' 张；别名索引 ' + aliases.length + ' / ' + DATA.signalCardAliases.length + ' 条（只索引，不新建卡、不计入四层）</span><span>信号触发 → 先想候选；确认与排除仍走四层判据卡</span>';
+  const banner = '<div class="signal-draft-banner"><b>卡片状态：</b>草案·未审定（' + esc(meta.version) + '，独立版本，不随 v2.1.4 四层计数）。来源：v33 命题信号卡审阅（2027-01-01，5 张新卡 confidence=B）；3 个别名经审阅不新建。本层不计入 825 / 30 / 40 / 149 四层计数与 1,044 张判断链覆盖；5 张新卡待教师审定。</div>';
+  if (!all.length) {
+    $('#app').innerHTML = banner + '<div class="empty">当前筛选下没有信号卡。可清空搜索或切换科目；别名索引见下方。</div>' + renderSignalAliasTable(aliases);
+    return;
+  }
+  const cards = all.map((c) => {
+    const evidence = (c.evidenceQuestionIds || []).map((id) => '<button class="link-btn" data-qid="' + esc(id) + '">' + esc(id) + '</button>').join('');
+    const related = (c.relatedCardIds || []).map((id) => '<span class="comp-chip">' + esc(id) + '</span>').join('');
+    return '<article class="signal-card" data-id="' + esc(c.id) + '"><div class="signal-head"><div><h3>' + highlight(c.name, state.q) + '</h3><div class="meta" style="margin-top:4px">' + subjTag(c.subject) + '<code>' + esc(c.id) + '</code><span class="signal-badge">草案·未审定</span></div></div></div>' +
+      block('信号触发', 'see', '<p>' + highlight(c.signal, state.q) + '</p>') +
+      block('看到什么', 'see', '<p>' + highlight(c.see, state.q) + '</p>') +
+      block('先想什么', 'think', '<p>' + highlight(c.think, state.q) + '</p>') +
+      '<div class="sentence">' + highlight(c.sentence, state.q) + '</div>' +
+      block('判据（发现就判）', 'basis', '<p>' + highlight(c.criterion, state.q) + '</p>') +
+      block('常见坑', 'warn', '<p>' + highlight(c.trap, state.q) + '</p>') +
+      block('动作链', 'think', '<p>' + highlight(c.action, state.q) + '</p>') +
+      block('边界', '', '<p>' + highlight(c.boundary, state.q) + '</p>') +
+      '<div class="meta">证据真题（点击跳转真题卡）：</div><div class="links">' + evidence + '</div>' +
+      '<div class="meta">关联四层卡（仅索引）：</div><div class="signal-related">' + related + '</div>' +
+      '<div class="meta">来源：' + (c.sourceRefs || []).map(esc).join('、') + ' · 审阅记录：' + esc(c.sourceReviewId) + '</div></article>';
+  }).join('');
+  $('#app').innerHTML = banner + '<div class="signal-grid">' + cards + '</div>' + renderSignalAliasTable(aliases);
+}
 function render() {
   renderChrome();
   if (state.view === 'guide') renderGuide();
   else if (state.view === 'types') renderTypes();
   else if (state.view === 'knowledge') renderKnowledge();
   else if (state.view === 'composites') renderComposites();
+  else if (state.view === 'signals') renderSignals();
   else renderQuestions();
 }
 document.addEventListener('click', (e) => {

@@ -8,26 +8,26 @@
   "v1Baseline": {
     "数据互通索引": {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json",
-      "bytes": 1504079,
-      "sha256": "4ccf26f0e70a510d07084592fd68fbf5d5cc6a6afc3ac4a8d431c4aeea9f5b2f"
+      "bytes": 1499760,
+      "sha256": "8ebba47255c83f0762923e516e454a27bdb48d72c722d289e4b52b151fd090db"
     },
     "学习吸收层": {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json",
-      "bytes": 3334629,
-      "sha256": "a93ca4451da7b70b04466a45f717888d51f646aa1139e2926f2c67dd7cadf77f"
+      "bytes": 3318095,
+      "sha256": "03a050b4816732b5c6c2c976bd44e6f8f768b59ae4380a743dff8391c8c1bd2c"
     }
   },
   "sources": [
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json",
-      "bytes": 1504079,
-      "sha256": "4ccf26f0e70a510d07084592fd68fbf5d5cc6a6afc3ac4a8d431c4aeea9f5b2f",
+      "bytes": 1499760,
+      "sha256": "8ebba47255c83f0762923e516e454a27bdb48d72c722d289e4b52b151fd090db",
       "role": "v1 数据互通索引（164 题/1234 卡/8 个 by* 索引）；题→模型/题型/复合归因与题→考点空链的事实源"
     },
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json",
-      "bytes": 3334629,
-      "sha256": "a93ca4451da7b70b04466a45f717888d51f646aa1139e2926f2c67dd7cadf77f",
+      "bytes": 3318095,
+      "sha256": "03a050b4816732b5c6c2c976bd44e6f8f768b59ae4380a743dff8391c8c1bd2c",
       "role": "v1 学习吸收层（164 学习卡 + 1234 回忆单元正文唯一源；本通道只放指针不复制正文）"
     },
     {
@@ -78,11 +78,11 @@
       "knowledge"
     ],
     "unanchorableLayersMeaning": "knowledge 层 825 个 P206-EXAM-* 单元无题号外键（directQuestionKnowledgeLinks=0），待 P-401/P-206 正式关系",
-    "recallUnitsTotal": 1234,
+    "recallUnitsTotal": 1223,
     "recallUnitsByLayer": {
       "type": 30,
       "knowledge": 825,
-      "composite": 51,
+      "composite": 40,
       "question": 164,
       "model": 164
     },
@@ -124,8 +124,8 @@
     "modelCardLinks": 164,
     "modelUnitMissing": 0,
     "typeAttributionQuestions": 164,
-    "compositeAttributionQuestions": 98,
-    "compositeAttributionLinks": 98,
+    "compositeAttributionQuestions": 73,
+    "compositeAttributionLinks": 73,
     "knowledgeQuestionLinks": 0,
     "questionLearningCards": 164,
     "qlcModelCardMismatch": 0,
@@ -567,9 +567,9 @@
             },
             "composite": {
               "via": "indexes.byQuestionId[q].source.compositeIds → CP-*；反向 indexes.byCompositeId[CP-*] = questionId[]（构建实测 99 题/99 条链、全部命中 CP 单元、反向一致；其余 65 题无复合归因）",
-              "unitCount": 51,
-              "questionsAttributed": 98,
-              "linkCount": 98,
+              "unitCount": 40,
+              "questionsAttributed": 73,
+              "linkCount": 73,
               "promptKinds": [
                 "check",
                 "exclude",

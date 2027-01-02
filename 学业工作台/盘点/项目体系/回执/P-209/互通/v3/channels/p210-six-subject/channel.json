@@ -8,20 +8,20 @@
   "v1Baseline": {
     "数据互通索引": {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json",
-      "bytes": 1504079,
-      "sha256": "4ccf26f0e70a510d07084592fd68fbf5d5cc6a6afc3ac4a8d431c4aeea9f5b2f"
+      "bytes": 1499760,
+      "sha256": "8ebba47255c83f0762923e516e454a27bdb48d72c722d289e4b52b151fd090db"
     },
     "学习吸收层": {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json",
-      "bytes": 3334629,
-      "sha256": "a93ca4451da7b70b04466a45f717888d51f646aa1139e2926f2c67dd7cadf77f"
+      "bytes": 3318095,
+      "sha256": "03a050b4816732b5c6c2c976bd44e6f8f768b59ae4380a743dff8391c8c1bd2c"
     }
   },
   "v2Baseline": {
     "互通扩展索引": {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/互通扩展索引-v2.json",
-      "bytes": 457747,
-      "sha256": "85a238862b7397e7f4be579d0a41fd9f48e0cc2ded87c619d292415203877e35"
+      "bytes": 456367,
+      "sha256": "af392bb849a7030f88a7cb4aa83a6cd64f8ccb8ee376a0fd1a9eaa01f0ed056b"
     },
     "考法接口桥": {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/考法接口桥-v2.json",
@@ -45,7 +45,7 @@
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/channels/p200-p201/channel.json",
       "bytes": 69616,
-      "sha256": "10e0200a1094b2e52150e8adb393a8d96af2c0fe64b6fa1175e666f47be5cd7f",
+      "sha256": "896c9b36beff7f8da1a7c46a4d2598ad5047c53c4b203b3cd36290a9d287851b",
       "role": "v2 同款通道只读参考形状（Read 前 120 行；脚本对全文件哈希）"
     },
     {
@@ -188,20 +188,20 @@
     },
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json",
-      "bytes": 1504079,
-      "sha256": "4ccf26f0e70a510d07084592fd68fbf5d5cc6a6afc3ac4a8d431c4aeea9f5b2f",
+      "bytes": 1499760,
+      "sha256": "8ebba47255c83f0762923e516e454a27bdb48d72c722d289e4b52b151fd090db",
       "role": "v1 数据互通索引（基线哈希核对，未解析正文）"
     },
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json",
-      "bytes": 3334629,
-      "sha256": "a93ca4451da7b70b04466a45f717888d51f646aa1139e2926f2c67dd7cadf77f",
+      "bytes": 3318095,
+      "sha256": "03a050b4816732b5c6c2c976bd44e6f8f768b59ae4380a743dff8391c8c1bd2c",
       "role": "v1 学习吸收层（基线哈希核对，未解析正文）"
     },
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/互通扩展索引-v2.json",
-      "bytes": 457747,
-      "sha256": "85a238862b7397e7f4be579d0a41fd9f48e0cc2ded87c619d292415203877e35",
+      "bytes": 456367,
+      "sha256": "af392bb849a7030f88a7cb4aa83a6cd64f8ccb8ee376a0fd1a9eaa01f0ed056b",
       "role": "v2 互通扩展索引（基线哈希核对，未解析正文）"
     },
     {
@@ -505,22 +505,22 @@
           "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json",
           "bytesMatch": false,
           "sha256Match": false,
-          "bytes": 1504079,
-          "sha256": "4ccf26f0e70a510d07084592fd68fbf5d5cc6a6afc3ac4a8d431c4aeea9f5b2f"
+          "bytes": 1499760,
+          "sha256": "8ebba47255c83f0762923e516e454a27bdb48d72c722d289e4b52b151fd090db"
         },
         {
           "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json",
           "bytesMatch": false,
           "sha256Match": false,
-          "bytes": 3334629,
-          "sha256": "a93ca4451da7b70b04466a45f717888d51f646aa1139e2926f2c67dd7cadf77f"
+          "bytes": 3318095,
+          "sha256": "03a050b4816732b5c6c2c976bd44e6f8f768b59ae4380a743dff8391c8c1bd2c"
         },
         {
           "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/互通扩展索引-v2.json",
           "bytesMatch": false,
           "sha256Match": false,
-          "bytes": 457747,
-          "sha256": "85a238862b7397e7f4be579d0a41fd9f48e0cc2ded87c619d292415203877e35"
+          "bytes": 456367,
+          "sha256": "af392bb849a7030f88a7cb4aa83a6cd64f8ccb8ee376a0fd1a9eaa01f0ed056b"
         },
         {
           "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/考法接口桥-v2.json",

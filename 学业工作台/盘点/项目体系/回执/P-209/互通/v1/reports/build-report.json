@@ -7,8 +7,8 @@
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
       "exists": true,
-      "bytes": 6310677,
-      "sha256": "61937bab4c7c12a6ad9c42332fb050aa41a7cb0166996ed35f7ab0d3716081e7"
+      "bytes": 6391460,
+      "sha256": "8180b2c8be229eb31ed59c5c4ccf98c11baaec759e20a62fd50ef6a9b5bcdaa3"
     },
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/物理15题判断卡-v1/data/物理15题判断卡-v1.json",
@@ -188,12 +188,12 @@
   "counts": {
     "subjects": 6,
     "questions": 164,
-    "judgmentCards": 1070,
+    "judgmentCards": 1059,
     "modelCards": 164,
-    "totalCardsWithModels": 1234,
+    "totalCardsWithModels": 1223,
     "typeCards": 30,
     "knowledgeCards": 825,
-    "compositeCards": 51,
+    "compositeCards": 40,
     "questionJudgmentCards": 164,
     "modelFamilies": 86,
     "methodCards": 164,
@@ -205,34 +205,35 @@
     "objectiveQuestions": 113,
     "subjectiveQuestions": 51,
     "reviewStatusCounts": {
-      "unknown": 81,
-      "待核": 825,
+      "unknown": 70,
+      "待核": 824,
+      "merged-redirect-v34-待教师审定": 1,
       "draft": 328
     },
     "learningQuestionCards": 164,
-    "learningRecallUnits": 1234,
+    "learningRecallUnits": 1223,
     "interleavedSets": 35
   },
   "outputs": {
     "ownership": {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/职责边界-v1.json",
       "bytes": 3532,
-      "sha256": "2ad40088c634c657708ff8f8a31a9ff01f9e90d61d6768b82dec71a8b13db0ab"
+      "sha256": "62def0387d3202202ff6ce20652db08855c66f8cfc8ae472be6120cffa0414cd"
     },
     "interop": {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json",
-      "bytes": 1504079,
-      "sha256": "4ccf26f0e70a510d07084592fd68fbf5d5cc6a6afc3ac4a8d431c4aeea9f5b2f"
+      "bytes": 1499760,
+      "sha256": "8ebba47255c83f0762923e516e454a27bdb48d72c722d289e4b52b151fd090db"
     },
     "learning": {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json",
-      "bytes": 3334629,
-      "sha256": "a93ca4451da7b70b04466a45f717888d51f646aa1139e2926f2c67dd7cadf77f"
+      "bytes": 3318095,
+      "sha256": "03a050b4816732b5c6c2c976bd44e6f8f768b59ae4380a743dff8391c8c1bd2c"
     },
     "alignment": {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/考标对齐审计.json",
-      "bytes": 52144,
-      "sha256": "0cf3692eacfee230d0df8a4d2406fc3ed8fae942f591db153ecdedc95c75f21d"
+      "bytes": 52232,
+      "sha256": "cce24740dcc427aacb3c6fe8df8f8ea880c83671920e7f9c14f2cffe59ee98eb"
     }
   }
 }

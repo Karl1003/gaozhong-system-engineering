@@ -445,9 +445,9 @@
             },
             "composite": {
               "via": "indexes.byQuestionId[q].source.compositeIds → CP-*；反向 indexes.byCompositeId[CP-*] = questionId[]（构建实测 99 题/99 条链、全部命中 CP 单元、反向一致；其余 65 题无复合归因）",
-              "unitCount": 51,
-              "questionsAttributed": 98,
-              "linkCount": 98,
+              "unitCount": 40,
+              "questionsAttributed": 73,
+              "linkCount": 73,
               "promptKinds": [
                 "check",
                 "exclude",
@@ -1909,9 +1909,7 @@
           "QT-SW-CHOICE"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-SW-01"
-        ],
+        "composite": [],
         "question": [
           "GK2026-SW-04"
         ],
@@ -1969,9 +1967,7 @@
           "QT-SW-CHOICE"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-SW-02"
-        ],
+        "composite": [],
         "question": [
           "GK2026-SW-06"
         ],
@@ -2089,9 +2085,7 @@
           "QT-SW-CHOICE"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-SW-04"
-        ],
+        "composite": [],
         "question": [
           "GK2026-SW-10"
         ],
@@ -2149,9 +2143,7 @@
           "QT-SW-CHOICE"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-SW-12"
-        ],
+        "composite": [],
         "question": [
           "GK2026-SW-12"
         ],
@@ -2271,9 +2263,7 @@
           "QT-SW-CHOICE"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-SW-06"
-        ],
+        "composite": [],
         "question": [
           "GK2026-SW-16"
         ],
@@ -2395,9 +2385,7 @@
           "QT-SW-FILL"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-SW-14"
-        ],
+        "composite": [],
         "question": [
           "GK2026-SW-20"
         ],
@@ -2457,9 +2445,7 @@
           "QT-SW-EXPLAB"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-SW-11"
-        ],
+        "composite": [],
         "question": [
           "GK2026-SW-22"
         ],
@@ -4509,9 +4495,7 @@
           "QT-YW-INFO"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-01"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-01"
         ],
@@ -4540,9 +4524,7 @@
           "QT-YW-INFO"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-01"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-02"
         ],
@@ -4571,9 +4553,7 @@
           "QT-YW-INFO"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-01"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-03"
         ],
@@ -4602,9 +4582,7 @@
           "QT-YW-INFO"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-01"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-04"
         ],
@@ -4633,9 +4611,7 @@
           "QT-YW-INFO"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-01"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-05"
         ],
@@ -4664,9 +4640,7 @@
           "QT-YW-LIT"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-02"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-06"
         ],
@@ -4695,9 +4669,7 @@
           "QT-YW-LIT"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-02"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-07"
         ],
@@ -4726,9 +4698,7 @@
           "QT-YW-LIT"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-02"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-08"
         ],
@@ -4757,9 +4727,7 @@
           "QT-YW-LIT"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-02"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-09"
         ],
@@ -4788,9 +4756,7 @@
           "QT-YW-CLASSICAL"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-03"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-10"
         ],
@@ -4819,9 +4785,7 @@
           "QT-YW-CLASSICAL"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-03"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-11"
         ],
@@ -4850,9 +4814,7 @@
           "QT-YW-CLASSICAL"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-03"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-12"
         ],
@@ -4881,9 +4843,7 @@
           "QT-YW-CLASSICAL"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-03"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-13"
         ],
@@ -4912,9 +4872,7 @@
           "QT-YW-CLASSICAL"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-03"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-14"
         ],
@@ -5032,9 +4990,7 @@
           "QT-YW-LANGUAGE"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-05"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-18"
         ],
@@ -5063,9 +5019,7 @@
           "QT-YW-LANGUAGE"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-05"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-19"
         ],
@@ -5094,9 +5048,7 @@
           "QT-YW-LANGUAGE"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-05"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-20"
         ],
@@ -5125,9 +5077,7 @@
           "QT-YW-LANGUAGE"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-05"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-21"
         ],

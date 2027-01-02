@@ -1,0 +1,691 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:p209:exam-model:v1:1",
+  "title": "P-209 限时模考/回炉复测模型 p209/exam-model/v1 正式契约（draft 2020-12）",
+  "description": "P-209 限时模考/回炉复测模型正式 schema（$id urn:p209:exam-model:v1:1）。经 Ajv 8.17.1 与 Python jsonschema 4.23.0 双引擎外部 meta 校验通过后，从 v44 候选去候选化发布；覆盖 HB-016 2024 湖北化学首个正式样板（v39 限时模考 + v40 回炉复测）。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "version",
+    "builtAt",
+    "exam",
+    "paper",
+    "sections",
+    "source",
+    "questions"
+  ],
+  "properties": {
+    "schema": {
+      "const": "p209/exam-model/v1"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^v[0-9]+-chem2024-exam-v1$"
+    },
+    "builtAt": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "exam": {
+      "$ref": "#/$defs/exam"
+    },
+    "paper": {
+      "$ref": "#/$defs/paper"
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/section"
+      }
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/examQuestion"
+      }
+    }
+  },
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "imageFile": {
+      "type": "string",
+      "pattern": "^[0-9]{3}\\.(jpg|gif)$"
+    },
+    "rolePattern": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+    },
+    "block": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/textBlock"
+        },
+        {
+          "$ref": "#/$defs/imageBlock"
+        }
+      ]
+    },
+    "textBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "text",
+        "srcLine"
+      ],
+      "properties": {
+        "type": {
+          "const": "text"
+        },
+        "text": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "srcLine": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "item": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "imageBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "file",
+        "width",
+        "height",
+        "alt",
+        "role",
+        "srcLine"
+      ],
+      "properties": {
+        "type": {
+          "const": "image"
+        },
+        "file": {
+          "$ref": "#/$defs/imageFile"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "alt": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "role": {
+          "$ref": "#/$defs/rolePattern"
+        },
+        "srcLine": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "item": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "countsTop": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stem",
+        "options",
+        "answer",
+        "analysis",
+        "total"
+      ],
+      "properties": {
+        "stem": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "options": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "answer": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "analysis": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "inlineOptionItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "blocks"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "pattern": "^[A-H]$"
+        },
+        "blocks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        }
+      }
+    },
+    "inlineOptions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "label",
+        "items"
+      ],
+      "properties": {
+        "kind": {
+          "const": "inline-options"
+        },
+        "label": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/inlineOptionItem"
+          }
+        }
+      }
+    },
+    "imageTableOptions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "image",
+        "width",
+        "height",
+        "alt",
+        "role",
+        "srcLine",
+        "placeholderNoise",
+        "note"
+      ],
+      "properties": {
+        "kind": {
+          "const": "image-table"
+        },
+        "image": {
+          "$ref": "#/$defs/imageFile"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "alt": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "role": {
+          "$ref": "#/$defs/rolePattern"
+        },
+        "srcLine": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "placeholderNoise": {
+          "type": "string"
+        },
+        "note": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "examSubQuestion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "no",
+        "label",
+        "stemBlocks",
+        "answerBlocks",
+        "analysisBlocks",
+        "answerMissing",
+        "analysisMissing"
+      ],
+      "properties": {
+        "no": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "label": {
+          "type": "string",
+          "pattern": "^（[0-9]+）$"
+        },
+        "stemBlocks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        },
+        "answerBlocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        },
+        "analysisBlocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        },
+        "answerMissing": {
+          "type": "boolean"
+        },
+        "analysisMissing": {
+          "type": "boolean"
+        }
+      }
+    },
+    "examQuestion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "question",
+        "type",
+        "score",
+        "stemBlocks",
+        "options",
+        "subQuestions",
+        "answer",
+        "answerKind",
+        "answerBlocks",
+        "analysisBlocks",
+        "missingAnalysisItems",
+        "analysisGapNote",
+        "counts"
+      ],
+      "properties": {
+        "question": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "type": {
+          "enum": [
+            "单选题",
+            "简答题"
+          ]
+        },
+        "score": {
+          "type": "number",
+          "minimum": 1
+        },
+        "stemBlocks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        },
+        "options": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/inlineOptions"
+            },
+            {
+              "$ref": "#/$defs/imageTableOptions"
+            }
+          ]
+        },
+        "subQuestions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/examSubQuestion"
+          }
+        },
+        "answer": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/nonEmptyString"
+            }
+          ]
+        },
+        "answerKind": {
+          "enum": [
+            "single-choice",
+            "reference-answer"
+          ]
+        },
+        "answerBlocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        },
+        "analysisBlocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        },
+        "missingAnalysisItems": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "analysisGapNote": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/nonEmptyString"
+            }
+          ]
+        },
+        "counts": {
+          "$ref": "#/$defs/countsTop"
+        }
+      }
+    },
+    "examReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rule",
+        "label",
+        "dueOffsetHours",
+        "storage",
+        "note"
+      ],
+      "properties": {
+        "rule": {
+          "const": "R2_RELEARN"
+        },
+        "label": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "dueOffsetHours": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "storage": {
+          "const": "localStorage-only"
+        },
+        "note": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "exam": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "storageKey",
+        "durationMinutes",
+        "durationMs",
+        "totalScore",
+        "objectiveScore",
+        "subjectiveScore",
+        "objectiveCount",
+        "subjectiveCount",
+        "answerKey"
+      ],
+      "properties": {
+        "id": {
+          "const": "HB-016-2024-chem"
+        },
+        "title": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "storageKey": {
+          "type": "string",
+          "pattern": "^p209-v(39|40)-chem2024-exam-v1$"
+        },
+        "durationMinutes": {
+          "const": 75
+        },
+        "durationMs": {
+          "const": 4500000
+        },
+        "totalScore": {
+          "const": 100
+        },
+        "objectiveScore": {
+          "const": 45
+        },
+        "subjectiveScore": {
+          "const": 55
+        },
+        "objectiveCount": {
+          "const": 15
+        },
+        "subjectiveCount": {
+          "const": 4
+        },
+        "answerKey": {
+          "type": "string",
+          "pattern": "^[A-D](,[A-D]){14}$"
+        },
+        "review": {
+          "$ref": "#/$defs/examReview"
+        }
+      }
+    },
+    "paper": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "subject",
+        "year",
+        "region",
+        "sourceTitle",
+        "questionCount",
+        "choiceCount",
+        "freeCount",
+        "totalScore",
+        "scoreBreakdown",
+        "durationMinutes",
+        "durationNote"
+      ],
+      "properties": {
+        "id": {
+          "const": "HB-016"
+        },
+        "subject": {
+          "const": "化学"
+        },
+        "year": {
+          "const": 2024
+        },
+        "region": {
+          "const": "湖北"
+        },
+        "sourceTitle": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "questionCount": {
+          "const": 19
+        },
+        "choiceCount": {
+          "const": 15
+        },
+        "freeCount": {
+          "const": 4
+        },
+        "totalScore": {
+          "const": 100
+        },
+        "scoreBreakdown": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "choice",
+            "free",
+            "byQuestion"
+          ],
+          "properties": {
+            "choice": {
+              "const": 45
+            },
+            "free": {
+              "const": 55
+            },
+            "byQuestion": {
+              "type": "object",
+              "minProperties": 19,
+              "propertyNames": {
+                "pattern": "^Q[0-9]+$"
+              },
+              "additionalProperties": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "durationMinutes": {
+          "const": 75
+        },
+        "durationNote": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "text",
+        "afterQuestion",
+        "beforeQuestion",
+        "srcLine",
+        "srcOffset"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "title": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "text": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "afterQuestion": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "beforeQuestion": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "srcLine": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "srcOffset": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dataPath",
+        "dataBytes",
+        "dataSha256",
+        "schema",
+        "version",
+        "status",
+        "generatedAt",
+        "assetFiles",
+        "assetBytes",
+        "assetManifestSha256"
+      ],
+      "properties": {
+        "dataPath": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "dataBytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "dataSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "schema": {
+          "const": "p209/question-sample/v2"
+        },
+        "version": {
+          "const": "v2-formal-1"
+        },
+        "status": {
+          "const": "formal"
+        },
+        "generatedAt": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "assetFiles": {
+          "const": 325
+        },
+        "assetBytes": {
+          "const": 706475
+        },
+        "assetManifestSha256": {
+          "const": "44cc9a8d015ccfb03cf2d71baa6005c37c953b883d65eb4dd9990ac8431e57f0"
+        }
+      }
+    }
+  }
+}

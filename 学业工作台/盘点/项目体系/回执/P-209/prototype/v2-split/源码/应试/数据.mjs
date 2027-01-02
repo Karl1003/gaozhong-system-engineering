@@ -12,6 +12,10 @@ export const PHYSICS_METHOD_REL_PATH = '盘点/项目体系/回执/P-209/隔离�
 export const EXPECTED_PHYSICS_METHOD_SHA256 = 'e13f3afbdadb20bfda723335969276aff4aed52c7fefea7f2f7cbdd07d93e6de';
 export const CHEMISTRY_EXAM_REL_PATH = '盘点/项目体系/回执/P-209/隔离试跑/v25-化学19题整卷/data/chemistry-exam-pack.json';
 export const EXPECTED_CHEMISTRY_SHA256 = '430d28c38463a12ad37fa278333971051d774dde8dbf2de2bbdd652e1f7de53e';
+export const HB016_SCHEMAS_REL_DIR = '盘点/项目体系/回执/P-209/prototype/v2-split/源码/应试/schemas';
+export const HB016_SAMPLE_REL_DIR = HB016_SCHEMAS_REL_DIR + '/hb-016-2024-chem';
+export const EXPECTED_HB016_MANIFEST_SHA256 = 'f5d143b5cf8d44c7bdb60b22c2552955f0cfe9e4141c63f70c97d615a66186a1';
+export const HB016_SAMPLE_ENTRY_REL_PATH = '源码/应试/schemas/hb-016-2024-chem/sample.html';
 export const BIOLOGY_EXAM_REL_PATH = '盘点/项目体系/回执/P-209/隔离试跑/v27-生物22题整卷/data/biology-exam-pack.json';
 export const EXPECTED_BIOLOGY_SHA256 = 'b201d32d81cf244542e821cfc10b28d921687c68d2379964c1d9a36640f93b3d';
 export const ENGLISH_EXAM_REL_PATH = '盘点/项目体系/回执/P-209/隔离试跑/v28-英语67题整卷/data/english-exam-pack.json';
@@ -745,6 +749,141 @@ export function loadChinesePack(workspace) {
       judgmentSha256: audit.judgmentSha256 || '',
       modelsSha256: audit.modelsSha256 || ''
     },
+    checks
+  };
+}
+
+export function loadHb016Sample(workspace) {
+  const schemasDir = path.join(workspace, HB016_SCHEMAS_REL_DIR);
+  const sampleDir = path.join(schemasDir, 'hb-016-2024-chem');
+  const manifestPath = path.join(sampleDir, 'manifest.json');
+  const checks = {};
+  const readText = (absPath) => {
+    if (!fs.existsSync(absPath)) return { ok: false, missing: true };
+    try {
+      return { ok: true, buffer: fs.readFileSync(absPath) };
+    } catch (error) {
+      return { ok: false, error };
+    }
+  };
+  const readPinned = (relPath, expected) => {
+    const absPath = path.join(schemasDir, relPath);
+    const file = readText(absPath);
+    if (!file.ok) return { ok: false, missing: Boolean(file.missing), error: file.error, absPath, text: null, json: null };
+    const digest = sha256(file.buffer);
+    const bytesOk = !expected || (file.buffer.length === expected.bytes && digest === expected.sha256);
+    let json = null;
+    try {
+      json = JSON.parse(file.buffer.toString('utf8'));
+    } catch (error) {
+      return { ok: false, absPath, buffer: file.buffer, sha256: digest, bytes: file.buffer.length, bytesOk, parseError: error, json: null };
+    }
+    return { ok: true, absPath, buffer: file.buffer, sha256: digest, bytes: file.buffer.length, bytesOk, json, text: file.buffer.toString('utf8') };
+  };
+  const manifestFile = readText(manifestPath);
+  checks.manifestPresent = manifestFile.ok;
+  checks.manifestSha256 = manifestFile.ok && sha256(manifestFile.buffer) === EXPECTED_HB016_MANIFEST_SHA256;
+  if (!manifestFile.ok) return { ok: false, reason: 'M1 找不到 HB-016 正式样板 manifest：' + HB016_SAMPLE_REL_DIR + '/manifest.json', checks };
+  let manifest = null;
+  try {
+    manifest = JSON.parse(manifestFile.buffer.toString('utf8'));
+  } catch (error) {
+    return { ok: false, reason: 'M1 解析 HB-016 正式样板 manifest 失败：' + error.message, checks };
+  }
+  checks.manifestIdentity = manifest && manifest.schema === 'p209/hb-016-formal-sample/v1' && manifest.formalStatus === 'formal' && manifest.sampleId === 'HB-016-2024-chem' && manifest.stage === 'first-formal-sample-hb-016-only' && manifest.manifestVersion === '2.0.0-formal';
+  const schemaSpecs = manifest && manifest.schemas ? manifest.schemas : {};
+  const artifactSpecs = manifest && manifest.artifacts ? manifest.artifacts : {};
+  const compatSpec = manifest && manifest.compatLayer ? manifest.compatLayer : {};
+  const questionSchema = readPinned(schemaSpecs.questionSample ? schemaSpecs.questionSample.path : 'question-sample-v2.schema.json', schemaSpecs.questionSample);
+  const examSchema = readPinned(schemaSpecs.examModel ? schemaSpecs.examModel.path : 'exam-model-v1.schema.json', schemaSpecs.examModel);
+  const compatFile = readText(path.join(schemasDir, compatSpec.path || 'v1-compat.mjs'));
+  const compatLayer = compatFile.ok ? { ok: true, sha256: sha256(compatFile.buffer), bytes: compatFile.buffer.length, bytesOk: compatFile.buffer.length === compatSpec.bytes && sha256(compatFile.buffer) === compatSpec.sha256 } : { ok: false, sha256: '', bytes: 0, bytesOk: false };
+  checks.questionSchemaPinned = Boolean(questionSchema.ok && questionSchema.bytesOk);
+  checks.examSchemaPinned = Boolean(examSchema.ok && examSchema.bytesOk);
+  checks.compatLayerPinned = Boolean(compatLayer.ok && compatLayer.bytesOk);
+  checks.questionSchemaIdentity = Boolean(questionSchema.json && questionSchema.json.$id === 'urn:p209:question-sample:v2:1' && questionSchema.json.properties && questionSchema.json.properties.schema && questionSchema.json.properties.schema.const === 'p209/question-sample/v2' && questionSchema.json.properties.version && questionSchema.json.properties.version.const === 'v2-formal-1' && questionSchema.json.properties.status && questionSchema.json.properties.status.const === 'formal' && questionSchema.json.$defs && questionSchema.json.$defs.schemaSpec && questionSchema.json.$defs.schemaSpec.properties && questionSchema.json.$defs.schemaSpec.properties.id && questionSchema.json.$defs.schemaSpec.properties.id.const === 'p209/question-sample/v2' && questionSchema.json.$defs.schemaSpec.properties.status && questionSchema.json.$defs.schemaSpec.properties.status.const === 'formal');
+  checks.examSchemaIdentity = Boolean(examSchema.json && examSchema.json.$id === 'urn:p209:exam-model:v1:1' && examSchema.json.$defs && examSchema.json.$defs.source && examSchema.json.$defs.source.properties && examSchema.json.$defs.source.properties.schema && examSchema.json.$defs.source.properties.schema.const === 'p209/question-sample/v2' && examSchema.json.$defs.source.properties.version && examSchema.json.$defs.source.properties.version.const === 'v2-formal-1' && examSchema.json.$defs.source.properties.status && examSchema.json.$defs.source.properties.status.const === 'formal');
+  const questionSample = readPinned(artifactSpecs.questionSample ? artifactSpecs.questionSample.path : '', artifactSpecs.questionSample);
+  const v39 = readPinned(artifactSpecs.v39ExamModel ? artifactSpecs.v39ExamModel.path : '', artifactSpecs.v39ExamModel);
+  const v40 = readPinned(artifactSpecs.v40ExamModel ? artifactSpecs.v40ExamModel.path : '', artifactSpecs.v40ExamModel);
+  const sampleHtmlSpec = artifactSpecs.sampleHtml || {};
+  const sampleHtmlFile = readText(path.join(schemasDir, sampleHtmlSpec.path || ''));
+  const sampleHtmlDigest = sampleHtmlFile.ok ? sha256(sampleHtmlFile.buffer) : '';
+  const sampleHtml = sampleHtmlFile.ok ? { ok: true, sha256: sampleHtmlDigest, bytes: sampleHtmlFile.buffer.length, bytesOk: sampleHtmlFile.buffer.length === sampleHtmlSpec.bytes && sampleHtmlDigest === sampleHtmlSpec.sha256, text: sampleHtmlFile.buffer.toString('utf8') } : { ok: false, sha256: '', bytes: 0, bytesOk: false, text: '' };
+  checks.questionSamplePinned = Boolean(questionSample.ok && questionSample.bytesOk);
+  checks.v39Pinned = Boolean(v39.ok && v39.bytesOk);
+  checks.v40Pinned = Boolean(v40.ok && v40.bytesOk);
+  checks.sampleHtmlPinned = Boolean(sampleHtml.ok && sampleHtml.bytesOk);
+  const v2 = questionSample.json || {};
+  const v39Doc = v39.json || {};
+  const v40Doc = v40.json || {};
+  const questions = Array.isArray(v2.questions) ? v2.questions : [];
+  const objective = questions.filter((item) => item && item.answerKind === 'single-choice');
+  const subjective = questions.filter((item) => item && item.answerKind === 'reference-answer');
+  const answerSequence = objective.map((item) => String(item.answer || '')).join(',');
+  const objectiveScore = objective.reduce((sum, item) => sum + Number(item.score || 0), 0);
+  const subjectiveScore = subjective.reduce((sum, item) => sum + Number(item.score || 0), 0);
+  const closure = manifest.closure || {};
+  checks.questionSampleIdentity = v2.schema === 'p209/question-sample/v2' && v2.version === 'v2-formal-1' && v2.status === 'formal' && v2.schemaSpec && v2.schemaSpec.id === 'p209/question-sample/v2' && v2.schemaSpec.status === 'formal';
+  checks.questionCounts = questions.length === 19 && questions.every((item, index) => item.question === index + 1) && objective.length === 15 && subjective.length === 4 && questions.reduce((sum, item) => sum + Number(item.score || 0), 0) === 100 && objectiveScore === 45 && subjectiveScore === 55;
+  checks.answerKey = answerSequence === 'C,D,B,B,A,B,A,B,D,C,C,D,C,B,B' && answerSequence === closure.answerKey && v39Doc.exam && v39Doc.exam.answerKey === answerSequence && v40Doc.exam && v40Doc.exam.answerKey === answerSequence;
+  checks.v39Closure = v39Doc.schema === 'p209/exam-model/v1' && v39Doc.source && v39Doc.source.schema === 'p209/question-sample/v2' && v39Doc.source.version === 'v2-formal-1' && v39Doc.source.status === 'formal' && v39Doc.source.dataSha256 === questionSample.sha256 && v39Doc.exam && v39Doc.exam.durationMinutes === 75 && v39Doc.exam.durationMs === 4500000 && v39Doc.exam.totalScore === 100 && v39Doc.exam.objectiveScore === 45 && v39Doc.exam.subjectiveScore === 55 && v39Doc.exam.objectiveCount === 15 && v39Doc.exam.subjectiveCount === 4 && Array.isArray(v39Doc.questions) && v39Doc.questions.length === 19;
+  checks.v40Closure = v40Doc.schema === 'p209/exam-model/v1' && v40Doc.source && v40Doc.source.schema === 'p209/question-sample/v2' && v40Doc.source.version === 'v2-formal-1' && v40Doc.source.status === 'formal' && v40Doc.source.dataSha256 === questionSample.sha256 && v40Doc.exam && v40Doc.exam.durationMinutes === 75 && v40Doc.exam.durationMs === 4500000 && v40Doc.exam.totalScore === 100 && v40Doc.exam.objectiveScore === 45 && v40Doc.exam.subjectiveScore === 55 && v40Doc.exam.objectiveCount === 15 && v40Doc.exam.subjectiveCount === 4 && v40Doc.exam.review && v40Doc.exam.review.rule === 'R2_RELEARN' && v40Doc.exam.review.dueOffsetHours === 24 && v40Doc.exam.review.storage === 'localStorage-only' && Array.isArray(v40Doc.questions) && v40Doc.questions.length === 19;
+  const htmlText = sampleHtml.text || '';
+  checks.sampleHtmlFormal = Boolean(sampleHtml.ok && htmlText.includes('v2-split 正式样板') && htmlText.includes('R2_RELEARN') && htmlText.includes('回炉复测') && htmlText.includes('75:00') && !htmlText.includes('隔离') && !htmlText.includes('candidate') && htmlText.includes('p209/question-sample/v2 · v2-formal-1 · formal'));
+  checks.sampleHtmlAssets = htmlText.includes('src="assets/001.jpg"') && htmlText.includes('src="assets/325.jpg"');
+  const assetsDir = path.join(sampleDir, 'assets');
+  let assetNames = [];
+  try {
+    assetNames = fs.existsSync(assetsDir) ? fs.readdirSync(assetsDir).filter((name) => fs.statSync(path.join(assetsDir, name)).isFile()).sort() : [];
+  } catch (error) {
+    assetNames = [];
+  }
+  const assetLines = assetNames.map((name) => {
+    const buffer = fs.readFileSync(path.join(assetsDir, name));
+    return name + ':' + buffer.length + ':' + sha256(buffer);
+  });
+  const assetBytes = assetLines.reduce((sum, line) => sum + Number(line.split(':')[1]), 0);
+  const assetDigest = sha256(Buffer.from(assetLines.join('\n'), 'utf8'));
+  const assetSpec = artifactSpecs.assets || {};
+  checks.assetsPinned = assetNames.length === 325 && assetNames.length === assetSpec.fileCount && assetBytes === assetSpec.totalBytes && assetBytes === 706475 && assetDigest === assetSpec.manifestSha256 && assetDigest === '44cc9a8d015ccfb03cf2d71baa6005c37c953b883d65eb4dd9990ac8431e57f0';
+  checks.closureMetadata = closure.durationMinutes === 75 && closure.durationSeconds === 4500 && closure.totalScore === 100 && closure.objectiveScore === 45 && closure.subjectiveScore === 55 && closure.objectiveCount === 15 && closure.subjectiveCount === 4 && closure.timedMock === true && closure.relearn && closure.relearn.rule === 'R2_RELEARN' && closure.relearn.dueOffsetHours === 24 && closure.relearn.storage === 'localStorage-only' && closure.relearn.writeP204 === false;
+  const failed = Object.entries(checks).filter(([, value]) => !value).map(([key]) => key);
+  if (failed.length) return { ok: false, reason: 'M1 HB-016 正式样板闸门未过：' + failed.join('、'), checks };
+  return {
+    ok: true,
+    formalStatus: manifest.formalStatus,
+    sampleId: manifest.sampleId,
+    title: manifest.title,
+    stage: manifest.stage,
+    scope: manifest.scope,
+    schemasDir: HB016_SCHEMAS_REL_DIR,
+    manifestPath: HB016_SAMPLE_REL_DIR + '/manifest.json',
+    manifestSha256: EXPECTED_HB016_MANIFEST_SHA256,
+    questionSchemaId: questionSchema.json.$id,
+    examSchemaId: examSchema.json.$id,
+    compatLayerPath: HB016_SCHEMAS_REL_DIR + '/' + (compatSpec.path || 'v1-compat.mjs'),
+    compatLayerSha256: compatLayer.sha256,
+    questionSamplePath: HB016_SAMPLE_REL_DIR + '/question-sample-v2.json',
+    questionSampleSha256: questionSample.sha256,
+    v39Path: HB016_SAMPLE_REL_DIR + '/v39-exam-model-v1.json',
+    v39Sha256: v39.sha256,
+    v40Path: HB016_SAMPLE_REL_DIR + '/v40-exam-model-v1.json',
+    v40Sha256: v40.sha256,
+    sampleHtmlPath: HB016_SAMPLE_REL_DIR + '/sample.html',
+    sampleHtmlSha256: sampleHtml.sha256,
+    entry: HB016_SAMPLE_ENTRY_REL_PATH,
+    assetCount: assetNames.length,
+    questionCount: questions.length,
+    objectiveCount: objective.length,
+    subjectiveCount: subjective.length,
+    totalScore: closure.totalScore,
+    objectiveScore: closure.objectiveScore,
+    subjectiveScore: closure.subjectiveScore,
+    timeLimitSeconds: closure.durationSeconds,
+    timedMock: true,
+    relearn: closure.relearn,
+    answerKey: answerSequence,
     checks
   };
 }

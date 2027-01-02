@@ -472,6 +472,7 @@
         $$('.subtab[data-phy]').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('role','tab');x.setAttribute('aria-selected',x===b?'true':'false')});
         $('#phy-incline').style.display=which==='incline'?'':'none';
         $('#phy-spring').style.display=which==='spring'?'':'none';
+        if($('#phy-friction')) $('#phy-friction').style.display=which==='friction'?'':'none';
         if($('#phy-projectile')) $('#phy-projectile').style.display=which==='projectile'?'':'none';
         if($('#phy-circuit')) $('#phy-circuit').style.display=which==='circuit'?'':'none';
         if($('#phy-pendulum')) $('#phy-pendulum').style.display=which==='pendulum'?'':'none';
@@ -501,6 +502,7 @@ if($('#phy-wl-b4')) $('#phy-wl-b4').style.display=which==='wl-b4'?'':'none';
     if($('#phy-wl-b7')) $('#phy-wl-b7').style.display=which==='wl-b7'?'':'none';
     if($('#phy-wl-b8')) $('#phy-wl-b8').style.display=which==='wl-b8'?'':'none';
         if(which!=='problem' && window.PhyProblem && window.PhyProblem.onHide) window.PhyProblem.onHide();
+        if(which!=='friction' && window.PhyFriction && window.PhyFriction.onHide) window.PhyFriction.onHide();
         if(which!=='lens' && window.PhyLens && window.PhyLens.onHide) window.PhyLens.onHide();
         if(which!=='em' && window.PhyEM && window.PhyEM.onHide) window.PhyEM.onHide();
         if(which!=='lenz' && window.PhyLenz && window.PhyLenz.onHide) window.PhyLenz.onHide();
@@ -517,6 +519,7 @@ if($('#phy-wl-b4')) $('#phy-wl-b4').style.display=which==='wl-b4'?'':'none';
         if(which!=='transformer' && window.PhyTransformer && window.PhyTransformer.onHide) window.PhyTransformer.onHide();
         if(which==='incline'){ drawPhy(); drawPhyGraph(); drawPhyTape(); }
         else if(which==='spring'){ drawSpring(); drawSpringGraph(); }
+        else if(which==='friction' && window.PhyFriction){ window.PhyFriction.onShow(); }
         else if(which==='projectile' && window.PhyProjectile){ window.PhyProjectile.draw(); }
         else if(which==='circuit' && window.PhyCircuit){ window.PhyCircuit.onShow(); }
         else if(which==='pendulum' && window.PhyPendulum){ window.PhyPendulum.onShow(); }

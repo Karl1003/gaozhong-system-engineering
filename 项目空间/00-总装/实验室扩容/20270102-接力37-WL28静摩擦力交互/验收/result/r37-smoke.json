@@ -1,0 +1,345 @@
+{
+  "suites": {
+    "narrow": {
+      "metrics": {
+        "F": "6.00 N",
+        "N": "19.60 N",
+        "Fmax": "9.80 N",
+        "Fk": "6.86 N",
+        "fric": "6.00 N",
+        "a": "0.00 m·s⁻²",
+        "state": "静止",
+        "surface": "木板",
+        "side": "静止",
+        "count": "0 组",
+        "rows": 1,
+        "msg": "",
+        "run": "▶ 自动扫描",
+        "getState": {
+          "m": 2,
+          "muS": 0.5,
+          "muK": 0.35,
+          "F": 6,
+          "trials": 0,
+          "visible": true,
+          "sweeping": false
+        }
+      },
+      "layout": {
+        "clientWidth": 380,
+        "scrollWidth": 380,
+        "bodyScrollWidth": 380,
+        "canvas": {
+          "w": 308,
+          "h": 520,
+          "top": 1947
+        },
+        "section": {
+          "w": 344
+        },
+        "cssH": "520px"
+      }
+    },
+    "reduce": {
+      "afterRun": {
+        "F": "25.00 N",
+        "N": "19.60 N",
+        "Fmax": "9.80 N",
+        "Fk": "6.86 N",
+        "fric": "6.86 N",
+        "a": "9.07 m·s⁻²",
+        "state": "滑动",
+        "surface": "木板",
+        "side": "滑动",
+        "count": "0 组",
+        "rows": 1,
+        "msg": "",
+        "run": "↻ 重新扫描",
+        "getState": {
+          "m": 2,
+          "muS": 0.5,
+          "muK": 0.35,
+          "F": 25,
+          "trials": 0,
+          "visible": true,
+          "sweeping": false
+        }
+      },
+      "rafN": 0,
+      "btn": "↻ 重新扫描"
+    },
+    "initial": {
+      "tab": {
+        "on": "friction",
+        "hash": "#friction",
+        "display": "block",
+        "model": "1.0.0",
+        "view": true,
+        "canvas": true
+      },
+      "metrics": {
+        "F": "6.00 N",
+        "N": "19.60 N",
+        "Fmax": "9.80 N",
+        "Fk": "6.86 N",
+        "fric": "6.00 N",
+        "a": "0.00 m·s⁻²",
+        "state": "静止",
+        "surface": "木板",
+        "side": "静止",
+        "count": "0 组",
+        "rows": 1,
+        "msg": "",
+        "run": "▶ 自动扫描",
+        "getState": {
+          "m": 2,
+          "muS": 0.5,
+          "muK": 0.35,
+          "F": 6,
+          "trials": 0,
+          "visible": true,
+          "sweeping": false
+        }
+      },
+      "sticky": {
+        "parentIsBody": true,
+        "position": "fixed",
+        "w": 89,
+        "h": 30,
+        "left": 1326,
+        "top": 1087,
+        "cls": "lab-sticky collapsed",
+        "aria": "实验便签"
+      }
+    },
+    "states": {
+      "critical": {
+        "F": "9.80 N",
+        "N": "19.60 N",
+        "Fmax": "9.80 N",
+        "Fk": "6.86 N",
+        "fric": "9.80 N",
+        "a": "0.00 m·s⁻²",
+        "state": "临界",
+        "surface": "木板",
+        "side": "临界",
+        "count": "0 组",
+        "rows": 1,
+        "msg": "",
+        "run": "▶ 自动扫描",
+        "getState": {
+          "m": 2,
+          "muS": 0.5,
+          "muK": 0.35,
+          "F": 9.8,
+          "trials": 0,
+          "visible": true,
+          "sweeping": false
+        }
+      },
+      "kinetic": {
+        "F": "9.90 N",
+        "N": "19.60 N",
+        "Fmax": "9.80 N",
+        "Fk": "6.86 N",
+        "fric": "6.86 N",
+        "a": "1.52 m·s⁻²",
+        "state": "滑动",
+        "surface": "木板",
+        "side": "滑动",
+        "count": "0 组",
+        "rows": 1,
+        "msg": "",
+        "run": "▶ 自动扫描",
+        "getState": {
+          "m": 2,
+          "muS": 0.5,
+          "muK": 0.35,
+          "F": 9.9,
+          "trials": 0,
+          "visible": true,
+          "sweeping": false
+        }
+      },
+      "keyRight": {
+        "F": "10.00 N",
+        "N": "19.60 N",
+        "Fmax": "9.80 N",
+        "Fk": "6.86 N",
+        "fric": "6.86 N",
+        "a": "1.57 m·s⁻²",
+        "state": "滑动",
+        "surface": "木板",
+        "side": "滑动",
+        "count": "0 组",
+        "rows": 1,
+        "msg": "",
+        "run": "▶ 自动扫描",
+        "getState": {
+          "m": 2,
+          "muS": 0.5,
+          "muK": 0.35,
+          "F": 10,
+          "trials": 0,
+          "visible": true,
+          "sweeping": false
+        }
+      },
+      "keyLeft": {
+        "F": "9.90 N",
+        "N": "19.60 N",
+        "Fmax": "9.80 N",
+        "Fk": "6.86 N",
+        "fric": "6.86 N",
+        "a": "1.52 m·s⁻²",
+        "state": "滑动",
+        "surface": "木板",
+        "side": "滑动",
+        "count": "0 组",
+        "rows": 1,
+        "msg": "",
+        "run": "▶ 自动扫描",
+        "getState": {
+          "m": 2,
+          "muS": 0.5,
+          "muK": 0.35,
+          "F": 9.9,
+          "trials": 0,
+          "visible": true,
+          "sweeping": false
+        }
+      },
+      "ice": {
+        "F": "9.90 N",
+        "N": "19.60 N",
+        "Fmax": "2.35 N",
+        "Fk": "1.57 N",
+        "fric": "1.57 N",
+        "a": "4.17 m·s⁻²",
+        "state": "滑动",
+        "surface": "冰面",
+        "side": "滑动",
+        "count": "0 组",
+        "rows": 1,
+        "msg": "",
+        "run": "▶ 自动扫描",
+        "getState": {
+          "m": 2,
+          "muS": 0.12,
+          "muK": 0.08,
+          "F": 9.9,
+          "trials": 0,
+          "visible": true,
+          "sweeping": false
+        }
+      },
+      "recorded": {
+        "F": "9.90 N",
+        "N": "19.60 N",
+        "Fmax": "2.35 N",
+        "Fk": "1.57 N",
+        "fric": "1.57 N",
+        "a": "4.17 m·s⁻²",
+        "state": "滑动",
+        "surface": "冰面",
+        "side": "滑动",
+        "count": "1 组",
+        "rows": 1,
+        "msg": "",
+        "run": "▶ 自动扫描",
+        "getState": {
+          "m": 2,
+          "muS": 0.12,
+          "muK": 0.08,
+          "F": 9.9,
+          "trials": 1,
+          "visible": true,
+          "sweeping": false
+        }
+      },
+      "reset": {
+        "F": "6.00 N",
+        "N": "19.60 N",
+        "Fmax": "9.80 N",
+        "Fk": "6.86 N",
+        "fric": "6.00 N",
+        "a": "0.00 m·s⁻²",
+        "state": "静止",
+        "surface": "木板",
+        "side": "静止",
+        "count": "1 组",
+        "rows": 1,
+        "msg": "",
+        "run": "▶ 自动扫描",
+        "getState": {
+          "m": 2,
+          "muS": 0.5,
+          "muK": 0.35,
+          "F": 6,
+          "trials": 1,
+          "visible": true,
+          "sweeping": false
+        }
+      },
+      "saved": {
+        "nbCount": 1,
+        "nbLast": {
+          "time": "2027/1/2 17:22:49",
+          "lab": "物理",
+          "experiment": "静摩擦力的大小随拉力的变化",
+          "summary": "m=2.0 kg，μ_s=0.50，μ_k=0.35（木板），F=9.90 N；f_max=9.80 N，f_k=6.86 N，当前滑动、f=6.86 N；记录 3 组"
+        },
+        "brCount": 1,
+        "brLast": {
+          "time": "2027-01-02T09:22:49.153Z",
+          "source": "phy-friction",
+          "subject": "phy",
+          "stationId": "mech",
+          "experiment": "探究静摩擦力的大小随拉力的变化",
+          "summary": "m=2.0 kg，μ_s=0.50，μ_k=0.35（木板），F=9.90 N；f_max=9.80 N，f_k=6.86 N，当前滑动、f=6.86 N；记录 3 组"
+        },
+        "msg": "已保存：记录 3 组 · 记录本✓ · 全真数据桥✓（来源「静摩擦力」· 力学实验区）。",
+        "count": "3 组",
+        "storageProbe": ""
+      }
+    },
+    "scan": {
+      "running": {
+        "sweeping": true,
+        "F": 13.8,
+        "btn": "⏸ 暂停扫描",
+        "pressed": "true"
+      },
+      "paused": {
+        "F": "13.80 N",
+        "N": "19.60 N",
+        "Fmax": "9.80 N",
+        "Fk": "6.86 N",
+        "fric": "6.86 N",
+        "a": "3.47 m·s⁻²",
+        "state": "滑动",
+        "surface": "木板",
+        "side": "滑动",
+        "count": "3 组",
+        "rows": 3,
+        "msg": "",
+        "run": "▶ 自动扫描",
+        "getState": {
+          "m": 2,
+          "muS": 0.5,
+          "muK": 0.35,
+          "F": 13.8,
+          "trials": 3,
+          "visible": true,
+          "sweeping": false
+        }
+      }
+    }
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pass": true
+}

@@ -2,7 +2,7 @@
   "schema": "workbench/lab-module-contract/v3",
   "version": "1.0.0",
   "owner": "main线（单写者）",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "status": "active",
   "versionSource": "zones/lab/plugin.json",
   "acceptance": "scripts/check-lab-contract.mjs",
@@ -51,7 +51,8 @@
     "lab-phy-resonance": "scripts/check-phy-resonance.cjs",
     "lab-phy-spectrum": "scripts/check-phy-spectrum.cjs",
     "lab-phy-wave-link": "scripts/check-lab-wave-link.cjs",
-    "lab-phy-particle-link": "scripts/check-lab-particle-link.cjs"
+    "lab-phy-particle-link": "scripts/check-lab-particle-link.cjs",
+    "lab-phy-friction": "scripts/check-phy-friction.cjs"
   },
   "tokenSources": [
     "lab-bases.css",
@@ -2663,6 +2664,29 @@
       "kind": "support",
       "source": "ohm-law/lab-circuit-view.js",
       "page": "欧姆定律闭环.html"
+    },
+    {
+      "id": "phy-friction",
+      "title": "静摩擦力大小随拉力变化交互实验模型（水平拉物块：f_s=F、f_max=μ_sN 临界、滑动后 f_k=μ_kN 与 a=(F−f_k)/m、四种接触面、f–F 曲线与 CSV）",
+      "api": "PhyFrictionModel",
+      "kind": "support",
+      "source": "phy-friction.js",
+      "style": "phy-friction.css",
+      "suite": "lab-phy-friction",
+      "pages": [
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "phy-friction-view",
+      "title": "静摩擦力随拉力变化视图（画布物块受力与弹簧测力计、f–F 图像拖动、自动扫描、滑动动画、测量表/CSV、记录本与全真力学平台互通）",
+      "api": "PhyFriction",
+      "kind": "support",
+      "source": "phy-friction-view.js",
+      "suite": "lab-phy-friction",
+      "pages": [
+        "物理演示.html"
+      ]
     }
   ]
 }

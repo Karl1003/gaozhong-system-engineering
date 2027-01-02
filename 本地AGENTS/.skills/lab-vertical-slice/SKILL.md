@@ -1,12 +1,12 @@
 ---
 name: lab-vertical-slice
-version: 0.13.0
+version: 0.14.0
 maturity: 可交接
 status: installed-可交接
 description: 在实验室统一内核（lab-kernel v1）上新增/改造一条可计算、可操作、可观测、可恢复、只发 B 类仿真证据的实验垂直切片，也覆盖数理深潜/数理进阶等跨页支持模块。覆盖契约要点、GLM-5.4 七步流水线、页面挂载与三层验证、坑清单。适用于新增物理/化学等实验切片、接实验室宿主、复制到新学科。触发词：垂直切片、实验切片、lab-kernel、切片、力学实验、WL、数理深潜、数理进阶。
 ---
 
-# LAB 垂直切片（v0.13.0 · 内核 v1 + GLM-5.4 工作法 · 可交接）
+# LAB 垂直切片（v0.14.0 · 内核 v1 + GLM-5.4 工作法 · 可交接）
 
 ## 何时使用
 
@@ -84,6 +84,8 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 24. **WorkBuddy 回稿吸收与窄屏/对比度/键盘可达样板（接力 35，`check-lab-a11y.cjs` 15 项守）**：① 窄屏单列流式要从网格轨道下手：化学 `#chem-co2 .grid` 在 ≤860px 改 `grid-template-columns:minmax(0,1fr)` 且 `.card{min-width:0;max-width:100%}`；`#co2Quant table` 在 ≤720px 用 `table-layout:fixed;font-size:11px` 加单元格 `word-break:break-word;overflow-wrap:anywhere`，否则 8 列表的 min-content 会把单列 grid 撑破（实测 390 宽 `#co2` scrollWidth 741→380）；`planar-csv-panel.css` 同理给 `.cvp-grid`/`.cvp-ctrls` 单列、`.cvp-card{min-width:0;max-width:100%}`、`.cvp-split` 改 `minmax(0,1fr)`（390 宽 `#planar` 578→380，卡宽 344、内列 318）；验收同时断言 `document.scrollWidth===document.body.scrollWidth===innerWidth(380)` 与 `offenders=[]`。② 舞台/页面强调色不能直接当正文色：`#oxEqTotal` 原用 `var(--acc)` 在 soviet/coldlight 下对比度仅 4.33/4.53，改 `color:var(--text);font-weight:600`（`.ox-total span` 同）后 11.89 / 11.95；强调靠字重不靠低对比前景色。③ 高频 canvas 键盘可达统一模式：给 `<canvas>` 设 `tabIndex=0` 并在 `aria-label` 末尾写「方向键可…」，`keydown` 里 ArrowRight/ArrowLeft 改模型状态（优先调已有按钮/滑杆并 `dispatchEvent(new Event('input',{bubbles:true}))` 走原渲染链），`e.preventDefault()` 后焦点仍留在 canvas；本轮覆盖 8 个实验 12 张画布：chem-oxid（右：点燃→趁热插入→移回空气，左：复位）、chem-electrochem（左右切装置）、bio-microscope（右：对光→放装片→细准焦上调，左：回调）、phy-projectile（左右步进 v₀ 并触发 reset）、phy-mass（左右按 `RANGE.BStep` 调 B）、planar-csv-panel（左右调首个 range 并更新 `[data-role="hover"]`）、phy-basics（斜面/纸带/图 3 张 canvas 改 `#angle`）、math-lab（`#mathFuncCanvas` 改 `#funcA`）。④ 采纳 L2 接线补丁后契约计数变化：`planar-models/csv-compare/planar-csv-panel/lab-planar-host` 由 `page:""` 改 `pages:["化学演示.html","生物演示.html"]` 并向 `support` 增 `ohm-law-dc-engine/experiment/persistence/host-bridge/circuit-view` 5 条，`check-lab-contract` 的 `actualRuntime` 同时扫 `ohm-law/`；`check-lab-data-bridge` 的切片/工位断言改由 `SLICES` 与 `WORKSTATIONS` 派生并加棘轮（≥25），`check-phy-sensor` 流程键按契约 `support` 投影并加棘轮（≥21），避免物理实验每加一个就要改一号；clean 树实测 PASS（modules 106 / support 87 / pages 19 / runtime 225 / legacy 5），44 套件全过。
 
 25. **常驻 rAF 门控与 hash 直达样板（接力 36，`check-lab-a11y.cjs` 16 项守）**：① 模型页有两处常驻 rAF，别只修报告点名的那个——`model-kit-lattice-overlay.js` 的 `tick` 与 `model-kit.js` 的 `loop()` 都会在 reduce 下持续跑帧；overlay 侧加 `reduceMq/panelVisible/drawOnce/stop/wake`（隐藏即 `cancelAnimationFrame`，reduce 用 `setTimeout(0)` 静态画一次，`MutationObserver` 监听 `#modelKit/#view-model` 的 style/hidden/class），ModelKit 侧加 `state.raf/reduced()/kitActive()/wakeKit()` 并在 `activate()` 唤醒。验收口径：reduce 下空闲 360ms rAF 增量 0、切到晶胞 0、离页 0；no-preference 空闲 44 / 晶胞 52 / 离页 0；同时断言叠加层 `inkRatio>0` 与 `legendShown=true`，防止「关动画顺手把静态图也关没了」。② `#modelCanvas` 加 `tabindex="0"` + 提示文案写明方向键/空格 + `:focus-visible` 2px `var(--acc)` 焦点环；`:focus-visible` 不匹配程序化 `focus()`，焦点环只做静态断言，真实冒烟用合成 `KeyboardEvent` 验像素 hash 变化。③ `#reaction-<key>` 深链直接在 `model-reaction.js` 消费 hash 并 `selectRx`，API 暴露 `fromHash`；只切 tab 不选芯片会被判残留。④ 复位按钮文案要区分「运动态」与「工况」：`#oxReset` 文案「复位运动态（保留铜丝质量）」+ title 说明保留项。⑤ 采纳 L2 第二批机检补丁：`check-lab-contract.mjs` 增流程键↔LABS host 双登记交叉（LABS ⊆ procedures，棘轮 ≥17）与五页本地 href/src 404 机检；`check-lab-data-bridge.cjs` 切片总数改 `B.SLICES.length` 派生、兜底 seed 改 `Object.keys(B.SOURCE_LABELS)` 派生。⑥ 冒烟 `go()` 每次带自增 query（`?_=<navSeq>`），同文档 hash 不会重载页面、会残留上一视图状态（`#view` 隐藏导致 canvas 聚焦失败）。验收：隔离树 44 套件全过、契约 PASS（106/87/19/225/5）、a11y 16 项、数据桥 33 项、工作树与隔离树 `smoke-r36.mjs` 均 `pass:true` 三空。
+
+26. **静摩擦力 f–F 交互实验样板（WL-28 PhyFriction v1.0.0，2027-01-02 接力 37，`check-phy-friction.cjs` 12 项守）**：四件套 `phy-friction.js`（214 行模型）+ `phy-friction-view.js`（578 行视图）+ `phy-friction.css`（47 行）+ 物理页 `#friction`；纯模型导出 `calcState/calc/frictionAt/theoryCurve/csvOf/layoutFor`，三段规律 `F<f_max` 静止 `f=F`、`F=f_max` 临界（EPS 1e-9 判等，a=0）、`F>f_max` 滑动 `f=f_k=μ_k N`、`a=(F−f_k)/m`；默认 2 kg/μ_s 0.50/μ_k 0.35/F=6 N → N=19.60、f_max=9.80、f_k=6.86；四种接触面木板/橡胶垫/冰面/钢板；`f_max>25 N` 超量程时 `reachable=false`、`yMax=30`、曲线只画静摩擦段；CSV 9 列。要点：① `num(v,def)` 必须先把 `null/''` 当缺省，否则 `Number(null)=0` 会被钳成 μ_k 下限 0.05，归一化断言 `M.normalize({muK:null})===DEFAULT` 才过；② 视图 `onHide` 停扫描/清 rAF/重置 block，reduce 下自动扫描直接跳 25 N 且不启动 rAF；③ 画布 `tabindex=0`，键盘 Arrow±0.1/PageUp/Down±1/Home 0/End 25，指针在图像区拖动改 F；④ 新实验要同步 `plugin.json` hashRoutes（契约会报「hashRoutes 缺路由」）、`lab-data-bridge.js` 四表（SOURCE_LABELS/COLORS/TERMINAL_SOURCE_LABELS/TERMINAL_DEMO_LINKS，缺终端回跳会被数据桥兜底扫描拦）、`lab-units.js` 单位/配方、`lab-units-view.js` 的 `stationFor`（`stationFor` 在 view 不在 units，单测别调 `U.stationFor`）、`lab-procedures-phy.js` 与 `lab-coach-data.js`（LABS+PREDICT）；⑤ 物理旧套件写死 `phyKeys.length, 21`，新增一流程后要 5 个套件同步改 22；⑥ 复用教训同 r36：共享文件工作树混有并行线去注释/重排/legacy 棘轮改动时，用 HEAD+本线语义重建 clean blob（`make-clean-r37.mjs`）并经隔离树 45 套件、契约 106/89/19/228/5 与双树 Edge 冒烟验证。验收：`check-phy-friction.cjs` 12/12、`check-lab-a11y.cjs` 16 项、`check-lab-data-bridge.cjs` 33 项、`check-lab-units.cjs` 50 单位/20 配方、隔离树 45 套件全 exit 0、`smoke-r37.mjs` 工作树与隔离树 `pass:true` 三空（4 图，便签 body 级 fixed 89×30）。
 
 ## 悬浮实验便签与按课本选实验规范（2026-12-31 用户定，所有交互实验共用）
 
@@ -201,4 +203,4 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 
 ## 交付
 
-切片源文件 + app 挂载 + 测试与套件入口 + `lab-modules.json` 登记 + 冒烟 JSON/截图 + 回执（含耗时与卡点）；契约机检现为 modules 106 / support 87 / pages 19 / runtime 225 / legacy 5（以 `check-lab-contract` 干净树实跑为准）。流程详版见 `references/workflow.md`，Flash 交接字段见 `references/FL-LAB-01.md`。
+切片源文件 + app 挂载 + 测试与套件入口 + `lab-modules.json` 登记 + 冒烟 JSON/截图 + 回执（含耗时与卡点）；契约机检现为 modules 106 / support 89 / pages 19 / runtime 228 / legacy 5（以 `check-lab-contract` 干净树实跑为准）。流程详版见 `references/workflow.md`，Flash 交接字段见 `references/FL-LAB-01.md`。

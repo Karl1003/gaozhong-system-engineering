@@ -147,7 +147,7 @@ test('流程拆分与课代表：物理 21 流程、电磁波谱 5 步、四页�
   vm.runInNewContext(phyFile, ctx);
   const P = ctx.window.LabProcedures;
   const phyKeys = Object.keys(P).filter((k) => k.indexOf('phy:') === 0);
-  assert.strictEqual(phyKeys.length, 21);
+  assert.strictEqual(phyKeys.length, 22);
   const s = P['phy:spectrum'];
   assert(s && s.steps.length === 5 && s.source.includes('电磁波谱'));
   assert(s.steps.every((x) => x.t && x.do && x.why && x.trap));
@@ -180,8 +180,8 @@ test('联动登记：数据桥 / 单位配方 / 视图路由 / 契约 support+su
   assert.strictEqual(sup.suite, 'lab-phy-spectrum'); assert.strictEqual(supD.suite, 'lab-phy-spectrum'); assert.strictEqual(supV.suite, 'lab-phy-spectrum');
   assert.strictEqual(contract.suites[sup.suite], 'scripts/check-phy-spectrum.cjs');
   assert(bridge.includes("'phy-spectrum': '电磁波谱'") && bridge.includes("'phy-spectrum': '#ec4899'") && bridge.includes('物理演示.html#spectrum'));
-  assert(bridge.includes("var VERSION = '1.21.0'"));
-  assert.strictEqual(units.version, '1.16.0'); assert.strictEqual(units.unitsOf('phy').length, 47); assert.strictEqual(units.recipesOf('phy').length, 19); assert.strictEqual(units.comparesOf('phy').length, 3);
+  assert(bridge.includes("var VERSION = '1.22.0'"));
+  assert.strictEqual(units.version, '1.17.0'); assert.strictEqual(units.unitsOf('phy').length, 50); assert.strictEqual(units.recipesOf('phy').length, 20); assert.strictEqual(units.comparesOf('phy').length, 3);
   const prism = units.unitById('phy-prism'); assert(prism && prism.name === '三棱镜' && prism.note.includes('紫光偏折最大') && prism.note.includes('红光偏折最小'));
   ['phy-source', 'phy-prism', 'phy-screen', 'phy-antenna'].forEach((id) => assert(units.unitById(id), id));
   const recipe = units.recipeById('phy-spectrum');

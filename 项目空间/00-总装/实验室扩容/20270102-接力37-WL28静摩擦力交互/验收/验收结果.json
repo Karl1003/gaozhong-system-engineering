@@ -1,0 +1,93 @@
+{
+  "stage": "接力 37 · 必修一 P0 物理实验 WL-28「探究静摩擦力的大小随拉力的变化」交互演示（PhyFriction）",
+  "date": "2027-01-02",
+  "summary": "新增物理交互实验 PhyFriction v1.0.0（模型 215 行 + 视图 579 行 + 样式 48 行），挂载物理演示页 #friction，归 B6 W1 目录提案卡 WL-28；演示 f–F 关系中静止段 f_s=F、最大静摩擦 f_max=μ_s N 临界、滑动后 f_k=μ_k N 与 a=(F−f_k)/m 三段规律，支持四种接触面、图像拖动改拉力、键盘微调、自动扫描、减速滑动动画、测量表/CSV、记录本与全真数据桥互通；数据桥 1.22.0、最小单位 1.17.0（物理 50 单位/20 配方）、流程 phy:friction 5 步、教练 LABS/PREDICT 同步。",
+  "module": {
+    "id": "phy-friction",
+    "name": "探究静摩擦力的大小随拉力的变化",
+    "hashRoute": "#friction",
+    "model": "phy-friction.js（PhyFrictionModel，UMD，无注释，214 行）",
+    "view": "phy-friction-view.js（PhyFriction，578 行，无注释）",
+    "style": "phy-friction.css（47 行，无 !important）",
+    "physics": {
+      "g": 9.8,
+      "default": { "m": 2.0, "muS": 0.50, "muK": 0.35, "F": 6.0 },
+      "states": "N=mg；F<f_max 静止 f=F；F=f_max 临界 f=f_max、a=0；F>f_max 滑动 f=f_k=μ_k N、a=(F−f_k)/m",
+      "defaultValues": { "N": 19.6, "f_max": 9.8, "f_k": 6.86, "f": 6.0, "a": 0 },
+      "criticalF": 9.8,
+      "beyondMax": "m=5、μ_s=0.90 时 f_max=44.10 N>25 N：reachable=false、yMax=30、F=25 N 仍静止"
+    },
+    "surfaces": ["木板 0.50/0.35", "橡胶垫 0.80/0.65", "冰面 0.12/0.08", "钢板 0.30/0.22"],
+    "interactions": ["f–F 图像指针拖动改 F", "画布键盘 Arrow ±0.1 N / PageUp/Down ±1 N / Home 0 / End 25", "自动扫描 8 s 0→25 N（reduce 直接跳 25 N 且不启动 rAF）", "触发表面按钮、滑杆 F/m/μ_s/μ_k", "记录一组数据、导出 CSV、保存到记录本与全真数据桥", "滑动阶段减速位移动画，reduce 不跑"]
+  },
+  "wiring": {
+    "物理演示.html": "样式 link；子标签 data-phy=friction（spring 后）；#phy-friction 完整静态区块（流程/器材/画布/8 指标/动作/表面/滑杆/公式/结论）；脚本顺序 phy-friction.js → phy-friction-view.js → phy-basics.js",
+    "phy-basics.js": "切页显示 #phy-friction、onHide/onShow 调用 PhyFriction",
+    "plugin.json": "hashRoutes 物理演示.html 增 #friction（契约机检）",
+    "lab-data-bridge.js": "1.22.0：SOURCE_LABELS/SOURCE_COLORS/TERMINAL_SOURCE_LABELS 增 phy-friction，TERMINAL_DEMO_LINKS 回跳 物理演示.html#friction",
+    "lab-units.js": "1.17.0：新增 phy-block/phy-spring-scale/phy-board 3 单位（物理 50 单位）与 phy-friction 配方（物块×1、弹簧测力计×1、水平长木板×1、砝码×2，物理 20 配方，linkTab=friction）",
+    "lab-units-view.js": "friction 配方映射力学工位 mech",
+    "lab-procedures-phy.js": "phy:friction 5 步（t/do/why/trap 齐全，物理 22 流程）",
+    "lab-coach-data.js": "LABS 增 phy:friction host #phy-friction .canvas-wrap；PREDICT 增静摩擦与滑动摩擦 4 选 1 题（答案索引 0）"
+  },
+  "files": {
+    "zones/lab/phy-friction.js": { "new": true, "lines": 214, "blob": "8e6ea045b897ba7ff952ad42b0584abab61dd206" },
+    "zones/lab/phy-friction-view.js": { "new": true, "lines": 578, "blob": "ebf3ff7fa895279c2ee0052282cc1f97c04a468b" },
+    "zones/lab/phy-friction.css": { "new": true, "lines": 47, "blob": "46f71a0c876283c4647b320e86dd2b00c7eee7c0" },
+    "zones/lab/物理演示.html": { "lines": 2322, "blob": "c3df44ef" },
+    "zones/lab/phy-basics.js": { "lines": 568, "blob": "891308fa", "cleanNote": "HEAD + friction 三处挂钩；工作树混有并行线 hash pushState 与 sensor 重排，提交用 clean blob" },
+    "zones/lab/lab-data-bridge.js": { "lines": 701, "blob": "8d90eecc", "cleanNote": "HEAD + 1.22 标签/配色/终端标签/回跳；工作树混有并行线去注释，提交用 clean blob" },
+    "zones/lab/lab-units.js": { "lines": 578, "blob": "47a78e3c", "cleanNote": "HEAD + 1.17/3 单位/friction 配方；工作树混有并行线去注释与缩进改动，提交用 clean blob" },
+    "zones/lab/lab-units-view.js": { "lines": 390, "blob": "3215ef65", "cleanNote": "HEAD + friction→mech；工作树混有并行线去注释，提交用 clean blob" },
+    "zones/lab/lab-procedures-phy.js": { "lines": 356, "blob": "ab3cea37" },
+    "zones/lab/lab-coach-data.js": { "lines": 298, "blob": "df5e6f07" },
+    "zones/lab/plugin.json": { "lines": 1577, "blob": "887f824d" },
+    "contracts/lab-modules.json": { "lines": 2692, "blob": "7cb951b2", "cleanNote": "HEAD + updated/ suite lab-phy-friction/2 条 support；剔除并行线 legacy 棘轮改动（math-lab 4014、lab-coach 1335 保持 HEAD）" },
+    "scripts/check-phy-friction.cjs": { "new": true, "lines": 202, "blob": "007570b3", "cases": 12 },
+    "scripts/check-lab-a11y.cjs": { "cases": 16, "blob": "b7b094d8" },
+    "scripts/check-lab-data-bridge.cjs": { "cases": 33, "blob": "5054ce69" },
+    "scripts/check-lab-units.cjs": { "blob": "673f3814" },
+    "scripts/check-phy-ampere.cjs": { "blob": "bbd1ce00" },
+    "scripts/check-phy-comm.cjs": { "blob": "f697e223" },
+    "scripts/check-phy-cyclo.cjs": { "blob": "9a578ea4" },
+    "scripts/check-phy-mass.cjs": { "blob": "b905146c" },
+    "scripts/check-phy-osc.cjs": { "blob": "2cc0be56" },
+    "scripts/check-phy-resonance.cjs": { "blob": "b0e65b61" },
+    "scripts/check-phy-selector.cjs": { "blob": "2cc4f054" },
+    "scripts/check-phy-sensor.cjs": { "blob": "2ca55aa6" },
+    "scripts/check-phy-spectrum.cjs": { "blob": "2c5b5f3e" }
+  },
+  "checks": {
+    "check-phy-friction": { "pass": true, "cases": 12 },
+    "check-lab-contract": { "pass": true, "modules": 106, "support": 89, "pages": 19, "runtime": 228, "legacy": 5 },
+    "check-lab-data-bridge": { "pass": true, "cases": 33 },
+    "check-lab-units": { "pass": true, "physUnits": 50, "physRecipes": 20 },
+    "check-lab-a11y": { "pass": true, "cases": 16 },
+    "stagedTree": { "total": 45, "failed": 0, "note": "D:/Temp/r37/staged = HEAD + 21 份 clean 版本 + 4 份新增文件（clean-blobs-manifest.json / clean-blobs-hashes.json）" }
+  },
+  "smoke": {
+    "script": "smoke-r37.mjs",
+    "worktree": { "result": "result/r37-smoke.json", "pass": true, "errors": { "exceptions": [], "consoleErrors": [], "logErrors": [] } },
+    "stagedTree": { "result": "staged-check/result/r37-smoke.json", "pass": true, "errors": { "exceptions": [], "consoleErrors": [], "logErrors": [] } },
+    "screenshots": ["r37-friction-1440.png", "r37-friction-ice-slide-1440.png", "r37-friction-390.png", "r37-friction-reduce-1440.png"],
+    "verified": ["#friction 深链路由与静态区块显示", "默认指标 F=6.00 N/N=19.60 N/f_max=9.80 N/f_k=6.86 N/f=6.00 N/静止/a=0", "F=9.8 N 临界态、F=9.9 N 滑动态 f=6.86 N/a=1.52 m·s⁻²", "画布 ArrowRight/ArrowLeft 步进 0.1 N", "冰面切换 μ_s=0.12/μ_k=0.08 → f_k=f=1.57 N/a=4.17 m·s⁻²", "记录一组→表 1 行；复位保留测量记录并回默认工况", "保存写入 LabNotebook 1 条与 LabDataBridge 1 条 source=phy-friction/station=mech", "自动扫描启动 sweeping=true/按钮「⏸ 暂停扫描」/aria-pressed=true，再次点击暂停", "390 宽 client=scroll=body=380，画布 308×520", "reduce 自动扫描直接跳到 F=25.00 N、状态滑动、rAF 增量 0", "#labSticky 为 body 级 fixed 89×30 收起胶囊"]
+  },
+  "keyValues": {
+    "default": { "N": "19.60 N", "fMax": "9.80 N", "fK": "6.86 N", "f": "6.00 N", "state": "静止" },
+    "critical": { "F": "9.80 N", "state": "临界", "f": "9.80 N", "a": "0.00 m·s⁻²" },
+    "kinetic": { "F": "9.90 N", "state": "滑动", "f": "6.86 N", "a": "1.52 m·s⁻²" },
+    "ice": { "f": "1.57 N", "a": "4.17 m·s⁻²" },
+    "sticky": { "position": "fixed", "parentIsBody": true, "w": 89, "h": 30, "cls": "lab-sticky collapsed" },
+    "narrow390": { "clientWidth": 380, "scrollWidth": 380, "bodyScrollWidth": 380, "canvas": "308×520" },
+    "reduce": { "F": "25.00 N", "state": "滑动", "rafN": 0 }
+  },
+  "cleanBlobs": {
+    "manifest": "clean-blobs-manifest.json",
+    "hashes": "clean-blobs-hashes.json",
+    "mixedFiles": ["lab-data-bridge.js", "lab-units.js", "lab-units-view.js", "phy-basics.js", "contracts/lab-modules.json"],
+    "note": "5 个共享文件工作树含并行线未提交改动，提交时以 clean blob cacheinfo 入 index；其余 16 个修改文件工作树即本线净改动"
+  },
+  "packaged": false,
+  "deployed": false,
+  "overwrittenInstall": false
+}

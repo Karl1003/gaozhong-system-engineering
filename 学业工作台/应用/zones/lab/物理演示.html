@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="lab-scene.css">
 <link rel="stylesheet" href="phy-circuit.css">
     <link rel="stylesheet" href="phy-pendulum.css">
+    <link rel="stylesheet" href="phy-friction.css">
 <link rel="stylesheet" href="phy-equilibrium.css">
 <link rel="stylesheet" href="phy-lens.css">
 <link rel="stylesheet" href="phy-em.css">
@@ -70,6 +71,7 @@
       <div class="subtabs" role="tablist" aria-label="物理实验切换">
         <button class="subtab on" data-phy="incline" role="tab" aria-selected="true">斜面小车</button>
         <button class="subtab" data-phy="spring" role="tab" aria-selected="false">探究弹簧形变</button>
+        <button class="subtab" data-phy="friction" role="tab" aria-selected="false">静摩擦力随拉力变化</button>
         <button class="subtab" data-phy="projectile" role="tab" aria-selected="false">探究平抛运动</button>
         <button class="subtab" data-phy="circuit" role="tab" aria-selected="false">电路 · 欧姆定律</button>
         <button class="subtab" data-phy="pendulum" role="tab" aria-selected="false">单摆测重力加速度</button>
@@ -382,6 +384,80 @@
         </div>
       </div>
       <p class="footer-note">说明：弹簧伸长在弹性限度内；原型采用理想弹簧模型 F = kx，x 为伸长量（厘米），最多加挂 4 个 50 g 钩码。</p>
+    </div>
+    <div id="phy-friction" style="display:none">
+      <div class="workflow" id="frFlow" aria-label="静摩擦力随拉力变化实验流程">
+        <span class="flow-step on"><b>1</b>水平放置长木板与物块，测力计校零</span>
+        <span class="flow-step"><b>2</b>缓慢增大拉力：滑动前 f = F</span>
+        <span class="flow-step"><b>3</b>找最大静摩擦：f_max = μ_s N</span>
+        <span class="flow-step"><b>4</b>物块滑动后：f_k = μ_k N，a = (F − f_k)/m</span>
+        <span class="flow-step"><b>5</b>记录多组数据，作 f–F 图并保存</span>
+      </div>
+      <div class="apparatus-bar" aria-label="静摩擦力随拉力变化实验器材">
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="4" y="7" width="28" height="10" rx="2" fill="none"/><path d="M8 10 L28 10 M12 7 L12 11 M17 7 L17 11 M22 7 L22 11" fill="none"/><path d="M32 12 L38 12" fill="none"/></svg><b>弹簧测力计</b>·0～25 N</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="10" y="8" width="20" height="11" rx="2" fill="none"/><path d="M6 20 L34 20" fill="none"/><path d="M30 13 L36 13" fill="none"/></svg><b>物块</b>·可加砝码</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M3 16 L37 16 L37 20 L3 20 Z" fill="none"/><path d="M8 16 L8 20 M14 16 L14 20 M20 16 L20 20 M26 16 L26 20 M32 16 L32 20" fill="none"/></svg><b>水平长木板</b>·木板/橡胶/冰/钢</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M20 4 L20 18 M16 8 L20 4 L24 8 M16 14 L20 18 L24 14" fill="none"/></svg><b>正压力</b>·N = mg</span>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <div class="canvas-wrap fr-canvas-wrap">
+            <canvas id="frCanvas" width="760" height="390" tabindex="0" aria-label="静摩擦力随拉力变化交互实验：左侧水平长木板上的物块由弹簧测力计向右拉，受力箭头显示拉力 F、静摩擦或滑动摩擦力 f；右侧 f–F 图像显示静止阶段过原点的直线 f=F、达到最大静摩擦 f_max 后竖直跌落到滑动摩擦 f_k 并保持水平；可拖动图像改拉力，聚焦画布后用左右方向键微调拉力，按 Home 归零、End 到最大量程，也可用滑杆改质量、μ_s、μ_k 或自动扫描并记录测量表"></canvas>
+            <div class="legend fr-legend">
+              <span><i class="fr-key fr-key-s"></i>静摩擦段 f = F</span>
+              <span><i class="fr-key fr-key-m"></i>最大静摩擦 f_max</span>
+              <span><i class="fr-key fr-key-k"></i>滑动摩擦 f_k</span>
+              <span><i class="fr-key fr-key-c"></i>当前工作点与记录点</span>
+            </div>
+          </div>
+          <p class="sci-figcaption"><b>图 1 · 物块受力与 f–F 图像</b><span id="frCaption">—</span></p>
+          <div class="metrics fr-metrics">
+            <div class="metric"><span>拉力 F</span><b id="frMF">6.00 N</b></div>
+            <div class="metric"><span>正压力 N = mg</span><b id="frMN">19.60 N</b></div>
+            <div class="metric"><span>最大静摩擦 f_max</span><b id="frMFmax">9.80 N</b></div>
+            <div class="metric"><span>滑动摩擦 f_k</span><b id="frMFk">6.86 N</b></div>
+            <div class="metric"><span>当前摩擦力 f</span><b id="frMFric">6.00 N</b></div>
+            <div class="metric"><span>加速度 a</span><b id="frMA">0.00 m·s⁻²</b></div>
+            <div class="metric"><span>状态</span><b id="frMState">静止</b></div>
+            <div class="metric"><span>接触面</span><b id="frMSurface">木板</b></div>
+          </div>
+          <div class="fr-actions">
+            <button class="btn primary" id="frRun" type="button" aria-pressed="false">▶ 自动扫描</button>
+            <button class="btn" id="frReset" type="button">复位</button>
+            <button class="btn" id="frRecord" type="button">记录一组数据</button>
+            <button class="btn small" id="frCsv" type="button">导出 CSV</button>
+            <button class="btn small" id="frSave" type="button">保存到记录本</button>
+            <a class="btn small" id="frFullLink" href="全真实验室.html#station-mech">去全真实验室看记录</a>
+          </div>
+          <p class="note" id="frSaveMsg" role="status">保存后同时写入实验记录本与全真数据桥（来源「静摩擦力」· 力学实验区）。</p>
+          <div class="card soft fr-trials">
+            <div class="fr-trials-head"><h3>测量记录</h3><span class="pill" id="frCount">0 组</span></div>
+            <div class="table-wrap">
+              <table class="fr-trial-table">
+                <thead><tr><th>次数</th><th>拉力 F / N</th><th>状态</th><th>摩擦力 f / N</th><th>加速度 a / (m·s⁻²)</th><th>说明</th></tr></thead>
+                <tbody id="frRows"><tr><td colspan="6" class="note">缓慢增大拉力，在静止段、接近 f_max 与滑动段分别点击“记录一组数据”，再比较 f 随 F 的变化。</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>实验条件</h2><span class="pill" id="frState">静止</span></div>
+          <div class="fr-surfaces" role="group" aria-label="选择接触面">
+            <button class="btn on" type="button" data-fr-surface="wood" aria-pressed="true">木板</button>
+            <button class="btn" type="button" data-fr-surface="rubber" aria-pressed="false">橡胶垫</button>
+            <button class="btn" type="button" data-fr-surface="ice" aria-pressed="false">冰面</button>
+            <button class="btn" type="button" data-fr-surface="steel" aria-pressed="false">钢板</button>
+          </div>
+          <div class="control"><label><span>拉力 F（弹簧测力计读数）</span><b id="frFVal">6.00 N</b></label><input type="range" id="frF" min="0" max="25" step="0.1" value="6" aria-label="拉力 F"></div>
+          <div class="control"><label><span>物块质量 m</span><b id="frMVal">2.0 kg</b></label><input type="range" id="frM" min="0.5" max="5" step="0.1" value="2" aria-label="物块质量 m"></div>
+          <div class="control"><label><span>最大静摩擦因数 μ_s</span><b id="frMuSVal">0.50</b></label><input type="range" id="frMuS" min="0.10" max="0.90" step="0.01" value="0.50" aria-label="最大静摩擦因数 μ_s"></div>
+          <div class="control"><label><span>动摩擦因数 μ_k</span><b id="frMuKVal">0.35</b></label><input type="range" id="frMuK" min="0.05" max="0.80" step="0.01" value="0.35" aria-label="动摩擦因数 μ_k"></div>
+          <p class="note fr-hint" id="frHint">水平拉动物块，正压力 N = mg；μ_k 必须小于 μ_s，滑动摩擦力略小于最大静摩擦。可直接在 f–F 图像上拖动改拉力，聚焦画布后用 ←/→ 微调。</p>
+          <div class="card soft fr-formula-card"><h3 style="margin:0 0 6px">实时计算</h3><p class="note fr-formula" id="frFormula">—</p></div>
+          <div class="card soft fr-conc-card"><h3 style="margin:0 0 6px">实验结论</h3><p class="note" id="frConclusion">—</p></div>
+        </div>
+      </div>
+      <p class="footer-note">模型说明：水平面上的物块，正压力 N = mg（g = 9.8 m·s⁻²）；滑动前静摩擦力与拉力等大反向（f_s = F），拉力达到最大静摩擦 f_max = μ_s N 时物块开始滑动，滑动后取 f_k = μ_k N 且与拉力大小无关；忽略弹簧测力计与物块的质量、空气阻力。滑动阶段的位移动画放慢并循环，只作状态示意。</p>
     </div>
   <div id="phy-projectile" style="display:none">
       <div class="workflow" id="projFlow" aria-label="平抛运动实验流程">
@@ -2162,6 +2238,8 @@
 <script src="phy-spectrum-view.js"></script>
 <script src="phy-cyclo.js"></script>
 <script src="lab-particle-link.js"></script>
+<script src="phy-friction.js"></script>
+<script src="phy-friction-view.js"></script>
 <script src="phy-basics.js"></script>
 <script src="lab-boot.js"></script>
 <script src="phy-projectile.js"></script>

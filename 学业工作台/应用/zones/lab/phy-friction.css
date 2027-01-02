@@ -1,0 +1,47 @@
+#phy-friction .fr-canvas-wrap canvas{width:100%;height:390px;display:block;border-radius:12px;touch-action:none}
+#phy-friction .fr-canvas-wrap canvas:focus-visible{outline:2px solid var(--acc,#22d3ee);outline-offset:-3px}
+#phy-friction .fr-canvas-wrap canvas.fr-dragging{cursor:ew-resize}
+#phy-friction .card{min-width:0}
+#phy-friction .fr-metrics{grid-template-columns:repeat(4,1fr);margin-top:12px}
+#phy-friction .fr-metrics .metric b{font-size:12.5px;line-height:1.35}
+#phy-friction .fr-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 2px;font-size:11.5px;color:#cfe0ee;line-height:1.5;padding:6px 10px}
+#phy-friction .fr-legend span{display:inline-flex;align-items:center;gap:5px}
+#phy-friction .fr-key{display:inline-block;width:14px;height:4px;border-radius:2px;background:#22d3ee}
+#phy-friction .fr-key-m{background:#fbbf24}
+#phy-friction .fr-key-k{background:#fb923c}
+#phy-friction .fr-key-c{background:#f8fafc;width:8px;height:8px;border-radius:50%}
+#phy-friction .fr-surfaces{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+#phy-friction .fr-surfaces .btn{flex:1 1 84px;padding:7px 9px;border-radius:8px}
+#phy-friction .fr-surfaces .btn.on{background:#14b8a6;border-color:#14b8a6;color:#041513;font-weight:700}
+#phy-friction .control{margin-bottom:10px}
+#phy-friction .control label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted,#536476);margin-bottom:4px;line-height:1.45}
+#phy-friction .control label b{color:var(--text,#15212b);font-family:ui-monospace,Consolas,monospace;white-space:nowrap}
+#phy-friction .control input[type="range"]{width:100%}
+#phy-friction .fr-hint{font-size:11.5px;line-height:1.6;margin:4px 0 10px}
+#phy-friction .fr-formula-card,#phy-friction .fr-conc-card{margin-top:10px}
+#phy-friction .fr-formula{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;line-height:1.7;margin:0;overflow-wrap:anywhere}
+#phy-friction #frConclusion{font-size:11.5px;line-height:1.65;margin:0}
+#phy-friction .fr-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+#phy-friction #frSaveMsg{min-height:18px;margin:8px 0 0}
+#phy-friction .fr-trials{margin-top:12px}
+#phy-friction .fr-trials-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 6px}
+#phy-friction .fr-trials-head h3{margin:0}
+#phy-friction .fr-trial-table{width:100%;border-collapse:collapse}
+#phy-friction .fr-trial-table td,#phy-friction .fr-trial-table th{padding:4px;font-size:11.5px;border-bottom:1px solid rgba(139,155,176,.18);vertical-align:top}
+#phy-friction .fr-trial-table th{color:var(--muted,#536476);font-weight:600;text-align:left;line-height:1.3}
+#phy-friction .fr-trial-table td:nth-child(1),#phy-friction .fr-trial-table td:nth-child(2),#phy-friction .fr-trial-table td:nth-child(3),#phy-friction .fr-trial-table td:nth-child(4),#phy-friction .fr-trial-table td:nth-child(5){white-space:nowrap;font-family:ui-monospace,Consolas,monospace}
+#phy-friction .fr-trial-table td:last-child{white-space:normal;line-height:1.4;min-width:150px}
+#phy-friction .fr-trial-table td.note{white-space:normal;min-width:160px;line-height:1.45}
+@media (max-width:760px){
+  #phy-friction .fr-metrics{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  #phy-friction .fr-canvas-wrap canvas{height:520px}
+  #phy-friction .fr-metrics .metric b{font-size:12px}
+  #phy-friction .fr-trial-table td,#phy-friction .fr-trial-table th{padding:4px;font-size:11px}
+  #phy-friction .fr-surfaces .btn{flex:1 1 42%}
+  #phy-friction .fr-actions .btn{flex:1 1 auto}
+}
+@media (prefers-reduced-motion:reduce){
+  #phy-friction .fr-surfaces .btn{transition:none}
+}

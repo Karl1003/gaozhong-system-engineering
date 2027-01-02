@@ -206,7 +206,7 @@ test('流程拆分与课代表：物理流程独立、四页加载顺序、LABS 
   const mainKeys = Object.keys(P).filter((k) => k.indexOf('chem:') === 0 || k.indexOf('bio:') === 0);
   const phyKeys = Object.keys(P).filter((k) => k.indexOf('phy:') === 0);
   assert.strictEqual(mainKeys.length, 15);
-  assert.strictEqual(phyKeys.length, 21);
+  assert.strictEqual(phyKeys.length, 22);
   assert(P['phy:ampere'] && P['phy:ampere'].steps.length === 5 && P['phy:ampere'].source.includes('安培力'));
   assert(P['phy:ampere'].steps.every((s) => s.t && s.do && s.why && s.trap));
   assert(P['chem:bench'] && P['bio:microscope'] && !mainFile.includes('"phy:incline"'));
@@ -233,10 +233,10 @@ test('联动登记：数据桥 / 单位配方 / 视图路由 / 契约 support+su
   const psup = contract.support.find((x) => x.id === 'lab-procedures-phy' || x.source === 'lab-procedures-phy.js');
   assert(psup && psup.source === 'lab-procedures-phy.js');
   assert(bridge.includes("'phy-ampere': '安培力'") && bridge.includes("'phy-ampere': '#fb923c'") && bridge.includes('物理演示.html#ampere'));
-  assert(bridge.includes("var VERSION = '1.21.0'"));
-  assert.strictEqual(units.version, '1.16.0');
-  assert.strictEqual(units.unitsOf('phy').length, 47);
-  assert.strictEqual(units.recipesOf('phy').length, 19);
+  assert(bridge.includes("var VERSION = '1.22.0'"));
+  assert.strictEqual(units.version, '1.17.0');
+  assert.strictEqual(units.unitsOf('phy').length,  50);
+  assert.strictEqual(units.recipesOf('phy').length,  20);
   const u = units.unitById('phy-conductor');
   assert(u && u.name === '通电导体棒' && u.note.includes('F=BIL sinθ'));
   const recipe = units.recipeById('phy-ampere');

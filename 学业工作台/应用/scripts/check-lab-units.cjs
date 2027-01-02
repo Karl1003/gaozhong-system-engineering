@@ -13,11 +13,11 @@ function ok(cond, msg) {
 function nonEmpty(v) { return typeof v === 'string' && v.trim().length > 0; }
 function autoCounts(r) { const c = {}; r.slots.forEach(s => { c[s.unit] = (c[s.unit] || 0) + s.count; }); return c; }
 
-ok(U.version === '1.16.0', '版本 1.16.0');
+ok(U.version === '1.17.0', '版本 1.17.0');
 ok(U.SUBJECT_ORDER.join(',') === 'bio,chem,phy,math', '四科顺序 bio/chem/phy/math');
 ok(U.unitsOf('bio').length === 15 && U.recipesOf('bio').length === 7 && U.comparesOf('bio').length === 11, '生物：15 单位 / 7 配方 / 11 对比');
 ok(U.unitsOf('chem').length === 12 && U.recipesOf('chem').length === 8 && U.comparesOf('chem').length === 4, '化学：12 单位 / 8 配方 / 4 对比');
-ok(U.unitsOf('phy').length === 47 && U.recipesOf('phy').length === 19 && U.comparesOf('phy').length === 3, '物理：47 单位 / 19 配方 / 3 对比');
+ok(U.unitsOf('phy').length === 50 && U.recipesOf('phy').length === 20 && U.comparesOf('phy').length === 3, '物理：50 单位 / 20 配方 / 3 对比');
 ok(U.unitsOf('math').length === 8 && U.recipesOf('math').length === 4 && U.comparesOf('math').length === 3, '数学：8 单位 / 4 配方 / 3 对比');
 
 // 唯一性与字段完整性

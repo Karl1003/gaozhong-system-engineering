@@ -14,6 +14,7 @@
     if(subjectId==='phy'){
       if(recipe && recipe.linkTab==='incline') return 'mech';
       if(recipe && recipe.linkTab==='spring') return 'mech';
+      if(recipe && recipe.linkTab==='friction') return 'mech';
       if(recipe && recipe.kind==='mech') return 'mech';
       if(recipe && (recipe.linkTab==='circuit'||recipe.linkTab==='em'||recipe.linkTab==='lenz'||recipe.linkTab==='ac'||recipe.linkTab==='resonance'||recipe.linkTab==='transformer'||recipe.linkTab==='osc'||recipe.linkTab==='comm'||recipe.linkTab==='ampere'||recipe.linkTab==='mass'||recipe.linkTab==='selector'||recipe.linkTab==='sensor'||recipe.linkTab==='cyclo'||recipe.linkTab==='spectrum')) return 'elec';
       var sid=recipe && recipe.slots ? recipe.slots.some(function(s){ return /^phy-(incline|cart|ticker|tape|weight|spring)$/.test(s.unit); }) : false;

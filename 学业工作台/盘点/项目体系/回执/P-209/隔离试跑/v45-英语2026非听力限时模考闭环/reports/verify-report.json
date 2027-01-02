@@ -1,0 +1,169 @@
+{
+  "token": "P209_V45_YINGYU_EXAM_VERIFY",
+  "schema": "p209/exam-verify-report/v1",
+  "version": "v45-yingyu2026-exam-v1",
+  "verdict": "PASS",
+  "pass": 93,
+  "total": 93,
+  "steps": [
+    {
+      "step": 1,
+      "name": "入场静态（SPEC §4.1 + §5 step1）",
+      "pass": 23,
+      "total": 23,
+      "failures": [],
+      "observations": [
+        {
+          "name": "步1 入口文本前 800 字",
+          "observed": "47 题（源题号 21—67；听力 1—20 已裁） 120 分（客观 65 + 自评 55） 100:00 限时（设定值 U-Time，待核） 7 个材料块（R1a—d / G / C / F） 四句口径（务必知悉）： 1. 不含听力 30 分：原卷听力 1—20 题需音频，工程无音频、不处理、不伪造，整体裁掉； 2. 裁剪卷 120 分 / 47 题：非官方考试时长与卷面结构，题号沿用原卷 21—67（1—20 听力已裁）； 3. 回忆版：源 MD 标注「回忆版」，非官方发布原卷； 4. 非官方全卷：不是 2026 英语全卷，只是非听力裁剪部分的隔离试跑样机。 题型：阅读第一节 15 题（2.5 分/题）、七选五 5 题（A—G 七项单选，2.5 分/题）、完形 15 题（1 分/题）自动判分；语法填空 10 题（1.5 分/题）与应用文 15 分、读后续写 25 分共 12 题整题自评。客观错题进错因归档与回炉复测；语法填空与写作不进回炉。所有记录只写本机 localStorage，离线运行，不加载任何外部资源。 开始模考 开始后倒计时；刷新自动恢复作答、自评、错因与回炉进度。 评分、材料与源瑕疵口径（点开/收起） 1. 客观 35 题 65 分：阅读 20×2.5=50（第一节 15 + 七选五 5）、完形 15×1=15；答对得满分，错答/未答 0 分。 2. 自评 12 题 55 分：语法填空 10×1.5=15（0 / 0.5 / 1 / 1.5 档），应用文 Q66 0—15，读后续写 Q67 0—25；整题自评，不自动判分。Q63 参考答案 that / which 为并列可接受答案（源数据以 ## 分隔），仅作对照。 3. 材料 7 块：R1a Q21—23、R1b Q24—27、R1c Q28—31、R1d Q32—35、G 七选五 Q36—40（A—"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "name": "开始模考（计时启动 / 进度 0/47）",
+      "pass": 4,
+      "total": 4,
+      "failures": [],
+      "observations": []
+    },
+    {
+      "step": 3,
+      "name": "作答与进度（固定样例 36/47 + Q44 导航）",
+      "pass": 6,
+      "total": 6,
+      "failures": [],
+      "observations": []
+    },
+    {
+      "step": 4,
+      "name": "刷新恢复（作答/文本/计时）",
+      "pass": 5,
+      "total": 5,
+      "failures": [],
+      "observations": []
+    },
+    {
+      "step": 5,
+      "name": "交卷判分（59/65、0/55、59/120、32·2·1、待回炉3）",
+      "pass": 15,
+      "total": 15,
+      "failures": [],
+      "observations": [
+        {
+          "name": "步5 六块小计（§4 展示契约，仅观测）",
+          "observed": {
+            "R1": "32.5/37.5",
+            "R2": "12.5/12.5",
+            "C": "14/15",
+            "F": "0/15",
+            "W1": "0/15",
+            "W2": "0/25"
+          }
+        },
+        {
+          "name": "步5 结果页文本前 1500 字",
+          "observed": "交卷结果\n客观题自动判分（满分 65）\n客观 59/65\n主观题整题自评（满分 55）\n自评 0/55\n总分（满分 120）\n总分 59/120\n\n对 32 · 错 2 · 未答 1\n\nR1 · 阅读理解·第一节（21—35）\n32.5/37.5\nR2 · 阅读理解·第二节（七选五）（36—40）\n12.5/12.5\nC · 完形填空（41—55）\n14/15\nF · 语法填空（56—65）\n0/15\nW1 · 应用文写作（66—66）\n0/15\nW2 · 读后续写（67—67）\n0/25\n\n写作小计 0/40\n\n客观 35 题 65 分自动判分（阅读 20×2.5=50、完形 15×1=15）；自评 12 题 55 分（语法填空 10×1.5=15、应用文 15、读后续写 25），整题自评、不自动判分、不进回炉。半分档可记录 0.5 分。\n\n待回炉 3 · 已通过 0（仅客观题；语法填空与写作不进回炉；复测须与正确答案完全一致，未选提交不记次）\n\n回炉复测区（仅客观错题）待回炉 3 · 已通过 0\n\n规则：客观题得分低于题分（错答或未答）即进入待回炉；点「开始回炉复测」逐题重做，未选提交提示「请先选择答案」且不记次，答错记一次未通过并可补选错因，答对即通过。语法填空与写作不进回炉。记录仅存本机 localStorage。\n\nQ23 错选\n你的答案 B · 得分 0/2.5 · 错因：未选错因\n待回炉\nQ25 未答\n你的答案 — · 得分 0/2.5 · 错因：未选错因\n待回炉\nQ44 错选\n你的答案 A · 得分 0/1 · 错因：未选错因\n待回炉\n开始回炉复测\n重置本次记录\n返回入口\n逐题结果与解析（47 题）\n第 21 题\n阅读理解·第一节\n2.5 分\n阅读下列短文，从每题所给的 A、B、C、D 四个选项中选出最佳选项。\n\n【阅读材料】\n\nSoFi Stadium Events This Month\n\nSoFi Stadium is the go-to destination in the heart of Los Angeles for sports fans. Its calendar is always packed with headline-grabbing events.\n\nUpcoming Football Events\n\nLos Angeles Rams v Dallas Cowboys — Saturday, August 9, 4:00 PM\n\nLos Angeles Chargers v New Orleans Saints — Sunday, August 10, 5:00 PM\n\nLos Angeles Chargers v Los Angeles Rams — Saturday, August 16, 4:00 PM\n\nLos Angeles Rams v Houston Texans — Sunday, August 24, 1:25 PM\n\nNearby Hotels\n\nWhen attending an event at SoFi Stadium, you're just a short walk or ride from several comfortable and classy hotels. Right across the street, Sonder Lüm Hotel offers spacious rooms and a rooftop pool. A mile away, the H Ho"
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "name": "回炉复测（Q23 空提交→错→对 attempts=2；Q44 对 attempts=1；余 Q25）",
+      "pass": 16,
+      "total": 16,
+      "failures": [],
+      "observations": [
+        {
+          "name": "步6 Q23 答错后错因选择器（§4 附带行为）",
+          "observed": {
+            "itemHasReason": true,
+            "reasonValue": ""
+          }
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "name": "自评（Q56 违规夹取 / 语法8.5 / 写作12 / 20.5 / 79.5 + 刷新保持）",
+      "pass": 15,
+      "total": 15,
+      "failures": [],
+      "observations": [
+        {
+          "name": "步7 六块小计解析（F/W1/W2 期望 8.5/15、12/15、0/25）",
+          "observed": {
+            "R1": "32.5/37.5",
+            "R2": "12.5/12.5",
+            "C": "14/15",
+            "F": "8.5/15",
+            "W1": "12/15",
+            "W2": "0/25"
+          }
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "name": "重置清空（回入口 / 0/47 / 100:00）+ 全程 0 error",
+      "pass": 9,
+      "total": 9,
+      "failures": [],
+      "observations": []
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "reports/edge-entry.png",
+      "abs": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v45-英语2026非听力限时模考闭环\\reports\\edge-entry.png",
+      "bytes": 291355,
+      "at": "2027-01-02T11:23:03.853Z"
+    },
+    {
+      "file": "reports/edge-exam-q44.png",
+      "abs": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v45-英语2026非听力限时模考闭环\\reports\\edge-exam-q44.png",
+      "bytes": 229364,
+      "at": "2027-01-02T11:23:06.942Z"
+    },
+    {
+      "file": "reports/edge-result.png",
+      "abs": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v45-英语2026非听力限时模考闭环\\reports\\edge-result.png",
+      "bytes": 216746,
+      "at": "2027-01-02T11:23:08.466Z"
+    },
+    {
+      "file": "reports/edge-retest-partial.png",
+      "abs": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v45-英语2026非听力限时模考闭环\\reports\\edge-retest-partial.png",
+      "bytes": 180411,
+      "at": "2027-01-02T11:23:10.209Z"
+    },
+    {
+      "file": "reports/edge-selfscore.png",
+      "abs": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v45-英语2026非听力限时模考闭环\\reports\\edge-selfscore.png",
+      "bytes": 237752,
+      "at": "2027-01-02T11:23:12.293Z"
+    },
+    {
+      "file": "reports/edge-after-reset.png",
+      "abs": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v45-英语2026非听力限时模考闭环\\reports\\edge-after-reset.png",
+      "bytes": 215080,
+      "at": "2027-01-02T11:23:14.917Z"
+    }
+  ],
+  "env": {
+    "edgeVersion": "Edg/157.0.4341.42",
+    "viewport": {
+      "width": 1280,
+      "height": 980
+    }
+  },
+  "errors": {
+    "pageerrors": [],
+    "consoleErrors": []
+  },
+  "startedAt": "2027-01-02T11:22:53.297Z",
+  "finishedAt": "2027-01-02T11:23:14.941Z",
+  "pkg": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v45-英语2026非听力限时模考闭环",
+  "index": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v45-英语2026非听力限时模考闭环\\index.html",
+  "storageKey": "p209-v45-yingyu2026-exam-v1"
+}

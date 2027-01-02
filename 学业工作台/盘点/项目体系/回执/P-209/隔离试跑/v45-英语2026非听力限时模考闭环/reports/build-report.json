@@ -1,0 +1,430 @@
+{
+  "ok": true,
+  "tool": "p209-v45-yingyu-exam-build",
+  "version": "v45-yingyu2026-exam-v1",
+  "builtAt": "2027-01-02",
+  "inputs": {
+    "bank": {
+      "path": "学业工作台/content/quiz/banks/gk2026-hb-YY.json",
+      "bytes": 162955,
+      "sha256": "d3ddc1cf8baf9e57e36f7f41af33653e63e95b62609d189a64d7d387cd269107",
+      "pinMatched": true
+    },
+    "md": {
+      "path": "数据收集/题库与真题/真题Markdown库-2026-12-20/papers/HB/HB-003_2026年全国统一高考英语真题试卷（新高考Ⅰ）含答案含听力音频.md",
+      "bytes": 57164,
+      "sha256": "3d5fc61f4e4b213e6bb6ade35fe6380796c2629f11c466e2bb7191ee1cbe7b5c",
+      "pinMatched": true
+    }
+  },
+  "materials": [
+    {
+      "id": "R1a",
+      "questionIds": [
+        21,
+        22,
+        23
+      ],
+      "questionCount": 3,
+      "instructionChars": 34,
+      "bodyChars": 1787,
+      "chars": 1821,
+      "sha256": "e271a8d23f25fbff1c75a559881460d78f0555ac81d3b561b4153349d594aae9",
+      "sevenOptions": null
+    },
+    {
+      "id": "R1b",
+      "questionIds": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "questionCount": 4,
+      "instructionChars": 34,
+      "bodyChars": 1780,
+      "chars": 1814,
+      "sha256": "847dc716519b232a302443950dbe85c8818dbb5c870e7f291681e68fc2159f80",
+      "sevenOptions": null
+    },
+    {
+      "id": "R1c",
+      "questionIds": [
+        28,
+        29,
+        30,
+        31
+      ],
+      "questionCount": 4,
+      "instructionChars": 34,
+      "bodyChars": 1900,
+      "chars": 1934,
+      "sha256": "743c9856def4e060ecc20400bfd190a01fea097a027be8ec1bbad417fce30348",
+      "sevenOptions": null
+    },
+    {
+      "id": "R1d",
+      "questionIds": [
+        32,
+        33,
+        34,
+        35
+      ],
+      "questionCount": 4,
+      "instructionChars": 34,
+      "bodyChars": 2060,
+      "chars": 2094,
+      "sha256": "a24b7d2a7ded7c5ddb432fe79b6f73a12a6ba3d93117e05e5e7a7cb2b4603453",
+      "sevenOptions": null
+    },
+    {
+      "id": "G",
+      "questionIds": [
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "questionCount": 5,
+      "instructionChars": 42,
+      "bodyChars": 2268,
+      "chars": 2310,
+      "sha256": "8ded0a28164d0e0284d181c0035ce3feb60bf0cde1f2e97d5867ef6f2914e744",
+      "sevenOptions": "ABCDEFG"
+    },
+    {
+      "id": "C",
+      "questionIds": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55
+      ],
+      "questionCount": 15,
+      "instructionChars": 34,
+      "bodyChars": 1344,
+      "chars": 1378,
+      "sha256": "0c81a79725a56cceb106d3701ff1c28329226b136c6c0ba73bf3973208c1401c",
+      "sevenOptions": null
+    },
+    {
+      "id": "F",
+      "questionIds": [
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65
+      ],
+      "questionCount": 10,
+      "instructionChars": 34,
+      "bodyChars": 1397,
+      "chars": 1431,
+      "sha256": "21007ee95f4000d036107651f721f2b571eaa70a8c438051889cabc13518a184",
+      "sevenOptions": null
+    }
+  ],
+  "blocks": [
+    {
+      "id": "R1",
+      "name": "阅读理解·第一节",
+      "range": "21—35",
+      "count": 15,
+      "perScore": 2.5,
+      "fullScore": 37.5,
+      "judge": "auto",
+      "materialIds": [
+        "R1a",
+        "R1b",
+        "R1c",
+        "R1d"
+      ]
+    },
+    {
+      "id": "R2",
+      "name": "阅读理解·第二节（七选五）",
+      "range": "36—40",
+      "count": 5,
+      "perScore": 2.5,
+      "fullScore": 12.5,
+      "judge": "auto",
+      "materialIds": [
+        "G"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "完形填空",
+      "range": "41—55",
+      "count": 15,
+      "perScore": 1,
+      "fullScore": 15,
+      "judge": "auto",
+      "materialIds": [
+        "C"
+      ]
+    },
+    {
+      "id": "F",
+      "name": "语法填空",
+      "range": "56—65",
+      "count": 10,
+      "perScore": 1.5,
+      "fullScore": 15,
+      "judge": "self",
+      "materialIds": [
+        "F"
+      ]
+    },
+    {
+      "id": "W1",
+      "name": "应用文写作",
+      "range": "66—66",
+      "count": 1,
+      "perScore": 15,
+      "fullScore": 15,
+      "judge": "self",
+      "materialIds": []
+    },
+    {
+      "id": "W2",
+      "name": "读后续写",
+      "range": "67—67",
+      "count": 1,
+      "perScore": 25,
+      "fullScore": 25,
+      "judge": "self",
+      "materialIds": []
+    }
+  ],
+  "distribution": {
+    "totalQuestions": 47,
+    "objective": {
+      "count": 35,
+      "score": 65,
+      "kinds": {
+        "single-choice": 30,
+        "seven-choice": 5
+      }
+    },
+    "self": {
+      "count": 12,
+      "score": 55,
+      "kinds": {
+        "self-fill": 10,
+        "self-writing": 2
+      },
+      "grammar": {
+        "block": "F",
+        "count": 10,
+        "score": 15,
+        "questionIds": [
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65
+        ]
+      },
+      "writing": {
+        "blocks": [
+          "W1",
+          "W2"
+        ],
+        "count": 2,
+        "score": 40,
+        "questionIds": [
+          66,
+          67
+        ],
+        "note": "W1 应用文 15 + W2 读后续写 25；结果页独立显示「写作小计 X/40」，随 Q66/Q67 自评实时更新"
+      }
+    },
+    "scoreTotal": 120
+  },
+  "staticCounts": {
+    "examCards": 47,
+    "resultCards": 47,
+    "materials": 90,
+    "radios": 155,
+    "checkboxes": 0,
+    "textareas": 12,
+    "selfScores": 12,
+    "reasonSelects": 35,
+    "navItems": 47,
+    "figures": 0,
+    "fignotes": 0,
+    "pages": 1,
+    "entryView": 1,
+    "examView": 1,
+    "resultView": 1,
+    "retestModal": 1
+  },
+  "katexRendered": 0,
+  "figure": 0,
+  "fignote": 0,
+  "outputs": {
+    "html": {
+      "path": "index.html",
+      "bytes": 459532,
+      "sha256": "d96e1b0c69f79ffb0e7dfceab767537a8bd487ba9a26bf68745e6562089f14ac"
+    },
+    "model": {
+      "path": "data/exam-model-v1.json",
+      "bytes": 105453,
+      "sha256": "c4e352a54875416d9cb0667801662a4cbebce81d644927bf4e239e5a72994a59"
+    }
+  },
+  "assertions": [
+    "题库 gk2026-hb-YY.json 字节/sha256 与 SPEC §1 一致（162955 B）",
+    "HB-003 源 MD 字节/sha256 与 SPEC §1 一致（57164 B）",
+    "题库 schema/source/subject/count=67：quiz-bank/v1/gk2026-hb/YY",
+    "n>=21 保留 47 题（实际 47）",
+    "题号连续 21—67 不重不漏",
+    "47 题分值合计 120（实际 120）",
+    "关键题号分值存在",
+    "各块每题分 2.5/2.5/1/1.5/15/25",
+    "材料 R1a：Q21 passage 与代表题一致",
+    "材料 R1a：Q22 passage 与代表题一致",
+    "材料 R1a：Q23 passage 与代表题一致",
+    "材料 R1b：Q24 passage 与代表题一致",
+    "材料 R1b：Q25 passage 与代表题一致",
+    "材料 R1b：Q26 passage 与代表题一致",
+    "材料 R1b：Q27 passage 与代表题一致",
+    "材料 R1c：Q28 passage 与代表题一致",
+    "材料 R1c：Q29 passage 与代表题一致",
+    "材料 R1c：Q30 passage 与代表题一致",
+    "材料 R1c：Q31 passage 与代表题一致",
+    "材料 R1d：Q32 passage 与代表题一致",
+    "材料 R1d：Q33 passage 与代表题一致",
+    "材料 R1d：Q34 passage 与代表题一致",
+    "材料 R1d：Q35 passage 与代表题一致",
+    "材料 G：Q36 passage 与代表题一致",
+    "材料 G：Q37 passage 与代表题一致",
+    "材料 G：Q38 passage 与代表题一致",
+    "材料 G：Q39 passage 与代表题一致",
+    "材料 G：Q40 passage 与代表题一致",
+    "G 的 G 选项为材料最后一个非空行（选项段在尾部）",
+    "材料 C：Q41 passage 与代表题一致",
+    "材料 C：Q42 passage 与代表题一致",
+    "材料 C：Q43 passage 与代表题一致",
+    "材料 C：Q44 passage 与代表题一致",
+    "材料 C：Q45 passage 与代表题一致",
+    "材料 C：Q46 passage 与代表题一致",
+    "材料 C：Q47 passage 与代表题一致",
+    "材料 C：Q48 passage 与代表题一致",
+    "材料 C：Q49 passage 与代表题一致",
+    "材料 C：Q50 passage 与代表题一致",
+    "材料 C：Q51 passage 与代表题一致",
+    "材料 C：Q52 passage 与代表题一致",
+    "材料 C：Q53 passage 与代表题一致",
+    "材料 C：Q54 passage 与代表题一致",
+    "材料 C：Q55 passage 与代表题一致",
+    "材料 F：Q56 passage 与代表题一致",
+    "材料 F：Q57 passage 与代表题一致",
+    "材料 F：Q58 passage 与代表题一致",
+    "材料 F：Q59 passage 与代表题一致",
+    "材料 F：Q60 passage 与代表题一致",
+    "材料 F：Q61 passage 与代表题一致",
+    "材料 F：Q62 passage 与代表题一致",
+    "材料 F：Q63 passage 与代表题一致",
+    "材料 F：Q64 passage 与代表题一致",
+    "材料 F：Q65 passage 与代表题一致",
+    "材料块 7 个（实际 7）",
+    "7 材料挂载题次合计 45（Q66/Q67 无材料）",
+    "R1 答案序列与 SPEC 固定样例一致：BACADCBCCBABADD",
+    "R2 七选五答案序列 CFA DB 一致：CFADB",
+    "C 完形答案序列与 SPEC 固定样例一致：CABCADBCADABDCB",
+    "Q56 语法填空答案与 SPEC 一致：to be held",
+    "Q57 语法填空答案与 SPEC 一致：frequency",
+    "Q58 语法填空答案与 SPEC 一致：the",
+    "Q59 语法填空答案与 SPEC 一致：were",
+    "Q60 语法填空答案与 SPEC 一致：necessities",
+    "Q61 语法填空答案与 SPEC 一致：for",
+    "Q62 语法填空答案与 SPEC 一致：Drawn",
+    "Q63 语法填空答案与 SPEC 一致：that##which",
+    "Q64 语法填空答案与 SPEC 一致：heading",
+    "Q65 语法填空答案与 SPEC 一致：cheaper",
+    "客观 35 题 / 自评 12 题",
+    "客观 65 / 自评 55",
+    "47/47 hasAnswer+hasSolution、quality=真题原卷解析版、ocr=false",
+    "静态计数 examCards=47（实际 47）",
+    "静态计数 resultCards=47（实际 47）",
+    "静态计数 materials=90（实际 90）",
+    "静态计数 radios=155（实际 155）",
+    "静态计数 checkboxes=0（实际 0）",
+    "静态计数 textareas=12（实际 12）",
+    "静态计数 selfScores=12（实际 12）",
+    "静态计数 reasonSelects=35（实际 35）",
+    "静态计数 navItems=47（实际 47）",
+    "静态计数 figures=0（实际 0）",
+    "静态计数 fignotes=0（实际 0）",
+    "静态计数 pages=1（实际 1）",
+    "静态计数 entryView=1（实际 1）",
+    "静态计数 examView=1（实际 1）",
+    "静态计数 resultView=1（实际 1）",
+    "静态计数 retestModal=1（实际 1）",
+    "HTML 无外部 script/link",
+    "HTML 无 http(s) 外链 src/href",
+    "HTML 无 fetch/XMLHttpRequest",
+    "HTML 全文无 http(s) 字面量",
+    "HTML 含规定文本：不含听力",
+    "HTML 含规定文本：120 分",
+    "HTML 含规定文本：47 题",
+    "HTML 含规定文本：回忆版",
+    "HTML 含规定文本：非官方全卷",
+    "HTML 含规定文本：100:00",
+    "HTML 含规定文本：设定值 U-Time",
+    "HTML 含规定文本：提交并判分",
+    "HTML 含规定文本：开始回炉复测",
+    "HTML 含规定文本：重置本次记录",
+    "HTML 含规定文本：返回入口",
+    "HTML 含规定文本：请先选择答案",
+    "HTML 含规定文本：待回炉",
+    "HTML 含规定文本：已通过",
+    "HTML 含规定文本：写作小计 0/40",
+    "结果页写作小计元素 #res-writing 初始文本为连续串「写作小计 0/40」",
+    "模型带 writingScore=40 / writingQuestionIds=[66,67]",
+    "可见 HTML 无 undefined/NaN/[object Object]（脚本内标识除外）",
+    "客户端暴露 window.katexRendered=0",
+    "HTML 不含 KaTeX 库/样式/渲染引用（仅允许 window.katexRendered=0 标识）",
+    "build-report 语法填空分布 10 题 15 分（F）",
+    "build-report 写作分布 2 题 40 分（Q66/Q67，W1+W2）"
+  ],
+  "assumptions": [
+    "七选五 Q36—40 源 kind=subjective/type=填空题（S4），按 SPEC §2 归一为 answerKind=seven-choice（单选、7 项 A—G），选项从 passage 尾部解析，材料 body 保留尾部选项段。",
+    "材料 instruction 取 passage 首个非空行，body 取其后全部原文（含【阅读材料】标记、挖空与七选五 A—G 选项段）；同组各题 passage 实测完全一致，构建期逐题校验。",
+    "Q66/Q67 passage 为空，题干在 stem（Q67 2357 字含续写材料）；其 answer 字段为「见 solution」指引串，参考答案区展示 solution 全文并标「参考答案（原卷范文）」。",
+    "语法填空 Q63 answer=that##which，仅在参考答案显示为「that / which」；语法填空与写作均整题自评，不自动判分、不进回炉（U-Fill/U-Writing）。",
+    "自评控件为 select：语法填空 0/0.5/1/1.5（step 0.5），Q66 0—15 整数、Q67 0—25 整数；原生 select 被程序赋不存在的 value（如 99）时 value 会归一为空串，客户端按越界上限夹到题分（实例 value setter + change/input 双保险），与 SPEC step7 固定样例一致。",
+    "回炉 attempts 按「有效提交次数」计数（未选提交不记次）：Q23 先 A 错（第 1 次）再 C 对（attempts=2），Q44 一次 C 对（attempts=1），与 SPEC §5 step6 一致；通过后该题从待回炉移除，结果卡原始对错标记不回写。",
+    "存储 key=p209-v45-yingyu2026-exam-v1，state.v=v45-yingyu2026-exam-v1；在 SPEC 给定字段外额外保存 started/startedAt/deadlineAt/current 以支持刷新后计时连续与定位恢复（不影响给定字段）。",
+    "100 分钟为 U-Time 设定值（S6），界面横幅/计时状态/入口均标注「设定值 U-Time」，不声称官方时长；不造听力题、音频、答案与官方时长。",
+    "构建期无 Date.now()/随机数，builtAt 固定 2027-01-02；运行时时间戳仅存浏览器 localStorage，不影响产物哈希。",
+    "#exam-data 内嵌 JSON 对 <>& 与 U+2028/2029 做 Unicode 转义（JSON.parse 可完整还原，构建期深等校验）；英语文本无 $ 与反斜杠转义需求。",
+    "结果区 35 个 reason-select 常驻 DOM（答对题的 reason-box 隐藏）；回炉弹窗打开时把对应 result-card 的同一 select 节点移入弹窗（不新增静态计数），关闭时移回，保证全程 select.reason-select 总数为 35。",
+    "主对话终判 C 组 92/93：结果页新增独立「写作小计 X/40」（#res-writing，W1 Q66 15 + W2 Q67 25），初始 0/40，交卷后与自评 select 变更时经 renderResult 实时更新；模型 exam.writingScore=40、build-report distribution.self.writing 同步带口径。"
+  ]
+}

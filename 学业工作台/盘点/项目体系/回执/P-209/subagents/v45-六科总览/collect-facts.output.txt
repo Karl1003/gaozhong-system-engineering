@@ -1,0 +1,560 @@
+## 采集器输出（collect-facts.mjs 实跑，数字以 JSON 字段/SPEC 正则为准）
+
+### 表 A · 主表数字（脚本抓取）
+
+| 包 | 学科 | 卷别 | 题量 | 总分 | 自动(题/分) | 自评(题/分) | 时长(分) | 验收 pass/total | 步骤 | 截图 | page/console err | index.html B | KaTeX命中 | img | localStorage |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: |
+| v39 | 化学 | HB-016 · 2024 湖北化学 | 19 | 100 | 15/45 | 4/55 | 75 | 87/87 | 7 | 5 | 0/0 | 276763 | 0 | 325 | 4 |
+| v40 | 化学 | HB-016 · 2024 湖北化学 | 19 | 100 | 15/45 | 4/55 | 75 | 109/109 | 10 | 7 | 0/0 | 284510 | 0 | 325 | 7 |
+| v41 | 生物 | HB-006 · 2026 湖北生物 | 22 | 100 | 18/36 | 4/64 | 75 | 102/102 | 10 | 9 | 0/0 | 177715 | 0 | 8 | 7 |
+| v42 | 语文 | HB-002 · 2026 湖北语文（新高考 I 卷） | 22 | 150 | 9/27 | 13/123 | 150 | 103/103 | 8 | 5 | 报告无独立字段 | 269541 | 0 | 0 | 7 |
+| v43 | 物理 | HB-005 · 2026 湖北物理 | 15 | 100 | 10/40 | 5/60 | 75 | 220/220 | 8 | 5 | 报告无独立字段 | 1058378 | 1215 | 12 | 5 |
+| v44 | 数学 | HB-001 · 2026 湖北数学（新高考 I 卷） | 19 | 150 | 11/58 | 8/92 | 120 | 218/218 | 8 | 6 | 0/0 | 2421212 | 3040 | 1 | 6 |
+| v45 | 英语 | HB-003 · 2026 新高考 I 卷英语（回忆版·非听力裁剪卷） | 47 | 120 | 35/65 | 12/55 | 100 | 待验收（无 report） | 计划8 | 0 | 报告无独立字段 | — | 0 | — | — |
+
+> 注：KaTeX命中＝index.html 内 `katex` 字符串出现次数（含内联 CSS 类名/字体名），不等于公式段数；公式段数以 build-report.counts.katexRendered 为准（v43=387、v44=1298）。v42/v43 verify-report 无顶层 pageErrors/consoleErrors 数组，错误数以运行态断言与回执为准（均记 0）。
+
+### 表 B · 并行/候选窗（不计入六科统计）
+
+| 包 | 说明 | verify 结果 | 断言 | 步/截图 | index.html B | parity/v1 | gates/外部校验 |
+| --- | --- | --- | ---: | ---: | ---: | --- | --- |
+| v44F v44-化学2024正式化 | 并行窗 D4 正式化候选（外部 meta 校验/v1 兼容），不计入六科闭环统计 | overallPass=true | — | ?/0 | — | v1Compat=11/11 | A_externalMetaAndInstances=true；B_v1CompatSelftest=true；C_hb016SampleIntegrity=true；{"ajvV37Errors":0,"ajvV39Errors":0,"ajvV40Errors":0,"pythonErrors":0,"pinFailures":0,"deepequalMismatchesV39":0,"deepequalMismatchesV40":0,"omittedSubQuestionCountsV39":19,"omittedSubQuestionCountsV40":19} |
+| v42Q10 v42-语文Q10口径对齐候选 | 语文 Q10 断句 multi-exact 口径对齐候选（用户 2027-01-02 裁定口径 B；v42 原包冻结不作正式化依据），不计入六科统计 | PASS | 108/108 | 8/5 | 279511 | parity=PASS | — |
+
+### 表 C · build-report counts 原样摘录
+
+```json
+// v39 v39-化学2024限时模考闭环
+{"questions":19,"singleChoice":15,"freeResponse":4,"subQuestions":19,"images":325,"totalScore":100,"durationMinutes":75,"answerKey":"C,D,B,B,A,B,A,B,D,C,C,D,C,B,B"}
+// v40 v40-化学2024回炉复测闭环
+{"questions":19,"singleChoice":15,"freeResponse":4,"subQuestions":19,"images":325,"totalScore":100,"durationMinutes":75,"answerKey":"C,D,B,B,A,B,A,B,D,C,C,D,C,B,B"}
+// v41 v41-生物2026限时模考闭环
+{"questions":22,"singleChoice":18,"freeResponse":4,"subQuestions":18,"images":8,"tables":3,"totalScore":100,"durationMinutes":75,"answerKey":"A,C,A,A,D,B,D,B,B,D,A,C,D,C,D,C,C,B"}
+// v42 v42-语文2026限时模考闭环
+{"questions":22,"singleChoice":9,"freeResponse":13,"essay":1,"fill":1,"passages":5,"sections":7,"totalScore":150,"objectiveScore":27,"subjectiveScore":123,"durationMinutes":150,"answerKey":"C,D,A,D,C,A,D,D,B"}
+// v43 v43-物理2026限时模考闭环
+{"questions":15,"single":7,"multi":3,"freeResponse":5,"scoreTotal":100,"objectiveScore":40,"subjectiveScore":60,"durationMinutes":75,"figures":12,"figureFiles":12,"figureQuestions":11,"fignotes":9,"katexRendered":387}
+// v44 v44-数学2026限时模考闭环
+{"questions":19,"single":8,"multi":3,"fill":3,"subjective":5,"choice":11,"selfScore":8,"scoreTotal":150,"objectiveScore":58,"subjectiveScore":92,"durationMinutes":120,"figures":1,"figureFiles":1,"figureQuestions":1,"fignotes":0,"katexRendered":1298,"katexErrors":0,"displayMath":0,"stemCharsMin":16,"stemCharsMax":406,"stemCharsMinQuestion":9,"stemCharsMaxQuestion":19}
+// v45 SPEC 契约数字（无 build-report）
+{"questions":"47","totalScore":"120","durationMinutes":"100","autoQuestions":"35","autoScore":"65","selfQuestions":"12","selfScore":"55","stepsPlanned":"8","shotsPlanned":"6","katex":0,"figures":0,"materials":"7","listeningCutScore":"30"}
+```
+
+### 表 D · 各包 data/exam-model-v1.json.exam 关键字段
+
+| 包 | version | storageKey | review.rule | durationNote | scoreNote（截断 120 字） |
+| --- | --- | --- | --- | --- | --- |
+| v39 | v39-chem2024-exam-v1 | p209-v39-chem2024-exam-v1 | null | 湖北省教育考试院 2024 年普通高考考试时间表核定化学 75 分钟（详见回执/P-209/20261231-湖北高考六科考试时长官方核定.md）；本隔离小样不做限时、不判分。 |  |
+| v40 | v40-chem2024-exam-v1 | p209-v40-chem2024-exam-v1 | R2_RELEARN | 湖北省教育考试院 2024 年普通高考考试时间表核定化学 75 分钟（详见回执/P-209/20261231-湖北高考六科考试时长官方核定.md）；本隔离小样不做限时、不判分。 |  |
+| v41 | v41-bio2026-exam-v1 | p209-v41-bio2026-exam-v1 | R2_RELEARN | 源文：75 分钟 | 非选择题 4 题共 64 分，源文未逐题标分；本页按各 16 分均分用于整题自评显示，仅隔离演练，不代表官方评分细则。 |
+| v42 | v42-yuwen2026-exam-v1 | p209-v42-yuwen2026-exam-v1 | R2_RELEARN | HB-002 源文 L31 原句「本试卷共10页,22小题,满分150分。考试用时150分钟。」；题库 JSON 无时长字段 | 选择题 9 题 × 3 分 = 27 分自动判分；非选择题 13 题（简答/默写 12 题 63 分 + 作文 60 分）共 123 分只做整题自评，逐题分值取自源文每题标分，不自动给分、不代表官方评分细则。 |
+| v43 | v43-wuli2026-exam-v1 | p209-v43-wuli2026-exam-v1 | R2_RELEARN | 本试卷满分100分,考试时间75分钟。 | 选择题 10 题共 40 分：单选 7 题×4 分自动判分；多选 3 题×4 分，全对 4 分、选对但不全 2 分、有错选 0 分（自动判分）。非选择题 5 题共 60 分（Q11 8 / Q12 9 / Q13 9 / Q14 16 / … |
+| v44 | v44-shuxue2026-exam-v1 | p209-v44-shuxue2026-exam-v1 | R2_RELEARN | 源 MD 未载考试时长（全文“分钟”0 次）；按 2026 新课标Ⅰ卷数学科目 120 分钟设定（待核 U-Time，D 项），非源卷引文。 | 选择题 11 题共 58 分：单选 8 题×5 分自动判分（40 分）；多选 3 题×6 分，全对 6 分、部分选对按 6×选对个数÷正确项数 折算、有错选或不选 0 分（18 分，自动判分，比例细则待核 U-Multi）。填空 3 题×5… |
+| v45 | （无 data model） | | | | |
+
+
+```json
+{
+  "generatedAt": "2027-01-02T11:14:25.875Z",
+  "trialDir": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑",
+  "main": [
+    {
+      "key": "v39",
+      "dir": "v39-化学2024限时模考闭环",
+      "subject": "化学",
+      "paper": "HB-016 · 2024 湖北化学",
+      "role": "整卷限时模考闭环（19 题；v40 为同卷回炉复测增强包）",
+      "status": "隔离样板已验收",
+      "exists": true,
+      "indexHtml": {
+        "bytes": 276763,
+        "katexHits": 0,
+        "imgTags": 325,
+        "localStorageHits": 4,
+        "externalHttpRefs": 0,
+        "fetchXhr": 0
+      },
+      "assetsFiles": 325,
+      "readme": true,
+      "spec": false,
+      "model": {
+        "version": "v39-chem2024-exam-v1",
+        "storageKey": "p209-v39-chem2024-exam-v1",
+        "questionCount": null,
+        "totalScore": 100,
+        "durationMinutes": 75,
+        "objectiveCount": 15,
+        "objectiveScore": 45,
+        "subjectiveCount": 4,
+        "subjectiveScore": 55,
+        "answerKind": null,
+        "durationNote": "湖北省教育考试院 2024 年普通高考考试时间表核定化学 75 分钟（详见回执/P-209/20261231-湖北高考六科考试时长官方核定.md）；本隔离小样不做限时、不判分。",
+        "scoreNote": null,
+        "reviewRule": null
+      },
+      "build": {
+        "ok": null,
+        "verdict": null,
+        "assertionCount": null,
+        "counts": {
+          "questions": 19,
+          "singleChoice": 15,
+          "freeResponse": 4,
+          "subQuestions": 19,
+          "images": 325,
+          "totalScore": 100,
+          "durationMinutes": 75,
+          "answerKey": "C,D,B,B,A,B,A,B,D,C,C,D,C,B,B"
+        }
+      },
+      "verify": {
+        "ok": null,
+        "verdict": null,
+        "assertions": 87,
+        "assertionsPassed": 87,
+        "passed": 87,
+        "failed": null,
+        "steps": 7,
+        "screenshots": 5,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "browser": null,
+        "checkedAt": null
+      },
+      "edgePngFiles": 5
+    },
+    {
+      "key": "v40",
+      "dir": "v40-化学2024回炉复测闭环",
+      "subject": "化学",
+      "paper": "HB-016 · 2024 湖北化学",
+      "role": "整卷 + R2 回炉复测闭环（状态键升级，题面/分值同 v39）",
+      "status": "隔离样板已验收",
+      "exists": true,
+      "indexHtml": {
+        "bytes": 284510,
+        "katexHits": 0,
+        "imgTags": 325,
+        "localStorageHits": 7,
+        "externalHttpRefs": 0,
+        "fetchXhr": 0
+      },
+      "assetsFiles": 325,
+      "readme": true,
+      "spec": false,
+      "model": {
+        "version": "v40-chem2024-exam-v1",
+        "storageKey": "p209-v40-chem2024-exam-v1",
+        "questionCount": null,
+        "totalScore": 100,
+        "durationMinutes": 75,
+        "objectiveCount": 15,
+        "objectiveScore": 45,
+        "subjectiveCount": 4,
+        "subjectiveScore": 55,
+        "answerKind": null,
+        "durationNote": "湖北省教育考试院 2024 年普通高考考试时间表核定化学 75 分钟（详见回执/P-209/20261231-湖北高考六科考试时长官方核定.md）；本隔离小样不做限时、不判分。",
+        "scoreNote": null,
+        "reviewRule": "R2_RELEARN"
+      },
+      "build": {
+        "ok": null,
+        "verdict": null,
+        "assertionCount": null,
+        "counts": {
+          "questions": 19,
+          "singleChoice": 15,
+          "freeResponse": 4,
+          "subQuestions": 19,
+          "images": 325,
+          "totalScore": 100,
+          "durationMinutes": 75,
+          "answerKey": "C,D,B,B,A,B,A,B,D,C,C,D,C,B,B"
+        }
+      },
+      "verify": {
+        "ok": null,
+        "verdict": null,
+        "assertions": 109,
+        "assertionsPassed": 109,
+        "passed": 109,
+        "failed": null,
+        "steps": 10,
+        "screenshots": 7,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "browser": null,
+        "checkedAt": null
+      },
+      "edgePngFiles": 7
+    },
+    {
+      "key": "v41",
+      "dir": "v41-生物2026限时模考闭环",
+      "subject": "生物",
+      "paper": "HB-006 · 2026 湖北生物",
+      "role": "整卷限时模考 + 回炉复测",
+      "status": "隔离样板已验收",
+      "exists": true,
+      "indexHtml": {
+        "bytes": 177715,
+        "katexHits": 0,
+        "imgTags": 8,
+        "localStorageHits": 7,
+        "externalHttpRefs": 0,
+        "fetchXhr": 0
+      },
+      "assetsFiles": 8,
+      "readme": true,
+      "spec": false,
+      "model": {
+        "version": "v41-bio2026-exam-v1",
+        "storageKey": "p209-v41-bio2026-exam-v1",
+        "questionCount": null,
+        "totalScore": 100,
+        "durationMinutes": 75,
+        "objectiveCount": 18,
+        "objectiveScore": 36,
+        "subjectiveCount": 4,
+        "subjectiveScore": 64,
+        "answerKind": null,
+        "durationNote": "源文：75 分钟",
+        "scoreNote": "非选择题 4 题共 64 分，源文未逐题标分；本页按各 16 分均分用于整题自评显示，仅隔离演练，不代表官方评分细则。",
+        "reviewRule": "R2_RELEARN"
+      },
+      "build": {
+        "ok": null,
+        "verdict": null,
+        "assertionCount": null,
+        "counts": {
+          "questions": 22,
+          "singleChoice": 18,
+          "freeResponse": 4,
+          "subQuestions": 18,
+          "images": 8,
+          "tables": 3,
+          "totalScore": 100,
+          "durationMinutes": 75,
+          "answerKey": "A,C,A,A,D,B,D,B,B,D,A,C,D,C,D,C,C,B"
+        }
+      },
+      "verify": {
+        "ok": null,
+        "verdict": null,
+        "assertions": 102,
+        "assertionsPassed": 102,
+        "passed": 102,
+        "failed": null,
+        "steps": 10,
+        "screenshots": 9,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "browser": null,
+        "checkedAt": null
+      },
+      "edgePngFiles": 9
+    },
+    {
+      "key": "v42",
+      "dir": "v42-语文2026限时模考闭环",
+      "subject": "语文",
+      "paper": "HB-002 · 2026 湖北语文（新高考 I 卷）",
+      "role": "整卷限时模考 + 回炉复测",
+      "status": "隔离样板已验收",
+      "exists": true,
+      "indexHtml": {
+        "bytes": 269541,
+        "katexHits": 0,
+        "imgTags": 0,
+        "localStorageHits": 7,
+        "externalHttpRefs": 0,
+        "fetchXhr": 0
+      },
+      "assetsFiles": 0,
+      "readme": true,
+      "spec": false,
+      "model": {
+        "version": "v42-yuwen2026-exam-v1",
+        "storageKey": "p209-v42-yuwen2026-exam-v1",
+        "questionCount": null,
+        "totalScore": 150,
+        "durationMinutes": 150,
+        "objectiveCount": 9,
+        "objectiveScore": 27,
+        "subjectiveCount": 13,
+        "subjectiveScore": 123,
+        "answerKind": null,
+        "durationNote": "HB-002 源文 L31 原句「本试卷共10页,22小题,满分150分。考试用时150分钟。」；题库 JSON 无时长字段",
+        "scoreNote": "选择题 9 题 × 3 分 = 27 分自动判分；非选择题 13 题（简答/默写 12 题 63 分 + 作文 60 分）共 123 分只做整题自评，逐题分值取自源文每题标分，不自动给分、不代表官方评分细则。",
+        "reviewRule": "R2_RELEARN"
+      },
+      "build": {
+        "ok": null,
+        "verdict": null,
+        "assertionCount": null,
+        "counts": {
+          "questions": 22,
+          "singleChoice": 9,
+          "freeResponse": 13,
+          "essay": 1,
+          "fill": 1,
+          "passages": 5,
+          "sections": 7,
+          "totalScore": 150,
+          "objectiveScore": 27,
+          "subjectiveScore": 123,
+          "durationMinutes": 150,
+          "answerKey": "C,D,A,D,C,A,D,D,B"
+        }
+      },
+      "verify": {
+        "ok": null,
+        "verdict": null,
+        "assertions": 103,
+        "assertionsPassed": 103,
+        "passed": null,
+        "failed": null,
+        "steps": 8,
+        "screenshots": 5,
+        "pageErrors": null,
+        "consoleErrors": null,
+        "browser": null,
+        "checkedAt": "2027-01-01T03:57:04.530Z"
+      },
+      "edgePngFiles": 5
+    },
+    {
+      "key": "v43",
+      "dir": "v43-物理2026限时模考闭环",
+      "subject": "物理",
+      "paper": "HB-005 · 2026 湖北物理",
+      "role": "整卷限时模考 + 多选部分分 + 图 + KaTeX",
+      "status": "隔离样板已验收",
+      "exists": true,
+      "indexHtml": {
+        "bytes": 1058378,
+        "katexHits": 1215,
+        "imgTags": 12,
+        "localStorageHits": 5,
+        "externalHttpRefs": 0,
+        "fetchXhr": 0
+      },
+      "assetsFiles": 12,
+      "readme": true,
+      "spec": true,
+      "model": {
+        "version": "v43-wuli2026-exam-v1",
+        "storageKey": "p209-v43-wuli2026-exam-v1",
+        "questionCount": null,
+        "totalScore": 100,
+        "durationMinutes": 75,
+        "objectiveCount": 10,
+        "objectiveScore": 40,
+        "subjectiveCount": 5,
+        "subjectiveScore": 60,
+        "answerKind": null,
+        "durationNote": "本试卷满分100分,考试时间75分钟。",
+        "scoreNote": "选择题 10 题共 40 分：单选 7 题×4 分自动判分；多选 3 题×4 分，全对 4 分、选对但不全 2 分、有错选 0 分（自动判分）。非选择题 5 题共 60 分（Q11 8 / Q12 9 / Q13 9 / Q14 16 / Q15 18）整题自评，不拆小问均分，不代表官方评分细则。",
+        "reviewRule": "R2_RELEARN"
+      },
+      "build": {
+        "ok": true,
+        "verdict": null,
+        "assertionCount": 59,
+        "counts": {
+          "questions": 15,
+          "single": 7,
+          "multi": 3,
+          "freeResponse": 5,
+          "scoreTotal": 100,
+          "objectiveScore": 40,
+          "subjectiveScore": 60,
+          "durationMinutes": 75,
+          "figures": 12,
+          "figureFiles": 12,
+          "figureQuestions": 11,
+          "fignotes": 9,
+          "katexRendered": 387
+        }
+      },
+      "verify": {
+        "ok": true,
+        "verdict": null,
+        "assertions": 220,
+        "assertionsPassed": 220,
+        "passed": null,
+        "failed": 0,
+        "steps": 8,
+        "screenshots": 5,
+        "pageErrors": null,
+        "consoleErrors": null,
+        "browser": "Edg/157.0.4341.42",
+        "checkedAt": "2027-01-02T09:34:08.916Z"
+      },
+      "edgePngFiles": 5
+    },
+    {
+      "key": "v44",
+      "dir": "v44-数学2026限时模考闭环",
+      "subject": "数学",
+      "paper": "HB-001 · 2026 湖北数学（新高考 I 卷）",
+      "role": "整卷限时模考 + 多选比例部分分 + 填空自评 + KaTeX",
+      "status": "隔离样板已验收",
+      "exists": true,
+      "indexHtml": {
+        "bytes": 2421212,
+        "katexHits": 3040,
+        "imgTags": 1,
+        "localStorageHits": 6,
+        "externalHttpRefs": 0,
+        "fetchXhr": 0
+      },
+      "assetsFiles": 1,
+      "readme": true,
+      "spec": true,
+      "model": {
+        "version": "v44-shuxue2026-exam-v1",
+        "storageKey": "p209-v44-shuxue2026-exam-v1",
+        "questionCount": null,
+        "totalScore": 150,
+        "durationMinutes": 120,
+        "objectiveCount": 11,
+        "objectiveScore": 58,
+        "subjectiveCount": 5,
+        "subjectiveScore": 92,
+        "answerKind": null,
+        "durationNote": "源 MD 未载考试时长（全文“分钟”0 次）；按 2026 新课标Ⅰ卷数学科目 120 分钟设定（待核 U-Time，D 项），非源卷引文。",
+        "scoreNote": "选择题 11 题共 58 分：单选 8 题×5 分自动判分（40 分）；多选 3 题×6 分，全对 6 分、部分选对按 6×选对个数÷正确项数 折算、有错选或不选 0 分（18 分，自动判分，比例细则待核 U-Multi）。填空 3 题×5 分（Q12—Q14，共 15 分）与解答 5 题（Q15 13 / Q16 15 / Q17 15 / Q18 17 / Q19 17，共 77 分）合计 8 题 92 分整题自评：参考答案含 LaTeX，不做文本等价比对，不拆小问均分，不代表官方评分细则；填空与解答不进回炉。",
+        "reviewRule": "R2_RELEARN"
+      },
+      "build": {
+        "ok": true,
+        "verdict": null,
+        "assertionCount": 103,
+        "counts": {
+          "questions": 19,
+          "single": 8,
+          "multi": 3,
+          "fill": 3,
+          "subjective": 5,
+          "choice": 11,
+          "selfScore": 8,
+          "scoreTotal": 150,
+          "objectiveScore": 58,
+          "subjectiveScore": 92,
+          "durationMinutes": 120,
+          "figures": 1,
+          "figureFiles": 1,
+          "figureQuestions": 1,
+          "fignotes": 0,
+          "katexRendered": 1298,
+          "katexErrors": 0,
+          "displayMath": 0,
+          "stemCharsMin": 16,
+          "stemCharsMax": 406,
+          "stemCharsMinQuestion": 9,
+          "stemCharsMaxQuestion": 19
+        }
+      },
+      "verify": {
+        "ok": true,
+        "verdict": null,
+        "assertions": 218,
+        "assertionsPassed": 218,
+        "passed": null,
+        "failed": 0,
+        "steps": 8,
+        "screenshots": 6,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "browser": "Edg/157.0.4341.42",
+        "checkedAt": "2027-01-02T10:40:35.021Z"
+      },
+      "edgePngFiles": 6
+    },
+    {
+      "key": "v45",
+      "dir": "v45-英语2026非听力限时模考闭环",
+      "subject": "英语",
+      "paper": "HB-003 · 2026 新高考 I 卷英语（回忆版·非听力裁剪卷）",
+      "role": "非听力裁剪卷 47 题/120 分；SPEC 已定，产物待主对话验收",
+      "status": "本轮新建（待验收）",
+      "exists": true,
+      "indexHtml": null,
+      "assetsFiles": 0,
+      "readme": false,
+      "spec": true,
+      "edgePngFiles": 0,
+      "specFacts": {
+        "questions": "47",
+        "totalScore": "120",
+        "durationMinutes": "100",
+        "autoQuestions": "35",
+        "autoScore": "65",
+        "selfQuestions": "12",
+        "selfScore": "55",
+        "stepsPlanned": "8",
+        "shotsPlanned": "6",
+        "katex": 0,
+        "figures": 0,
+        "materials": "7",
+        "listeningCutScore": "30"
+      }
+    }
+  ],
+  "parallel": [
+    {
+      "key": "v44F",
+      "dir": "v44-化学2024正式化",
+      "kind": "formalization",
+      "note": "并行窗 D4 正式化候选（外部 meta 校验/v1 兼容），不计入六科闭环统计",
+      "exists": true,
+      "overallPass": true,
+      "result": null,
+      "version": null,
+      "assertions": null,
+      "assertionsPassed": null,
+      "steps": null,
+      "screenshots": 0,
+      "htmlBytes": null,
+      "parity": null,
+      "gates": {
+        "A_externalMetaAndInstances": true,
+        "B_v1CompatSelftest": true,
+        "C_hb016SampleIntegrity": true
+      },
+      "v1Compat": "11/11",
+      "externalCounts": {
+        "ajvV37Errors": 0,
+        "ajvV39Errors": 0,
+        "ajvV40Errors": 0,
+        "pythonErrors": 0,
+        "pinFailures": 0,
+        "deepequalMismatchesV39": 0,
+        "deepequalMismatchesV40": 0,
+        "omittedSubQuestionCountsV39": 19,
+        "omittedSubQuestionCountsV40": 19
+      }
+    },
+    {
+      "key": "v42Q10",
+      "dir": "v42-语文Q10口径对齐候选",
+      "kind": "candidate",
+      "note": "语文 Q10 断句 multi-exact 口径对齐候选（用户 2027-01-02 裁定口径 B；v42 原包冻结不作正式化依据），不计入六科统计",
+      "exists": true,
+      "overallPass": null,
+      "result": "PASS",
+      "version": "v42-yuwen2026-exam-v1-q10align-candidate",
+      "assertions": 108,
+      "assertionsPassed": 108,
+      "steps": 8,
+      "screenshots": 5,
+      "htmlBytes": 279511,
+      "parity": "PASS",
+      "gates": null,
+      "v1Compat": null,
+      "externalCounts": null
+    }
+  ]
+}
+```

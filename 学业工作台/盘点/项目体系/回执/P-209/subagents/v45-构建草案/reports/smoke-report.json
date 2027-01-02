@@ -1,0 +1,419 @@
+{
+  "ok": true,
+  "pass": 70,
+  "total": 70,
+  "pageErrors": [],
+  "consoleErrors": [],
+  "logErrors": [],
+  "screenshots": [
+    {
+      "name": "edge-entry.png",
+      "bytes": 266785
+    },
+    {
+      "name": "edge-exam-q44.png",
+      "bytes": 159380
+    },
+    {
+      "name": "edge-exam-q36.png",
+      "bytes": 203788
+    },
+    {
+      "name": "edge-result.png",
+      "bytes": 199777
+    },
+    {
+      "name": "edge-result-q63.png",
+      "bytes": 191842
+    },
+    {
+      "name": "edge-result-q66.png",
+      "bytes": 195827
+    },
+    {
+      "name": "edge-retest-partial.png",
+      "bytes": 183235
+    },
+    {
+      "name": "edge-selfscore.png",
+      "bytes": 200639
+    },
+    {
+      "name": "edge-after-reset.png",
+      "bytes": 179049
+    }
+  ],
+  "edge": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+  "viewport": "1280x980",
+  "results": [
+    {
+      "name": "step1 title 含 2026/英语",
+      "pass": true,
+      "extra": "2026 新高考Ⅰ卷英语（HB-003）非听力裁剪卷 · 限时模考 v45（隔离样板）"
+    },
+    {
+      "name": "step1 计数 examCards=47",
+      "pass": true,
+      "extra": 47
+    },
+    {
+      "name": "step1 计数 resultCards=47",
+      "pass": true,
+      "extra": 47
+    },
+    {
+      "name": "step1 计数 materials=90",
+      "pass": true,
+      "extra": 90
+    },
+    {
+      "name": "step1 计数 radios=155",
+      "pass": true,
+      "extra": 155
+    },
+    {
+      "name": "step1 计数 checkboxes=0",
+      "pass": true,
+      "extra": 0
+    },
+    {
+      "name": "step1 计数 textareas=12",
+      "pass": true,
+      "extra": 12
+    },
+    {
+      "name": "step1 计数 selfScores=12",
+      "pass": true,
+      "extra": 12
+    },
+    {
+      "name": "step1 计数 reasonSelects=35",
+      "pass": true,
+      "extra": 35
+    },
+    {
+      "name": "step1 计数 navItems=47",
+      "pass": true,
+      "extra": 47
+    },
+    {
+      "name": "step1 计数 figures=0",
+      "pass": true,
+      "extra": 0
+    },
+    {
+      "name": "step1 计数 fignotes=0",
+      "pass": true,
+      "extra": 0
+    },
+    {
+      "name": "step1 计数 pages=1",
+      "pass": true,
+      "extra": 1
+    },
+    {
+      "name": "step1 计数 entry=1",
+      "pass": true,
+      "extra": 1
+    },
+    {
+      "name": "step1 计数 exam=1",
+      "pass": true,
+      "extra": 1
+    },
+    {
+      "name": "step1 计数 result=1",
+      "pass": true,
+      "extra": 1
+    },
+    {
+      "name": "step1 计数 modal=1",
+      "pass": true,
+      "extra": 1
+    },
+    {
+      "name": "step1 timer 100:00",
+      "pass": true,
+      "extra": "100:00"
+    },
+    {
+      "name": "step1 katexRendered=0",
+      "pass": true,
+      "extra": 0
+    },
+    {
+      "name": "step1 横幅五要素",
+      "pass": true,
+      "extra": "非听力裁剪卷 · 120 分 · 47 题 · 回忆版 · 非官方全卷\n不含听力 30 分（原卷听力 1—20 题需音频，工程无音频、已整体裁掉，不伪造）；题号沿用原卷 21—67；时限 100 分钟（设定值 U-Time，源 MD 未载时长，待核）。"
+    },
+    {
+      "name": "step1 无 undefined/NaN/[object Object]",
+      "pass": true,
+      "extra": null
+    },
+    {
+      "name": "step1 进度 0/47",
+      "pass": true,
+      "extra": "已答 0/47"
+    },
+    {
+      "name": "step2 作答视图可见",
+      "pass": true,
+      "extra": null
+    },
+    {
+      "name": "step2 进度 0/47",
+      "pass": true,
+      "extra": "已答 0/47"
+    },
+    {
+      "name": "step2 计时 100:00/99:59",
+      "pass": true,
+      "extra": "100:00"
+    },
+    {
+      "name": "step3 进度 36/47",
+      "pass": true,
+      "extra": "已答 36/47"
+    },
+    {
+      "name": "step3 导航定位 Q44",
+      "pass": true,
+      "extra": {
+        "visible": true,
+        "current": "true"
+      }
+    },
+    {
+      "name": "step4 仍是作答视图",
+      "pass": true,
+      "extra": null
+    },
+    {
+      "name": "step4 进度 36/47",
+      "pass": true,
+      "extra": "已答 36/47"
+    },
+    {
+      "name": "step4 Q23=B 恢复",
+      "pass": true,
+      "extra": null
+    },
+    {
+      "name": "step4 Q56 文本恢复",
+      "pass": true,
+      "extra": "to be held"
+    },
+    {
+      "name": "step4 计时继续（非 100:00）",
+      "pass": true,
+      "extra": "99:56"
+    },
+    {
+      "name": "step5 确认文案含 客观未答1/主观未填10",
+      "pass": true,
+      "extra": "客观题未答 1 题；主观题未填 10 题，仍要交卷吗？（未答客观题计 0 分；主观题可交卷后自评。）"
+    },
+    {
+      "name": "step5 结果视图",
+      "pass": true,
+      "extra": null
+    },
+    {
+      "name": "step5 客观 59/65",
+      "pass": true,
+      "extra": "客观 59/65"
+    },
+    {
+      "name": "step5 自评 0/55",
+      "pass": true,
+      "extra": "自评 0/55"
+    },
+    {
+      "name": "step5 总分 59/120",
+      "pass": true,
+      "extra": "总分 59/120"
+    },
+    {
+      "name": "step5 对32 错2 未答1",
+      "pass": true,
+      "extra": "对 32 · 错 2 · 未答 1"
+    },
+    {
+      "name": "step5 回炉 3/0",
+      "pass": true,
+      "extra": "待回炉 3 · 已通过 0"
+    },
+    {
+      "name": "step5 写作小计 0/40",
+      "pass": true,
+      "extra": "写作小计 0/40"
+    },
+    {
+      "name": "step5 Q23 bad",
+      "pass": true,
+      "extra": "mark bad"
+    },
+    {
+      "name": "step5 Q25 blank",
+      "pass": true,
+      "extra": "mark blank"
+    },
+    {
+      "name": "step5 Q44 bad",
+      "pass": true,
+      "extra": "mark bad"
+    },
+    {
+      "name": "step6 模态 3 题 Q23/25/44",
+      "pass": true,
+      "extra": 3
+    },
+    {
+      "name": "step6 题目集合 23,25,44",
+      "pass": true,
+      "extra": "23,25,44"
+    },
+    {
+      "name": "step6 Q23 未选提示",
+      "pass": true,
+      "extra": "请先选择答案"
+    },
+    {
+      "name": "step6 未选不记次",
+      "pass": true,
+      "extra": null
+    },
+    {
+      "name": "step6 Q23 A 未通过（第 1 次）",
+      "pass": true,
+      "extra": "未通过（第 1 次）：你的答案 A，正确答案 C，请回看解析后重试。"
+    },
+    {
+      "name": "step6 答错弹出错因 select（之前未选）",
+      "pass": true,
+      "extra": null
+    },
+    {
+      "name": "step6 Q23 C 通过 attempts=2",
+      "pass": true,
+      "extra": {
+        "f": "通过（第 2 次提交）：你的答案 C，正确答案 C。",
+        "attempts": 2,
+        "passed": true
+      }
+    },
+    {
+      "name": "step6 Q44 C 通过 attempts=1",
+      "pass": true,
+      "extra": {
+        "attempts": 1,
+        "passed": true
+      }
+    },
+    {
+      "name": "step6 关闭后 待回炉1 已通过2",
+      "pass": true,
+      "extra": "待回炉 1 · 已通过 2"
+    },
+    {
+      "name": "step7 Q56 非法 99 夹到 1.5",
+      "pass": true,
+      "extra": "1.5"
+    },
+    {
+      "name": "step7 语法填空 8.5/15",
+      "pass": true,
+      "extra": "8.5/15"
+    },
+    {
+      "name": "step7 写作 W1 12/15",
+      "pass": true,
+      "extra": "12/15"
+    },
+    {
+      "name": "step7 写作 W2 0/25",
+      "pass": true,
+      "extra": "0/25"
+    },
+    {
+      "name": "step7 写作小计 12/40（连续串+全文可见）",
+      "pass": true,
+      "extra": "写作小计 12/40"
+    },
+    {
+      "name": "step7 自评 20.5/55",
+      "pass": true,
+      "extra": "自评 20.5/55"
+    },
+    {
+      "name": "step7 总分 79.5/120",
+      "pass": true,
+      "extra": "总分 79.5/120"
+    },
+    {
+      "name": "step7 刷新后保持 79.5/120",
+      "pass": true,
+      "extra": {
+        "total": "总分 79.5/120",
+        "sub": "自评 20.5/55",
+        "writing": "写作小计 12/40",
+        "resultVisible": true
+      }
+    },
+    {
+      "name": "step7 刷新后写作小计仍 12/40",
+      "pass": true,
+      "extra": "写作小计 12/40"
+    },
+    {
+      "name": "step8 回入口",
+      "pass": true,
+      "extra": null
+    },
+    {
+      "name": "step8 进度 0/47",
+      "pass": true,
+      "extra": "已答 0/47"
+    },
+    {
+      "name": "step8 计时 100:00",
+      "pass": true,
+      "extra": "100:00"
+    },
+    {
+      "name": "step8 回炉 0/0",
+      "pass": true,
+      "extra": "待回炉 0 · 已通过 0"
+    },
+    {
+      "name": "step8 storage 已清",
+      "pass": true,
+      "extra": null
+    },
+    {
+      "name": "step8 重新开始 0/47",
+      "pass": true,
+      "extra": {
+        "exam": true,
+        "progress": "已答 0/47",
+        "timer": "100:00"
+      }
+    },
+    {
+      "name": "step8 重新计时 100:00/99:59",
+      "pass": true,
+      "extra": "100:00"
+    },
+    {
+      "name": "全程 pageerror=0",
+      "pass": true,
+      "extra": []
+    },
+    {
+      "name": "全程 console.error=0",
+      "pass": true,
+      "extra": []
+    }
+  ]
+}

@@ -1,0 +1,2419 @@
+{
+  "schema": "exam-model-v1",
+  "version": "v45-yingyu2026-exam-v1",
+  "builtAt": "2027-01-02",
+  "exam": {
+    "id": "HB-003-2026-yingyu",
+    "title": "2026 新高考Ⅰ卷英语（HB-003）非听力裁剪卷 · 限时模考（v45 隔离样板）",
+    "subject": "英语",
+    "curriculum": "2026 新高考Ⅰ卷（湖北口径）",
+    "paperType": "非听力裁剪卷（回忆版，非官方全卷）",
+    "storageKey": "p209-v45-yingyu2026-exam-v1",
+    "version": "v45-yingyu2026-exam-v1",
+    "durationMin": 100,
+    "durationMs": 6000000,
+    "durationLabel": "100:00",
+    "timeNote": "100 分钟为设定值 U-Time：源 MD 未载考试时长（“分钟”仅 1 处为解析引文 a few minutes），非官方时长，待核。",
+    "totalScore": 120,
+    "objectiveScore": 65,
+    "subjectiveScore": 55,
+    "grammarScore": 15,
+    "writingScore": 40,
+    "writingQuestionIds": [
+      66,
+      67
+    ],
+    "writingBlockIds": [
+      "W1",
+      "W2"
+    ],
+    "objectiveCount": 35,
+    "subjectiveCount": 12,
+    "questionCount": 47,
+    "cutNote": {
+      "noListeningScore": 30,
+      "officialFullScore": 150,
+      "trimmedScore": 120,
+      "listeningRange": "原卷听力 1—20 题（每题 1.5 分，共 30 分）需音频，工程无音频、不处理、不伪造，整体裁掉",
+      "basis": "源 MD 标注「回忆版」（S5）；源 MD 无【答案】区，答案/解析来自题库 JSON（源自 HTML 打印版）；非官方发布全卷，仅为非听力裁剪部分的隔离试跑样机。"
+    },
+    "scoringNote": "客观题 35 题 65 分自动判分：阅读第一节 15×2.5=37.5、七选五 5×2.5=12.5、完形 15×1=15；自评题 12 题 55 分：语法填空 10×1.5=15（整题自评，## 并列答案仅作参考、不自动判分）、应用文 15、读后续写 25。",
+    "review": {
+      "rule": "R2_RELEARN",
+      "scope": "objective-only：仅 35 道客观题中得分低于题分者进回炉；语法填空与写作只自评、不进回炉（U-Fill/U-Writing）。",
+      "passCondition": "复测单选/七选五与正确答案完全一致（每题仅 1 个正确字母）；未选提交不记次。",
+      "storage": "localStorage-only"
+    }
+  },
+  "blocks": [
+    {
+      "id": "R1",
+      "name": "阅读理解·第一节",
+      "start": 21,
+      "end": 35,
+      "count": 15,
+      "perScore": 2.5,
+      "score": 37.5,
+      "judge": "auto",
+      "materialIds": [
+        "R1a",
+        "R1b",
+        "R1c",
+        "R1d"
+      ]
+    },
+    {
+      "id": "R2",
+      "name": "阅读理解·第二节（七选五）",
+      "start": 36,
+      "end": 40,
+      "count": 5,
+      "perScore": 2.5,
+      "score": 12.5,
+      "judge": "auto",
+      "materialIds": [
+        "G"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "完形填空",
+      "start": 41,
+      "end": 55,
+      "count": 15,
+      "perScore": 1,
+      "score": 15,
+      "judge": "auto",
+      "materialIds": [
+        "C"
+      ]
+    },
+    {
+      "id": "F",
+      "name": "语法填空",
+      "start": 56,
+      "end": 65,
+      "count": 10,
+      "perScore": 1.5,
+      "score": 15,
+      "judge": "self",
+      "materialIds": [
+        "F"
+      ]
+    },
+    {
+      "id": "W1",
+      "name": "应用文写作",
+      "start": 66,
+      "end": 66,
+      "count": 1,
+      "perScore": 15,
+      "score": 15,
+      "judge": "self",
+      "materialIds": []
+    },
+    {
+      "id": "W2",
+      "name": "读后续写",
+      "start": 67,
+      "end": 67,
+      "count": 1,
+      "perScore": 25,
+      "score": 25,
+      "judge": "self",
+      "materialIds": []
+    }
+  ],
+  "materials": [
+    {
+      "id": "R1a",
+      "questionIds": [
+        21,
+        22,
+        23
+      ],
+      "instruction": "阅读下列短文，从每题所给的 A、B、C、D 四个选项中选出最佳选项。",
+      "body": "【阅读材料】\nSoFi Stadium Events This Month\n\nSoFi Stadium is the go-to destination in the heart of Los Angeles for sports fans. Its calendar is always packed with headline-grabbing events.\n\nUpcoming Football Events\nLos Angeles Rams v Dallas Cowboys — Saturday, August 9, 4:00 PM\nLos Angeles Chargers v New Orleans Saints — Sunday, August 10, 5:00 PM\nLos Angeles Chargers v Los Angeles Rams — Saturday, August 16, 4:00 PM\nLos Angeles Rams v Houston Texans — Sunday, August 24, 1:25 PM\n\nNearby Hotels\nWhen attending an event at SoFi Stadium, you're just a short walk or ride from several comfortable and classy hotels. Right across the street, Sonder Lüm Hotel offers spacious rooms and a rooftop pool. A mile away, the H Hotel Los Angeles, with its stylish design, is ideal for a nice stay between events. For those seeking both comfort and convenience, the Renaissance Los Angeles Airport Hotel is just a short drive away. If you're willing to drive a little further, the Ritz-Carlton Los Angeles promises luxurious rooms and extensive leisure facilities — perfect for turning a game day into a great weekend escape.\n\nParking\nSoFi Stadium requires you to park strictly in your assigned zone, and guests must enter through the exact gate indicated on their color-coded digital parking pass. If you enter through the wrong access point, you'll be turned around and redirected — so plan ahead. Each parking zone consists of multiple lots, designed to efficiently manage traffic across the venue's network. Make sure to download your parking pass to your smartphone before arrival. Upon entering the correct zone, parking staff will guide you directly to a space. For those wishing to park near friends, all vehicles must have passes for the same zone and arrive together — spaces cannot be saved.",
+      "chars": 1821,
+      "instructionChars": 34,
+      "bodyChars": 1787
+    },
+    {
+      "id": "R1b",
+      "questionIds": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "instruction": "阅读下列短文，从每题所给的 A、B、C、D 四个选项中选出最佳选项。",
+      "body": "【阅读材料】\nNot long ago, my fifth-grade son Kevin asked me about the meaning of a word in a novel. \"Look it up,\" I responded. \"But my screen time is off,\" he said. I looked pointedly at the bookshelf that held at least three dictionaries, and Kevin sighed (叹气) dramatically. \"Can't you just use your phone?\" he asked. Suddenly it occurred to me that he did not even know how to use a dictionary.\n\nI took down one of the dictionaries, and we read it together for a few minutes before I handed it to him. It took him a few tries to find the word in question. While going through the pages, he kept saying, wide-eyed: \"How can there be this many words?\" After a while, he looked at me and asked, \"Do you know all these words, Mom?\" I smiled. \"I definitely do not know all these words,\" I said. \"But that's why this is one of my favorite books.\"\n\nI had my first dictionary as a gift for my 13th birthday. I decided that I wanted to learn as many words as I could and started marking every entry I looked up with a pencil to measure my progress. I continued to make these pencil marks for years, and when I went off to college, I packed that dictionary in my suitcase.\n\nKevin wanted to see the dictionary. I felt a small pain in my chest. The dictionary was stolen at the end of my freshman year of college. \"That's so sad,\" he said, \"but you still know all those words, even without the book.\" I realized that this was true. I still made it through the next three years of college, even without the book. And it wasn't, ultimately, the dictionary that got me there — not really.\n\nNow I understand that although my son may be learning differently, he is still learning. It's not about the words themselves or how we learn them, but the wanting to know them, the curiosity and the appetite.",
+      "chars": 1814,
+      "instructionChars": 34,
+      "bodyChars": 1780
+    },
+    {
+      "id": "R1c",
+      "questionIds": [
+        28,
+        29,
+        30,
+        31
+      ],
+      "instruction": "阅读下列短文，从每题所给的 A、B、C、D 四个选项中选出最佳选项。",
+      "body": "【阅读材料】\nIn line with longstanding initiatives to expand its green spaces, New York City is planting tens of thousands of trees each year. They provide shade, lower surface temperatures, absorb a surprising amount of airborne carbon, remove tiny pollutants, and provide wildlife habitat along with just plain beauty.\n\nSomething could go wrong, though, according to a new study. Oaks and sweetgums, which currently account for a majority of the city's trees, produce huge amounts of a chemical substance called isoprene. Harmless by itself, isoprene interacts rapidly with polluting nitrogen oxides released by vehicles, buildings and industry to form ground-level ozone (臭氧) — a major factor in many breathing problems.\n\nThe research, carried out by scientists at the Columbia Climate School and other institutions, found that if the city maintains past species patterns in new plantings, isoprene production in Manhattan in coming decades will go up by about 140%, and resulting summer ozone levels as much as 30%.\n\n\"We're all for planting more trees. They bring so many good things,\" said study coauthor Róisín Commane. \"But if we're not careful, we could make air quality worse.\"\n\nThe Parks Department is not oblivious to the issue. A study carried out by some of its researchers several years ago concluded that city trees did release isoprene. \"We didn't make a big deal of that,\" said Novem Auyeung, a Parks Department senior scientist. She said trees should not be viewed as the enemy. \"We could plant any trees we want to, if we just rethink our car-centric lifestyle,\" she said.\n\n\"We're not going to go cutting down any big old oaks,\" and neither will the department completely stop planting new ones, said Auyeung. \"You have to think about what you would lose if you do that.\" Oaks are keystone species, she pointed out, providing food and habitat for native insects, birds and other animals.",
+      "chars": 1934,
+      "instructionChars": 34,
+      "bodyChars": 1900
+    },
+    {
+      "id": "R1d",
+      "questionIds": [
+        32,
+        33,
+        34,
+        35
+      ],
+      "instruction": "阅读下列短文，从每题所给的 A、B、C、D 四个选项中选出最佳选项。",
+      "body": "【阅读材料】\nA team of Cambridge psychologists conducted an experiment to compare the cognitive (认知的) effects of merely seeing art with actively judging how beautiful it is.\n\nIn the study, 187 people were invited to visit Kettle's Yard gallery during an exhibition of handmade clay objects. Participants were randomly divided into two groups: the \"beauty\" group was asked to actively consider and then rate the beauty of each object they viewed, while the control group just matched a line drawing of the object with the artwork itself. All participants were then tested on how they process information, and whether it's in a more practical or abstract way.\n\nAcross all participants, those in the beauty group scored almost 14% higher on average than the control group in abstract thinking. While they were told the study was about cognitive processes, participants were asked about interests, with around half saying they had an artistic hobby. Among those, the effect was greater: those with an artistic hobby in the beauty group scored over 25% higher on average for abstract thinking than those with an artistic hobby in the control group.\n\nEmotional states of participants were also measured by asking about their feelings while completing the gallery task. Across all participants, those in the beauty group reported an average of 23% higher levels of \"transformative and self-transcendent feelings\" — such as feeling moved, enlightened and inspired — than the control group. Importantly, however, the beauty group did not report feeling any happier than the control group, suggesting that it was the engagement with beauty that influenced abstract thinking, rather than any overall positivity from the experience.\n\n\"We usually think in very concrete terms when doing something on a screen,\" said Simone Schnall, senior author of the study. \"It's becoming much rarer to zone out and just let the mind wander, but that's when we think in ways that broaden our minds. Admiring the beauty of art may be the ideal way to initiate the abstract cognitive processes.\"",
+      "chars": 2094,
+      "instructionChars": 34,
+      "bodyChars": 2060
+    },
+    {
+      "id": "G",
+      "questionIds": [
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "instruction": "阅读下面短文，从短文后的选项中选出可以填入空白处的最佳选项。选项中有两项为多余选项。",
+      "body": "【阅读材料】\nMuseums, once quiet places filled with history, are now full of digital excitement. By using machine learning and advanced algorithms (算法), these institutions are creating personalized visitor journeys, protecting delicate collections, and revealing hidden stories. ___36___\n\nAI transforms a standard museum trip into a personalized and interactive adventure. Smart recommendation engines analyze data such as exhibit popularity and visitors' past behavior to suggest specific exhibits and events, making each visit unique and surprising. ___37___ These digital assistants engage visitors in dynamic conversations and offer context-sensitive insights that deepen understanding and satisfy curiosity.\n\nBeyond visitor interaction, AI plays a crucial role in preserving priceless artworks. Since the exhibits in museums sustain natural decay (破损) over time, early detection is vital. AI can help identify the slightest signs of decay, such as cracks or discoloration, which are often invisible to the human eye. ___38___ Moreover, by predicting future decay patterns, AI helps museums take preventive measures and improve preservation strategies.\n\nAI also significantly enhances the educational value of museums, particularly for children and families. ___39___ For instance, interactive exhibits powered by AI can adjust their content and difficulty level based on the user's preferences and responses. This adaptability ensures that complex historical concepts become accessible and engaging for young minds.\n\nLooking ahead, the rapid advancement of AI promises both exciting possibilities and ethical (伦理的) challenges. Museums are working together with AI ethicists to develop fair algorithms. ___40___ Strict policies should be established to protect visitors' information.\n\nA. This capability allows for timely restoration.\nB. Visitor data collection also raises privacy issues.\nC. In short, AI is redefining the museum in all respects.\nD. It tailors learning experiences to different age groups and learning styles.\nE. Museums are not only places to store artworks, but also spaces for learning.\nF. Furthermore, AI-powered virtual guides are replacing traditional tour guides.\nG. AI is changing this by using image recognition technology to analyze exhibits.",
+      "chars": 2310,
+      "instructionChars": 42,
+      "bodyChars": 2268
+    },
+    {
+      "id": "C",
+      "questionIds": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55
+      ],
+      "instruction": "阅读下面短文，从每题所给的 A、B、C、D 四个选项中选出最佳选项。",
+      "body": "【阅读材料】\nI grew up in a little town in northeast Ohio. The ___41___ of how little people knew about Ohio came quickly after I went to school in central Pennsylvania. Though I lived ___42___ three and a half hours away, most of my classmates thought of Ohio as a whole different world. \"Do you have to fly home? Do you live on a farm?\" The ___43___ were never-ending. I was a ___44___ in their eyes.\n\nAs I grow older, I'm more and more ___45___ for my small town roots. Sure, my friends and I loved to ___46___ about how bored we were in the middle of nowhere; ___47___, as I finish up my junior year of college, I'm convinced that it took ___48___ our small town to realize how much we actually loved it and what exactly we loved about it.\n\nThe pace of life is slow and people ___49___ connecting to each other. You do more than just talk to your neighbors — in a lot of cases, they're truly an ___50___ of your family. Much of this ___51___ centers around being outside and knowing the ins and outs of the town; being present and mindful of your ___52___ is a critical part of the culture.\n\nAs I move through my college years, I ___53___ the visits to my little hometown. I am grateful for the ___54___ that I had growing up and know that wherever my next adventure takes me, I can ___55___ my small town roots to lead me in the right direction.",
+      "chars": 1378,
+      "instructionChars": 34,
+      "bodyChars": 1344
+    },
+    {
+      "id": "F",
+      "questionIds": [
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65
+      ],
+      "instruction": "阅读下面短文，在空白处填入 1 个适当的单词或括号内单词的正确形式。",
+      "body": "【阅读材料】\nDaji, or big open-air fairs, typically take place on specific dates of the lunar calendar, for example, on dates with five or seven as the last digit. It is also common for them ___56___ (hold) during traditional Chinese holidays such as the Spring Festival and the Mid-Autumn Festival, as well as other local festivals. The exact dates and ___57___ (frequent) of daji vary from region to region.\n\nDaji originated from the ancient folk custom of trading goods, which dates back to ___58___ Han Dynasty. As transportation and communication ___59___ (be) underdeveloped at that time, it was very difficult for households to obtain daily ___60___ (necessity). As a solution, people gathered at specific locations on set days to trade their surplus (剩余的) items ___61___ what they needed.\n\nIn addition to being venues for buying and selling, daji are occasions for socializing and entertainment. People from near and far crowd into these markets on daji days. ___62___ (draw) by the aroma (香味) of street food, they line up in front of stands ___63___ serve steaming dumplings and hot noodle soup. While eating and enjoying street performances, they chat with each other and share stories of their daily lives. Before ___64___ (head) home, they fill their shopping bags with fresh fruit and vegetables from local farmers, at prices significantly ___65___ (cheap) than those found in supermarkets.",
+      "chars": 1431,
+      "instructionChars": 34,
+      "bodyChars": 1397
+    }
+  ],
+  "questions": [
+    {
+      "question": 21,
+      "n": 21,
+      "block": "R1",
+      "blockName": "阅读理解·第一节",
+      "materialId": "R1a",
+      "score": 2.5,
+      "sourceKind": "choice",
+      "sourceType": "单选题",
+      "answerKind": "single-choice",
+      "stem": "Which team will play the most games at the stadium this month?",
+      "stemVisible": true,
+      "stemLines": [
+        "Which team will play the most games at the stadium this month?"
+      ],
+      "solution": "【答案】B　【解析】细节理解题。表格中洛杉矶公羊队（Los Angeles Rams）共出现三场（8 月 9 日对达拉斯牛仔、8 月 16 日对洛杉矶闪电、8 月 24 日对休斯顿德州人），参赛场次最多。",
+      "solutionLines": [
+        "【答案】B　【解析】细节理解题。表格中洛杉矶公羊队（Los Angeles Rams）共出现三场（8 月 9 日对达拉斯牛仔、8 月 16 日对洛杉矶闪电、8 月 24 日对休斯顿德州人），参赛场次最多。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "B",
+      "answerDisplay": "B",
+      "options": [
+        {
+          "label": "A",
+          "text": "Dallas Cowboys."
+        },
+        {
+          "label": "B",
+          "text": "Los Angeles Rams."
+        },
+        {
+          "label": "C",
+          "text": "Los Angeles Chargers."
+        },
+        {
+          "label": "D",
+          "text": "New Orleans Saints."
+        }
+      ]
+    },
+    {
+      "question": 22,
+      "n": 22,
+      "block": "R1",
+      "blockName": "阅读理解·第一节",
+      "materialId": "R1a",
+      "score": 2.5,
+      "sourceKind": "choice",
+      "sourceType": "单选题",
+      "answerKind": "single-choice",
+      "stem": "Which hotel is nearest to the stadium?",
+      "stemVisible": true,
+      "stemLines": [
+        "Which hotel is nearest to the stadium?"
+      ],
+      "solution": "【答案】A　【解析】细节理解题。Nearby Hotels 部分称“Right across the street, Sonder Lüm Hotel offers spacious rooms and a rooftop pool（就在马路对面）”，故距离最近。",
+      "solutionLines": [
+        "【答案】A　【解析】细节理解题。Nearby Hotels 部分称“Right across the street, Sonder Lüm Hotel offers spacious rooms and a rooftop pool（就在马路对面）”，故距离最近。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "A",
+      "answerDisplay": "A",
+      "options": [
+        {
+          "label": "A",
+          "text": "Sonder Lüm Hotel."
+        },
+        {
+          "label": "B",
+          "text": "The Ritz-Carlton Los Angeles."
+        },
+        {
+          "label": "C",
+          "text": "The H Hotel Los Angeles."
+        },
+        {
+          "label": "D",
+          "text": "The Renaissance Los Angeles Airport Hotel."
+        }
+      ]
+    },
+    {
+      "question": 23,
+      "n": 23,
+      "block": "R1",
+      "blockName": "阅读理解·第一节",
+      "materialId": "R1a",
+      "score": 2.5,
+      "sourceKind": "choice",
+      "sourceType": "单选题",
+      "answerKind": "single-choice",
+      "stem": "What do you need to do if you want to park at the stadium?",
+      "stemVisible": true,
+      "stemLines": [
+        "What do you need to do if you want to park at the stadium?"
+      ],
+      "solution": "【答案】C　【解析】细节理解题。Parking 部分要求车辆停在指定区域、凭彩色数字停车券上标注的大门入场，并须在抵达前把停车券下载到手机，即须提前取得停车券。",
+      "solutionLines": [
+        "【答案】C　【解析】细节理解题。Parking 部分要求车辆停在指定区域、凭彩色数字停车券上标注的大门入场，并须在抵达前把停车券下载到手机，即须提前取得停车券。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "C",
+      "answerDisplay": "C",
+      "options": [
+        {
+          "label": "A",
+          "text": "Call the parking staff."
+        },
+        {
+          "label": "B",
+          "text": "Prepay the parking fee."
+        },
+        {
+          "label": "C",
+          "text": "Obtain a parking pass."
+        },
+        {
+          "label": "D",
+          "text": "Choose a parking zone."
+        }
+      ]
+    },
+    {
+      "question": 24,
+      "n": 24,
+      "block": "R1",
+      "blockName": "阅读理解·第一节",
+      "materialId": "R1b",
+      "score": 2.5,
+      "sourceKind": "choice",
+      "sourceType": "单选题",
+      "answerKind": "single-choice",
+      "stem": "What does Kevin usually do to get the meaning of a word?",
+      "stemVisible": true,
+      "stemLines": [
+        "What does Kevin usually do to get the meaning of a word?"
+      ],
+      "solution": "【答案】A　【解析】细节理解题。儿子 Kevin 面对母亲的提示反问“Can't you just use your phone?”（你就不能用手机查吗？），且以“屏幕使用时间已用完”为由拒绝查纸质词典，说明他平时用电子设备查词。",
+      "solutionLines": [
+        "【答案】A　【解析】细节理解题。儿子 Kevin 面对母亲的提示反问“Can't you just use your phone?”（你就不能用手机查吗？），且以“屏幕使用时间已用完”为由拒绝查纸质词典，说明他平时用电子设备查词。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "A",
+      "answerDisplay": "A",
+      "options": [
+        {
+          "label": "A",
+          "text": "Use electronic devices."
+        },
+        {
+          "label": "B",
+          "text": "Consult a paper dictionary."
+        },
+        {
+          "label": "C",
+          "text": "Guess from the context."
+        },
+        {
+          "label": "D",
+          "text": "Turn to his English teacher."
+        }
+      ]
+    },
+    {
+      "question": 25,
+      "n": 25,
+      "block": "R1",
+      "blockName": "阅读理解·第一节",
+      "materialId": "R1b",
+      "score": 2.5,
+      "sourceKind": "choice",
+      "sourceType": "单选题",
+      "answerKind": "single-choice",
+      "stem": "How did Kevin feel while looking up the word in the dictionary?",
+      "stemVisible": true,
+      "stemLines": [
+        "How did Kevin feel while looking up the word in the dictionary?"
+      ],
+      "solution": "【答案】D　【解析】细节理解题。翻词典时他睁大眼睛不停感叹“How can there be this many words?”（怎么会有这么多词？），表明他感到惊讶。",
+      "solutionLines": [
+        "【答案】D　【解析】细节理解题。翻词典时他睁大眼睛不停感叹“How can there be this many words?”（怎么会有这么多词？），表明他感到惊讶。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "D",
+      "answerDisplay": "D",
+      "options": [
+        {
+          "label": "A",
+          "text": "Annoyed."
+        },
+        {
+          "label": "B",
+          "text": "Disappointed."
+        },
+        {
+          "label": "C",
+          "text": "Encouraged."
+        },
+        {
+          "label": "D",
+          "text": "Astonished."
+        }
+      ]
+    },
+    {
+      "question": 26,
+      "n": 26,
+      "block": "R1",
+      "blockName": "阅读理解·第一节",
+      "materialId": "R1b",
+      "score": 2.5,
+      "sourceKind": "choice",
+      "sourceType": "单选题",
+      "answerKind": "single-choice",
+      "stem": "What can we learn about the author's first dictionary?",
+      "stemVisible": true,
+      "stemLines": [
+        "What can we learn about the author's first dictionary?"
+      ],
+      "solution": "【答案】C　【解析】推理判断题。作者 13 岁生日得到第一本词典，此后多年用铅笔在查过的词条旁做标记以衡量进步，上大学时还把它装进行李——这本词典见证了她上大学前努力学习的过程（注意：词典在大一末被偷，并未“帮她读完大学”，A 错）。",
+      "solutionLines": [
+        "【答案】C　【解析】推理判断题。作者 13 岁生日得到第一本词典，此后多年用铅笔在查过的词条旁做标记以衡量进步，上大学时还把它装进行李——这本词典见证了她上大学前努力学习的过程（注意：词典在大一末被偷，并未“帮她读完大学”，A 错）。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "C",
+      "answerDisplay": "C",
+      "options": [
+        {
+          "label": "A",
+          "text": "It helped her through college."
+        },
+        {
+          "label": "B",
+          "text": "It was given to Kevin as a gift."
+        },
+        {
+          "label": "C",
+          "text": "It bore witness to her efforts."
+        },
+        {
+          "label": "D",
+          "text": "It was a valuable limited edition."
+        }
+      ]
+    },
+    {
+      "question": 27,
+      "n": 27,
+      "block": "R1",
+      "blockName": "阅读理解·第一节",
+      "materialId": "R1b",
+      "score": 2.5,
+      "sourceKind": "choice",
+      "sourceType": "单选题",
+      "answerKind": "single-choice",
+      "stem": "What has the author come to realize about learning?",
+      "stemVisible": true,
+      "stemLines": [
+        "What has the author come to realize about learning?"
+      ],
+      "solution": "【答案】B　【解析】推理判断题。末段“It's not about the words themselves or how we learn them, but the wanting to know them, the curiosity and the appetite”表明作者认识到学习的真正关键在于求知欲与好奇心（即动机）。",
+      "solutionLines": [
+        "【答案】B　【解析】推理判断题。末段“It's not about the words themselves or how we learn them, but the wanting to know them, the curiosity and the appetite”表明作者认识到学习的真正关键在于求知欲与好奇心（即动机）。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "B",
+      "answerDisplay": "B",
+      "options": [
+        {
+          "label": "A",
+          "text": "It is never too late to start."
+        },
+        {
+          "label": "B",
+          "text": "Motivation is what really matters."
+        },
+        {
+          "label": "C",
+          "text": "Children need role models."
+        },
+        {
+          "label": "D",
+          "text": "Dictionaries are still a useful tool."
+        }
+      ]
+    },
+    {
+      "question": 28,
+      "n": 28,
+      "block": "R1",
+      "blockName": "阅读理解·第一节",
+      "materialId": "R1c",
+      "score": 2.5,
+      "sourceKind": "choice",
+      "sourceType": "单选题",
+      "answerKind": "single-choice",
+      "stem": "What does the new study imply regarding oaks and sweetgums?",
+      "stemVisible": true,
+      "stemLines": [
+        "What does the new study imply regarding oaks and sweetgums?"
+      ],
+      "solution": "【答案】C　【解析】细节理解题。橡树与枫香树释放大量异戊二烯，与车辆、建筑和工业排放的氮氧化物迅速反应生成地面臭氧，而臭氧是许多呼吸系统疾病的主要诱因，故间接危害人体健康。",
+      "solutionLines": [
+        "【答案】C　【解析】细节理解题。橡树与枫香树释放大量异戊二烯，与车辆、建筑和工业排放的氮氧化物迅速反应生成地面臭氧，而臭氧是许多呼吸系统疾病的主要诱因，故间接危害人体健康。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "C",
+      "answerDisplay": "C",
+      "options": [
+        {
+          "label": "A",
+          "text": "They affect the growth of other trees."
+        },
+        {
+          "label": "B",
+          "text": "They absorb less carbon than expected."
+        },
+        {
+          "label": "C",
+          "text": "They harm people's health indirectly."
+        },
+        {
+          "label": "D",
+          "text": "They raise the local temperature slowly."
+        }
+      ]
+    },
+    {
+      "question": 29,
+      "n": 29,
+      "block": "R1",
+      "blockName": "阅读理解·第一节",
+      "materialId": "R1c",
+      "score": 2.5,
+      "sourceKind": "choice",
+      "sourceType": "单选题",
+      "answerKind": "single-choice",
+      "stem": "Which of the following may Commane suggest based on their study?",
+      "stemVisible": true,
+      "stemLines": [
+        "Which of the following may Commane suggest based on their study?"
+      ],
+      "solution": "【答案】C　【解析】推理判断题。Commane 说“如果我们在新栽植中沿用以往的树种模式，未来异戊二烯与臭氧会明显上升”“若不小心，会让空气质量更差”，可推知她建议更换新栽植树种（而非砍伐或停止种树）。",
+      "solutionLines": [
+        "【答案】C　【解析】推理判断题。Commane 说“如果我们在新栽植中沿用以往的树种模式，未来异戊二烯与臭氧会明显上升”“若不小心，会让空气质量更差”，可推知她建议更换新栽植树种（而非砍伐或停止种树）。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "C",
+      "answerDisplay": "C",
+      "options": [
+        {
+          "label": "A",
+          "text": "Cutting down the isoprene-producing trees."
+        },
+        {
+          "label": "B",
+          "text": "Suspending tree-planting for a few decades."
+        },
+        {
+          "label": "C",
+          "text": "Changing the species of trees in new plantings."
+        },
+        {
+          "label": "D",
+          "text": "Removing isoprene released by existing trees."
+        }
+      ]
+    },
+    {
+      "question": 30,
+      "n": 30,
+      "block": "R1",
+      "blockName": "阅读理解·第一节",
+      "materialId": "R1c",
+      "score": 2.5,
+      "sourceKind": "choice",
+      "sourceType": "单选题",
+      "answerKind": "single-choice",
+      "stem": "What does the underlined phrase \"oblivious to\" in paragraph 5 mean?",
+      "stemVisible": true,
+      "stemLines": [
+        "What does the underlined phrase \"oblivious to\" in paragraph 5 mean?"
+      ],
+      "solution": "【答案】B　【解析】词句猜测题。下文说该部门几年前的研究已得出“城市树木确实释放异戊二烯”的结论，并用“We didn't make a big deal of that”回应，说明该部门并非没有意识到这一问题，故 oblivious to 意为“未察觉、不注意”，与 Unaware of 一致。",
+      "solutionLines": [
+        "【答案】B　【解析】词句猜测题。下文说该部门几年前的研究已得出“城市树木确实释放异戊二烯”的结论，并用“We didn't make a big deal of that”回应，说明该部门并非没有意识到这一问题，故 oblivious to 意为“未察觉、不注意”，与 Unaware of 一致。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "B",
+      "answerDisplay": "B",
+      "options": [
+        {
+          "label": "A",
+          "text": "Honest about."
+        },
+        {
+          "label": "B",
+          "text": "Unaware of."
+        },
+        {
+          "label": "C",
+          "text": "Related to."
+        },
+        {
+          "label": "D",
+          "text": "Optimistic about."
+        }
+      ]
+    },
+    {
+      "question": 31,
+      "n": 31,
+      "block": "R1",
+      "blockName": "阅读理解·第一节",
+      "materialId": "R1c",
+      "score": 2.5,
+      "sourceKind": "choice",
+      "sourceType": "单选题",
+      "answerKind": "single-choice",
+      "stem": "What would Auyeung probably advocate?",
+      "stemVisible": true,
+      "stemLines": [
+        "What would Auyeung probably advocate?"
+      ],
+      "solution": "【答案】A　【解析】推理判断题。Auyeung 说“We could plant any trees we want to, if we just rethink our car-centric lifestyle（只要反思以汽车为中心的生活方式，就可以随意种树）”，可推知她提倡日常生活中减少汽车使用。",
+      "solutionLines": [
+        "【答案】A　【解析】推理判断题。Auyeung 说“We could plant any trees we want to, if we just rethink our car-centric lifestyle（只要反思以汽车为中心的生活方式，就可以随意种树）”，可推知她提倡日常生活中减少汽车使用。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "A",
+      "answerDisplay": "A",
+      "options": [
+        {
+          "label": "A",
+          "text": "Reducing car use in daily life."
+        },
+        {
+          "label": "B",
+          "text": "Providing animals with new habitats."
+        },
+        {
+          "label": "C",
+          "text": "Controlling population growth."
+        },
+        {
+          "label": "D",
+          "text": "Doing more research on the problem."
+        }
+      ]
+    },
+    {
+      "question": 32,
+      "n": 32,
+      "block": "R1",
+      "blockName": "阅读理解·第一节",
+      "materialId": "R1d",
+      "score": 2.5,
+      "sourceKind": "choice",
+      "sourceType": "单选题",
+      "answerKind": "single-choice",
+      "stem": "What was the beauty group asked to do with the clay objects?",
+      "stemVisible": true,
+      "stemLines": [
+        "What was the beauty group asked to do with the clay objects?"
+      ],
+      "solution": "【答案】B　【解析】细节理解题。“the 'beauty' group was asked to actively consider and then rate the beauty of each object they viewed”，即美感组要为每件作品的美感打分。",
+      "solutionLines": [
+        "【答案】B　【解析】细节理解题。“the 'beauty' group was asked to actively consider and then rate the beauty of each object they viewed”，即美感组要为每件作品的美感打分。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "B",
+      "answerDisplay": "B",
+      "options": [
+        {
+          "label": "A",
+          "text": "Draw their outlines."
+        },
+        {
+          "label": "B",
+          "text": "Give each piece a rating."
+        },
+        {
+          "label": "C",
+          "text": "Compare their prices."
+        },
+        {
+          "label": "D",
+          "text": "Make a copy of each piece."
+        }
+      ]
+    },
+    {
+      "question": 33,
+      "n": 33,
+      "block": "R1",
+      "blockName": "阅读理解·第一节",
+      "materialId": "R1d",
+      "score": 2.5,
+      "sourceKind": "choice",
+      "sourceType": "单选题",
+      "answerKind": "single-choice",
+      "stem": "Which participants got the highest score on average in the test?",
+      "stemVisible": true,
+      "stemLines": [
+        "Which participants got the highest score on average in the test?"
+      ],
+      "solution": "【答案】A　【解析】细节理解题。美感组整体比对照组高近 14%；其中“有艺术爱好的美感组成员”抽象思维平均分比“有艺术爱好的对照组成员”高 25% 以上——故有艺术爱好的美感组得分最高。",
+      "solutionLines": [
+        "【答案】A　【解析】细节理解题。美感组整体比对照组高近 14%；其中“有艺术爱好的美感组成员”抽象思维平均分比“有艺术爱好的对照组成员”高 25% 以上——故有艺术爱好的美感组得分最高。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "A",
+      "answerDisplay": "A",
+      "options": [
+        {
+          "label": "A",
+          "text": "Beauty group, with an artistic hobby."
+        },
+        {
+          "label": "B",
+          "text": "Beauty group, without an artistic hobby."
+        },
+        {
+          "label": "C",
+          "text": "Control group, with an artistic hobby."
+        },
+        {
+          "label": "D",
+          "text": "Control group, without an artistic hobby."
+        }
+      ]
+    },
+    {
+      "question": 34,
+      "n": 34,
+      "block": "R1",
+      "blockName": "阅读理解·第一节",
+      "materialId": "R1d",
+      "score": 2.5,
+      "sourceKind": "choice",
+      "sourceType": "单选题",
+      "answerKind": "single-choice",
+      "stem": "Why were the participants' emotional states measured?",
+      "stemVisible": true,
+      "stemLines": [
+        "Why were the participants' emotional states measured?"
+      ],
+      "solution": "【答案】D　【解析】推理判断题。研究者测情绪后发现美感组虽“转变感、自我超越感”高出 23%，但并不比对照组更快乐，据此排除“整体积极情绪”这一干扰因素，确认是“对美的投入”本身影响抽象思维——即为确定测试结果背后的影响因素。",
+      "solutionLines": [
+        "【答案】D　【解析】推理判断题。研究者测情绪后发现美感组虽“转变感、自我超越感”高出 23%，但并不比对照组更快乐，据此排除“整体积极情绪”这一干扰因素，确认是“对美的投入”本身影响抽象思维——即为确定测试结果背后的影响因素。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "D",
+      "answerDisplay": "D",
+      "options": [
+        {
+          "label": "A",
+          "text": "To discover their attitudes towards art."
+        },
+        {
+          "label": "B",
+          "text": "To identify their specific thinking patterns."
+        },
+        {
+          "label": "C",
+          "text": "To examine the difficulty of the tasks."
+        },
+        {
+          "label": "D",
+          "text": "To determine factors behind the test results."
+        }
+      ]
+    },
+    {
+      "question": 35,
+      "n": 35,
+      "block": "R1",
+      "blockName": "阅读理解·第一节",
+      "materialId": "R1d",
+      "score": 2.5,
+      "sourceKind": "choice",
+      "sourceType": "单选题",
+      "answerKind": "single-choice",
+      "stem": "What is the major finding of the study regarding the appreciation of art?",
+      "stemVisible": true,
+      "stemLines": [
+        "What is the major finding of the study regarding the appreciation of art?"
+      ],
+      "solution": "【答案】D　【解析】推理判断题。全文数据（抽象思维分别高出约 14% 与 25%）与末段“Admiring the beauty of art may be the ideal way to initiate the abstract cognitive processes”共同说明：欣赏艺术之美能促进抽象思维。",
+      "solutionLines": [
+        "【答案】D　【解析】推理判断题。全文数据（抽象思维分别高出约 14% 与 25%）与末段“Admiring the beauty of art may be the ideal way to initiate the abstract cognitive processes”共同说明：欣赏艺术之美能促进抽象思维。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "D",
+      "answerDisplay": "D",
+      "options": [
+        {
+          "label": "A",
+          "text": "It enhances emotional ties."
+        },
+        {
+          "label": "B",
+          "text": "It needs critical thinking skills."
+        },
+        {
+          "label": "C",
+          "text": "It creates positive feelings."
+        },
+        {
+          "label": "D",
+          "text": "It encourages abstract thinking."
+        }
+      ]
+    },
+    {
+      "question": 36,
+      "n": 36,
+      "block": "R2",
+      "blockName": "阅读理解·第二节（七选五）",
+      "materialId": "G",
+      "score": 2.5,
+      "sourceKind": "subjective",
+      "sourceType": "填空题",
+      "answerKind": "seven-choice",
+      "stem": "",
+      "stemVisible": false,
+      "stemLines": [],
+      "solution": "【答案】C　【解析】上文概括 AI 在博物馆中的多种应用（个性化参观、保护藏品、揭示隐情），C 项“In short, AI is redefining the museum in all respects（简言之，AI 正在全方位重新定义博物馆）”对上文作总结，并与下文分述的访客互动、文物保护、教育价值形成总分关系。",
+      "solutionLines": [
+        "【答案】C　【解析】上文概括 AI 在博物馆中的多种应用（个性化参观、保护藏品、揭示隐情），C 项“In short, AI is redefining the museum in all respects（简言之，AI 正在全方位重新定义博物馆）”对上文作总结，并与下文分述的访客互动、文物保护、教育价值形成总分关系。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "C",
+      "answerDisplay": "C",
+      "options": [
+        {
+          "label": "A",
+          "text": "This capability allows for timely restoration."
+        },
+        {
+          "label": "B",
+          "text": "Visitor data collection also raises privacy issues."
+        },
+        {
+          "label": "C",
+          "text": "In short, AI is redefining the museum in all respects."
+        },
+        {
+          "label": "D",
+          "text": "It tailors learning experiences to different age groups and learning styles."
+        },
+        {
+          "label": "E",
+          "text": "Museums are not only places to store artworks, but also spaces for learning."
+        },
+        {
+          "label": "F",
+          "text": "Furthermore, AI-powered virtual guides are replacing traditional tour guides."
+        },
+        {
+          "label": "G",
+          "text": "AI is changing this by using image recognition technology to analyze exhibits."
+        }
+      ]
+    },
+    {
+      "question": 37,
+      "n": 37,
+      "block": "R2",
+      "blockName": "阅读理解·第二节（七选五）",
+      "materialId": "G",
+      "score": 2.5,
+      "sourceKind": "subjective",
+      "sourceType": "填空题",
+      "answerKind": "seven-choice",
+      "stem": "",
+      "stemVisible": false,
+      "stemLines": [],
+      "solution": "【答案】F　【解析】上文介绍智能推荐引擎的功能，下文“These digital assistants engage visitors in dynamic conversations...”描述 AI 虚拟导览员的作用；F 项“Furthermore, AI-powered virtual guides are replacing traditional tour guides”承上启下，下文 These digital assistants 即指 F 项中的 AI-powered virtual guides。",
+      "solutionLines": [
+        "【答案】F　【解析】上文介绍智能推荐引擎的功能，下文“These digital assistants engage visitors in dynamic conversations...”描述 AI 虚拟导览员的作用；F 项“Furthermore, AI-powered virtual guides are replacing traditional tour guides”承上启下，下文 These digital assistants 即指 F 项中的 AI-powered virtual guides。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "F",
+      "answerDisplay": "F",
+      "options": [
+        {
+          "label": "A",
+          "text": "This capability allows for timely restoration."
+        },
+        {
+          "label": "B",
+          "text": "Visitor data collection also raises privacy issues."
+        },
+        {
+          "label": "C",
+          "text": "In short, AI is redefining the museum in all respects."
+        },
+        {
+          "label": "D",
+          "text": "It tailors learning experiences to different age groups and learning styles."
+        },
+        {
+          "label": "E",
+          "text": "Museums are not only places to store artworks, but also spaces for learning."
+        },
+        {
+          "label": "F",
+          "text": "Furthermore, AI-powered virtual guides are replacing traditional tour guides."
+        },
+        {
+          "label": "G",
+          "text": "AI is changing this by using image recognition technology to analyze exhibits."
+        }
+      ]
+    },
+    {
+      "question": 38,
+      "n": 38,
+      "block": "R2",
+      "blockName": "阅读理解·第二节（七选五）",
+      "materialId": "G",
+      "score": 2.5,
+      "sourceKind": "subjective",
+      "sourceType": "填空题",
+      "answerKind": "seven-choice",
+      "stem": "",
+      "stemVisible": false,
+      "stemLines": [],
+      "solution": "【答案】A　【解析】上文说 AI 能发现肉眼难辨的细微损坏迹象（裂缝、变色），A 项“This capability allows for timely restoration（这种能力使及时修复成为可能）”承接其作用；下文 Moreover 进一步说明 AI 还能预测衰败模式以采取预防措施，与 A 项“timely restoration”构成递进。",
+      "solutionLines": [
+        "【答案】A　【解析】上文说 AI 能发现肉眼难辨的细微损坏迹象（裂缝、变色），A 项“This capability allows for timely restoration（这种能力使及时修复成为可能）”承接其作用；下文 Moreover 进一步说明 AI 还能预测衰败模式以采取预防措施，与 A 项“timely restoration”构成递进。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "A",
+      "answerDisplay": "A",
+      "options": [
+        {
+          "label": "A",
+          "text": "This capability allows for timely restoration."
+        },
+        {
+          "label": "B",
+          "text": "Visitor data collection also raises privacy issues."
+        },
+        {
+          "label": "C",
+          "text": "In short, AI is redefining the museum in all respects."
+        },
+        {
+          "label": "D",
+          "text": "It tailors learning experiences to different age groups and learning styles."
+        },
+        {
+          "label": "E",
+          "text": "Museums are not only places to store artworks, but also spaces for learning."
+        },
+        {
+          "label": "F",
+          "text": "Furthermore, AI-powered virtual guides are replacing traditional tour guides."
+        },
+        {
+          "label": "G",
+          "text": "AI is changing this by using image recognition technology to analyze exhibits."
+        }
+      ]
+    },
+    {
+      "question": 39,
+      "n": 39,
+      "block": "R2",
+      "blockName": "阅读理解·第二节（七选五）",
+      "materialId": "G",
+      "score": 2.5,
+      "sourceKind": "subjective",
+      "sourceType": "填空题",
+      "answerKind": "seven-choice",
+      "stem": "",
+      "stemVisible": false,
+      "stemLines": [],
+      "solution": "【答案】D　【解析】上文强调 AI 显著提升博物馆对儿童与家庭的教育价值，D 项“It tailors learning experiences to different age groups and learning styles（它按不同年龄段与学习风格定制学习体验）”承接，下文 For instance 举互动展品按用户偏好调整内容与难度为例，正是 D 项的具体实现方式。",
+      "solutionLines": [
+        "【答案】D　【解析】上文强调 AI 显著提升博物馆对儿童与家庭的教育价值，D 项“It tailors learning experiences to different age groups and learning styles（它按不同年龄段与学习风格定制学习体验）”承接，下文 For instance 举互动展品按用户偏好调整内容与难度为例，正是 D 项的具体实现方式。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "D",
+      "answerDisplay": "D",
+      "options": [
+        {
+          "label": "A",
+          "text": "This capability allows for timely restoration."
+        },
+        {
+          "label": "B",
+          "text": "Visitor data collection also raises privacy issues."
+        },
+        {
+          "label": "C",
+          "text": "In short, AI is redefining the museum in all respects."
+        },
+        {
+          "label": "D",
+          "text": "It tailors learning experiences to different age groups and learning styles."
+        },
+        {
+          "label": "E",
+          "text": "Museums are not only places to store artworks, but also spaces for learning."
+        },
+        {
+          "label": "F",
+          "text": "Furthermore, AI-powered virtual guides are replacing traditional tour guides."
+        },
+        {
+          "label": "G",
+          "text": "AI is changing this by using image recognition technology to analyze exhibits."
+        }
+      ]
+    },
+    {
+      "question": 40,
+      "n": 40,
+      "block": "R2",
+      "blockName": "阅读理解·第二节（七选五）",
+      "materialId": "G",
+      "score": 2.5,
+      "sourceKind": "subjective",
+      "sourceType": "填空题",
+      "answerKind": "seven-choice",
+      "stem": "",
+      "stemVisible": false,
+      "stemLines": [],
+      "solution": "【答案】B　【解析】下文“Strict policies should be established to protect visitors' information”提出应制定严格政策保护访客信息，B 项“Visitor data collection also raises privacy issues（访客数据收集也引发隐私问题）”与下文 protect visitors' information 直接呼应，说明立规原因。",
+      "solutionLines": [
+        "【答案】B　【解析】下文“Strict policies should be established to protect visitors' information”提出应制定严格政策保护访客信息，B 项“Visitor data collection also raises privacy issues（访客数据收集也引发隐私问题）”与下文 protect visitors' information 直接呼应，说明立规原因。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "B",
+      "answerDisplay": "B",
+      "options": [
+        {
+          "label": "A",
+          "text": "This capability allows for timely restoration."
+        },
+        {
+          "label": "B",
+          "text": "Visitor data collection also raises privacy issues."
+        },
+        {
+          "label": "C",
+          "text": "In short, AI is redefining the museum in all respects."
+        },
+        {
+          "label": "D",
+          "text": "It tailors learning experiences to different age groups and learning styles."
+        },
+        {
+          "label": "E",
+          "text": "Museums are not only places to store artworks, but also spaces for learning."
+        },
+        {
+          "label": "F",
+          "text": "Furthermore, AI-powered virtual guides are replacing traditional tour guides."
+        },
+        {
+          "label": "G",
+          "text": "AI is changing this by using image recognition technology to analyze exhibits."
+        }
+      ]
+    },
+    {
+      "question": 41,
+      "n": 41,
+      "block": "C",
+      "blockName": "完形填空",
+      "materialId": "C",
+      "score": 1,
+      "sourceKind": "choice",
+      "sourceType": "单选题",
+      "answerKind": "single-choice",
+      "stem": "根据材料选择正确选项。",
+      "stemVisible": true,
+      "stemLines": [
+        "根据材料选择正确选项。"
+      ],
+      "solution": "【答案】C　【解析】考查名词。句意：去宾夕法尼亚中部上学后，我很快“意识到”人们对俄亥俄了解之少。后文“most of my classmates thought of Ohio as a whole different world”正是这一认识的由来，故选 realization（认识、领悟）。",
+      "solutionLines": [
+        "【答案】C　【解析】考查名词。句意：去宾夕法尼亚中部上学后，我很快“意识到”人们对俄亥俄了解之少。后文“most of my classmates thought of Ohio as a whole different world”正是这一认识的由来，故选 realization（认识、领悟）。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "C",
+      "answerDisplay": "C",
+      "options": [
+        {
+          "label": "A",
+          "text": "fantasy"
+        },
+        {
+          "label": "B",
+          "text": "prejudice"
+        },
+        {
+          "label": "C",
+          "text": "realization"
+        },
+        {
+          "label": "D",
+          "text": "expectation"
+        }
+      ]
+    },
+    {
+      "question": 42,
+      "n": 42,
+      "block": "C",
+      "blockName": "完形填空",
+      "materialId": "C",
+      "score": 1,
+      "sourceKind": "choice",
+      "sourceType": "单选题",
+      "answerKind": "single-choice",
+      "stem": "根据材料选择正确选项。",
+      "stemVisible": true,
+      "stemLines": [
+        "根据材料选择正确选项。"
+      ],
+      "solution": "【答案】A　【解析】考查副词。句意：尽管我住的地方只有三个半小时的路程。only 强调“仅仅”，与下文同学以为要坐飞机回家形成反差。",
+      "solutionLines": [
+        "【答案】A　【解析】考查副词。句意：尽管我住的地方只有三个半小时的路程。only 强调“仅仅”，与下文同学以为要坐飞机回家形成反差。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "A",
+      "answerDisplay": "A",
+      "options": [
+        {
+          "label": "A",
+          "text": "only"
+        },
+        {
+          "label": "B",
+          "text": "indeed"
+        },
+        {
+          "label": "C",
+          "text": "still"
+        },
+        {
+          "label": "D",
+          "text": "even"
+        }
+      ]
+    },
+    {
+      "question": 43,
+      "n": 43,
+      "block": "C",
+      "blockName": "完形填空",
+      "materialId": "C",
+      "score": 1,
+      "sourceKind": "choice",
+      "sourceType": "单选题",
+      "answerKind": "single-choice",
+      "stem": "根据材料选择正确选项。",
+      "stemVisible": true,
+      "stemLines": [
+        "根据材料选择正确选项。"
+      ],
+      "solution": "【答案】B　【解析】考查名词。上文同学连问“Do you have to fly home? Do you live on a farm?”，故“问题”没完没了，选 questions。",
+      "solutionLines": [
+        "【答案】B　【解析】考查名词。上文同学连问“Do you have to fly home? Do you live on a farm?”，故“问题”没完没了，选 questions。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "B",
+      "answerDisplay": "B",
+      "options": [
+        {
+          "label": "A",
+          "text": "tests"
+        },
+        {
+          "label": "B",
+          "text": "questions"
+        },
+        {
+          "label": "C",
+          "text": "games"
+        },
+        {
+          "label": "D",
+          "text": "debates"
+        }
+      ]
+    },
+    {
+      "question": 44,
+      "n": 44,
+      "block": "C",
+      "blockName": "完形填空",
+      "materialId": "C",
+      "score": 1,
+      "sourceKind": "choice",
+      "sourceType": "单选题",
+      "answerKind": "single-choice",
+      "stem": "根据材料选择正确选项。",
+      "stemVisible": true,
+      "stemLines": [
+        "根据材料选择正确选项。"
+      ],
+      "solution": "【答案】C　【解析】考查名词。在同学眼中“我”是个“新奇的人／稀罕物”（novelty），因为来自他们想象中的另一个世界。",
+      "solutionLines": [
+        "【答案】C　【解析】考查名词。在同学眼中“我”是个“新奇的人／稀罕物”（novelty），因为来自他们想象中的另一个世界。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "C",
+      "answerDisplay": "C",
+      "options": [
+        {
+          "label": "A",
+          "text": "success"
+        },
+        {
+          "label": "B",
+          "text": "victim"
+        },
+        {
+          "label": "C",
+          "text": "novelty"
+        },
+        {
+          "label": "D",
+          "text": "problem"
+        }
+      ]
+    },
+    {
+      "question": 45,
+      "n": 45,
+      "block": "C",
+      "blockName": "完形填空",
+      "materialId": "C",
+      "score": 1,
+      "sourceKind": "choice",
+      "sourceType": "单选题",
+      "answerKind": "single-choice",
+      "stem": "根据材料选择正确选项。",
+      "stemVisible": true,
+      "stemLines": [
+        "根据材料选择正确选项。"
+      ],
+      "solution": "【答案】A　【解析】考查形容词。句意：随着年龄增长，我越来越“感激”自己的小镇根脉。thankful for 感激。",
+      "solutionLines": [
+        "【答案】A　【解析】考查形容词。句意：随着年龄增长，我越来越“感激”自己的小镇根脉。thankful for 感激。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "A",
+      "answerDisplay": "A",
+      "options": [
+        {
+          "label": "A",
+          "text": "thankful"
+        },
+        {
+          "label": "B",
+          "text": "hopeful"
+        },
+        {
+          "label": "C",
+          "text": "suitable"
+        },
+        {
+          "label": "D",
+          "text": "reliable"
+        }
+      ]
+    },
+    {
+      "question": 46,
+      "n": 46,
+      "block": "C",
+      "blockName": "完形填空",
+      "materialId": "C",
+      "score": 1,
+      "sourceKind": "choice",
+      "sourceType": "单选题",
+      "answerKind": "single-choice",
+      "stem": "根据材料选择正确选项。",
+      "stemVisible": true,
+      "stemLines": [
+        "根据材料选择正确选项。"
+      ],
+      "solution": "【答案】D　【解析】考查动词。句意：我和朋友们过去常“抱怨”自己住在荒僻之地有多无聊。complain about 抱怨。",
+      "solutionLines": [
+        "【答案】D　【解析】考查动词。句意：我和朋友们过去常“抱怨”自己住在荒僻之地有多无聊。complain about 抱怨。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "D",
+      "answerDisplay": "D",
+      "options": [
+        {
+          "label": "A",
+          "text": "dream"
+        },
+        {
+          "label": "B",
+          "text": "lie"
+        },
+        {
+          "label": "C",
+          "text": "hear"
+        },
+        {
+          "label": "D",
+          "text": "complain"
+        }
+      ]
+    },
+    {
+      "question": 47,
+      "n": 47,
+      "block": "C",
+      "blockName": "完形填空",
+      "materialId": "C",
+      "score": 1,
+      "sourceKind": "choice",
+      "sourceType": "单选题",
+      "answerKind": "single-choice",
+      "stem": "根据材料选择正确选项。",
+      "stemVisible": true,
+      "stemLines": [
+        "根据材料选择正确选项。"
+      ],
+      "solution": "【答案】B　【解析】考查副词。前后为转折：过去常抱怨，然而（however）如今快读完大三却确信……",
+      "solutionLines": [
+        "【答案】B　【解析】考查副词。前后为转折：过去常抱怨，然而（however）如今快读完大三却确信……"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "B",
+      "answerDisplay": "B",
+      "options": [
+        {
+          "label": "A",
+          "text": "therefore"
+        },
+        {
+          "label": "B",
+          "text": "however"
+        },
+        {
+          "label": "C",
+          "text": "instead"
+        },
+        {
+          "label": "D",
+          "text": "otherwise"
+        }
+      ]
+    },
+    {
+      "question": 48,
+      "n": 48,
+      "block": "C",
+      "blockName": "完形填空",
+      "materialId": "C",
+      "score": 1,
+      "sourceKind": "choice",
+      "sourceType": "单选题",
+      "answerKind": "single-choice",
+      "stem": "根据材料选择正确选项。",
+      "stemVisible": true,
+      "stemLines": [
+        "根据材料选择正确选项。"
+      ],
+      "solution": "【答案】C　【解析】考查动词。句意：我确信正是“离开”小镇才让我们意识到自己有多爱它。leaving 与后文在大学回顾故乡呼应。",
+      "solutionLines": [
+        "【答案】C　【解析】考查动词。句意：我确信正是“离开”小镇才让我们意识到自己有多爱它。leaving 与后文在大学回顾故乡呼应。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "C",
+      "answerDisplay": "C",
+      "options": [
+        {
+          "label": "A",
+          "text": "touring"
+        },
+        {
+          "label": "B",
+          "text": "changing"
+        },
+        {
+          "label": "C",
+          "text": "leaving"
+        },
+        {
+          "label": "D",
+          "text": "protecting"
+        }
+      ]
+    },
+    {
+      "question": 49,
+      "n": 49,
+      "block": "C",
+      "blockName": "完形填空",
+      "materialId": "C",
+      "score": 1,
+      "sourceKind": "choice",
+      "sourceType": "单选题",
+      "answerKind": "single-choice",
+      "stem": "根据材料选择正确选项。",
+      "stemVisible": true,
+      "stemLines": [
+        "根据材料选择正确选项。"
+      ],
+      "solution": "【答案】A　【解析】考查动词。句意：生活节奏慢，人们“看重”彼此之间的联结。value 珍视。",
+      "solutionLines": [
+        "【答案】A　【解析】考查动词。句意：生活节奏慢，人们“看重”彼此之间的联结。value 珍视。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "A",
+      "answerDisplay": "A",
+      "options": [
+        {
+          "label": "A",
+          "text": "value"
+        },
+        {
+          "label": "B",
+          "text": "admit"
+        },
+        {
+          "label": "C",
+          "text": "fear"
+        },
+        {
+          "label": "D",
+          "text": "remember"
+        }
+      ]
+    },
+    {
+      "question": 50,
+      "n": 50,
+      "block": "C",
+      "blockName": "完形填空",
+      "materialId": "C",
+      "score": 1,
+      "sourceKind": "choice",
+      "sourceType": "单选题",
+      "answerKind": "single-choice",
+      "stem": "根据材料选择正确选项。",
+      "stemVisible": true,
+      "stemLines": [
+        "根据材料选择正确选项。"
+      ],
+      "solution": "【答案】D　【解析】考查名词。句意：邻居往往是家庭的“延伸”。extension of your family 家庭的延伸。",
+      "solutionLines": [
+        "【答案】D　【解析】考查名词。句意：邻居往往是家庭的“延伸”。extension of your family 家庭的延伸。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "D",
+      "answerDisplay": "D",
+      "options": [
+        {
+          "label": "A",
+          "text": "advantage"
+        },
+        {
+          "label": "B",
+          "text": "example"
+        },
+        {
+          "label": "C",
+          "text": "honor"
+        },
+        {
+          "label": "D",
+          "text": "extension"
+        }
+      ]
+    },
+    {
+      "question": 51,
+      "n": 51,
+      "block": "C",
+      "blockName": "完形填空",
+      "materialId": "C",
+      "score": 1,
+      "sourceKind": "choice",
+      "sourceType": "单选题",
+      "answerKind": "single-choice",
+      "stem": "根据材料选择正确选项。",
+      "stemVisible": true,
+      "stemLines": [
+        "根据材料选择正确选项。"
+      ],
+      "solution": "【答案】A　【解析】考查名词。上文讲生活节奏、邻里关系，故“这种生活方式”（lifestyle）很大程度上围绕户外活动与对小镇的了解展开。",
+      "solutionLines": [
+        "【答案】A　【解析】考查名词。上文讲生活节奏、邻里关系，故“这种生活方式”（lifestyle）很大程度上围绕户外活动与对小镇的了解展开。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "A",
+      "answerDisplay": "A",
+      "options": [
+        {
+          "label": "A",
+          "text": "lifestyle"
+        },
+        {
+          "label": "B",
+          "text": "landscape"
+        },
+        {
+          "label": "C",
+          "text": "procedure"
+        },
+        {
+          "label": "D",
+          "text": "personality"
+        }
+      ]
+    },
+    {
+      "question": 52,
+      "n": 52,
+      "block": "C",
+      "blockName": "完形填空",
+      "materialId": "C",
+      "score": 1,
+      "sourceKind": "choice",
+      "sourceType": "单选题",
+      "answerKind": "single-choice",
+      "stem": "根据材料选择正确选项。",
+      "stemVisible": true,
+      "stemLines": [
+        "根据材料选择正确选项。"
+      ],
+      "solution": "【答案】B　【解析】考查名词。句意：留心你的“周边环境”是这种文化的重要部分。surroundings 周围环境，与 being outside、knowing the ins and outs of the town 呼应。",
+      "solutionLines": [
+        "【答案】B　【解析】考查名词。句意：留心你的“周边环境”是这种文化的重要部分。surroundings 周围环境，与 being outside、knowing the ins and outs of the town 呼应。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "B",
+      "answerDisplay": "B",
+      "options": [
+        {
+          "label": "A",
+          "text": "findings"
+        },
+        {
+          "label": "B",
+          "text": "surroundings"
+        },
+        {
+          "label": "C",
+          "text": "belongings"
+        },
+        {
+          "label": "D",
+          "text": "greetings"
+        }
+      ]
+    },
+    {
+      "question": 53,
+      "n": 53,
+      "block": "C",
+      "blockName": "完形填空",
+      "materialId": "C",
+      "score": 1,
+      "sourceKind": "choice",
+      "sourceType": "单选题",
+      "answerKind": "single-choice",
+      "stem": "根据材料选择正确选项。",
+      "stemVisible": true,
+      "stemLines": [
+        "根据材料选择正确选项。"
+      ],
+      "solution": "【答案】D　【解析】考查动词短语。句意：大学期间，我“期待”回小镇的探访。look forward to 期待。",
+      "solutionLines": [
+        "【答案】D　【解析】考查动词短语。句意：大学期间，我“期待”回小镇的探访。look forward to 期待。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "D",
+      "answerDisplay": "D",
+      "options": [
+        {
+          "label": "A",
+          "text": "give up"
+        },
+        {
+          "label": "B",
+          "text": "put off"
+        },
+        {
+          "label": "C",
+          "text": "face up to"
+        },
+        {
+          "label": "D",
+          "text": "look forward to"
+        }
+      ]
+    },
+    {
+      "question": 54,
+      "n": 54,
+      "block": "C",
+      "blockName": "完形填空",
+      "materialId": "C",
+      "score": 1,
+      "sourceKind": "choice",
+      "sourceType": "单选题",
+      "answerKind": "single-choice",
+      "stem": "根据材料选择正确选项。",
+      "stemVisible": true,
+      "stemLines": [
+        "根据材料选择正确选项。"
+      ],
+      "solution": "【答案】C　【解析】考查名词。句意：我感激成长过程中的种种“经历”。experience 经历，与 I had growing up 对应。",
+      "solutionLines": [
+        "【答案】C　【解析】考查名词。句意：我感激成长过程中的种种“经历”。experience 经历，与 I had growing up 对应。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "C",
+      "answerDisplay": "C",
+      "options": [
+        {
+          "label": "A",
+          "text": "confidence"
+        },
+        {
+          "label": "B",
+          "text": "reputation"
+        },
+        {
+          "label": "C",
+          "text": "experience"
+        },
+        {
+          "label": "D",
+          "text": "opportunity"
+        }
+      ]
+    },
+    {
+      "question": 55,
+      "n": 55,
+      "block": "C",
+      "blockName": "完形填空",
+      "materialId": "C",
+      "score": 1,
+      "sourceKind": "choice",
+      "sourceType": "单选题",
+      "answerKind": "single-choice",
+      "stem": "根据材料选择正确选项。",
+      "stemVisible": true,
+      "stemLines": [
+        "根据材料选择正确选项。"
+      ],
+      "solution": "【答案】B　【解析】考查动词。句意：无论下一段人生旅程把我带向何方，我都能“信赖”小镇根脉指引我走正确的方向。trust 信任、依靠。",
+      "solutionLines": [
+        "【答案】B　【解析】考查动词。句意：无论下一段人生旅程把我带向何方，我都能“信赖”小镇根脉指引我走正确的方向。trust 信任、依靠。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "B",
+      "answerDisplay": "B",
+      "options": [
+        {
+          "label": "A",
+          "text": "inspire"
+        },
+        {
+          "label": "B",
+          "text": "trust"
+        },
+        {
+          "label": "C",
+          "text": "remind"
+        },
+        {
+          "label": "D",
+          "text": "challenge"
+        }
+      ]
+    },
+    {
+      "question": 56,
+      "n": 56,
+      "block": "F",
+      "blockName": "语法填空",
+      "materialId": "F",
+      "score": 1.5,
+      "sourceKind": "fill",
+      "sourceType": "填空题",
+      "answerKind": "self-fill",
+      "stem": "",
+      "stemVisible": false,
+      "stemLines": [],
+      "solution": "【答案】to be held　【解析】考查非谓语动词。固定句型 it is + adj. + for sb./sth. + to do sth.，不定式作真正主语；hold 与其逻辑主语 them（指 daji）为被动关系，故用不定式的被动式 to be held。",
+      "solutionLines": [
+        "【答案】to be held　【解析】考查非谓语动词。固定句型 it is + adj. + for sb./sth. + to do sth.，不定式作真正主语；hold 与其逻辑主语 them（指 daji）为被动关系，故用不定式的被动式 to be held。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "to be held",
+      "answerDisplay": "to be held",
+      "options": null,
+      "selfMax": 1.5,
+      "selfStep": 0.5,
+      "selfOptions": [
+        0,
+        0.5,
+        1,
+        1.5
+      ],
+      "referenceLines": [
+        "to be held"
+      ],
+      "referenceTitle": "参考答案"
+    },
+    {
+      "question": 57,
+      "n": 57,
+      "block": "F",
+      "blockName": "语法填空",
+      "materialId": "F",
+      "score": 1.5,
+      "sourceKind": "fill",
+      "sourceType": "填空题",
+      "answerKind": "self-fill",
+      "stem": "",
+      "stemVisible": false,
+      "stemLines": [],
+      "solution": "【答案】frequency　【解析】考查名词。与 dates 并列作主语，需名词形式；“频率”为不可数名词，故填 frequency。",
+      "solutionLines": [
+        "【答案】frequency　【解析】考查名词。与 dates 并列作主语，需名词形式；“频率”为不可数名词，故填 frequency。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "frequency",
+      "answerDisplay": "frequency",
+      "options": null,
+      "selfMax": 1.5,
+      "selfStep": 0.5,
+      "selfOptions": [
+        0,
+        0.5,
+        1,
+        1.5
+      ],
+      "referenceLines": [
+        "frequency"
+      ],
+      "referenceTitle": "参考答案"
+    },
+    {
+      "question": 58,
+      "n": 58,
+      "block": "F",
+      "blockName": "语法填空",
+      "materialId": "F",
+      "score": 1.5,
+      "sourceKind": "fill",
+      "sourceType": "填空题",
+      "answerKind": "self-fill",
+      "stem": "",
+      "stemVisible": false,
+      "stemLines": [],
+      "solution": "【答案】the　【解析】考查冠词。Han Dynasty 为专有名词特指“汉朝”，需用定冠词 the 限定。",
+      "solutionLines": [
+        "【答案】the　【解析】考查冠词。Han Dynasty 为专有名词特指“汉朝”，需用定冠词 the 限定。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "the",
+      "answerDisplay": "the",
+      "options": null,
+      "selfMax": 1.5,
+      "selfStep": 0.5,
+      "selfOptions": [
+        0,
+        0.5,
+        1,
+        1.5
+      ],
+      "referenceLines": [
+        "the"
+      ],
+      "referenceTitle": "参考答案"
+    },
+    {
+      "question": 59,
+      "n": 59,
+      "block": "F",
+      "blockName": "语法填空",
+      "materialId": "F",
+      "score": 1.5,
+      "sourceKind": "fill",
+      "sourceType": "填空题",
+      "answerKind": "self-fill",
+      "stem": "",
+      "stemVisible": false,
+      "stemLines": [],
+      "solution": "【答案】were　【解析】考查时态与主谓一致。时间状语 at that time 表明用一般过去时；主语 transportation and communication 为复数概念，故用 were。",
+      "solutionLines": [
+        "【答案】were　【解析】考查时态与主谓一致。时间状语 at that time 表明用一般过去时；主语 transportation and communication 为复数概念，故用 were。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "were",
+      "answerDisplay": "were",
+      "options": null,
+      "selfMax": 1.5,
+      "selfStep": 0.5,
+      "selfOptions": [
+        0,
+        0.5,
+        1,
+        1.5
+      ],
+      "referenceLines": [
+        "were"
+      ],
+      "referenceTitle": "参考答案"
+    },
+    {
+      "question": 60,
+      "n": 60,
+      "block": "F",
+      "blockName": "语法填空",
+      "materialId": "F",
+      "score": 1.5,
+      "sourceKind": "fill",
+      "sourceType": "填空题",
+      "answerKind": "self-fill",
+      "stem": "",
+      "stemVisible": false,
+      "stemLines": [],
+      "solution": "【答案】necessities　【解析】考查名词复数。daily necessities 意为“日常必需品”，necessity 为可数名词，需用复数。",
+      "solutionLines": [
+        "【答案】necessities　【解析】考查名词复数。daily necessities 意为“日常必需品”，necessity 为可数名词，需用复数。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "necessities",
+      "answerDisplay": "necessities",
+      "options": null,
+      "selfMax": 1.5,
+      "selfStep": 0.5,
+      "selfOptions": [
+        0,
+        0.5,
+        1,
+        1.5
+      ],
+      "referenceLines": [
+        "necessities"
+      ],
+      "referenceTitle": "参考答案"
+    },
+    {
+      "question": 61,
+      "n": 61,
+      "block": "F",
+      "blockName": "语法填空",
+      "materialId": "F",
+      "score": 1.5,
+      "sourceKind": "fill",
+      "sourceType": "填空题",
+      "answerKind": "self-fill",
+      "stem": "",
+      "stemVisible": false,
+      "stemLines": [],
+      "solution": "【答案】for　【解析】考查介词。trade A for B 意为“以 A 换取 B”，此处“用剩余物品换取所需之物”，故填 for。",
+      "solutionLines": [
+        "【答案】for　【解析】考查介词。trade A for B 意为“以 A 换取 B”，此处“用剩余物品换取所需之物”，故填 for。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "for",
+      "answerDisplay": "for",
+      "options": null,
+      "selfMax": 1.5,
+      "selfStep": 0.5,
+      "selfOptions": [
+        0,
+        0.5,
+        1,
+        1.5
+      ],
+      "referenceLines": [
+        "for"
+      ],
+      "referenceTitle": "参考答案"
+    },
+    {
+      "question": 62,
+      "n": 62,
+      "block": "F",
+      "blockName": "语法填空",
+      "materialId": "F",
+      "score": 1.5,
+      "sourceKind": "fill",
+      "sourceType": "填空题",
+      "answerKind": "self-fill",
+      "stem": "",
+      "stemVisible": false,
+      "stemLines": [],
+      "solution": "【答案】Drawn　【解析】考查非谓语动词。句子已有谓语 line up，draw 作状语；draw 与主语 they 为被动关系（被街头小吃的香味吸引），故用过去分词 Drawn（句首大写）。",
+      "solutionLines": [
+        "【答案】Drawn　【解析】考查非谓语动词。句子已有谓语 line up，draw 作状语；draw 与主语 they 为被动关系（被街头小吃的香味吸引），故用过去分词 Drawn（句首大写）。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "Drawn",
+      "answerDisplay": "Drawn",
+      "options": null,
+      "selfMax": 1.5,
+      "selfStep": 0.5,
+      "selfOptions": [
+        0,
+        0.5,
+        1,
+        1.5
+      ],
+      "referenceLines": [
+        "Drawn"
+      ],
+      "referenceTitle": "参考答案"
+    },
+    {
+      "question": 63,
+      "n": 63,
+      "block": "F",
+      "blockName": "语法填空",
+      "materialId": "F",
+      "score": 1.5,
+      "sourceKind": "fill",
+      "sourceType": "填空题",
+      "answerKind": "self-fill",
+      "stem": "",
+      "stemVisible": false,
+      "stemLines": [],
+      "solution": "【答案】that##which　【解析】考查定语从句。先行词为 stands（摊位，指物），关系词在从句中作主语，故用 that 或 which。",
+      "solutionLines": [
+        "【答案】that##which　【解析】考查定语从句。先行词为 stands（摊位，指物），关系词在从句中作主语，故用 that 或 which。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "that##which",
+      "answerDisplay": "that / which",
+      "options": null,
+      "selfMax": 1.5,
+      "selfStep": 0.5,
+      "selfOptions": [
+        0,
+        0.5,
+        1,
+        1.5
+      ],
+      "referenceLines": [
+        "that / which"
+      ],
+      "referenceTitle": "参考答案"
+    },
+    {
+      "question": 64,
+      "n": 64,
+      "block": "F",
+      "blockName": "语法填空",
+      "materialId": "F",
+      "score": 1.5,
+      "sourceKind": "fill",
+      "sourceType": "填空题",
+      "answerKind": "self-fill",
+      "stem": "",
+      "stemVisible": false,
+      "stemLines": [],
+      "solution": "【答案】heading　【解析】考查非谓语动词。介词 before 后接动名词，且 they 与 head 为主动关系，故用 heading（before heading home 回家前）。",
+      "solutionLines": [
+        "【答案】heading　【解析】考查非谓语动词。介词 before 后接动名词，且 they 与 head 为主动关系，故用 heading（before heading home 回家前）。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "heading",
+      "answerDisplay": "heading",
+      "options": null,
+      "selfMax": 1.5,
+      "selfStep": 0.5,
+      "selfOptions": [
+        0,
+        0.5,
+        1,
+        1.5
+      ],
+      "referenceLines": [
+        "heading"
+      ],
+      "referenceTitle": "参考答案"
+    },
+    {
+      "question": 65,
+      "n": 65,
+      "block": "F",
+      "blockName": "语法填空",
+      "materialId": "F",
+      "score": 1.5,
+      "sourceKind": "fill",
+      "sourceType": "填空题",
+      "answerKind": "self-fill",
+      "stem": "",
+      "stemVisible": false,
+      "stemLines": [],
+      "solution": "【答案】cheaper　【解析】考查形容词比较级。后有 than 引导的比较结构，significantly 修饰比较级，故用 cheaper。",
+      "solutionLines": [
+        "【答案】cheaper　【解析】考查形容词比较级。后有 than 引导的比较结构，significantly 修饰比较级，故用 cheaper。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": "cheaper",
+      "answerDisplay": "cheaper",
+      "options": null,
+      "selfMax": 1.5,
+      "selfStep": 0.5,
+      "selfOptions": [
+        0,
+        0.5,
+        1,
+        1.5
+      ],
+      "referenceLines": [
+        "cheaper"
+      ],
+      "referenceTitle": "参考答案"
+    },
+    {
+      "question": 66,
+      "n": 66,
+      "block": "W1",
+      "blockName": "应用文写作",
+      "materialId": null,
+      "score": 15,
+      "sourceKind": "subjective",
+      "sourceType": "作文",
+      "answerKind": "self-writing",
+      "stem": "你校英文报“Opinion”栏目正在征稿，请同学们对未来大学生活中的学习（Study）、社交（Socialize）、睡眠（Sleep）这三件事按重要性进行排序，并阐述理由。请你写一篇短文向该栏目投稿。\n\n注意：\n（1）写作词数应为 80 个左右。\n（2）请按如下格式在答题卡的相应位置作答。\n\n                              Ranking My College Life Essentials",
+      "stemVisible": true,
+      "stemLines": [
+        "你校英文报“Opinion”栏目正在征稿，请同学们对未来大学生活中的学习（Study）、社交（Socialize）、睡眠（Sleep）这三件事按重要性进行排序，并阐述理由。请你写一篇短文向该栏目投稿。",
+        "注意：",
+        "（1）写作词数应为 80 个左右。",
+        "（2）请按如下格式在答题卡的相应位置作答。",
+        "Ranking My College Life Essentials"
+      ],
+      "solution": "【写作要求】①文体：英文报“Opinion”栏目投稿短文（应用文），词数 80 个左右；②内容要点：对 Study、Socialize、Sleep 三者排序并阐释理由；③标题已给定为“Ranking My College Life Essentials”，须写在答题卡指定位置。\n【评分维度】内容完整（排序明确、理由与排序对应）、语言准确、篇章连贯、格式规范（词数、标题、语域得体）。\n\n【原卷参考范文（【答案】页）】\nRanking My College Life Essentials\n\nWhen it comes to the key elements of college life, I rank study first, sleep second and socialize third for solid reasons.\n\nUndoubtedly, study tops the list because college serves as a vital platform where we build up professional knowledge and polish comprehensive abilities for our future. Meanwhile, enough sleep guarantees our physical health and keeps us mentally sharp. It lays a solid foundation for efficient study. Although socializing enriches our campus life and develops our teamwork skills, it is only a supplementary part rather than a main task.\n\nOnly by balancing the three aspects reasonably can we embrace a fulfilling college life.",
+      "solutionLines": [
+        "【写作要求】①文体：英文报“Opinion”栏目投稿短文（应用文），词数 80 个左右；②内容要点：对 Study、Socialize、Sleep 三者排序并阐释理由；③标题已给定为“Ranking My College Life Essentials”，须写在答题卡指定位置。",
+        "【评分维度】内容完整（排序明确、理由与排序对应）、语言准确、篇章连贯、格式规范（词数、标题、语域得体）。",
+        "【原卷参考范文（【答案】页）】",
+        "Ranking My College Life Essentials",
+        "When it comes to the key elements of college life, I rank study first, sleep second and socialize third for solid reasons.",
+        "Undoubtedly, study tops the list because college serves as a vital platform where we build up professional knowledge and polish comprehensive abilities for our future. Meanwhile, enough sleep guarantees our physical health and keeps us mentally sharp. It lays a solid foundation for efficient study. Although socializing enriches our campus life and develops our teamwork skills, it is only a supplementary part rather than a main task.",
+        "Only by balancing the three aspects reasonably can we embrace a fulfilling college life."
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": null,
+      "answerDisplay": "",
+      "options": null,
+      "selfMax": 15,
+      "selfStep": 1,
+      "selfOptions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "referenceTitle": "参考答案（原卷范文）",
+      "referenceLines": [
+        "【写作要求】①文体：英文报“Opinion”栏目投稿短文（应用文），词数 80 个左右；②内容要点：对 Study、Socialize、Sleep 三者排序并阐释理由；③标题已给定为“Ranking My College Life Essentials”，须写在答题卡指定位置。",
+        "【评分维度】内容完整（排序明确、理由与排序对应）、语言准确、篇章连贯、格式规范（词数、标题、语域得体）。",
+        "【原卷参考范文（【答案】页）】",
+        "Ranking My College Life Essentials",
+        "When it comes to the key elements of college life, I rank study first, sleep second and socialize third for solid reasons.",
+        "Undoubtedly, study tops the list because college serves as a vital platform where we build up professional knowledge and polish comprehensive abilities for our future. Meanwhile, enough sleep guarantees our physical health and keeps us mentally sharp. It lays a solid foundation for efficient study. Although socializing enriches our campus life and develops our teamwork skills, it is only a supplementary part rather than a main task.",
+        "Only by balancing the three aspects reasonably can we embrace a fulfilling college life."
+      ],
+      "referenceIsEssay": true
+    },
+    {
+      "question": 67,
+      "n": 67,
+      "block": "W2",
+      "blockName": "读后续写",
+      "materialId": null,
+      "score": 25,
+      "sourceKind": "subjective",
+      "sourceType": "作文",
+      "answerKind": "self-writing",
+      "stem": "阅读下面材料，根据其内容和所给段落开头语续写两段，使之构成一篇完整的短文。\n\nEmily Sanders, a 25-year-old from Detroit, Michigan, set out on December 23rd with high hopes of reaching Toronto to meet her boyfriend for Christmas. Although she had heard warnings about an approaching snowstorm, she didn't give it much thought. She assumed that much like in Michigan, police would simply detour (使绕道) traffic around any closed sections of the highway. But that didn't happen. As the snow came down more and more heavily, Emily was directed off the highway. She drove on for a while and found herself on an unfamiliar road toward a Canadian town.\n\nThe blinding whiteout made driving nearly impossible. At one point, Emily's car got stuck. After a struggle, she managed to free the vehicle and continued inching along the snow-covered road. As night fell, panic set in. While Emily was driving on a narrow stretch of road, her car slid into a ditch (沟). She tried to call for help but found no signal on her phone. Seeing no hope of immediate rescue, Emily decided to spend the night in her car. She wrapped herself in a blanket, waiting for morning. To stay warm, she ran her engine for a few minutes every now and then. Eventually, she fell asleep.\n\nEmily awoke to a gentle knock on her car window. Standing outside were Daniel and his wife Rachel, who noticed the stranded (被围困的) vehicle on their way home and stopped to see if they could help. When Emily rolled down the window, Rachel asked if she was okay and told her it was not safe to stay overnight in the car. With genuine warmth in her voice, Rachel said they could take Emily to a nearby cafe they knew. Grateful and relieved, Emily accepted the offer.\n\nIn the cafe, the couple bought Emily a hot chocolate and listened patiently as she explained her desperate situation: she was about a hundred miles from her destination, her car was completely stuck, and her entire holiday plan could be ruined.\n\n注意：\n（1）续写词数应为 150 个左右。\n（2）请按如下格式在答题卡的相应位置作答。\n\nDaniel and Rachel suggested that Emily continue her journey by train.\n___________________________________________________________________\n___________________________________________________________________\n\nThree days later, Emily returned to get her car.\n___________________________________________________________________\n___________________________________________________________________",
+      "stemVisible": true,
+      "stemLines": [
+        "阅读下面材料，根据其内容和所给段落开头语续写两段，使之构成一篇完整的短文。",
+        "Emily Sanders, a 25-year-old from Detroit, Michigan, set out on December 23rd with high hopes of reaching Toronto to meet her boyfriend for Christmas. Although she had heard warnings about an approaching snowstorm, she didn't give it much thought. She assumed that much like in Michigan, police would simply detour (使绕道) traffic around any closed sections of the highway. But that didn't happen. As the snow came down more and more heavily, Emily was directed off the highway. She drove on for a while and found herself on an unfamiliar road toward a Canadian town.",
+        "The blinding whiteout made driving nearly impossible. At one point, Emily's car got stuck. After a struggle, she managed to free the vehicle and continued inching along the snow-covered road. As night fell, panic set in. While Emily was driving on a narrow stretch of road, her car slid into a ditch (沟). She tried to call for help but found no signal on her phone. Seeing no hope of immediate rescue, Emily decided to spend the night in her car. She wrapped herself in a blanket, waiting for morning. To stay warm, she ran her engine for a few minutes every now and then. Eventually, she fell asleep.",
+        "Emily awoke to a gentle knock on her car window. Standing outside were Daniel and his wife Rachel, who noticed the stranded (被围困的) vehicle on their way home and stopped to see if they could help. When Emily rolled down the window, Rachel asked if she was okay and told her it was not safe to stay overnight in the car. With genuine warmth in her voice, Rachel said they could take Emily to a nearby cafe they knew. Grateful and relieved, Emily accepted the offer.",
+        "In the cafe, the couple bought Emily a hot chocolate and listened patiently as she explained her desperate situation: she was about a hundred miles from her destination, her car was completely stuck, and her entire holiday plan could be ruined.",
+        "注意：",
+        "（1）续写词数应为 150 个左右。",
+        "（2）请按如下格式在答题卡的相应位置作答。",
+        "Daniel and Rachel suggested that Emily continue her journey by train.",
+        "___________________________________________________________________",
+        "___________________________________________________________________",
+        "Three days later, Emily returned to get her car.",
+        "___________________________________________________________________",
+        "___________________________________________________________________"
+      ],
+      "solution": "【参考范文（One possible version，原卷答案页）】\n\nDaniel and Rachel suggested that Emily continue her journey by train. Realizing the wisdom in their advice, Emily agreed without hesitation. The kind couple immediately drove her to the local station and even helped her purchase a ticket. Wrapped in their thick coats, Emily boarded the train, her heart filled with immense gratitude. Hours later, she finally arrived in Toronto. Walking onto the platform, she was instantly enveloped in her boyfriend's tight embrace, tears of joy and relief welling up in her eyes as she recounted her perilous adventure and the heartwarming rescue by strangers.\n\nThree days later, Emily returned to get her car. The fierce storm had completely passed, leaving the streets blanketed in sparkling white snow. With the assistance of local police and tow truck drivers, her vehicle was successfully pulled out of the ditch. Holding a small gift box, Emily visited Daniel and Rachel's home to express her heartfelt thanks. They smiled warmly, insisting that helping others was simply what neighbors do. This unforgettable experience taught Emily a profound lesson: while reckless judgment can lead to danger, the unexpected kindness of strangers can melt the coldest winter.\n\n【续写思路（原卷解析）】①第一段承接首句：采纳火车出行建议 → 热心夫妇送站、协助购票 → 乘车赶路 → 顺利团聚；②第二段承接首句：风雪过后返回取车 → 警方与拖车司机协助拉出车辆 → 登门致谢 → 感悟陌生人善意。续写须与两段首句衔接自然、情节连贯、语言得体（词数约 150）。\n\n【评分维度】①与两段首句衔接自然、情节推进合理；②续写内容与原文人物、线索（雪暴、抛锚、好心夫妇、咖啡馆）一致；③语言准确丰富（时态一致、动作与心理描写、衔接手段）；④词数约 150，两段篇幅均衡。",
+      "solutionLines": [
+        "【参考范文（One possible version，原卷答案页）】",
+        "Daniel and Rachel suggested that Emily continue her journey by train. Realizing the wisdom in their advice, Emily agreed without hesitation. The kind couple immediately drove her to the local station and even helped her purchase a ticket. Wrapped in their thick coats, Emily boarded the train, her heart filled with immense gratitude. Hours later, she finally arrived in Toronto. Walking onto the platform, she was instantly enveloped in her boyfriend's tight embrace, tears of joy and relief welling up in her eyes as she recounted her perilous adventure and the heartwarming rescue by strangers.",
+        "Three days later, Emily returned to get her car. The fierce storm had completely passed, leaving the streets blanketed in sparkling white snow. With the assistance of local police and tow truck drivers, her vehicle was successfully pulled out of the ditch. Holding a small gift box, Emily visited Daniel and Rachel's home to express her heartfelt thanks. They smiled warmly, insisting that helping others was simply what neighbors do. This unforgettable experience taught Emily a profound lesson: while reckless judgment can lead to danger, the unexpected kindness of strangers can melt the coldest winter.",
+        "【续写思路（原卷解析）】①第一段承接首句：采纳火车出行建议 → 热心夫妇送站、协助购票 → 乘车赶路 → 顺利团聚；②第二段承接首句：风雪过后返回取车 → 警方与拖车司机协助拉出车辆 → 登门致谢 → 感悟陌生人善意。续写须与两段首句衔接自然、情节连贯、语言得体（词数约 150）。",
+        "【评分维度】①与两段首句衔接自然、情节推进合理；②续写内容与原文人物、线索（雪暴、抛锚、好心夫妇、咖啡馆）一致；③语言准确丰富（时态一致、动作与心理描写、衔接手段）；④词数约 150，两段篇幅均衡。"
+      ],
+      "hasAnswer": true,
+      "hasSolution": true,
+      "quality": "真题原卷解析版",
+      "ocr": false,
+      "answer": null,
+      "answerDisplay": "",
+      "options": null,
+      "selfMax": 25,
+      "selfStep": 1,
+      "selfOptions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "referenceTitle": "参考答案（原卷范文）",
+      "referenceLines": [
+        "【参考范文（One possible version，原卷答案页）】",
+        "Daniel and Rachel suggested that Emily continue her journey by train. Realizing the wisdom in their advice, Emily agreed without hesitation. The kind couple immediately drove her to the local station and even helped her purchase a ticket. Wrapped in their thick coats, Emily boarded the train, her heart filled with immense gratitude. Hours later, she finally arrived in Toronto. Walking onto the platform, she was instantly enveloped in her boyfriend's tight embrace, tears of joy and relief welling up in her eyes as she recounted her perilous adventure and the heartwarming rescue by strangers.",
+        "Three days later, Emily returned to get her car. The fierce storm had completely passed, leaving the streets blanketed in sparkling white snow. With the assistance of local police and tow truck drivers, her vehicle was successfully pulled out of the ditch. Holding a small gift box, Emily visited Daniel and Rachel's home to express her heartfelt thanks. They smiled warmly, insisting that helping others was simply what neighbors do. This unforgettable experience taught Emily a profound lesson: while reckless judgment can lead to danger, the unexpected kindness of strangers can melt the coldest winter.",
+        "【续写思路（原卷解析）】①第一段承接首句：采纳火车出行建议 → 热心夫妇送站、协助购票 → 乘车赶路 → 顺利团聚；②第二段承接首句：风雪过后返回取车 → 警方与拖车司机协助拉出车辆 → 登门致谢 → 感悟陌生人善意。续写须与两段首句衔接自然、情节连贯、语言得体（词数约 150）。",
+        "【评分维度】①与两段首句衔接自然、情节推进合理；②续写内容与原文人物、线索（雪暴、抛锚、好心夫妇、咖啡馆）一致；③语言准确丰富（时态一致、动作与心理描写、衔接手段）；④词数约 150，两段篇幅均衡。"
+      ],
+      "referenceIsEssay": true
+    }
+  ],
+  "source": {
+    "bankPath": "学业工作台/content/quiz/banks/gk2026-hb-YY.json",
+    "bankBytes": 162955,
+    "bankSha256": "d3ddc1cf8baf9e57e36f7f41af33653e63e95b62609d189a64d7d387cd269107",
+    "mdPath": "数据收集/题库与真题/真题Markdown库-2026-12-20/papers/HB/HB-003_2026年全国统一高考英语真题试卷（新高考Ⅰ）含答案含听力音频.md",
+    "mdBytes": 57164,
+    "mdSha256": "3d5fc61f4e4b213e6bb6ade35fe6380796c2629f11c466e2bb7191ee1cbe7b5c",
+    "quality": "真题原卷解析版",
+    "ocr": false,
+    "sourceFile": null,
+    "schema": "quiz-bank/v1"
+  },
+  "sourceDefects": [
+    {
+      "id": "S1",
+      "defect": "MD 听力第二节写「共5小题；每小题1.5分，满分22.5分」应 15 小题",
+      "evidence": "MD L73 / L532",
+      "handling": "听力已裁，仅登记"
+    },
+    {
+      "id": "S2",
+      "defect": "MD 阅读第一节写「共4小题；每小题2.5分，满分37.5分」应 15 小题",
+      "evidence": "MD L195 / L592",
+      "handling": "裁剪卷材料说明用正确数 15 题，登记 S2"
+    },
+    {
+      "id": "S3",
+      "defect": "MD 阅读第二节（七选五）写「共1小题；每小题2.5分，满分12.5分」应 5 小题",
+      "evidence": "MD L401 / L632",
+      "handling": "同上，登记 S3"
+    },
+    {
+      "id": "S4",
+      "defect": "题库把七选五标 kind=subjective/type=填空题，实为 A—G 单选",
+      "evidence": "题库 items n36—40",
+      "handling": "build 归一 answerKind=seven-choice（7 项），登记 S4"
+    },
+    {
+      "id": "S5",
+      "defect": "MD 开头标「回忆版」；MD 无【答案】区（计数 0），答案/解析只在题库 JSON",
+      "evidence": "MD L25；probe79c",
+      "handling": "界面/README 明示回忆版、非官方全卷"
+    },
+    {
+      "id": "S6",
+      "defect": "MD 未载考试时长（「分钟」仅 1 次，为解析引文 a few minutes）",
+      "evidence": "probe79c",
+      "handling": "U-Time：本包按 100 分钟设定，标「设定值、待核」"
+    },
+    {
+      "id": "S7",
+      "defect": "MD 缺「第三部分 语言运用/第四部分 写作」大部标题与语法填空、写作节标",
+      "evidence": "MD L452/L476",
+      "handling": "自带六大块结构标签，不引用 MD 标题"
+    },
+    {
+      "id": "S8",
+      "defect": "语法填空并列答案用 ## 分隔（Q63 that##which）",
+      "evidence": "题库 answer",
+      "handling": "显示为「that / which」，不自动判分"
+    }
+  ]
+}

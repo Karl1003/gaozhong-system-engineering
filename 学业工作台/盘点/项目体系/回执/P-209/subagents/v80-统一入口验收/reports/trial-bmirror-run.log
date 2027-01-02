@@ -1,0 +1,10 @@
+P209_V46_LIUKE_ENTRY_VERIFY PASS 281/281
+  step1 静态结构（DOM 计数 / 裁定串 / 禁令 / 文本污染）: 22/22
+  step2 链接可达 6/6（文件存在 / 字节 / sha256 / data-pkg / 卡面 verify）: 54/54
+  step3 六个样板 reports/verify-report.json PASS 且计数正确（三代 schema 兼容）: 48/48
+  step4 Edge 无头打开入口：title / 卡数 / 科名 / 英语卡要点 / 0 error / 截图: 23/23
+  step5 逐卡点击 a.enter-link：目标目录 / title 关键字 / 0 pageerror / history.back 回入口: 37/37
+  step6 无外链运行态：外链元素计数 + performance resource 条目: 5/5
+  step7 六卡文本 36 项与 entry-manifest 一致；manifest 对 SPEC §1 固定表: 75/75
+  step8 verify-report.json 字段 / 截图 ≥3 / env / errors / checkedAt / 末行格式: 17/17
+report: E:\高中系统工程\学业工作台\盘点\项目体系\回执\P-209\subagents\v80-统一入口验收\reports\verify-report.json

@@ -1,0 +1,161 @@
+{
+  "token": "P209_V46_LIUKE_ENTRY_VERIFY",
+  "schema": "p209/entry-verify-report/v1",
+  "version": "v46-liuke-entry-v1",
+  "verdict": "FAIL",
+  "pass": 248,
+  "total": 256,
+  "steps": [
+    {
+      "step": 1,
+      "name": "静态结构（DOM 计数 / 裁定串 / 禁令 / 文本污染）",
+      "pass": 22,
+      "total": 22,
+      "failures": [],
+      "observations": []
+    },
+    {
+      "step": 2,
+      "name": "链接可达 6/6（文件存在 / 字节 / sha256 / data-pkg / 卡面 verify）",
+      "pass": 54,
+      "total": 54,
+      "failures": [],
+      "observations": []
+    },
+    {
+      "step": 3,
+      "name": "六个样板 reports/verify-report.json PASS 且计数正确（三代 schema 兼容）",
+      "pass": 48,
+      "total": 48,
+      "failures": [],
+      "observations": []
+    },
+    {
+      "step": 4,
+      "name": "Edge 无头打开入口：title / 卡数 / 科名 / 英语卡要点 / 0 error / 截图",
+      "pass": 23,
+      "total": 23,
+      "failures": [],
+      "observations": []
+    },
+    {
+      "step": 5,
+      "name": "逐卡点击 a.enter-link：目标目录 / title 关键字 / 0 pageerror / history.back 回入口",
+      "pass": 6,
+      "total": 12,
+      "failures": [
+        {
+          "name": "step5 化学(chem) location.pathname 以目标目录 v40-化学2024回炉复测闭环 结尾（或目标 file URL）",
+          "observed": {
+            "pathname": "/",
+            "href": "chrome-error://chromewebdata/"
+          }
+        },
+        {
+          "name": "step5 生物(bio) location.pathname 以目标目录 v41-生物2026限时模考闭环 结尾（或目标 file URL）",
+          "observed": {
+            "pathname": "/",
+            "href": "chrome-error://chromewebdata/"
+          }
+        },
+        {
+          "name": "step5 语文(yuwen) location.pathname 以目标目录 v42-语文2026限时模考闭环 结尾（或目标 file URL）",
+          "observed": {
+            "pathname": "/",
+            "href": "chrome-error://chromewebdata/"
+          }
+        },
+        {
+          "name": "step5 物理(wuli) location.pathname 以目标目录 v43-物理2026限时模考闭环 结尾（或目标 file URL）",
+          "observed": {
+            "pathname": "/",
+            "href": "chrome-error://chromewebdata/"
+          }
+        },
+        {
+          "name": "step5 数学(shuxue) location.pathname 以目标目录 v44-数学2026限时模考闭环 结尾（或目标 file URL）",
+          "observed": {
+            "pathname": "/",
+            "href": "chrome-error://chromewebdata/"
+          }
+        },
+        {
+          "name": "step5 英语(yingyu) location.pathname 以目标目录 v45-英语2026非听力限时模考闭环 结尾（或目标 file URL）",
+          "observed": {
+            "pathname": "/",
+            "href": "chrome-error://chromewebdata/"
+          }
+        }
+      ],
+      "observations": []
+    },
+    {
+      "step": 6,
+      "name": "无外链运行态：外链元素计数 + performance resource 条目",
+      "pass": 5,
+      "total": 5,
+      "failures": [],
+      "observations": []
+    },
+    {
+      "step": 7,
+      "name": "六卡文本 36 项与 entry-manifest 一致；manifest 对 SPEC §1 固定表",
+      "pass": 75,
+      "total": 75,
+      "failures": [],
+      "observations": []
+    },
+    {
+      "step": 8,
+      "name": "verify-report.json 字段 / 截图 ≥3 / env / errors / checkedAt / 末行格式",
+      "pass": 15,
+      "total": 17,
+      "failures": [
+        {
+          "name": "step8 screenshots 为数组且 ≥3",
+          "observed": {
+            "count": 2
+          }
+        },
+        {
+          "name": "step8 写盘校验：报告 screenshots ≥3（落盘）",
+          "observed": {
+            "reportPath": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\subagents\\v80-统一入口验收\\reports\\verify-report.json"
+          }
+        }
+      ],
+      "observations": []
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "reports/edge-entry.png",
+      "abs": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\subagents\\v80-统一入口验收\\reports\\edge-entry.png",
+      "bytes": 463712,
+      "at": "2027-01-02T11:58:06.194Z"
+    },
+    {
+      "file": "reports/edge-entry-cards.png",
+      "abs": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\subagents\\v80-统一入口验收\\reports\\edge-entry-cards.png",
+      "bytes": 394187,
+      "at": "2027-01-02T11:58:06.708Z"
+    }
+  ],
+  "env": {
+    "edgeVersion": "Edg/157.0.4341.42",
+    "viewport": {
+      "width": 1280,
+      "height": 980
+    }
+  },
+  "errors": {
+    "pageerrors": [],
+    "consoleErrors": []
+  },
+  "startedAt": "2027-01-02T11:58:00.780Z",
+  "checkedAt": "2027-01-02T11:59:14.938Z",
+  "finishedAt": "2027-01-02T11:59:14.938Z",
+  "pkg": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\subagents\\v80-统一入口构建\\dist",
+  "index": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\subagents\\v80-统一入口构建\\dist\\index.html",
+  "manifest": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\subagents\\v80-统一入口构建\\data\\entry-manifest-v1.json"
+}

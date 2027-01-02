@@ -1,0 +1,142 @@
+{
+  "token": "P209_V46_LIUKE_ENTRY_VERIFY",
+  "schema": "p209/entry-verify-report/v1",
+  "version": "v46-liuke-entry-v1",
+  "verdict": "FAIL",
+  "pass": 0,
+  "total": 8,
+  "steps": [
+    {
+      "step": 1,
+      "name": "step1 静态结构",
+      "pass": 0,
+      "total": 1,
+      "failures": [
+        {
+          "name": "步骤未执行（前置致命异常）",
+          "observed": null
+        }
+      ],
+      "observations": []
+    },
+    {
+      "step": 2,
+      "name": "step2 链接可达 6/6（文件层）",
+      "pass": 0,
+      "total": 1,
+      "failures": [
+        {
+          "name": "步骤未执行（前置致命异常）",
+          "observed": null
+        }
+      ],
+      "observations": []
+    },
+    {
+      "step": 3,
+      "name": "step3 目标报告 PASS 6/6（证据层）",
+      "pass": 0,
+      "total": 1,
+      "failures": [
+        {
+          "name": "步骤未执行（前置致命异常）",
+          "observed": null
+        }
+      ],
+      "observations": []
+    },
+    {
+      "step": 4,
+      "name": "step4 Edge 打开入口",
+      "pass": 0,
+      "total": 1,
+      "failures": [
+        {
+          "name": "步骤未执行（前置致命异常）",
+          "observed": null
+        }
+      ],
+      "observations": []
+    },
+    {
+      "step": 5,
+      "name": "step5 逐卡点击导航 6/6（运行态）",
+      "pass": 0,
+      "total": 1,
+      "failures": [
+        {
+          "name": "步骤未执行（前置致命异常）",
+          "observed": null
+        }
+      ],
+      "observations": []
+    },
+    {
+      "step": 6,
+      "name": "step6 无外链运行态",
+      "pass": 0,
+      "total": 1,
+      "failures": [
+        {
+          "name": "步骤未执行（前置致命异常）",
+          "observed": null
+        }
+      ],
+      "observations": []
+    },
+    {
+      "step": 7,
+      "name": "step7 与 manifest 一致（6×6=36）",
+      "pass": 0,
+      "total": 1,
+      "failures": [
+        {
+          "name": "步骤未执行（前置致命异常）",
+          "observed": null
+        }
+      ],
+      "observations": []
+    },
+    {
+      "step": 8,
+      "name": "step8 报告与截图（无目标）",
+      "pass": 0,
+      "total": 1,
+      "failures": [
+        {
+          "name": "存在被测 index.html",
+          "observed": {
+            "tried": [
+              "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\subagents\\v80-统一入口验收\\index.html",
+              "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\subagents\\v80-统一入口验收\\dist\\index.html",
+              "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\subagents\\v80-统一入口构建\\dist\\index.html",
+              "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\subagents\\v80-统一入口构建\\index.html",
+              "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v46-六科统一入口\\index.html"
+            ]
+          }
+        }
+      ],
+      "observations": []
+    }
+  ],
+  "screenshots": [],
+  "env": {
+    "edgeVersion": null,
+    "viewport": {
+      "width": 1280,
+      "height": 980
+    }
+  },
+  "errors": {
+    "pageerrors": [
+      "未找到 index.html（候选：E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\subagents\\v80-统一入口验收\\index.html | E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\subagents\\v80-统一入口验收\\dist\\index.html | E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\subagents\\v80-统一入口构建\\dist\\index.html | E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\subagents\\v80-统一入口构建\\index.html | E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v46-六科统一入口\\index.html）"
+    ],
+    "consoleErrors": []
+  },
+  "startedAt": "2027-01-02T11:49:58.983Z",
+  "checkedAt": "2027-01-02T11:49:58.988Z",
+  "finishedAt": "2027-01-02T11:49:58.988Z",
+  "pkg": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\subagents\\v80-统一入口验收",
+  "index": null,
+  "manifest": null
+}

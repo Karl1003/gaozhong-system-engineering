@@ -260,9 +260,12 @@ function checkRoute(route, dom) {
   if (route.hash === '#progress' && (!/台账周报/.test(text) || !/导入周报 JSON/.test(text) || !/sz-assets-study-report-v1/.test(text) || !/导出离线报告/.test(text))) localFails.push('学情页缺少台账周报面板、导入入口或离线报告入口');
   if (route.hash === '#subject/SX/topics' && !/data-subject-topics[\s\S]*topic-inline-card/.test(inner)) localFails.push('学科页本科专题内嵌块没有渲染专题卡');
   if (/^#subject\/(YW|SX|YY|WL|HX|SW)$/.test(route.hash)) {
+    const langHome = /^#subject\/(YW|YY)$/.test(route.hash);
     if (/data-action="subject-scope"/.test(inner)) localFails.push(`${route.name}残留重复「只看必修一」筛选`);
-    if (!/class="card sd-start\b/.test(inner) || !/学习运行 · 当前起点/.test(inner)) localFails.push(`${route.name}缺当前起点卡`);
-    if (!/data-action="(?:ls-start-sec|open-kn-sec)"/.test(inner)) localFails.push(`${route.name}起点卡缺继续入口`);
+    if (!/class="card sd-start\b/.test(inner) || !(langHome ? /学习运行 · 按题型线起点/.test(inner) : /学习运行 · 当前起点/.test(inner))) localFails.push(`${route.name}缺当前起点卡`);
+    if (langHome) {
+      if (!/data-action="subject-focus"/.test(inner)) localFails.push(`${route.name}起点卡缺按题型线入口`);
+    } else if (!/data-action="(?:ls-start-sec|open-kn-sec)"/.test(inner)) localFails.push(`${route.name}起点卡缺继续入口`);
     if (!/class="subject-home"/.test(inner) || /class="page subject-dir/.test(inner)) localFails.push(`${route.name}没有使用新学科目录（回退旧面板）`);
   }
   if (route.hash === '#subject/YW/exam' && (!/册次/.test(text) || !/教材同步/.test(text) || !/目录框架/.test(text))) localFails.push('语文考试页缺少必背册次、教材同步或书目录框架分组');

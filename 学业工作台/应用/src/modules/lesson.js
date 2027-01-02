@@ -66,19 +66,44 @@
     shardLoad = { code: shardLoad.code, status: 'idle', error: '' };
     refreshLesson();
   }
-  function shardGate(secId) {
+  function gateFoot(btns, hasBlock) {
+    var list = [];
+    if (hasBlock) list.push('<button type="button" class="btn small" data-action="ls-finish" data-result="skipped">结束这块（不记完成）</button>');
+    if (btns) list.push(btns);
+    return '<div class="ls-link-row">' + list.join('') + '</div>';
+  }
+  function shardGate(secId, hasBlock) {
     var code = secCodeOf(secId);
     if (!code) return '';
     var state = ensureShard(code);
-    if (state === 'ready') return '';
+    if (state === 'ready') {
+      var sel = WB.LearningSelectors;
+      if (sel && sel.sectionSupport) {
+        var ctx = sel.gather({});
+        var sup = sel.sectionSupport(ctx, secId);
+        if (sup && !sup.supported) {
+          var rec = sel.sectionLookup(ctx).byId[secId] || {};
+          var subName = SUBJECT_NAME[code] || code;
+          if (sup.reason === 'subject') {
+            return '<div class="card ls-empty"><span class="kicker">学习会话 · 按题型线</span><h2>' + esc(subName) + '不按教材节建学习块</h2><p class="ls-lead">' + esc(subName) + '的必背、模板和题型在学科目录里；在这里看课时拆解和节点即可，不要反复开教材节学习块。</p>' + gateFoot('<button type="button" class="btn small" data-action="open-subject" data-subject="' + esc(code) + '">去' + esc(subName) + '必背与模板</button><button type="button" class="btn ghost small" data-nav="practice">去题库自由练</button><button type="button" class="btn ghost small" data-nav="today">回总览</button>', hasBlock) + '</div>';
+          }
+          return '<div class="card ls-empty"><span class="kicker">学习会话 · 暂未接入索引</span><h2>这一节还没有可用的学习索引</h2><p class="ls-lead">' + esc(subName) + '目前只接入了部分节的题型与学习证据；这一节能看节点、卡片和实验，但不能按题型闭环。先按下面的拆解决定怎么学，不要硬开学习块。</p>' + gateFoot('<button type="button" class="btn small" data-action="open-kn-sec" data-code="' + esc(code) + '" data-ci="' + (rec.ci == null ? 0 : rec.ci) + '" data-si="' + (rec.si == null ? 0 : rec.si) + '">打开这一节卡片/板块</button><button type="button" class="btn ghost small" data-nav="practice">去题库自由练</button><button type="button" class="btn ghost small" data-nav="today">回总览</button>', hasBlock) + '</div>';
+        }
+      }
+      return '';
+    }
     var name = SUBJECT_NAME[code] || code;
+    var lang = code === 'YW' || code === 'YY';
     if (state === 'missing') {
-      return '<div class="card ls-empty"><span class="kicker">学习关系索引</span><h2>' + esc(name) + '的学习关系索引尚未接入</h2><p class="ls-lead">当前版本已接入数学、物理、化学、生物的学习关系索引；语文、英语暂无，这一节暂时显示不了题型与节点。可先去题库自由练，或回总览换一块。</p><div class="ls-link-row"><button class="btn small" data-nav="practice">去题库自由练</button><button class="btn ghost small" data-nav="today">回总览</button></div></div>';
+      if (lang) {
+        return '<div class="card ls-empty"><span class="kicker">学习会话 · 按题型线</span><h2>' + esc(name) + '不按教材节走学习会话</h2><p class="ls-lead">' + esc(name) + '的学习走必背、模板与题型入口；教材节页面只用来定位和看节点，不记掌握，也不创建学习块。</p>' + gateFoot('<button type="button" class="btn small" data-action="open-subject" data-subject="' + esc(code) + '">去' + esc(name) + '必背与模板</button><button type="button" class="btn ghost small" data-nav="practice">去题库自由练</button><button type="button" class="btn ghost small" data-nav="today">回总览</button>', hasBlock) + '</div>';
+      }
+      return '<div class="card ls-empty"><span class="kicker">学习关系索引</span><h2>' + esc(name) + '的学习关系索引尚未接入</h2><p class="ls-lead">当前版本未接入这一学科的学习关系索引；这一节暂时显示不了题型与节点。可先看课时拆解，或回总览换一块。</p>' + gateFoot('<button type="button" class="btn ghost small" data-nav="practice">去题库自由练</button><button type="button" class="btn ghost small" data-nav="today">回总览</button>', hasBlock) + '</div>';
     }
     if (state === 'error') {
-      return '<div class="card ls-empty"><span class="kicker">学习关系索引 · ' + esc(name) + '</span><h2>学习关系索引加载失败</h2><p class="ls-lead">没有拿到 ' + esc(name) + ' 的分片' + (shardLoad.error ? '（' + esc(shardLoad.error) + '）' : '') + '。可以检查网络后重试，或先用题库自由练。</p><div class="ls-link-row"><button type="button" class="btn small" data-ls-retry-shard="1">重新加载</button><button class="btn ghost small" data-nav="practice">去题库自由练</button><button class="btn ghost small" data-nav="today">回总览</button></div></div>';
+      return '<div class="card ls-empty"><span class="kicker">学习关系索引 · ' + esc(name) + '</span><h2>学习关系索引加载失败</h2><p class="ls-lead">没有拿到 ' + esc(name) + ' 的分片' + (shardLoad.error ? '（' + esc(shardLoad.error) + '）' : '') + '。可以检查网络后重试，或先用题库自由练。</p>' + gateFoot('<button type="button" class="btn small" data-ls-retry-shard="1">重新加载</button><button type="button" class="btn ghost small" data-nav="practice">去题库自由练</button><button type="button" class="btn ghost small" data-nav="today">回总览</button>', hasBlock) + '</div>';
     }
-    return '<div class="card ls-empty" aria-busy="true"><span class="kicker">学习关系索引 · ' + esc(name) + '</span><h2>正在加载' + esc(name) + '的学习关系索引…</h2><p class="ls-lead">首屏只载数学索引；其他学科按需加载，加载完会自动显示这一节的题型与节点。</p></div>';
+    return '<div class="card ls-empty" aria-busy="true"><span class="kicker">学习关系索引 · ' + esc(name) + '</span><h2>正在加载' + esc(name) + '的学习关系索引…</h2><p class="ls-lead">首屏只载数学索引；其他学科按需加载，加载完会自动显示这一节的题型与节点。</p>' + gateFoot('', hasBlock) + '</div>';
   }
   function roOf(secId) { return (WB.ReadingOnly && WB.ReadingOnly.of(secId)) || null; }
   function roSecOf(secId) {
@@ -102,7 +127,8 @@
       '<div class="ls-top"><div><div class="kicker">学习会话 · 仅阅读</div><h1>' + esc(sec.title || secId) + ' ' + RO.badge(secId) + '</h1><p class="ls-sub">' + esc((hit.subj && hit.subj.name) || '') + ' · ' + esc((hit.chap && hit.chap.title) || '') + ' · ' + nodes.length + ' 个节点</p></div><div class="ls-top-acts"><button class="btn ghost small" data-nav="today">回总览</button></div></div>' +
       '<div class="card ls-empty"><h2>本节仅阅读：先读 ' + nodes.length + ' 个节点说明</h2><p class="ls-lead">' + esc(RO.NOTE) + '；不进入学习运行、不计过关。</p>' +
       '<ol class="ls-ro-list">' + nodesHtml + '</ol>' + resHtml +
-      '<div class="ls-link-row"><button type="button" class="btn small" data-action="open-kn-sec" data-code="' + esc(ro.code) + '" data-ci="' + ro.ci + '" data-si="' + ro.si + '">打开解行相应这一节</button><a class="btn ghost small" href="#map/' + esc(ro.code) + '/' + (ro.ci + 1) + '/' + (ro.si + 1) + '">看逻辑地图</a><button class="btn ghost small" data-nav="today">回总览</button></div></div></section>';
+      '<div class="ls-link-row"><button type="button" class="btn small" data-action="open-kn-sec" data-code="' + esc(ro.code) + '" data-ci="' + ro.ci + '" data-si="' + ro.si + '">打开解行相应这一节</button><a class="btn ghost small" href="#map/' + esc(ro.code) + '/' + (ro.ci + 1) + '/' + (ro.si + 1) + '">看逻辑地图</a><button class="btn ghost small" data-nav="today">回总览</button></div></div>' +
+      (WB.SectionBrief ? WB.SectionBrief.html(secId, { inLesson: true }) : '') + '</section>';
   }
   function readingOnlyLegacyHtml(block, ro) {
     var hit = roSecOf(ro.id);
@@ -116,16 +142,21 @@
     var m = String((window.location && window.location.hash) || '').match(/^#lesson\/([A-Z]{2}-\d+-\d+)$/);
     return m ? m[1] : '';
   }
+  function coldTitleOf(secId) {
+    var pack = WB.LS && WB.LS.query && WB.LS.query.prepPack ? (WB.LS.query.prepPack(secId, {}) || {}) : {};
+    return (pack.section && pack.section.title) || secId;
+  }
   function coldLessonHtml(secId) {
     var roHtml = readingOnlyLessonHtml(secId);
     if (roHtml) return roHtml;
-    var gate = shardGate(secId);
-    if (gate) return '<section class="page ls-page" data-lesson-cold="' + esc(secId) + '"><div class="ls-top"><div><div class="kicker">学习会话 · 直达课节</div><h2>' + esc(secId) + '</h2></div><div class="ls-top-acts"><button class="btn ghost small" data-nav="today">回总览</button></div></div>' + gate + '</section>';
+    var brief = WB.SectionBrief ? WB.SectionBrief.html(secId, { inLesson: true }) : '';
+    var title = coldTitleOf(secId);
+    var gate = shardGate(secId, false);
+    if (gate) return '<section class="page ls-page" data-lesson-cold="' + esc(secId) + '"><div class="ls-top"><div><div class="kicker">学习会话 · 直达课节</div><h1>' + esc(title) + '</h1></div><div class="ls-top-acts"><button class="btn ghost small" data-nav="today">回总览</button></div></div>' + gate + brief + '</section>';
     var pack = WB.LS.query.prepPack(secId, {}) || {};
     var ss = WB.LS.query.sectionState(secId, {}) || {};
-    var title = (pack.section && pack.section.title) || secId;
     return '<section class="page ls-page" data-lesson-cold="' + esc(secId) + '"><div class="ls-top"><div><div class="kicker">学习会话 · 直达课节</div><h1>' + esc(title) + '</h1><p class="ls-sub">' + esc((pack.subject && pack.subject.name) || '') + ' · ' + esc((pack.chapter && pack.chapter.title) || '') + ' · ' + (pack.nodes || []).length + ' 个节点 · ' + (ss.typeCount || 0) + ' 个题型</p></div><div class="ls-top-acts"><button class="btn ghost small" data-nav="today">回总览</button></div></div>' +
-      '<div class="card ls-empty"><span class="kicker">这一节还没有进行中的学习</span><h2>' + esc(title) + '</h2><p class="ls-lead">索引已就绪：' + (ss.typeCount || 0) + ' 个题型、' + (pack.nodes || []).length + ' 个节点。可以直接开始这一节，或先预习一遍。</p><div class="ls-link-row"><button type="button" class="btn small" data-action="ls-start-sec" data-sec="' + esc(secId) + '" data-mode="lesson">开始这一节</button><button type="button" class="btn ghost small" data-action="ls-start-sec" data-sec="' + esc(secId) + '" data-mode="preview">先预习一遍</button></div></div></section>';
+      '<div class="card ls-empty"><span class="kicker">这一节还没有进行中的学习</span><h2>' + esc(title) + '</h2><p class="ls-lead">索引已就绪：' + (ss.typeCount || 0) + ' 个题型、' + (pack.nodes || []).length + ' 个节点。先看下面的课时拆解，再决定开始这一节或先预习一遍。</p><div class="ls-link-row"><button type="button" class="btn small" data-action="ls-start-sec" data-sec="' + esc(secId) + '" data-mode="lesson">开始这一节</button><button type="button" class="btn ghost small" data-action="ls-start-sec" data-sec="' + esc(secId) + '" data-mode="preview">先预习一遍</button></div></div>' + brief + '</section>';
   }
   function boardOf(ctx, cardId) { var c = findCard(ctx, cardId); return c ? (c.bid || '') : ''; }
   function sectionHeader(block, ctx) {
@@ -162,15 +193,13 @@
       var stOrient = WB.LS.query.sectionState(refs.secId, {}) || {};
       var focusState = refs.typeId ? (stOrient.types || []).filter(function (t) { return t.id === refs.typeId; })[0] : null;
       var focusCan = !!(focusState && focusState.count > 0 && focusState.canPractice !== false);
-      var errs = (pack.errors || []).length ? '<ul class="ls-list ls-errors">' + pack.errors.slice(0, 3).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '<p class="footnote">本节暂无易错记录。</p>';
-      return '<div class="ls-panel"><h3>' + (focusType ? '备考优先：先练「' + esc(focusType.name) + '」' : '先看清这一节要往哪走') + '</h3>' + sectionHeader(block, ctx) +
-        '<div class="ls-orient-grid"><div><span class="kicker">节点</span><div class="ls-node-chips">' + (pack.nodes || []).map(function (n) { return '<span>' + esc(n.k) + '</span>'; }).join('') + '</div></div>' +
-        '<div><span class="kicker">易错提醒</span>' + errs + '</div></div>' +
-        (refs.typeId ? '<div class="ls-link-row">' + (focusCan
+      var brief = WB.SectionBrief ? WB.SectionBrief.html(refs.secId, { inLesson: true }) : '';
+      var focusHtml = refs.typeId ? '<div class="ls-focus-box"><p class="footnote">备考重点：先练「' + esc(focusType ? focusType.name : '这一题型') + '」</p><div class="ls-link-row">' + (focusCan
           ? '<button type="button" class="btn small" data-action="ls-practice" data-type="' + esc(refs.typeId) + '">直接练：' + esc(focusType ? focusType.name : '这一题型') + ' →</button>'
           : '<button type="button" class="btn small" disabled aria-disabled="true">直接练：' + esc(focusType ? focusType.name : '这一题型') + '（可做 0 题）</button>') +
-          '<button type="button" class="btn ghost small" data-action="ls-step" data-step="1">先过节点</button></div>' + (focusCan ? '' : '<p class="footnote">这个题型当前可做 0 题（索引题不等于可做题），不会进入空白练习；可先过节点或回题型列表。</p>') : '') +
-        '<p class="footnote">只做一件事：知道这一节讲什么、连接哪一节；不用现在就会。</p></div>';
+          '<button type="button" class="btn ghost small" data-action="ls-step" data-step="1">先过节点</button></div>' + (focusCan ? '' : '<p class="footnote">这个题型当前可做 0 题（索引题不等于可做题），不会进入空白练习；可先过节点或回题型列表。</p>') + '</div>' : '';
+      return '<div class="ls-panel">' + (focusType ? '<h3>备考优先：先练「' + esc(focusType.name) + '」</h3>' : '') + sectionHeader(block, ctx) + brief + focusHtml +
+        '<p class="footnote">只做一件事：知道这一节讲什么、连接哪一节；读完拆解再决定今天做到哪一步，不用现在就会。</p></div>';
     }
     if (block.kind === 'task' && refs.taskId) {
       var t = ((ctx && ctx.data && ctx.data.tasks) || []).find(function (x) { return x.id === refs.taskId; });
@@ -326,9 +355,9 @@
       return '<section class="page ls-page"><div class="ls-empty card"><span class="kicker">学习会话</span><h1>现在没有进行中的学习</h1><p class="ls-lead">从总览启动一块，或直接开始下一节预习；每次只做一块，结束必留证据。</p><div class="ls-link-row"><button class="btn" data-nav="today">回总览选一件</button><button class="btn ghost" data-action="ls-quick" data-kind="preview">预习下一节</button><button class="btn ghost" data-action="ls-quick" data-kind="resume">继续上次</button></div></div></section>';
     }
     var refs = block.targetRefs || {};
-    var gate = refs.secId ? shardGate(refs.secId) : '';
+    var gate = refs.secId ? shardGate(refs.secId, true) : '';
     if (gate) {
-      return '<section class="page ls-page" data-lesson-kind="' + esc(block.kind || '') + '"><div class="ls-top"><div><div class="kicker">学习会话</div><h1>' + esc(block.title) + '</h1><p class="ls-sub">' + esc(block.reason || '') + ' · 建议 ' + (block.minutes || 25) + ' 分钟</p></div><div class="ls-top-acts"><button class="btn ghost small" data-nav="today">回总览</button></div></div>' + gate + '</section>';
+      return '<section class="page ls-page" data-lesson-kind="' + esc(block.kind || '') + '"><div class="ls-top"><div><div class="kicker">学习会话</div><h1>' + esc(block.title) + '</h1><p class="ls-sub">' + esc(block.reason || '') + ' · 建议 ' + (block.minutes || 25) + ' 分钟</p></div><div class="ls-top-acts"><button class="btn ghost small" data-nav="today">回总览</button></div></div>' + gate + (refs.secId && WB.SectionBrief ? WB.SectionBrief.html(refs.secId, { inLesson: true }) : '') + '</section>';
     }
     var steps = block.steps || [];
     var idx = Math.max(0, Math.min(steps.length - 1, Number(block.stepIndex) || 0));

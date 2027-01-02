@@ -14,17 +14,61 @@
     return Math.max(min, Math.min(max, Math.round(n)));
   }
 
+  function actionSecId(action) {
+    return action && action.targetRefs && action.targetRefs.secId ? String(action.targetRefs.secId) : '';
+  }
+  function sectionLocate(secId) {
+    var sel = selectors();
+    if (!sel || !secId) return null;
+    var ctx = sel.gather({});
+    var rec = sel.sectionLookup(ctx).byId[secId];
+    return rec ? { code: rec.sub.code, ci: rec.ci, si: rec.si } : null;
+  }
+  function rememberSection(action) {
+    var secId = actionSecId(action);
+    if (!secId) return;
+    var loc = sectionLocate(secId);
+    if (loc && WB.learningState && typeof WB.learningState.setPos === 'function') {
+      WB.learningState.setPos(loc.code, loc.ci, loc.si, 'learn');
+    }
+  }
+  function sectionBlockMatch(a, b) {
+    var sa = actionSecId(a);
+    var sb = b && b.targetRefs ? String(b.targetRefs.secId || '') : '';
+    if (!sa || sa !== sb) return false;
+    var ka = a && a.kind, kb = b && b.kind;
+    if (ka === kb) return true;
+    return (ka === 'lesson' || ka === 'preview') && (kb === 'lesson' || kb === 'preview');
+  }
+  function findReusablePaused(action) {
+    var st = store();
+    if (!st) return null;
+    var blocks = [];
+    try { blocks = st.readBlocks() || []; } catch (e) { blocks = []; }
+    var same = blocks.filter(function (b) {
+      return b && (b.status === 'paused' || b.status === 'active') && sectionBlockMatch(action, b);
+    }).sort(function (a, b) { return String(b.updatedAt || b.finishedAt || '').localeCompare(String(a.updatedAt || a.finishedAt || '')); });
+    return same[0] || null;
+  }
   function startBlock(action) {
     var st = store();
     if (!st || !action || !action.kind) return { ok: false, error: '缺少可开始的学习块' };
-    var roSec = (action.targetRefs && action.targetRefs.secId) || '';
+    var roSec = actionSecId(action);
     if (roSec && WB.ReadingOnly && WB.ReadingOnly.has(roSec)) return { ok: false, error: WB.ReadingOnly.BLOCKED };
     if (action.resume && action.blockId) return resumeBlock(action.blockId);
+    if ((action.kind === 'lesson' || action.kind === 'preview') && roSec) {
+      var sel = selectors();
+      var support = sel && sel.sectionSupport ? sel.sectionSupport(sel.gather({}), roSec) : null;
+      if (support && !support.supported) {
+        return { ok: false, error: support.reason === 'subject' ? '语文和英语不按教材节建学习块，请从必背、模板和题型入口开始' : '这一节还没有接入可用的学习索引，先看课时拆解再决定学法' };
+      }
+    }
     var prefs = st.readPrefs();
     var active = st.getActiveBlock();
     var session = st.readSession();
     var iso = nowIso();
     if (active && active.id !== action.blockId) {
+      if (sectionBlockMatch(action, active)) return resumeBlock(active.id);
       active.status = 'paused';
       active.updatedAt = iso;
       st.putBlock(active);
@@ -62,6 +106,7 @@
     if (block.targetRefs && block.targetRefs.taskId) st.markLegacyTaskStarted(block.targetRefs.taskId);
     st.putBlock(block);
     st.savePrefs({ swap: 0 });
+    rememberSection(action);
     st.append({ kind: 'block_start', refs: block.targetRefs || {}, value: { kind: block.kind, title: block.title, minutes: block.minutes, steps: block.steps.length, sourceId: action.id || '' } });
     return { ok: true, block: block, session: session };
   }
@@ -116,8 +161,14 @@
     var lookup = sel.sectionLookup(ctx);
     var rec = lookup.byId[secId];
     if (!rec) return { ok: false, error: '没有找到这一节' };
+    var support = sel.sectionSupport ? sel.sectionSupport(ctx, secId) : { supported: true };
+    if (!support.supported) {
+      return { ok: false, error: support.reason === 'subject' ? '语文和英语不按教材节建学习块，请从必背、模板和题型入口开始' : '这一节还没有接入可用的学习索引，先看课时拆解再决定学法' };
+    }
     var preview = mode === 'preview';
     var act = sel.sectionAction(rec, preview ? 'preview' : 'lesson', preview ? 10 : 45, preview ? '先看一遍，给上课与复习铺路' : '按节推进：目标、节点、题型、实验、收口');
+    var reusable = findReusablePaused(act);
+    if (reusable) return resumeBlock(reusable.id);
     return startBlock(act);
   }
 
@@ -177,6 +228,23 @@
     return { ok: true };
   }
 
+  function advanceAfterFinish(block, result) {
+    if (result !== 'done' || !block || block.kind !== 'lesson') return;
+    var refs = block.targetRefs || {};
+    var secId = refs.secId ? String(refs.secId) : '';
+    var code = refs.subject || '';
+    if (!secId || !code) return;
+    var loc = sectionLocate(secId);
+    var LS = WB.learningState;
+    if (!loc || !LS || !LS.getPos || !LS.setPos) return;
+    var cur = LS.getPos(code);
+    if (!cur || cur.ci !== loc.ci || cur.si !== loc.si) return;
+    var subj = ((root.WB_MAP || {}).subjects || []).find(function (s) { return s && s.code === code; });
+    var chapters = (subj && subj.chapters) || [];
+    var ci = loc.ci, si = loc.si + 1;
+    if (si >= ((chapters[ci] || {}).sections || []).length) { ci += 1; si = 0; }
+    if (ci < chapters.length && ((chapters[ci] || {}).sections || []).length) LS.setPos(code, ci, si, 'learn');
+  }
   function finishBlock(opts) {
     var r = activeOrFail();
     if (r.error) return { ok: false, error: r.error };
@@ -206,6 +274,7 @@
     st.append({ kind: 'session_end', refs: { subject: refs.subject || '' }, value: { result: result, blockId: block.id } });
     st.saveSession(null);
     st.savePrefs({ swap: 0 });
+    advanceAfterFinish(block, result);
     var next = null;
     try { next = selectors().nextActions({ limit: 1 })[0] || null; } catch (e) { next = null; }
     return { ok: true, block: block, next: next };

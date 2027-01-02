@@ -1,7 +1,3 @@
-/* module: practice | 真实题库练习视图
- * 只读 ctx.data.practice.quiz 清单；题目按来源+学科分片按需加载，首屏不载题。
- * 数据源只允许真实真题/导引例题/教材原题，自产题隔离区不读取。
- */
 (function (WB) {
   'use strict';
   const manifest = {
@@ -18,7 +14,7 @@
   const MODES = [
     { id: 'follow', label: '跟课练' },
     { id: 'review', label: '回炉' },
-    { id: 'paper', label: '套卷' },
+    { id: 'paper', label: '真题浏览' },
     { id: 'free', label: '自由选题' }
   ];
   const STORE_KEY = 'wb-practice-v2';
@@ -175,15 +171,18 @@
     };
     if (followLike) { const uid = rel.secId || metaSec || ''; if (uid) refs.unitId = uid; }
     const value = self ? { correct: null, result: 'self', selfVerdict: ok ? 'pass' : 'keep', mode: st.mode, self: true } : { correct: !!ok, result: ok ? 'correct' : 'wrong', mode: st.mode, self: false };
-    try { LS.events.append({ kind: 'quiz_attempt', refs: refs, value: value }); } catch (e) { /* 记录失败不阻断练习 */ }
+    try { LS.events.append({ kind: 'quiz_attempt', refs: refs, value: value }); } catch (e) {  }
   }
 
   function tagError(st, item, tag) {
     const win = st.doc.defaultView || globalThis;
     const LS = win.WB && win.WB.LS;
     if (!LS || !LS.events || !LS.events.append || !item || !item.id) return false;
-    try { LS.events.append({ kind: 'quiz_error_tag', refs: { questionId: item.id }, value: { tag: tag || '错因未标' } }); } catch (e) { return false; }
-    st.errTags[item.id] = tag || '错因未标';
+    const label = tag || '错因未标';
+    try { LS.events.append({ kind: 'quiz_error_tag', refs: { questionId: item.id }, value: { tag: label } }); } catch (e) { return false; }
+    st.errTags[item.id] = label;
+    const hit = (st.custom || []).find(function (it) { return it && it.id === item.id; });
+    if (hit) hit._err = Object.assign({}, hit._err || {}, { tag: label });
     return true;
   }
 
@@ -198,9 +197,7 @@
     st.idx = 0; st.selected = []; st.phase = 'idle'; st.revealed = {}; st.fillInputs = []; st.fillResult = null;
   }
 
-  function isAnswered(st) {
-    return st.phase === 'right' || st.phase === 'wrong';
-  }
+  function isAnswered(st) { return st.phase === 'right' || st.phase === 'wrong'; }
 
   function fillStemHtml(ctx, st, item) { return PB.fillStemHtml(ctx, st, item, isAnswered(st)); }
 
@@ -254,10 +251,10 @@
       if (!self && done) {
         const ok = st.phase === 'right';
         const vals = (st.fillInputs || []).filter(function (v) { return v != null; });
-        return `<div class="pr-result ${ok ? 'is-right' : 'is-wrong'}"><b>${ok ? '回答正确' : '回答有误'}</b><span>你的作答：${esc(vals.join(' / ') || '未填')}　参考答案：${esc(item.answer || '')}</span></div>
+        return `<div class="pr-result ${ok ? 'is-right' : 'is-wrong'}" role="status" aria-live="polite" tabindex="-1"><b>${ok ? '回答正确' : '回答有误'}</b><span>你的作答：${esc(vals.join(' / ') || '未填')}　参考答案：${esc(item.answer || '')}</span></div>
           ${!ok ? errorTagRow(st, item) : ''}
           ${item.solution ? `<div class="pr-answer"><div class="pr-answer-label">解析</div><div class="pr-rich">${elText(ctx, item.solution)}</div></div>` : ''}
-          <div class="pr-actions"><button class="btn ghost small" data-pr-act="reset">再做一次</button><button class="btn ghost small" data-pr-act="note">记到速记</button><button class="btn small" data-pr-act="mark" data-status="viewed">标记已看解析</button></div>`;
+          <div class="pr-actions"><button class="btn ghost small" data-pr-act="reset">再做一次</button><button class="btn ghost small" data-pr-act="note">记到速记</button><button class="btn small" data-pr-act="mark" data-status="viewed">标记已看解析</button>${(current(st).list.length > st.idx + 1) ? '<button class="btn ghost small" data-pr-act="next">下一题 →</button>' : ''}</div>`;
       }
       if (!self) {
         const blanks = fillBlankCount(item) || 1;
@@ -285,10 +282,10 @@
     if (!done) return optionsHtml(st, ctx, item);
     const ok = st.phase === 'right';
     const picked = st.selected.join('');
-    return `<div class="pr-result ${ok ? 'is-right' : 'is-wrong'}"><b>${ok ? '回答正确' : '回答有误'}</b><span>你的选择：${esc(picked || '未选')}　正确答案：${esc(item.answer || '')}</span></div>
+    return `<div class="pr-result ${ok ? 'is-right' : 'is-wrong'}" role="status" aria-live="polite" tabindex="-1"><b>${ok ? '回答正确' : '回答有误'}</b><span>你的选择：${esc(picked || '未选')}　正确答案：${esc(item.answer || '')}</span></div>
       ${ok ? '' : errorTagRow(st, item)}
       ${item.solution ? `<div class="pr-answer"><div class="pr-answer-label">解析</div><div class="pr-rich">${elText(ctx, item.solution)}</div></div>` : ''}
-      <div class="pr-actions"><button class="btn ghost small" data-pr-act="reset">再做一次</button><button class="btn ghost small" data-pr-act="note">记到速记</button><button class="btn small" data-pr-act="mark" data-status="viewed">标记已看解析</button></div>`;
+      <div class="pr-actions"><button class="btn ghost small" data-pr-act="reset">再做一次</button><button class="btn ghost small" data-pr-act="note">记到速记</button><button class="btn small" data-pr-act="mark" data-status="viewed">标记已看解析</button>${(current(st).list.length > st.idx + 1) ? '<button class="btn ghost small" data-pr-act="next">下一题 →</button>' : ''}</div>`;
   }
 
   function modeTabs(st, ctx) {
@@ -359,6 +356,7 @@
       <div class="card pr-question pr-q-${esc(item.kind || 'subjective')}">
         <div class="pr-q-head"><div class="pr-q-meta">${meta}</div><div class="pr-q-num">第 ${item.qNo != null ? esc(item.qNo) : esc(item.n)} 题</div></div>
         ${passage}
+        ${PB.figureWarning(item) ? '<div class="pr-figwarn" role="note"><b>缺图提示</b><span>本题题干引用图形，但当前题库未附原图（题干里的「见图：」只是 OCR 文字摘要）。建议对照原卷或课本作答；手边没有原图就先跳过这题换一道，不要只凭文字转写硬做。</span></div>' : ''}
         ${item.kind === 'fill' ? fillStemHtml(ctx, st, item) : `<div class="pr-stem pr-rich" data-pr-stem>${elText(ctx, item.stem)}</div>`}
         ${answerHtml(st, ctx, item)}
       </div>
@@ -467,7 +465,7 @@
         throwOnError: false,
         ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
       });
-    } catch (e) { /* 公式渲染失败时保留原文，不阻断练习 */ }
+    } catch (e) {  }
   }
 
   function paint(root, ctx) {
@@ -516,6 +514,7 @@
         if (st.mode === 'follow' || st.mode === 'review') loadCustom(root, ctx); else loadCurrent(root, ctx);
         return;
       }
+      if (act === 'review-refresh') { loadCustom(root, ctx); return; }
       if (act === 'mode') {
         const next = t.getAttribute('data-mode') || 'free';
         if (next === st.mode) return;
@@ -546,7 +545,7 @@
         if (!cur) return;
         const tag = t.getAttribute('data-tag') || '错因未标';
         if (tagError(st, cur.item, tag)) {
-          paint(root, ctx);
+          paint(root, ctx); WB.practiceFocus.focus(root, 'errtag', 'data-tag', tag);
           if (typeof toast === 'function') toast('已记错因：' + tag);
         }
         return;
@@ -579,7 +578,7 @@
         } else {
           st.selected = [key];
         }
-        paint(root, ctx);
+        paint(root, ctx); WB.practiceFocus.focus(root, 'opt', 'data-key', key);
         return;
       }
       if (act === 'submit') {
@@ -588,7 +587,7 @@
         const ok = normAnswer(st.selected.join('')) === normAnswer(cur.item.answer);
         st.phase = ok ? 'right' : 'wrong';
         markDone(st, cur.item, ok ? 'right' : 'wrong');
-        paint(root, ctx);
+        paint(root, ctx); WB.practiceFocus.result(root);
         return;
       }
       if (act === 'fill-check') {
@@ -607,19 +606,19 @@
         st.fillResult = checks;
         st.phase = allOk ? 'right' : 'wrong';
         markDone(st, cur.item, allOk ? 'right' : 'wrong');
-        paint(root, ctx);
+        paint(root, ctx); WB.practiceFocus.result(root);
         return;
       }
       if (act === 'reveal') {
         const key = t.getAttribute('data-key');
         st.revealed[key] = !st.revealed[key];
-        paint(root, ctx);
+        paint(root, ctx); WB.practiceFocus.focus(root, 'reveal', 'data-key', key);
         return;
       }
       if (act === 'mark') {
         const cur = current(st);
         if (cur) markDone(st, cur.item, t.getAttribute('data-status') || 'viewed');
-        paint(root, ctx);
+        paint(root, ctx); WB.practiceFocus.focus(root, 'next');
         return;
       }
       if (act === 'self') {
@@ -654,7 +653,7 @@
         st.fillInputs = [];
         st.fillResult = null;
         st.revealed = {};
-        paint(root, ctx);
+        paint(root, ctx); WB.practiceFocus.first(root);
         return;
       }
       if (act === 'jump') {
@@ -675,6 +674,7 @@
         return;
       }
       if (act === 'prev' || act === 'next') {
+        if (act === 'next' && st.mode === 'review' && !(st.customMeta && st.customMeta.paper)) { const cur0 = current(st); if (cur0 && st.store.done[cur0.item.id] === 'right') { loadCustom(root, ctx); return; } }
         st.idx += act === 'next' ? 1 : -1;
         st.selected = [];
         st.phase = 'idle';
@@ -683,7 +683,7 @@
         st.fillResult = null;
         saveLast(st);
         paint(root, ctx);
-        root.querySelector('.pr-page') && root.querySelector('.pr-page').scrollIntoView({ block: 'start', behavior: motionBehavior() });
+        root.querySelector('.pr-page') && root.querySelector('.pr-page').scrollIntoView({ block: 'start', behavior: motionBehavior() }); WB.practiceFocus.first(root);
         return;
       }
     }

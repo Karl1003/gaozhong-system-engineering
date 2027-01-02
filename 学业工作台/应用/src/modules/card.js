@@ -27,7 +27,7 @@
 
   function briefHtml(c, e) {
   const b = (window.WB_CARD_BRIEF || {})[c.id];
-  if (!b) return '<p class="footnote wb-brief-pending">这张卡暂无三行话摘要（摘要待补），直接看下方原卡正文。</p>';
+  if (!b) return '';
   const figIds = Array.isArray(b.figure) ? b.figure : (b.figure ? [b.figure] : []);
   const figHtml = figIds.map((id) => (typeof figureBlock === 'function' ? figureBlock(id, c.title) : '')).join('');
   const figs = figHtml ? `<details class="wb-brief-figs"><summary>配图 · ${figIds.length} 张（按需展开）</summary>${figHtml}</details>` : '';
@@ -66,12 +66,18 @@ function render(ctx) {
     const b = d.board;
     const ownTools = Array.isArray(c.tools) && c.tools.length ? c.tools : null;
     const tools = ownTools || (b && Array.isArray(b.tools) ? b.tools : []);
-    const toolsWhy = ownTools ? '这张卡专用的工具，点开在本页内展开' : '这张卡所在板块要用到的工具，点开在本页内展开';
+    const toolsWhy = ownTools ? '这张卡专用；打开后可直接返回本卡' : '这张卡所在板块的常用工具；打开后可直接返回本卡';
     const shadowUrl = d.shadowUrl || '';
     const bk = (window.__CARD_BOOK__ || {})[c.id] || null;
     const bkLine = bk ? [bk.book, bk.sec || bk.chap].filter(Boolean).join(' · ') : '';
     const bkPill = bk ? `<span class="pill amber" title="${e([bk.book, bk.chap, bk.sec].filter(Boolean).join(' · '))}">${e(bkLine)}</span>` : '';
     const q = typeof reviewQueueInfo === 'function' ? reviewQueueInfo(c.id) : null;
+    let activeBlock = null;
+    try { const LS = window.WB && WB.LS; activeBlock = LS && LS.query && LS.query.current ? LS.query.current() : null; } catch (e) { activeBlock = null; }
+    const hasBrief = !!((window.WB_CARD_BRIEF || {})[c.id]);
+    const detailHtml = `<details class="wb-detail${hasBrief ? '' : ' wb-detail-lead'}"${hasBrief ? '' : ' open'}><summary title="题面级材料，平时收起">${hasBrief ? '详述' : '原卡正文'}</summary>
+      <div class="grid g2 reading" data-reading="card:${esc(c.id)}">${ctx.helpers.cardBodyHtml(c, d.item, !!d.loaded)}</div>
+    </details>`;
     return `
   <section class="page">
     <nav class="own-crumb" aria-label="归属链">
@@ -84,7 +90,7 @@ function render(ctx) {
     </nav>
     <div class="page-head">
       <div><div class="kicker">解行相应 · ${e(c.subject)} · 卡片</div><h1>${e(c.title)}</h1><div class="sub" data-ex>${e(c.board)} · 知识卡</div></div>
-      <div class="actions"><span class="pill blue">${e(c.subject)}</span><span class="pill teal">${e(c.board)}</span>${bkPill}<button class="btn small" data-action="export-card" data-id="${e(c.id)}">⤓ 导出</button>${d.subjectCode ? `<a class="btn ghost small" href="#subject/${e(d.subjectCode)}/exam">考试栏</a>` : ''}${b ? `<button class="btn ghost small" data-action="open-board-page" data-id="${e(b.id)}">进入板块</button>` : ''}${shadowUrl ? `<button class="btn ghost small" data-action="open-url" data-url="${e(shadowUrl)}">查看原文</button>` : ''}<button class="btn ghost small" data-action="open-card" data-board="${e(c.bid)}" data-card="${e(c.id)}">抽屉查看</button></div>
+      <div class="actions">${activeBlock ? `<button class="btn small" data-action="ls-resume-block" data-id="${e(activeBlock.id)}">← 返回学习会话</button>` : ''}<span class="pill blue">${e(c.subject)}</span><span class="pill teal">${e(c.board)}</span>${bkPill}<button class="btn small" data-action="export-card" data-id="${e(c.id)}">⤓ 导出</button>${d.subjectCode ? `<a class="btn ghost small" href="#subject/${e(d.subjectCode)}/exam">考试栏</a>` : ''}${b ? `<button class="btn ghost small" data-action="open-board-page" data-id="${e(b.id)}">进入板块</button>` : ''}${shadowUrl ? `<button class="btn ghost small" data-action="open-url" data-url="${e(shadowUrl)}">查看原文</button>` : ''}<button class="btn ghost small" data-action="open-card" data-board="${e(c.bid)}" data-card="${e(c.id)}">抽屉查看</button></div>
     </div>
     <div class="review-mark">
       <span class="pill teal">复习</span>
@@ -98,11 +104,9 @@ function render(ctx) {
       <span class="state">${e(d.reviewStatus || '')}</span>
     </div>
     ${briefHtml(c, e)}
+    ${detailHtml}
     ${tools.length ? `<div class="section-title"><h2>工具</h2><p data-ex>${toolsWhy}</p></div><div class="grid g4">${tools.map(t => `<button class="card hover" data-action="open-tool" data-id="${e(t.id)}" style="text-align:left;width:100%;font:inherit;color:inherit"><h3>${e(t.title)}</h3><p>${e(t.why || '')}</p><div class="meta"><span>${e(c.subject)}</span><span>打开 →</span></div></button>`).join('')}</div>` : ''}
     ${sibsHtml(ctx, c, e)}
-    <details class="wb-detail"><summary title="题面级材料，平时收起">详述</summary>
-      <div class="grid g2 reading" data-reading="card:${esc(c.id)}">${ctx.helpers.cardBodyHtml(c, d.item, !!d.loaded)}</div>
-    </details>
   </section>`;
   }
 

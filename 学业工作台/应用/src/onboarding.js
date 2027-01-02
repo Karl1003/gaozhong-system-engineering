@@ -36,15 +36,15 @@
 
   var BOARDS = {
     today: {
-      name: '总览 · 今天', route: 'today', target: ['#heroCarousel .hero-slide.is-active .lp-go', '#heroCarousel'], prefer: 'bottom', try: '主卡按钮',
-      title: '总览 · 今天：每天从这里开始',
+      name: '总览', route: 'today', target: ['#heroCarousel .hero-slide.is-active .lp-go', '#heroCarousel'], prefer: 'bottom', try: '主卡按钮',
+      title: '总览：每天从这里开始',
       body: '先看主卡：它只告诉你这一刻最该做的一件事。点主卡按钮或顶栏「一键下一步」就能开始；下面的可用时长、精力可随手调整，再往下是今日任务、速记与各科推进。',
       tip: '每天只换内容，不换骨架；系统不会替你勾完成，收口仍由你确认。',
       tryNote: '点一下高亮的主卡按钮位置；真正使用时它才会开始这项任务。'
     },
     progress: {
-      name: '学情 · 周报', route: 'progress', target: '#view .pg-tabs button[data-tab="archive"]', prefer: 'bottom', try: '计划与档案',
-      title: '学情 · 周报：只看真实证据',
+      name: '学情', route: 'progress', target: '#view .pg-tabs button[data-tab="archive"]', prefer: 'bottom', try: '计划与档案',
+      title: '学情：只看真实证据',
       body: '「状态」看六科掌握到哪、还欠什么、此刻先做哪件；「计划与档案」看周报、导入课表 / 课堂转写 / 周报、每周课表与打卡记录。',
       tip: '这里的数字来自本机学习记录；没有证据时只给出口，不编数据。',
       tryNote: '点一下右上角的「计划与档案」页签位置；真正使用时才切换内容。'
@@ -70,6 +70,269 @@
       tip: '页面上的数字来自构建期快照，只读展示，不在浏览器里改台账。',
       tryNote: '点一下高亮的治理总览区域，认一下入口就行。'
     }
+  };
+
+  var VIEW_STEPS = {
+    "today": [
+      {
+        kicker: "界面引导 · 总览",
+        title: "总览：每天从这里开始",
+        body: "主卡只告诉你这一刻最该做的一件事——点主卡按钮（「开始」「进入数学」「看今天六科」等）就直接打开对应的学块；右下「‹ ›」换建议，下面「可用 / 精力」可随手调整，再往下是速记、今日课表与今日任务。",
+        tip: "主卡每 20 秒自动翻页，悬停或聚焦会暂停；「今天先不做」只把这条移出今日优先，不删内容；系统不会替你勾完成。",
+        target: ["#heroCarousel .hero-slide.is-active .lp-go", "#heroCarousel .hero-slide.is-active .overview-actions .btn", "#heroCarousel"],
+        prefer: "bottom",
+        try: "主卡按钮",
+        tryNote: "点一下高亮的主卡主按钮位置；引导里只演示，不会真的开始任务。",
+        route: "today",
+      }
+    ],
+    "progress": [
+      {
+        kicker: "界面引导 · 学情",
+        title: "学情：只看真实证据",
+        body: "「状态」看六科掌握到哪、还欠什么、此刻先做哪件；「计划与档案」看周报、导入课表 / 课堂转写 / 周报、每周课表与打卡记录。",
+        tip: "这里的数字来自本机学习记录；没有证据时只给出口，不编数据；本机作答与台账周报分开口径。",
+        target: ["#view .pg-tabs button[data-tab=\"archive\"]", "#view .pg-tabs", "#view .pg-archive .pg-status-head"],
+        prefer: "bottom",
+        try: "计划与档案",
+        tryNote: "点一下顶部的「计划与档案」页签位置；真正使用时才切换内容。",
+        route: "progress",
+      }
+    ],
+    "knowledge": [
+      {
+        kicker: "界面引导 · 解行相应",
+        title: "解行相应：学什么、怎么学",
+        body: "先选学科：六张卡片对应六科，点进去是该科目录；进到某一节后，顶部一排可切学科，右侧「马上做」给这一节的第一张卡，中间是这一节的节点、易错点与方法。",
+        tip: "从总览的「下一步」进来时会自动落到当前该学的一节，不用自己找。",
+        target: ["#view .knx-top .knx-sub", "#view .hub-subject-grid .hub-subject-main", "#view .hub-subject-grid .hub-subject-card"],
+        prefer: "bottom",
+        try: "学科入口",
+        tryNote: "点一下高亮处的学科入口位置；真正使用时才会进入目录。",
+        route: "knowledge",
+      }
+    ],
+    "toolbox": [
+      {
+        kicker: "界面引导 · 巧传成范",
+        title: "巧传成范：工具与实验都在这",
+        body: "在搜索框找工具，或按分组筛选。点工具卡就在工作台内打开，不跳独立站；卡片右上角 ☆ 可固定到总览。需要动手实验时，去「实验目录与交互台」。",
+        tip: "工具页的返回按钮会回到这里；悬浮窗可同时开着工具看别的页面。",
+        target: ["#toolboxSearch", "#toolEmbed .tool-back", "#toolEmbed"],
+        prefer: "bottom",
+        try: "工具搜索框",
+        tryNote: "点一下高亮的工具搜索框位置；真正使用时输入关键词就能筛工具。",
+        route: "toolbox",
+      }
+    ],
+    "build": [
+      {
+        kicker: "界面引导 · 法依程式",
+        title: "法依程式：规则、证据与治理",
+        body: "这里放架构总览、五项原则、工程方法和决策表，用来查「为什么这样定」和「现在状态如何」。它不是每天必来的学习页，需要查规则或看工程账时再来。",
+        tip: "页面上的数字来自构建期快照，只读展示，不在浏览器里改台账。",
+        target: ["#view .build-bar", "#view .build-ops[data-build-ops]", "#view .build-roles .build-role[data-nav=\"knowledge\"]"],
+        prefer: "bottom",
+        try: "治理控制台",
+        tryNote: "点一下高亮的治理总览区域，认一下入口就行。",
+        route: "build",
+      }
+    ],
+    "board": [
+      {
+        kicker: "界面引导 · 板块",
+        title: "板块：一块内容的入口页",
+        body: "这块把知识卡、考法和工具收在一页：点「开始学」或任一张卡进入正文，卡片会带上「未学 / 今日到期 / 已学」标记。",
+        tip: "排进今日只登记任务，不会替你勾完成；「导出」给的是这一块的卡片清单。",
+        target: ["#view .board-actions [data-action=\"board-start\"]", "#view [data-board-search]", "#view .board-page"],
+        prefer: "bottom",
+        try: "开始学",
+        tryNote: "点一下高亮的「开始学」位置；真正使用时才进卡片页。",
+        route: "board",
+      }
+    ],
+    "figures": [
+      {
+        kicker: "界面引导 · 配图库",
+        title: "配图库：按学科和章节找图",
+        body: "先在搜索框输入关键词，或点学科 chip 缩小范围；点任意图卡看大图、说明与许可。",
+        tip: "标「仅内部学习」的图不能对外再分发；「这一节的图」会跳回对应教材节。",
+        target: ["#figSearch", "#figFilters [data-fig-filter=\"all\"]", "#view .fig-page"],
+        prefer: "bottom",
+        try: "搜图",
+        tryNote: "点一下高亮的搜索框位置；真正使用时输入关键词即可筛图。",
+        route: "figures",
+      }
+    ],
+    "topic": [
+      {
+        kicker: "界面引导 · 专题",
+        title: "专题：一张可点开的结构",
+        body: "专题把对象、维度、综合、应试、方法和工具边收进一张可点开的结构：面上只放术语和短句，悬停看白话注，点格或「⋯」看深读。",
+        tip: "缺口和「待补槽位」只登记不造内容；点「板块 · …」能回到对应知识板块。",
+        target: ["#view .tp-subject-card", "#view .tp-matrix .tp-cell", "#view .topic-page"],
+        prefer: "bottom",
+        try: "点一格",
+        tryNote: "点一下高亮的矩阵格位置；真正使用时才打开深读抽屉。",
+        route: "topic",
+      }
+    ],
+    "card": [
+      {
+        kicker: "界面引导 · 知识卡",
+        title: "知识卡：一张卡的阅读与复习",
+        body: "这张卡先给你三行话和一条判据，读完能复述；觉得记住了点「记住了」，没记住点「没记住」，系统会把它排进复习队列。",
+        tip: "正文在折叠的「详述」里，平时收起；「同板块」能跳到相邻卡片。",
+        target: ["#view .review-mark [data-action=\"review-remember\"]", "#view .wb-brief", "#view .page-head"],
+        prefer: "bottom",
+        try: "记住了",
+        tryNote: "点一下高亮的「记住了」位置；引导里只演示，不替你记分。",
+        route: "card",
+      }
+    ],
+    "periodic": [
+      {
+        kicker: "界面引导 · 元素周期表",
+        title: "元素周期表：一张表看全 118 种元素",
+        body: "搜索框找元素、符号、化合价或物质；分类 chip 和「只看高中重点」会把不匹配的卡压暗而不是删掉；点元素卡看电子层、化合价和常见反应。",
+        tip: "带圆点的是高中重点元素；下面的「知识树」按 位置→元素→物质→方程→离子式 一层层往上长。",
+        target: ["#periodicSearch", "#view .periodic-grid .periodic-cell", "#view .periodic-page"],
+        prefer: "bottom",
+        try: "搜元素",
+        tryNote: "点一下高亮的搜索框位置；真正使用时输入「H」或「氧」即可筛表。",
+        route: "periodic",
+      }
+    ],
+    "labkit": [
+      {
+        kicker: "界面引导 · 实验目录与交互台",
+        title: "实验目录与交互台：查实验、动手做",
+        body: "先在搜索框按实验名 / 器材 / 考点速查，或点上方快捷入口；选中的实验会在下方交互台打开，可随时「回到总台」切换。",
+        tip: "右上「新窗口 ↗」可单独开总台；实验卡查器材与步骤，交互台演示变量变化。",
+        target: ["#view #labkitSearch", "#view .labkit-page .labkit-quick-row", "#view #labkitFrame"],
+        prefer: "bottom",
+        try: "实验搜索框",
+        tryNote: "点一下高亮的实验搜索框位置；真正使用时输入实验名、器材或考点即可筛出入口。",
+        route: "labkit",
+      }
+    ],
+    "status": [
+      {
+        kicker: "界面引导 · 状态",
+        title: "状态：系统状态只读快照",
+        body: "这页是系统状态只读快照：先看四张 KPI（SVG 引用、真实题库、法依程式表、旧页 DOM），再看「内容债」「下一步」和状态台账；页面数字不在浏览器里改。",
+        tip: "页面是构建期快照；需要查规则或工程账去法依程式，素材与致谢在页尾折叠里。",
+        target: ["#view .status-page .status-kpis", "#view .status-page .page-tools", "#view .status-page .status-split"],
+        prefer: "bottom",
+        try: "状态总览",
+        tryNote: "点一下高亮的状态总览区域；真正使用时这里只读展示，不进入编辑。",
+        route: "status",
+      }
+    ],
+    "methods": [
+      {
+        kicker: "界面引导 · 方法",
+        title: "方法：按动作找方法",
+        body: "这页把学习方法按「动作」分好类：点上方三动作筛选区可以只看某一类方法，点方法卡打开完整方法。",
+        tip: "右上「换一个」会按日期游标打开下一条方法；筛选状态会同步回总览的今日方法。",
+        target: ["#view .methods-page .method-top", "#view .methods-page .method-kind[data-kind=\"全部\"]", "#view .methods-page .method-card[data-action=\"open-method\"]"],
+        prefer: "bottom",
+        try: "方法筛选",
+        tryNote: "点一下高亮的三动作筛选区位置；真正使用时点任一动作即可筛方法。",
+        route: "methods",
+      }
+    ],
+    "practice": [
+      {
+        kicker: "界面引导 · 真实题库",
+        title: "真实题库：按模式取题练",
+        body: "先选顶部模式：跟课练按当前课次取题，回炉收错题，真题浏览按考试来源筛题，自由选题可按来源、学科、题型筛题；再在工具栏选来源、学科或筛选条件。",
+        tip: "跟课练与回炉会写学习证据；自评「会了」只记未验证，不等于答对。",
+        target: ["#view .pr-page .pr-modes", "#view .pr-page .pr-toolbar", "#view .pr-page .pr-head"],
+        prefer: "bottom",
+        try: "练习模式",
+        tryNote: "点一下高亮的模式页签位置；真正使用时才切换练习模式。",
+        route: "practice",
+      }
+    ],
+    "map": [
+      {
+        kicker: "界面引导 · 图",
+        title: "图：一张导图看章节结构",
+        body: "先点一张学科卡进册，再点章、节点逐层展开；每一节的导图把核心知识、易错考法和前后衔接放在一张图里。",
+        tip: "图和板块是同一批内容的两张脸：图看章节结构，板块看考点与卡；带 data-action 的节点可直接打开知识卡。",
+        target: ["#view .map-page .map-entry-grid", "#view .map-page .map-entry[data-code=\"SX\"]", "#view .map-page .map-stage"],
+        prefer: "bottom",
+        try: "学科入口",
+        tryNote: "点一下高亮的学科入口位置；真正使用时才进入该科导图。",
+        route: "map",
+      }
+    ],
+    "lesson": [
+      {
+        kicker: "界面引导 · 学习会话",
+        title: "学习会话：按步骤走完一节",
+        body: "这块学习按步骤走：点上方步骤条能跳步，点「下一步 →」往下；随时可以在底部「收口完成 / 先放着（不记完成）」结束，结束时留一句真实状态。",
+        tip: "右上「专注模式」会收起侧栏与无关元素（Esc 退出）；没验证过的不算掌握，系统只记你做过的题和标过的节点。",
+        target: ["#view .ls-steps .ls-step-chip.is-now", "#view .ls-foot-finish button[data-action=\"ls-finish\"][data-result=\"done\"]", "#view .ls-empty .ls-link-row button[data-action=\"ls-quick\"][data-kind=\"preview\"]"],
+        prefer: "bottom",
+        try: "步骤条上亮着的当前步",
+        tryNote: "点一下高亮的步骤位置；真正使用时才跳到那一步。",
+        route: "lesson",
+      }
+    ],
+    "subject": [
+      {
+        kicker: "界面引导 · 学科",
+        title: "学科：一科的目录首页",
+        body: "这是数学的目录首页：先看最上面「当前起点」——点「继续学习 →」就接着上次那一节；下面每张卡是一个子目录（目录、必背、专题、方法、实验、本科视图），也可以点 ↗ 单独开窗口。",
+        tip: "子目录页顶部有「只看」筛选条，可只展开一栏；要换学科点学科页签或左上角返回解行相应。",
+        target: ["#view .sd-start .sd-start-acts .btn[data-action=\"ls-start-sec\"]", "#view .subject-home-grid .sh-card[data-sh=\"tax\"] a.btn", "#view .subject-tabs button[data-action=\"open-subject\"]"],
+        prefer: "bottom",
+        try: "继续学习",
+        tryNote: "点一下高亮的「继续学习」位置；真正使用时才开始这一节，引导里只演示。",
+        route: "subject",
+      }
+    ],
+    "subview": [
+      {
+        kicker: "界面引导 · 学科视图",
+        title: "学科视图：本科目的多维视图",
+        body: "这是数学的本科视图：上面一排页签换视图（模型 / 方法 / 考试 / 教材…），每块数据是独立加载的；每组标题下能输入关键词只筛这一组，右上角数字是本科目 / 跨科条目数。",
+        tip: "模型视图按学科切片：别的学科的模型不会混进来，跨科共用的单独放在最后「跨科 · 多学科共用」一组。",
+        target: ["#view .sv-tabs button[data-action=\"open-subview\"]", "#view .own-crumb .own-step[data-nav=\"knowledge\"]", "#view .reading[data-reading^=\"sv:\"]"],
+        prefer: "bottom",
+        try: "本科视图页签",
+        tryNote: "点一下高亮的页签位置；真正使用时才切换视图。",
+        route: "subview",
+      }
+    ],
+    "lab": [
+      {
+        kicker: "界面引导 · 实验与背诵",
+        title: "实验与背诵：一张实验卡",
+        body: "这张卡只收必修一的必做实验：上面「实验室联动」点主按钮去交互台动手做，下面依次是器材、步骤、现象结论和易错；看不懂步骤时先展开「在这里展开实验室预览」看一遍。",
+        tip: "预览 iframe 是按需加载的，不点开不会占资源；卡片右上角「← 回物理」回到本科目录。",
+        target: ["#view .lab-bridge[data-lab-bridge] .lab-bridge-acts a.btn.primary", "#view .lab-gear-card", "#view .page-head .actions button[data-action=\"open-subject\"]"],
+        prefer: "bottom",
+        try: "在实验台看",
+        tryNote: "点一下高亮的主按钮位置；真正使用时才跳到实验台打开这个实验。",
+        route: "lab",
+      }
+    ],
+    "missing": [
+      {
+        kicker: "界面引导 · 找不到",
+        title: "找不到：这个地址认不出",
+        body: "地址栏里是路径不是编号；认不出的地址不会静默回总览，会停在这一页告诉你原因。",
+        tip: "地址栏里是路径不是编号；认不出的地址不会静默回总览，会停在这一页告诉你原因。",
+        target: ["#view .page[data-view=\"missing\"] .actions button[data-nav=\"knowledge\"]", "#view .page[data-view=\"missing\"] .actions button[data-nav=\"today\"]", "#view .page[data-view=\"missing\"] .card code"],
+        prefer: "bottom",
+        try: "回总览",
+        tryNote: "点一下高亮的「回总览」位置；真正使用时才回到今日页。",
+        route: "missing",
+      }
+    ]
   };
 
   function boardStep(key) {
@@ -100,19 +363,19 @@
     {
       kicker: '新手引导 · 开始',
       title: '先认识守中致通',
-      body: '这是你的高中学习工作台：一张桌面，三台并列——解行相应负责学，巧传成范负责用工具，法依程式管规则与进度。先用两分钟走一遍主架构；每一步都会高亮一个按键，点一下它就能继续。',
+      body: '这是你的高中学习工作台：守中致通是一体，解行相应、巧传成范、法依程式是三位——解行相应负责学，巧传成范负责用工具，法依程式管规则与进度。先用两分钟走一遍主架构；每一步都会高亮一个按键，点一下它就能继续。',
       tip: '随时可以点「跳过」或按 Esc 退出；以后在 设置 → 通用 → 新手引导 可以随时重看。',
       nextLabel: '开始看架构'
     },
     {
       kicker: '主架构 · 一条路线',
-      title: '左边：一条路线，三台并列',
-      body: '总览 · 今天 和 学情 · 周报 是每天的入口；下面三台分别是：解行相应（学什么、怎么学）、巧传成范（工具与实验）、法依程式（规则、证据与治理）。',
+      title: '左边：一体与三位，逐层展开',
+      body: '「守中致通」是一体，展开是总览与学情（学情下再分状态、计划与档案）；三位分别是解行相应（学习主台与六科、专题、地图、配图，以及实验与模型、题库、方法、元素周期表、板块总览）、巧传成范（工具台及八组工具、实验与交互台）、法依程式（工程总台、工程面貌、内容健康、系统状态）。点组标题展开或收起子目录。',
       tip: '侧栏可用左上 « 或 Alt+S 收起，再从左边「» 侧栏」展开。',
-      target: '#nav .rail-main[data-nav="knowledge"]',
+      target: '#nav .rail-tree[data-rail-branch="learn"] > .rail-group-head',
       prefer: 'right',
       try: '解行相应',
-      tryNote: '点一下高亮的「解行相应」按钮位置；真正使用时才切换页面。'
+      tryNote: '点一下高亮的「解行相应」组标题，查看它下面的学习主台与学科目录。'
     },
     {
       kicker: '主架构 · 零思考起步',
@@ -166,8 +429,14 @@
 
   function buildSteps(mode) {
     if (mode === 'current') {
-      var key = boardOfView(viewNow());
+      var v = viewNow();
+      if (VIEW_STEPS[v]) return VIEW_STEPS[v].concat([finalStep(v)]);
+      var key = boardOfView(v);
       return [boardStep(key), finalStep(BOARDS[key].route)];
+    }
+    if (String(mode || '').indexOf('view:') === 0) {
+      var vid = String(mode).slice(5);
+      if (VIEW_STEPS[vid]) return VIEW_STEPS[vid].concat([finalStep(vid)]);
     }
     if (String(mode || '').indexOf('board:') === 0) {
       var k = String(mode).slice(6);
@@ -401,6 +670,13 @@
     state.open = true;
     root.addEventListener('resize', queuePlace);
     DOC.addEventListener('scroll', queuePlace, true);
+    if (root.MutationObserver) {
+      var viewEl = DOC.getElementById('view');
+      if (viewEl) {
+        state.mo = new MutationObserver(function () { queuePlace(); });
+        state.mo.observe(viewEl, { childList: true, subtree: true });
+      }
+    }
     show(0);
   }
   function closeNow(restoreFocus) {
@@ -409,6 +685,7 @@
     if (placeRaf) { root.cancelAnimationFrame(placeRaf); placeRaf = 0; }
     root.removeEventListener('resize', queuePlace);
     DOC.removeEventListener('scroll', queuePlace, true);
+    if (state.mo) { state.mo.disconnect(); state.mo = null; }
     state.open = false;
     if (ui) {
       ui.root.classList.remove('open');

@@ -1,4 +1,3 @@
-/* module-practice.css — 真实题库练习视图（按模块作用域，读题优先，无配图） */
 [data-wb-module="practice"] .pr-page{max-width:1180px;display:grid;gap:14px}
 [data-wb-module="practice"] .pr-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
 [data-wb-module="practice"] .pr-head h1{margin:4px 0 6px;font-family:var(--display);font-size:clamp(26px,3.2vw,38px);line-height:1.15;letter-spacing:-.02em}
@@ -91,7 +90,7 @@
 @media(prefers-reduced-motion:reduce){
   [data-wb-module="practice"] .pr-source,[data-wb-module="practice"] .pr-opt,[data-wb-module="practice"] .pr-chip{transition:none}
 }
-/* P3：四模式 tab、跟课练/回炉头部、错因标签 */
+
 [data-wb-module="practice"] .pr-modes{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:4px}
 [data-wb-module="practice"] .pr-mode{border:0;border-bottom:2px solid transparent;border-radius:8px 8px 0 0;padding:7px 14px;background:transparent;color:var(--tx2);font:inherit;font-size:13px;cursor:pointer;transition:color .16s ease,border-color .16s ease,background-color .16s ease}
 [data-wb-module="practice"] .pr-mode:hover{color:var(--tx);background:var(--panel2)}
@@ -109,6 +108,9 @@
 [data-wb-module="practice"] .pr-errtags b{color:var(--rose);font-weight:650}
 [data-wb-module="practice"] .pr-source-summary{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 4px 0;font-size:11.5px;color:var(--tx3);line-height:1.6}
 [data-wb-module="practice"] .pr-source-summary-item b{color:var(--tx2);font-weight:600}
+[data-wb-module="practice"] .pr-figwarn{display:flex;gap:8px;align-items:flex-start;padding:9px 12px;border:1px solid var(--amber-line,rgba(176,137,72,.45));border-radius:10px;background:rgba(176,137,72,.10);color:var(--tx2);font-size:12px;line-height:1.65}
+[data-wb-module="practice"] .pr-figwarn b{flex:none;color:var(--tx);font-weight:650}
+[data-wb-module="practice"] .pr-paper-act{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 @media(max-width:560px){
   [data-wb-module="practice"] .pr-mode{padding:6px 10px;font-size:12px}
   [data-wb-module="practice"] .pr-follow-top{display:grid}

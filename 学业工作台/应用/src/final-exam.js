@@ -1,7 +1,7 @@
-/* final-exam.js — 期末作战台（总览面板：倒计时 + 00 §2 当前进度 + 今日六科 + 本地打勾）
-   数据唯一源：data/final-exam.js（window.WB_FINAL_EXAM，来自 00-先读我.md §1—§4）；
-   考试日唯一源＝data/stage-pack.js window.examDate（RC-3 P0-3）：日期/标签/最可能区间都从它派生，周表考试周同类派生
-   本地状态键：wb-final-exam-check-v1（已在 config/state-keys.json 登记） */
+
+
+
+
 (function (WB) {
   'use strict';
   var CHECK_KEY = 'wb-final-exam-check-v1';
@@ -130,7 +130,7 @@
     writeAll(all);
     return { done: i < 0, list: list };
   }
-  /* 给总览「今日推进」轮播：六科各一条（最新进度 + 今日这一节） */
+  
   function progressPool(now) {
     var d = data();
     if (!d) return [];
@@ -160,19 +160,23 @@
     list.forEach(function (x) { if (done.indexOf(x.code) >= 0) doneCount += 1; });
     var pct = list.length ? Math.round(doneCount / list.length * 100) : 0;
     var rows = ((d.progress && d.progress.rows) || []);
+    var progByCode = {};
+    rows.forEach(function (r) { if (r && r.code) progByCode[r.code] = r; });
     var progHtml = rows.map(function (r) {
       return '<div class="mini-row"><span>' + e(r.name) + '</span><b>' + e(r.at) +
         '<small class="footnote" style="display:block;font-weight:400">接下来：' + e(r.next) + '</small></b></div>';
     }).join('');
     var weekRange = (list[0] || {}).range || '';
     var weekState = (list[0] || {}).weekState || 'now';
-    var weekNote = weekState === 'before' ? '计划从 ' + weekRange + ' 开始；今天先按第一周预习，打勾记在今天。' : (weekState === 'after' ? '计划周已结束：按 00 只做保温。' : '按 00 §3 当前周。');
+    var weekNote = weekState === 'before' ? '计划从 ' + weekRange + ' 开始；今天先按第一周预习，打勾记在今天。' : (weekState === 'after' ? '计划周已结束：按 00 只做保温。' : '按 00 §3 排期；与上方当前进度不一致时，以当前进度为起点，本周计划作为目标参考。');
     var subjHtml = list.map(function (x) {
       var on = done.indexOf(x.code) >= 0;
       var links = (x.links || []).map(linkHtml).join('');
+      var prow = progByCode[x.code];
+      var origin = prow && prow.secId ? '<span class="footnote" style="display:block;margin-top:2px">当前起点（以调度引擎为准）：' + e(prow.at) + '</span>' : '';
       return '<div class="task fe-task' + (on ? ' done' : '') + '" data-fe-code="' + e(x.code) + '">' +
         '<button class="check' + (on ? ' on' : '') + '" data-action="fe-toggle" data-code="' + e(x.code) + '" title="标记今天这一科完成" aria-pressed="' + (on ? 'true' : 'false') + '">✓</button>' +
-        '<div class="task-main"><b>' + e(x.name) + ' · ' + e(x.today) + '</b>' +
+        '<div class="task-main"><b>' + e(x.name) + ' · ' + e(x.today) + '</b>' + origin +
         '<span>' + (x.focus ? '本周 ' + e(x.range) + '：' + e(x.focus) + ' · ' : '') + (x.goal ? '周目标：' + e(x.goal) : '') + '</span>' +
         '<span>过关线：' + e(x.pass) + '</span>' +
         (x.safety ? '<span>' + (x.code === 'WL' || x.code === 'HX' ? '安全值（算考）：' : (x.code === 'YY' ? '安全值（待学校确认）：' : (x.code === 'YW' ? '安全值（范围注记）：' : '安全值：'))) + e(x.safety) + '</span>' : '') + '</div>' +

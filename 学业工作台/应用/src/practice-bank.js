@@ -1,6 +1,6 @@
-/* practice-bank | 题库按需加载、关系索引取题与展示纯函数
- * 只读真实题库清单与学科分片；不直接操作 DOM，不持有模块状态。
- */
+
+
+
 (function (WB) {
   'use strict';
 
@@ -262,7 +262,7 @@
       if (!alive()) return;
       st.index = index;
       api.paint(root, ctx);
-    }).catch(function () { /* 来源摘要加载失败不阻断跟课练 */ });
+    }).catch(function () {  });
     const meta = st.customMeta || {};
     if (st.mode === 'review') {
       const LS = win.WB && win.WB.LS;
@@ -315,7 +315,7 @@
       if (!alive()) return null;
       if (!shard) {
         st.customLoading = false; st.custom = []; st.customMeta = { secId: secId, subject: subject, title: '', typeId: '', types: [], missing: true };
-        st.customError = '这个学科的学习关系索引还没有接入；可以先用自由选题或套卷模式。';
+        st.customError = '这个学科的学习关系索引还没有接入；可以先用自由选题或真题浏览。';
         api.paint(root, ctx); return null;
       }
       const ids = Object.keys(shard.sections || {});
@@ -362,8 +362,11 @@
 
   function reviewHead(st, meta, count, progressHtml) {
     const esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
+    const items = st.custom || [];
+    const pending = meta.paper ? items : items.filter(function (it) { return (st.store && st.store.done && st.store.done[it.id]) !== 'right'; });
+    const needCount = meta.paper ? items.length : pending.length;
     const tagCounts = {};
-    (st.custom || []).forEach(function (it) {
+    pending.forEach(function (it) {
       const tag = it._err && it._err.tag;
       if (tag) tagCounts[tag] = (tagCounts[tag] || 0) + 1;
     });
@@ -371,8 +374,9 @@
     const title = meta.title || (meta.paper ? '备考回炉卷' : '错题回炉');
     const settled = st.paperSettled;
     const settleHtml = meta.paper ? (settled ? `<span class="pill teal">已结算：对 ${settled.right} · 错 ${settled.wrong} · 未做 ${settled.unseen} · 还需回炉 ${settled.need}</span>` : '<button type="button" class="btn small" data-pr-act="paper-settle">结算本卷</button>') : '';
+    const refreshHtml = (!meta.paper && count !== needCount) ? `<button type="button" class="btn small" data-pr-act="review-refresh">移出已对题 · 刷新队列（剩 ${needCount} 题）</button>` : '';
     return `<div class="pr-follow-head card">
-        <div class="pr-follow-top"><div><span class="kicker">${meta.paper ? '备考回炉卷' : '错题回炉'}</span><b>${esc(title)} · ${count} 题待巩固</b><span class="pr-hint">最新一次答对即移出队列；做错就标错因。</span>${tagLine}</div><div class="pr-paper-act">${settleHtml}</div>${progressHtml}</div>
+        <div class="pr-follow-top"><div><span class="kicker">${meta.paper ? '备考回炉卷' : '错题回炉'}</span><b>${esc(title)} · ${needCount} 题待巩固</b><span class="pr-hint">最新一次答对即移出队列；做错就标错因。</span>${tagLine}</div><div class="pr-paper-act">${settleHtml}${refreshHtml}</div>${progressHtml}</div>
       </div>`;
   }
 
@@ -397,7 +401,7 @@
           kind: 'note', refs: { source: 'exam-paper', subject: st.subject || '' },
           value: { subject: '', text: '回炉卷结算：已做 ' + answered + '/' + total + '，答对 ' + counts.right + '，答错 ' + counts.wrong + '，还需回炉 ' + need, kind: 'exam_paper', total: total, right: counts.right, wrong: counts.wrong, unseen: counts.unseen }
         });
-      } catch (e) { /* 结算记录失败不阻断练习 */ }
+      } catch (e) {  }
     }
     st.paperSettled = summary;
     return summary;
@@ -417,7 +421,7 @@
     try {
       const ls = doc.defaultView && doc.defaultView.localStorage;
       if (ls) ls.setItem(key, JSON.stringify(store));
-    } catch (e) { /* 本地存储不可用时忽略，不影响练习 */ }
+    } catch (e) {  }
   }
 
   function normAnswer(s) {
@@ -464,6 +468,13 @@
     return `<div class="pr-meta-row"><span>${ctx.helpers.esc(label)}</span><b>${ctx.helpers.esc(val)}</b></div>`;
   }
 
+  function figureWarning(item) {
+    if (!item) return false;
+    if (item.image || item.img || item.figure || item.figureId || item.figures || item.images || item.assets || item.svg) return false;
+    const text = [item.stem, item.passage].concat((item.options || []).map(function (o) { return o && o.text; })).join(' ');
+    return !!text && /如图|图示|图中|据图|见图|下图|上图|示意图|截面图|曲线图|图象如图/.test(text);
+  }
+
   WB.practiceBank = {
     elText: elText,
     fillBlankCount: fillBlankCount,
@@ -490,6 +501,7 @@
     sourceCards: sourceCards,
     sourceSummary: sourceSummary,
     methodOptions: methodOptions,
-    metaRow: metaRow
+    metaRow: metaRow,
+    figureWarning: figureWarning
   };
 })(window.WB = window.WB || {});

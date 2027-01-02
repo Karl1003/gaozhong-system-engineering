@@ -42,7 +42,7 @@ const GROUP_LABEL = {entry:'入口',lab:'实验室',learning:'学习',calculatio
 const state = {
   view: 'today', subject: '全部', toolGroup: '全部', methodKind: '全部',
   q: '', searchIndex: -1, searchHits: [], boardFocus: '', tasks: loadTasks(), methodCursor: 0, routes: loadRoutes(), pins: loadPins(), review: loadReview(), recite: loadRecite(),
-  periodic: {category:'all', focus:false, q:''}, knowledgeSub: null, subjectPage: null, boardPage: null, cardPage: null, floatTool: null, toolInline: null, toolGraphView: '', subjectMode: 'textbook', subView: null, labPage: null, secFocus: 'all', figuresCode: ''
+  periodic: {category:'all', focus:false, q:''}, knowledgeSub: null, subjectPage: null, boardPage: null, cardPage: null, floatTool: null, toolInline: null, toolOrigin: null, toolGraphView: '', subjectMode: 'textbook', subView: null, labPage: null, secFocus: 'all', figuresCode: ''
 };
 function safeParse(raw, fallback){ try { const v = JSON.parse(raw); return v == null ? fallback : v; } catch(e){ return fallback; } }
 function loadTasks(){
@@ -347,17 +347,16 @@ function navigate(view, opts = {}){
   render();
 }
 function setActiveNav(){
-  const navView = (state.view === 'periodic' || state.view === 'subject' || state.view === 'subview' || state.view === 'board' || state.view === 'card' || state.view === 'lab' || state.view === 'map' || state.view === 'figures' || state.view === 'topic' || state.view === 'missing') ? 'knowledge' : state.view;
-  document.querySelectorAll('#nav button, #railSys button').forEach(b => b.classList.toggle('active', b.dataset.nav === navView));
-  document.querySelectorAll('#nav .rail-group').forEach(g => {
-    const on = !!g.querySelector('button.active');
-    g.classList.toggle('has-active', on);
-    if (on) g.open = true;
-  });
-  const titles = {today:['一体 · 总览','总览'],progress:['学习决策台','学情'],lesson:['学习运行 · 会话','学习会话'],recite:['解行相应 · 背诵','背诵'],methods:['方法层','方法'],practice:['练习 · 真实题库','真实题库'],periodic:['化学 · 本科工具','元素周期表'],subject:['解行相应 · 学科','学科'],subview:['解行相应 · 本科视图',(SUBVIEW_DEFS[state.subView]||{}).name || '本科视图'],board:['解行相应 · 板块','板块'],card:['解行相应 · 卡片','卡片'],lab:['解行相应 · 实验卡',(labById(state.labPage)||{}).title || '实验卡'],missing:['地址栏 · 找不到','找不到'],knowledge:['解行相应','解行相应'],figures:['解行相应 · 配图库','配图库'],topic:['解行相应 · 专题','专题'],toolbox:['巧传成范','巧传成范'],map:['解行相应 · 逻辑地图','逻辑地图'],build:['法依程式','法依程式'],status:['状态','状态']};
+  if (window.WB && WB.railTree) WB.railTree.sync(state);
+  const titles = {today:['一体 · 今日','总览'],progress:['学习决策台','学情'],lesson:['学习运行 · 会话','学习会话'],recite:['解行相应 · 背诵','背诵'],methods:['方法层','方法'],practice:['练习 · 真实题库','真实题库'],periodic:['化学 · 本科工具','元素周期表'],subject:['解行相应 · 学科','学科'],subview:['解行相应 · 本科视图',(SUBVIEW_DEFS[state.subView]||{}).name || '本科视图'],board:['解行相应 · 板块','板块'],card:['解行相应 · 卡片','卡片'],lab:['解行相应 · 实验卡',(labById(state.labPage)||{}).title || '实验卡'],missing:['地址栏 · 找不到','找不到'],knowledge:['六科 · 学习地图','解行相应'],figures:['解行相应 · 配图库','配图库'],topic:['解行相应 · 专题','专题'],toolbox:['五用 · 工具台','巧传成范'],map:['解行相应 · 逻辑地图','逻辑地图'],build:['治理 · 工程台','法依程式'],status:['治理 · 进度','状态']};
   const t = titles[state.view] || titles.today;
   document.getElementById('crumbKicker').textContent = t[0];
   document.getElementById('crumbTitle').textContent = t[1];
+  const crumbIco = document.getElementById('crumbIco');
+  if (crumbIco) {
+    const icons = {today:'compass', progress:'pulse', lesson:'learn', recite:'book', methods:'layers', practice:'target', periodic:'atom', subject:'book', subview:'layers', board:'layers', card:'ledger', lab:'flask', labkit:'lab', missing:'help', knowledge:'book', figures:'grid', topic:'star', toolbox:'tool', map:'route', build:'scales', status:'shield'};
+    crumbIco.innerHTML = (window.WB && typeof window.WB.icon === 'function') ? window.WB.icon(icons[state.view] || 'compass') : '';
+  }
 }
 function applyTheme(){
     if (window.WBSettings) { window.WBSettings.apply(window.WBSettings.get()); return; }
@@ -540,13 +539,20 @@ function textbookTreeHtml(code){
   const tb = tx.textbook || {};
   const books = tb.books || [];
   const unmapped = tb.unmapped || [];
-  const bookHtml = (b, open) => `
+  const bookHtml = (b, open) => {
+    const emptyBook = !b.count && !b.entryCount && !(b.chapters || []).some(ch => ch && (ch.count || ch.entryCount || (ch.sections || []).some(sec => sec && (sec.count || (sec.entries || []).length))));
+    if (emptyBook) return `
+      <details class="tb-book tb-pending"><summary><b>${esc(b.title)}</b><span>待生产</span></summary><p class="footnote" style="padding:8px 0 0">本册卡片尚未入库，先按「知识板块」学；不在这里逐章点空。</p></details>`;
+    return `
       <details class="tb-book"${open ? ' open' : ''}><summary><b>${esc(b.title)}</b><span>${b.count ? `${b.count} 卡` : ''}${b.entryCount ? `${b.count ? ' · ' : ''}${b.entryCount} 篇` : ''}</span></summary>${(b.chapters || []).length ? b.chapters.map(ch => `
           <details class="tb-chapter"${open ? ' open' : ''}>
             <summary><b>${esc(ch.title)}</b><span>${ch.count ? `${ch.count} 卡` : ''}${ch.entryCount ? `${ch.count ? ' · ' : ''}${ch.entryCount} 篇` : ''}</span></summary>
             <div class="tb-sections">${(ch.sections || []).map(sec => { const entryMode = (sec.entries || []).length && !(sec.cards || []).length; const act = entryMode ? "open-taxon-entries" : "open-taxon-cards"; const label = entryMode ? '篇' : (sec.count || 0); return `<button data-action="${act}" data-code="${esc(code)}" data-book="${esc(b.id)}" data-ch="${esc(ch.id)}" data-sec="${esc(sec.id)}">${esc(sec.title)}<small>${label}</small></button>`; }).join('')}</div>
           </details>`).join('') : `<p class="footnote" style="padding:8px 0 0">本册目录待建；先按知识板块学。</p>`}
-      </details>`; const mainBooks = books.filter(b => !b.supplementary); const suppBooks = books.filter(b => b.supplementary);
+      </details>`;
+  };
+  const mainBooks = books.filter(b => !b.supplementary);
+  const suppBooks = books.filter(b => b.supplementary);
   return `<div class="card">
     <div class="taxonomy-meta"><span class="pill blue">${esc(tb.system || '教材待定')}</span><span class="pill ${tb.status==='pending'?'amber':'teal'}">${esc(taxStatusLabel(tb.status))}</span><span class="footnote">${esc(tb.note || '')}</span></div>
     <div class="tb-books">${mainBooks.length ? mainBooks.map(b => bookHtml(b, true)).join('') : `<p class="footnote">教材册次尚未建立。</p>`}</div>
@@ -565,7 +571,7 @@ function openTaxonCards(code, bookId, chId, secId){
   const title = [book.title, ch.title, secId ? (secs[0] || {}).title : ''].filter(Boolean).join(' · ');
   const rows = ids.slice(0, 160).map(id => {
     const c = cardById(id);
-    return c ? `<button class="card hover" data-action="taxon-card" data-id="${esc(c.id)}" style="text-align:left;width:100%;font:inherit;color:inherit;margin:5px 0"><b>${esc(c.title)}</b><div class="meta"><span>${esc(c.subject)}</span><span>${esc(c.board)}</span></div></button>` : '';
+    return c ? `<button class="card hover" data-action="taxon-card" data-id="${esc(c.id)}" style="text-align:left;width:100%;font:inherit;color:inherit;margin:5px 0"><b>${esc(c.title)}</b><div class="meta"><span>${esc(c.subject)} · ${esc(c.board)}</span></div></button>` : '';
   }).join('');
   openDrawer(`<div class="section-title"><h2>${esc(title)}</h2><p>${ids.length} 张卡 · 点卡进入</p><button class="btn ghost small" data-action="close-drawer">关闭</button></div><div style="max-height:65vh;overflow:auto">${rows || '<p class="footnote">这一节点暂无卡片。</p>'}</div>`);
 }
@@ -624,9 +630,16 @@ function cardBodyHtml(c, item, loaded){
     ['缩写', (item.term || {}).abbr],
     ['说明', (item.term || {}).src]
   ].filter(r => norm(r[1]));
+  const rawDef = norm(item.definition), rawPos = norm(item.position);
+  const locatorCard = /教材未给该主题单句定义|本卡按学习主题归集|正文为本节原文定位/.test(rawDef + ' ' + rawPos);
+  const pendingCard = /待精修|待补|待完善/.test(rawDef + ' ' + rawPos);
+  const qualityNote = locatorCard || pendingCard
+    ? `<div class="card wb-card-quality" style="grid-column:1/-1" data-card-quality="note"><div class="kicker">卡面提示</div><p style="line-height:1.8;margin:0"><span class="pill amber">${locatorCard ? '原文定位卡 · 非改写正文' : '待精修卡'}</span> ${locatorCard ? '这张卡目前给的是教材原文定位与摘录，不是完整的改写讲解；先把它当检索线索和原文入口，别直接当定义背。' : '这张卡的部分说明还标着待精修，读的时候以教材原文和题目为准。'}</p></div>`
+    : '';
   return `
+    ${qualityNote}
     <div class="card" style="grid-column:1/-1">
-      <div class="kicker">${norm(item.definition) ? '定义' : '卡片'}</div>
+      <div class="kicker">${norm(item.definition) ? (locatorCard ? '原文定位（非改写定义）' : '定义') : '卡片'}</div>
       <h3>${esc(item.title || c.title)}</h3>
       ${norm(item.definition) ? `<p style="line-height:1.9;color:var(--tx2);margin:0">${cardText(item.definition)}</p>` : ''}
       <p class="footnote" style="margin-top:10px">来源：${item.origin ? esc(item.origin) : '教材原文 · V5.1.4'} · ${esc(item.textbook || c.board)}</p>
@@ -652,7 +665,7 @@ function openBoardPage(id){
 }
 function openSubject(code){
   if (!SUBJECT_CODE[code]) return;
-  /* 点学科页签一律回到该学科的目录首页：必背、作文、阅读、专题、板块都是学科下的子目录，不再直接跳进英语必背。 */
+  
   state.secFocus = '';
   window.__reciteFocusTitle = '';
   state.subjectPage = code; state.subject = SUBJECT_CODE[code]; state.view = 'subject';
@@ -682,8 +695,8 @@ function renderRight(){
     map: `<div class="card"><h3>逻辑地图</h3><div class="mini"><div class="mini-row"><span>层级</span><b>学科 · 章 · 节</b></div><div class="mini-row"><span>操作</span><b>点节点逐层展开</b></div><div class="mini-row"><span>对应</span><b>解行相应章节</b></div></div></div>`
   };
   const rail = document.getElementById('rightRail'), card = map[state.view];
-  /* 黄金比例右栏：本页上下文卡 + 固定快捷入口，避免宽侧栏只有四行数据显得空。 */
-  const quickCard = `<div class="card right-quick"><h3>快捷入口</h3><div class="right-quick-grid"><a class="right-quick-btn" href="#/today">总览 · 今天</a><a class="right-quick-btn" href="#/progress">学情 · 周报</a><a class="right-quick-btn" href="#/knowledge">解行相应</a><a class="right-quick-btn" href="#/toolbox">巧传成范</a><a class="right-quick-btn" href="#/labkit">实验目录</a><a class="right-quick-btn" href="#/labkit">模型联动</a></div><p class="right-ratio">主区 : 侧栏 = φ : 1（1.618 : 1）</p></div>`;
+  
+  const quickCard = `<div class="card right-quick"><h3>快捷入口</h3><div class="right-quick-grid"><a class="right-quick-btn" href="#/today">总览</a><a class="right-quick-btn" href="#/progress">学情</a><a class="right-quick-btn" href="#/knowledge">解行相应</a><a class="right-quick-btn" href="#/toolbox">巧传成范</a><a class="right-quick-btn" href="#/build">法依程式</a><a class="right-quick-btn" href="#/labkit">实验目录</a></div></div>`;
   rail.innerHTML = card ? `<div class="right-resizer" id="rightResizer" role="separator" aria-orientation="vertical" aria-label="拖动调整右栏宽度，双击恢复黄金比例" tabindex="0" title="拖动调整右栏宽度，双击恢复黄金比例"></div><button type="button" class="right-close" aria-label="收起右栏便签" title="收起右栏便签（Esc）">×</button>${card}${quickCard}` : '';
   rail.hidden = !card;
 }
@@ -769,6 +782,7 @@ function moduleCtx(){
         statusLabels: STATUS_LABEL,
         pins: state.pins,
         activeId: state.toolInline,
+        fromTitle: (state.toolOrigin && state.toolOrigin.title) || '',
         toolById: toolById, boards: DATA.boards.boards, cards: DATA.cards,
         embedUrl: toolEmbedUrl
       },
@@ -808,7 +822,7 @@ function moduleCtx(){
 function captureFocusKey(host){ const a = document.activeElement; if (!a || !host.contains(a) || !a.dataset) return ''; const esc = v => (window.CSS && CSS.escape) ? CSS.escape(String(v)) : String(v).replace(/["\\]/g, '\\$&'); const at = (k, v) => '[' + k + '="' + esc(v) + '"]'; if (a.dataset.action) return at('data-action', a.dataset.action) + (a.dataset.id ? at('data-id', a.dataset.id) : ''); if (a.dataset.prAct) return at('data-pr-act', a.dataset.prAct) + (a.dataset.key ? at('data-key', a.dataset.key) : '') + (a.dataset.source ? at('data-source', a.dataset.source) : ''); return a.id ? '#' + esc(a.id) : ''; }
 function motionBehavior(){ return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }
 function render(){
-  setActiveNav(); if (state.view !== 'toolbox') state.toolInline = '';
+  setActiveNav(); if (state.view !== 'toolbox') { state.toolInline = ''; state.toolOrigin = null; }
   document.querySelector('.app').classList.toggle('overview-mode', state.view === 'today');
   const host = document.getElementById('view');
   const routeSig = location.hash || state.view, routeChanged = lastRenderedView !== state.view || lastRenderedSig !== routeSig, refocus = routeChanged ? '' : captureFocusKey(host); if (routeChanged && lastRenderedSig && window.WB && WB.router && WB.router.saveScroll) WB.router.saveScroll(lastRenderedSig); if (!routeChanged) host.classList.remove('view-enter');
@@ -819,12 +833,14 @@ function render(){
     const mctx = window.__wbCtx = moduleCtx();
     mod.lifecycle.mount(host, mctx);
     if (window.WB && window.WB.triRail) window.WB.triRail.enhance(host, mctx); if (window.WB.panelLayout) window.WB.panelLayout.initAll(host);
+    if (window.WB && window.WB.pageIdentity) window.WB.pageIdentity.enhance(host);
     mountedModuleId = state.view;
   } else {
     if (mountedModuleId) unmountCurrentModule(host);
     host.innerHTML = missingModuleHtml(state.view === 'today' ? '总览' : state.view);
   }
   if (routeChanged) {
+    closeDrawer();
     host.classList.remove('view-enter'); void host.offsetWidth; host.classList.add('view-enter');
     clearTimeout(host.__viewEnterTimer); host.__viewEnterTimer = setTimeout(() => host.classList.remove('view-enter'), 950); lastRenderedView = state.view; lastRenderedSig = routeSig;
     if (window.WB && WB.router && WB.router.markLast) WB.router.markLast(location.hash || '#today', state.view, (document.getElementById('crumbTitle') || {}).textContent || '');
@@ -834,63 +850,21 @@ function render(){
   renderRight();
   if (window.WBSettings && WBSettings.reveal) WBSettings.reveal();
   if (state.view === 'periodic') applyPeriodicFilter();
-  document.getElementById('railStatus').textContent = `${APP_DISPLAY_VERSION} · 本机离线`;
+  document.getElementById('railStatus').textContent = `${APP_DISPLAY_VERSION} · 本机`;
   const railTaskCount = document.getElementById('railTaskCount');
-  if (railTaskCount) railTaskCount.textContent = `${state.tasks.filter(t => !t.done).length} 待办`;
+  if (railTaskCount) { const todoN = state.tasks.filter(t => !t.done).length; railTaskCount.textContent = `${todoN}待办`; railTaskCount.title = `${todoN} 项未完成待办`; }
+  const subjectCount = SUBJECT_ORDER.filter(name => name !== '全部').length;
   const railCounts = {
-    railCountSubjects: `${SUBJECT_ORDER.length} 科`,
-    railCountTools: `${COUNT.tools} 工具`,
-    railCountPanels: `${COUNT.buildPanes} 面板`
+    railCountSubjects: [String(subjectCount), `${subjectCount} 个学科`],
+    railCountTools: [String(COUNT.tools), `${COUNT.tools} 个工具`],
+    railCountPanels: [String(COUNT.buildPanes), `${COUNT.buildPanes} 个工程面板`]
   };
   Object.keys(railCounts).forEach(id => {
     const el = document.getElementById(id);
-    if (el) el.textContent = railCounts[id];
+    if (!el) return;
+    el.textContent = railCounts[id][0];
+    el.title = railCounts[id][1];
   });
-  hydrateRail();
-}
-function labelRail(){
-  document.querySelectorAll('.nav button, .rail-sub button, .rail-foot').forEach(b => {
-    if (b.title) return;
-    const t = (b.textContent || '').replace(/\s+/g, ' ').trim();
-    if (t) b.title = t;
-  });
-}
-const RAIL_KEY = 'wb-rail-nodes';
-function railState(){
-  try { return JSON.parse(localStorage.getItem(RAIL_KEY) || '{}') || {}; } catch (e) { return {}; }
-}
-function setRailOpen(node, open){
-  const s = railState(); s[node] = open ? 1 : 0;
-  try { localStorage.setItem(RAIL_KEY, JSON.stringify(s)); } catch (e) {}
-  applyRailState();
-}
-function applyRailState(){
-  const s = railState();
-  document.querySelectorAll('.rail-node').forEach(n => {
-    const key = n.dataset.node;
-    const open = s[key] === 1;
-    n.classList.toggle('is-open', open);
-    const caret = n.querySelector('.rail-caret');
-    if (caret) caret.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-}
-function hydrateRail(){
-  const toolsBox = document.querySelector('.rail-sub-tools');
-  if (toolsBox && !toolsBox.dataset.filled) {
-    const list = ((DATA.tools || {}).tools) || [];
-    toolsBox.innerHTML = list.map(t => `<button data-action="open-tool" data-id="${esc(t.id)}">${esc(t.title)}</button>`).join('');
-    toolsBox.dataset.filled = '1';
-  }
-  const buildBox = document.querySelector('.rail-sub-build');
-  if (buildBox && !buildBox.dataset.filled) {
-    const arr = ((DATA.sections || {}).sections) || [];
-    const seen = new Map();
-    arr.forEach(x => { if (x.boardId && x.boardName && !seen.has(x.boardId)) seen.set(x.boardId, x.boardName); });
-    buildBox.innerHTML = [...seen.entries()].map(([id, n]) => `<button data-action="open-build-board" data-board="${esc(id)}">${esc(n)}</button>`).join('');
-    buildBox.dataset.filled = '1';
-  }
-  applyRailState();
-  labelRail();
 }
 function openDrawer(html){ document.getElementById('drawerPanel').innerHTML = html; document.getElementById('drawer').classList.add('show'); }
 function closeDrawer(){ document.getElementById('drawer').classList.remove('show'); }
@@ -1026,7 +1000,7 @@ function openBoard(id, hitCardId, taskId){
 }
 function toolboxBase(){ if (window.WBDesktop && window.WBDesktop.isDesktop) return 'zones/toolbox/';
   const h = location.hostname;
-  /* 本地一律走 8090：/api/* 只在那台服务上，嵌静态副本会把接口打到 8772 变 404 */
+  
   if (h === '127.0.0.1' || h === 'localhost') return 'http://127.0.0.1:8090/';
   return URLS.toolbox;
 }
@@ -1036,6 +1010,13 @@ if (window.WB) window.WB.toolWindowUrl = toolWindowUrl;
 function openTool(id, opts){
   const t = toolById(id); if (!t) return toast('未找到该工具');
   closeDrawer();
+  if (state.view !== 'toolbox') {
+    const h1 = document.querySelector('#view h1');
+    const title = h1 ? String(h1.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 12) : '';
+    state.toolOrigin = { view: state.view, hash: location.hash || ('#' + state.view), title: title };
+  } else if (!state.toolInline) {
+    state.toolOrigin = null;
+  }
   state.toolInline = id; state.toolGraphView = window.WB.graphView.normalize(id, opts && opts.view);
   if (state.view !== 'toolbox') state.view = 'toolbox';
   location.hash = 'toolbox';
@@ -1110,7 +1091,7 @@ const VIEW_SEARCH = [
   {type:'视图', title:'法依程式', meta:`法依程式 · ${COUNT.buildBoards} 板块 · ${COUNT.buildTables} 表`, view:'build'},
   {type:'视图', title:'状态', meta:'健康与内容债', view:'status'}
 ];
-VIEW_SEARCH.push({type:'视图', title:'学情 · 周报', meta:'学习驾驶舱 · 周报导入 · 六科看板', view:'progress'}, {type:'视图', title:'速记', meta:'今日速记 · 待补录 · 复制给 AI', view:'today'}, {type:'入口', title:'必背', meta:'语文必背篇目 · 已背', action:'open-recite'});
+VIEW_SEARCH.push({type:'视图', title:'学情', meta:'学习驾驶舱 · 周报导入 · 六科看板', view:'progress'}, {type:'视图', title:'速记', meta:'今日速记 · 待补录 · 复制给 AI', view:'today'}, {type:'入口', title:'必背', meta:'语文必背篇目 · 已背', action:'open-recite'});
 function buildSearch(){
   const items = [];
   (DATA.cards || []).forEach(c => items.push({type:'知识卡', title:c.title, meta:`${c.subject} · ${c.board} · ${c.id}`, view:'knowledge', cardId:c.id, boardId:c.bid}));
@@ -1200,11 +1181,15 @@ function runSearchHit(i){
   } else { openBuildTable(x.dom); }
 }
 document.addEventListener('click', e => {
+  if (window.WB && WB.railTree && WB.railTree.click(e, navigate)) return;
   const a = e.target.closest('[data-action]');
   if (a) { handleAction(a); return; }
   const nav = e.target.closest('[data-nav]');
   if (nav) {
     if (nav.closest('#drawer')) closeDrawer();
+    if (window.WB && WB.LS && WB.LS.command && nav.dataset.pgTab) WB.LS.command.setPrefs({ progressTab: nav.dataset.pgTab === 'archive' ? 'archive' : 'status' });
+    if (window.WB && WB.LS && WB.LS.command && nav.dataset.stageView) WB.LS.command.setPrefs({ stageView: nav.dataset.stageView });
+    if (nav.dataset.toolGroup) state.toolGroup = nav.dataset.toolGroup;
     navigate(nav.dataset.nav); return;
   }
   if (e.target.id === 'drawer') closeDrawer();
@@ -1237,7 +1222,7 @@ document.addEventListener('change', e => {
   if (!box) return;
   setPin(box.dataset.pin, box.checked);
 });
-/* 路由：所有视图只经 WB.router.resolve；认不出的地址落到「找不到」页，不静默回总览 */
+
 function markMissing(why){
   state.missingWhy = why || '这个地址不存在';
   state.missingHash = location.hash;
@@ -1267,7 +1252,7 @@ function applyRoute(desc){
     state.subView = d.subview; state.view = 'subview'; return render();
   }
   if (d.kind === 'figures') {
-    /* 配图库退场：静态配图不再单独成页，改由本科模型/交互台承接（旧书签仍可用）。 */
+    
     if (d.code && !SUBJECT_CODE[d.code]) return markMissing('没有这个学科：' + d.code);
     const target = d.code ? '#/subject/' + d.code : '#/labkit';
     try { history.replaceState(null, '', location.pathname + location.search + target); } catch (e) {}
@@ -1281,9 +1266,9 @@ function applyRoute(desc){
     window.__mapState = { code, ci: d.ci, si: d.si };
     state.view = 'map'; return render();
   }
-  if (d.kind === 'lesson') { /* 学节直达：仅阅读节不建块；无 active 块才自动开始该节；已有 active 块一律保留 */
-    var curL = WB.LS && WB.LS.query && typeof WB.LS.query.current === 'function' ? WB.LS.query.current() : null;
-    if (!(window.WB && WB.ReadingOnly && WB.ReadingOnly.has(d.sec)) && !curL && WB.LS && WB.LS.command && typeof WB.LS.command.startSection === 'function') { var lr = WB.LS.command.startSection(d.sec); if (lr && lr.ok === false) return markMissing('这一节现在无法进入：' + (lr.error || '没有可启动的学习块')); }
+  if (d.kind === 'lesson') {
+    var secKnown = !(WB.SectionBrief && typeof WB.SectionBrief.compute === 'function') || !!WB.SectionBrief.compute(d.sec);
+    if (!secKnown && !(window.WB && WB.ReadingOnly && WB.ReadingOnly.has(d.sec))) return markMissing('没有这一节：' + d.sec);
     state.view = 'lesson'; return render();
   }
   if (d.kind === 'subject' || d.kind === 'subject-section') {
@@ -1303,7 +1288,7 @@ function applyRoute(desc){
     if (state.view === 'labkit' && document.querySelector('#view').childElementCount) return window.dispatchEvent(new CustomEvent('wb-labkit-target', {detail:{lab: d.lab || ''}}));
     state.view = 'labkit'; return render();
   }
-  /* 首屏必须画：state.view 的初值就是 today，只比 id 会在首屏直接早退，整页空白 */
+  
   const hostNow = document.getElementById('view');
   if (state.view === d.view && hostNow && hostNow.childElementCount && d.kind !== 'topic') return;
   state.view = d.view;
@@ -1316,7 +1301,7 @@ function bootApp(){
   if (bootDone) { const bt = state.tasks.find(t => t.id === bootDone); if (bt) { bt.done = true; saveTasks(); toast('已完成：' + bt.title); } bootParams.delete('taskDone'); const cleanSearch = bootParams.toString(); try { history.replaceState(null, '', location.pathname + (cleanSearch ? '?' + cleanSearch : '') + location.hash); } catch(e){} render(); }
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootApp); else bootApp();
-/* 初始路由延后到依赖脚本就绪后执行；不依赖 late-ready 补救，late-ready 仅作幂等兜底 */
+
 const qMethod = new URLSearchParams(location.search).get('m');
 if (qMethod && methodById(qMethod)) openMethod(qMethod);
 if (/^#\/?settings$/.test(location.hash)) {

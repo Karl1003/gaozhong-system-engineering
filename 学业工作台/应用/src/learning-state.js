@@ -7,7 +7,7 @@
     ['数学', 'SX'], ['语文', 'YW'], ['英语', 'YY'], ['英文', 'YY'],
     ['物理', 'WL'], ['化学', 'HX'], ['生物', 'SW']
   ];
-  var DEFAULT_POS = { SX: { ci: 3, si: 0 }, YW: { ci: 3, si: 0 }, YY: { ci: 4, si: 0 }, WL: { ci: 2, si: 0 }, HX: { ci: 2, si: 0 }, SW: { ci: 3, si: 0 } };
+  var DEFAULT_POS = { SX: { ci: 3, si: 3 }, YW: { ci: 0, si: 0 }, YY: { ci: 0, si: 0 }, WL: { ci: 3, si: 2 }, HX: { ci: 1, si: 2 }, SW: { ci: 4, si: 0 } };
   var DAY_KEYS = ['', '周一', '周二', '周三', '周四', '周五', '周六', '周日'];
   var PERIOD_TIMES = [['07:30', '08:20'], ['08:30', '09:20'], ['09:30', '10:20'], ['10:40', '11:30'], ['13:10', '14:00'], ['14:10', '15:00'], ['15:10', '16:00'], ['16:20', '17:10']];
   var CN_NUM = { '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9, '十': 10, '十一': 11, '十二': 12, '十三': 13, '十四': 14, '十五': 15, '十六': 16, '十七': 17, '十八': 18, '十九': 19, '二十': 20 };
@@ -42,11 +42,39 @@
     var raw = readJson(KEYS.pos, {});
     return raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
   }
+  function baselineRow(code) {
+    var rows = ((window.WB_FINAL_EXAM || {}).progress || {}).rows || [];
+    return rows.find(function (r) { return r && r.code === code; }) || null;
+  }
+  function baselineSecId(code) {
+    var row = baselineRow(code);
+    return row && row.secId ? String(row.secId) : '';
+  }
+  function defaultPos(code) {
+    var secId = baselineSecId(code);
+    var subj = findSubject(code);
+    if (secId && subj) {
+      var chapters = subj.chapters || [];
+      for (var ci = 0; ci < chapters.length; ci++) {
+        var secs = chapters[ci].sections || [];
+        for (var si = 0; si < secs.length; si++) {
+          if (secs[si] && secs[si].id === secId) return { ci: ci, si: si };
+        }
+      }
+    }
+    return { ci: 0, si: 0 };
+  }
   function getPos(code) {
     var raw = loadPos();
     var saved = raw[code];
-    var base = saved && saved.ci != null ? { ci: saved.ci, si: saved.si || 0 } : (DEFAULT_POS[code] || { ci: 0, si: 0 });
+    var base = saved && saved.ci != null ? { ci: saved.ci, si: saved.si || 0 } : defaultPos(code);
     return clampPos(code, base.ci, base.si);
+  }
+  function posSource(code) {
+    var raw = loadPos();
+    var saved = raw[code];
+    if (saved && saved.ci != null) return 'saved';
+    return baselineSecId(code) ? 'baseline' : 'default';
   }
   function setPos(code, ci, si, source) {
     if (!SUBJECT_NAMES[code]) return null;
@@ -344,7 +372,7 @@
   }
   WB.learningState = {
     KEYS: KEYS, SUBJECT_NAMES: SUBJECT_NAMES, DEFAULT_POS: DEFAULT_POS, PERIOD_TIMES: PERIOD_TIMES, DAY_KEYS: DAY_KEYS,
-    getPos: getPos, setPos: setPos, lastSubject: lastSubject, setLastSubject: setLastSubject,
+    getPos: getPos, setPos: setPos, baselineRow: baselineRow, baselineSecId: baselineSecId, defaultPos: defaultPos, posSource: posSource, lastSubject: lastSubject, setLastSubject: setLastSubject,
     describePos: describePos, detectSubject: detectSubject, detectChapter: detectChapter, detectPosition: detectPosition,
     todayWeekday: todayWeekday, weekdayFromText: weekdayFromText, periodTime: periodTime,
     getWeekPlan: getWeekPlan, saveWeekPlan: saveWeekPlan, slotsForWeekday: slotsForWeekday, slotsForToday: slotsForToday,

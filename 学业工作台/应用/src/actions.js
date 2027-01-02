@@ -85,6 +85,18 @@ function nextBestList(){
   }
   return [];
 }
+function nextBestLabel(lead, title){
+  var l = String(lead || '开始').trim();
+  var t = String(title || '').trim();
+  if (!t) return l;
+  var verb = l.indexOf('开始') === 0 ? l.slice(2) : l;
+  if (verb && t.indexOf(verb) === 0) {
+    var rest = t.slice(verb.length).replace(/^[\s：:·\-]+/, '');
+    return rest ? l + ' · ' + rest : l;
+  }
+  if (t.indexOf(l) === 0) return t;
+  return l + '：' + t;
+}
 function nextBestPick(step){
   var list = nextBestList();
   if (list.length) {
@@ -99,7 +111,7 @@ function nextBestPick(step){
     var title = a.title || '下一步';
     return {
       kind: 'ls',
-      label: title.indexOf(lead) === 0 ? title : lead + '：' + title,
+      label: nextBestLabel(lead, title),
       reason: a.reason || '',
       action: a,
       index: nextBestCursor,
@@ -308,7 +320,15 @@ function handleAction(el){
     if (WB.ReadingOnly && WB.ReadingOnly.has(el.dataset.sec || '')) { toast(WB.ReadingOnly.BLOCKED); return; }
     const res = WB.LS.command.startSection(el.dataset.sec || '', el.dataset.mode || 'lesson');
     if (!res.ok) { toast(res.error || '这一节暂时不能启动'); return; }
-    closeDrawer(); navigate('lesson'); toast('开始：' + res.block.title);
+    closeDrawer(); navigate('lesson'); toast((res.resumed ? '继续：' : '开始：') + res.block.title);
+    return;
+  }
+  if (action === 'open-section-brief') {
+    if (window.WB && WB.SectionBrief) WB.SectionBrief.openDrawer(el.dataset.sec || '');
+    return;
+  }
+  if (action === 'open-subject-briefs') {
+    if (window.WB && WB.SectionBrief) WB.SectionBrief.openSubjectDrawer(el.dataset.code || '');
     return;
   }
   if (action === 'ls-resume-block') {
@@ -584,8 +604,8 @@ function handleAction(el){
   }
   if (action === 'open-kn-sec') {
     const kCode = el.dataset.code || '';
-    /* 语文/英语的“学科入口”先到学科目录：必背是学科目录下的一项，不再充当语文学科的首页。
-       只拦“没有节参数”的学科入口；目录里的具体节按钮带 data-ci/data-si，必须正常进节，不能被送回目录。 */
+    
+
     if ((kCode === 'YW' || kCode === 'YY') && el.dataset.ci === undefined) { openSubject(kCode); return; }
     const kCi = Number(el.dataset.ci) || 0;
     const kSi = Number(el.dataset.si) || 0;
@@ -1202,7 +1222,6 @@ function handleAction(el){
   if (action === 'filter-tool') { state.toolGroup = el.dataset.group; render(); return; }
   if (action === 'open-method') return openMethod(el.dataset.id);
   if (action === 'open-board') return openBoard(el.dataset.id);
-  if (action === 'rail-toggle') { const n = el.dataset.node; const cur = el.closest('.rail-node'); const open = cur ? !cur.classList.contains('is-open') : true; setRailOpen(n, open); return; }
   if (action === 'open-tool') { var omS = (window.WBSettings && typeof WBSettings.get === 'function' && WBSettings.get()) || {}; if (omS.openMode === 'new' && typeof window.toolWindowUrl === 'function') { var omU = window.toolWindowUrl(el.dataset.id); if (omU) { window.open(omU, '_blank', 'noopener'); return; } } return openTool(el.dataset.id); }
   if (action === 'open-logic-full') return openLogicFull();
   if (action === 'toggle-logic-tree') {
@@ -1258,7 +1277,18 @@ function handleAction(el){
   if (action === 'open-url-raw') { const u = el.dataset.url || ''; if (u) window.open(u, '_blank', 'noopener'); return; }
   if (action === 'open-subview') { openSubjectView(el.dataset.code || 'SX', el.dataset.view || 'concept'); return; }
   if (action === 'sv-more') { svMore(el.dataset.group || ''); return; }
-  if (action === 'close-tool-embed') { state.toolInline = null; state.toolGraphView = ''; render(); return; }
+  if (action === 'close-tool-embed') {
+    const origin = state.toolOrigin;
+    state.toolInline = null; state.toolGraphView = '';
+    if (!el.dataset.toolList && origin && origin.hash && origin.hash !== location.hash) {
+      state.toolOrigin = null;
+      location.hash = origin.hash;
+      return;
+    }
+    state.toolOrigin = null;
+    render();
+    return;
+  }
   if (action === 'taxonomy-mode') { state.subjectMode = el.dataset.mode === 'textbook' ? 'textbook' : 'knowledge'; if (state.subjectMode === 'textbook') state.onlyCompulsory = false; render(); return; }
   if (action === 'open-taxon-cards') { openTaxonCards(el.dataset.code, el.dataset.book, el.dataset.ch, el.dataset.sec || ''); return; }
   if (action === 'open-taxon-entries') { openTaxonEntries(el.dataset.code, el.dataset.book, el.dataset.ch, el.dataset.sec || ''); return; }

@@ -60,7 +60,7 @@
   }
   function slideHtml(o) {
     var e = o.esc || esc;
-    /* 排版：短事实进 chips，一句导语进 lead，长依据收进 details；不再把 200+ 字塞成一个段落 */
+    
     var facts = (o.facts && o.facts.length)
       ? '<div class="lp-hero-facts">' + o.facts.filter(Boolean).map(function (x) { return '<span class="lp-hero-chip">' + e(x) + '</span>'; }).join('') + '</div>'
       : '';
@@ -133,6 +133,14 @@
     var p = null;
     try { p = sp.todayPlan({ minutes: now.minutes, energy: now.energy, today: now.day }); } catch (err) { p = null; }
     if (!p || !p.items || !p.items.length) return '';
+    if (p.unitId && WB.learningState && WB.learningState.posSource && WB.learningState.posSource(String(p.unitId).slice(0, 2)) === 'saved') {
+      var posNow = WB.learningState.getPos ? WB.learningState.getPos(String(p.unitId).slice(0, 2)) : null;
+      var mapNow = window.WB_MAP || {};
+      var subjNow = (mapNow.subjects || []).filter(function (s) { return s.code === String(p.unitId).slice(0, 2); })[0];
+      var chNow = subjNow && posNow ? (subjNow.chapters || [])[posNow.ci] : null;
+      var secNow = chNow && posNow ? (chNow.sections || [])[posNow.si] : null;
+      if (secNow && secNow.id && secNow.id !== p.unitId) return '';
+    }
     var j = p.judgement || {};
     var energyLabel = { low: '低精力', mid: '一般', high: '状态好' }[p.energy] || p.energy || '一般';
     var daysTxt = p.examDays == null ? '' : (p.examDays > 0 ? ('离估算考试日还有 ' + p.examDays + ' 天') : (p.examDays === 0 ? '今天就是估算考试日' : '估算考试日已过 ' + Math.abs(p.examDays) + ' 天'));
@@ -204,7 +212,7 @@
       : '<button class="btn lp-go" data-action="open-subject" data-subject="' + e(item.s) + '">进入' + e(name) + ' →</button>' +
         '<button class="btn ghost" data-action="rec-to-task" data-subject="' + e(item.s) + '" data-title="' + e(item.todo) + '" data-method="' + e(item.method || '') + '">加入今日</button>';
     var methodHtml = method ? '<button type="button" class="hero-method" data-action="open-method" data-id="' + e(method.id) + '" title="' + e(method.when || '') + '"><span>配方法</span><b>' + e(method.title) + '</b></button>' : '';
-    /* 一条 rec 可能带 100+ 字进度说明：首句留作导语，其余（本周安排）收进 details，不再铺成一整段 */
+    
     var todo = String(item.todo || '');
     var bits = todo.split('；');
     var leadTxt = bits[0] || '';
@@ -253,9 +261,10 @@
     var q = WB.LS && WB.LS.query && typeof WB.LS.query.subjectState === 'function' ? WB.LS.query : null;
     var LS = WB.learningState || null;
     var meta = {
-      YW: ['文', 'amber'], SX: ['数', 'teal'], YY: ['英', 'blue'],
-      WL: ['物', 'violet'], HX: ['化', 'teal'], SW: ['生', 'amber']
+      YW: ['文', 'amber', 'pen'], SX: ['数', 'teal', 'sigma'], YY: ['英', 'blue', 'globe'],
+      WL: ['物', 'violet', 'atom'], HX: ['化', 'teal', 'flask'], SW: ['生', 'amber', 'dna']
     };
+    var ico = function (name, cls) { return (window.WB && typeof window.WB.icon === 'function') ? window.WB.icon(name, cls) : ''; };
     var tiles = subs.map(function (s) {
       var m = meta[s.code] || [String(s.name || s.code).slice(0, 1), 'teal'];
       var st = null;
@@ -269,7 +278,7 @@
       var where = cur ? (cur.title || cur.chapterTitle || '') : (desc ? (desc.sectionTitle || desc.chapterTitle || '') : '');
       return '<div class="subject-tile-wrap tone-' + m[1] + '">' +
         '<a class="subject-tile" href="#/subject/' + e(s.code) + '" data-tile-subject="' + e(s.code) + '" title="进入' + e(s.name) + '目录（不直接进必背）">' +
-          '<span class="subject-tile-glyph" aria-hidden="true">' + e(m[0]) + '</span>' +
+          '<span class="subject-tile-glyph" aria-hidden="true">' + (ico(m[2], 'subject-ico') || e(m[0])) + '</span>' +
           '<span class="subject-tile-body"><b>' + e(s.name) + '</b><small>' + e(where || '进入目录查看') + '</small></span>' +
           '<span class="subject-tile-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span>' +
           '<span class="subject-tile-pct">' + (total ? pct + '%' : '目录') + '</span>' +
@@ -278,7 +287,7 @@
       '</div>';
     }).join('');
     return '<section class="subject-strip" aria-label="六科快捷入口">' +
-      '<div class="subject-strip-head"><div><span class="kicker">六科总览</span><h2>今天从哪一科继续？</h2></div><span class="subject-strip-hint">点一科进它的目录 · 每个目录可单独开窗口</span></div>' +
+      '<div class="subject-strip-head"><div class="subject-strip-titlewrap"><h2 class="title-with-insignia"><span class="title-insignia" aria-hidden="true">' + ico('medal-subjects') + '</span><span class="title-label">六科总览</span></h2><p class="title-sub">今天从哪一科继续？</p></div><span class="subject-strip-hint">点一科进它的目录 · 每个目录可单独开窗口</span></div>' +
       '<div class="subject-strip-grid">' + tiles + '</div>' +
     '</section>';
   }
@@ -304,8 +313,10 @@
     if (stageHero) slides.push({ type: 'stage', html: stageHero });
     var examHero = examSlide(e);
     if (examHero) slides.push({ type: 'step', html: examHero });
+    var primarySlide = null;
     if (p) {
-      slides.push({ type: 'step', html: stepSlide(p, true, now, slot, ov, resume, e) });
+      primarySlide = { type: 'step', html: stepSlide(p, true, now, slot, ov, resume, e) };
+      slides.push(primarySlide);
       var alts = ov.alternates || [];
       for (var ai = 0; ai < alts.length && ai < 2; ai++) {
         if (alts[ai] && alts[ai].id && (!p || alts[ai].id !== p.id)) slides.push({ type: 'step', html: stepSlide(alts[ai], false, now, slot, ov, '', e) });
@@ -313,6 +324,7 @@
     } else {
       slides.push({ type: 'step', html: slideHtml({ esc: e, kicker: '今天从这里开始', title: '今天还没有下一步', lead: '先排一件十五分钟能收口的事，或者记一笔现在卡住的地方。', actions: '<button class="btn" data-action="add-task">＋ 加一件 15 分钟任务</button><button class="btn ghost" data-action="ls-low">低精力 5 分钟</button>' + resume }) });
     }
+    if (!stageHero && primarySlide) slides = [primarySlide].concat(slides.filter(function (s) { return s !== primarySlide; }));
     if (legacy.recPool) {
       var pool = legacy.recPool();
       var seed = legacy.recSeed ? legacy.recSeed() : 0;
@@ -362,16 +374,17 @@
       reviewBig = '无';
       reviewSmall = '今天没有到期卡';
     }
+    var ico = function (name, cls) { return (window.WB && typeof window.WB.icon === 'function') ? window.WB.icon(name, cls) : ''; };
     var stats = '<div class="overview-stats">' +
-      '<button type="button" class="overview-stat" data-nav="progress" title="打开学情" aria-label="今日进度：学习活动 ' + led.activityCount + ' 次，客观答对 ' + led.objectiveCorrectQuestions + ' 题，事件 ' + led.eventsCount + ' 条，学习块 ' + led.blocksCount + ' 块" data-today-activity="' + led.activityCount + '" data-today-objective="' + led.objectiveCorrectQuestions + '"><span>今日进度</span><b class="stat-text">' + led.activityCount + ' 次学习活动</b><i class="progress-line"><em style="width:' + pData.pct + '%"></em></i><small>今日任务 ' + pData.done + ' / ' + pData.total + ' 件 · 客观答对 ' + led.objectiveCorrectQuestions + ' 题</small></button>' +
-      '<button type="button" class="overview-stat"' + reviewAttr + ' title="' + e(reviewTitle) + '" aria-label="到期复习"><span>到期复习</span><b>' + e(reviewBig) + '</b><small>' + e(reviewSmall) + '</small></button>' +
-      '<button type="button" class="overview-stat" data-action="ls-quick" data-kind="error" title="错题回炉" aria-label="错题回炉"><span>错题回炉</span><b>' + (ov.counts.errors ? ov.counts.errors + ' 题' : '无') + '</b><small>' + (ov.counts.errors ? '待再对一遍' : '暂无错题，去题库练几题') + '</small></button>' +
-      '<button type="button" class="overview-stat" data-action="focus-dash" data-block="tasks" title="看下面的今日任务面板" aria-label="未完成任务"><span>未完成任务</span><b>' + ov.counts.tasks + ' 件</b><small>' + (ov.counts.tasks ? '在下面今日任务面板里' : '今天还没排任务') + '</small></button>' +
+      '<button type="button" class="overview-stat" data-nav="progress" title="打开学情" aria-label="今日进度：学习活动 ' + led.activityCount + ' 次，客观答对 ' + led.objectiveCorrectQuestions + ' 题，事件 ' + led.eventsCount + ' 条，学习块 ' + led.blocksCount + ' 块" data-today-activity="' + led.activityCount + '" data-today-objective="' + led.objectiveCorrectQuestions + '"><span>' + ico('target', 'stat-ico') + '今日进度</span><b class="stat-text">' + led.activityCount + ' 次学习活动</b><i class="progress-line"><em style="width:' + pData.pct + '%"></em></i><small>今日任务 ' + pData.done + ' / ' + pData.total + ' 件 · 客观答对 ' + led.objectiveCorrectQuestions + ' 题</small></button>' +
+      '<button type="button" class="overview-stat"' + reviewAttr + ' title="' + e(reviewTitle) + '" aria-label="到期复习"><span>' + ico('clock', 'stat-ico') + '到期复习</span><b>' + e(reviewBig) + '</b><small>' + e(reviewSmall) + '</small></button>' +
+      '<button type="button" class="overview-stat" data-action="ls-quick" data-kind="error" title="错题回炉" aria-label="错题回炉"><span>' + ico('loop', 'stat-ico') + '错题回炉</span><b>' + (ov.counts.errors ? ov.counts.errors + ' 题' : '无') + '</b><small>' + (ov.counts.errors ? '待再对一遍' : '暂无错题，去题库练几题') + '</small></button>' +
+      '<button type="button" class="overview-stat" data-action="focus-dash" data-block="tasks" title="看下面的今日任务面板" aria-label="未完成任务"><span>' + ico('flag', 'stat-ico') + '未完成任务</span><b>' + ov.counts.tasks + ' 件</b><small>' + (ov.counts.tasks ? '在下面今日任务面板里' : '今天还没排任务') + '</small></button>' +
       '</div>';
     var ledgerHtml = '<div class="card today-ledger" data-today-ledger data-events-count="' + led.eventsCount + '" data-blocks-count="' + led.blocksCount + '" data-activity-count="' + led.activityCount + '" data-objective-count="' + led.objectiveCorrectQuestions + '">' +
-      '<div class="section-title"><div><span class="kicker">学习账本</span><h2>今日学习活动与掌握证据</h2></div><p>本机账本 · 与旧任务分栏，不合并为掌握率</p></div>' +
+      '<div class="section-title"><div class="title-wrap"><h2 class="title-with-insignia"><span class="title-insignia" aria-hidden="true">' + ico('medal-ledger') + '</span><span class="title-label">学习账本</span></h2><p class="title-sub">今日学习活动与掌握证据</p></div><p>本机账本 · 与旧任务分栏，不合并为掌握率</p></div>' +
       '<div class="mini">' +
-        '<div class="mini-row"><span>学习活动</span><b data-ledger-activity>' + led.activityCount + ' 次</b></div>' +
+        '<div class="mini-row"><span title="按本机学习事件计数：开始、步骤切换、答题、收口等每条操作算 1 次">学习活动</span><b data-ledger-activity>' + led.activityCount + ' 次</b></div>' +
         '<div class="mini-row"><span>客观答对（去重题号）</span><b data-ledger-objective>' + led.objectiveCorrectQuestions + ' 题</b></div>' +
         '<div class="mini-row"><span title="本机存储键：sz-learn-events-v1">事件账本</span><b data-ledger-events>' + led.eventsCount + ' 条</b></div>' +
         '<div class="mini-row"><span title="本机存储键：sz-learn-blocks-v1">学习块记录</span><b data-ledger-blocks>' + led.blocksCount + ' 块</b></div>' +
@@ -383,7 +396,7 @@
     try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); used += (k.length + String(localStorage.getItem(k) || '').length); } } catch (e2) {}
     var statusRows = [
       ['本机存储', 'localStorage · ' + (used / 1024).toFixed(1) + ' KB'],
-      ['卡片与任务', (pData.total || 0) + ' 项今日任务 · ' + ((ctx.data.cards || []).length) + ' 张卡'],
+      ['卡片与任务', (pData.total || 0) + ' 项今日任务 · ' + (((window.COUNT || {}).cards || (ctx.data.cards || []).length) || 0).toLocaleString('zh-CN') + ' 张知识卡（板块内，全库 ' + (((window.COUNT || {}).cardsTotal) || 0).toLocaleString('zh-CN') + '）'],
       ['学习账本', '学习活动 ' + led.activityCount + ' 次 · 客观答对 ' + led.objectiveCorrectQuestions + ' 题 · 事件 ' + led.eventsCount + ' 条 · 块 ' + led.blocksCount + ' 块'],
       ['运行方式', window.WBDesktop ? '桌面版 · 关窗可驻托盘' : '网页版 · 仅当前浏览器'],
       ['下次课表', slot || '今日未排']
@@ -393,11 +406,56 @@
       '<div class="hero-actions" style="margin-top:6px"><button class="btn ghost small" data-nav="status">打开系统状态</button></div></div>';
     return '<section class="page overview" data-lp-start>' +
       '<div class="overview-hero">' +
-        '<span class="hero-ghost" aria-hidden="true">COLD //</span>' +
+        '<span class="hero-ghost" aria-hidden="true">ORBIT-07 // TRACK</span>' +
+        ((WB.cosmosSvg && typeof WB.cosmosSvg.wall === 'function') ? WB.cosmosSvg.wall('today') : '') +
         '<svg class="hero-flow" viewBox="0 0 640 220" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
           '<defs><linearGradient id="flowA" x1="0" y1="0" x2="1" y2="0"><stop class="flow-stop-a" offset="0" stop-opacity="0"/><stop class="flow-stop-a" offset=".28" stop-opacity=".62"/><stop class="flow-stop-b" offset=".72" stop-opacity=".62"/><stop class="flow-stop-b" offset="1" stop-opacity="0"/></linearGradient></defs>' +
           '<path class="flow-line" d="M-10 170 C 90 130, 170 198, 275 158 S 440 80, 545 122 S 610 165, 660 138"/>' +
           '<path class="flow-line flow-b" d="M-10 196 C 100 160, 200 210, 320 172 S 480 110, 580 146 S 625 176, 660 158"/>' +
+        '</svg>' +
+        '<svg class="hero-orbit" viewBox="0 0 1120 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' +
+          '<defs><radialGradient id="orbitGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8bfff2" stop-opacity=".55"/><stop offset="1" stop-color="#8bfff2" stop-opacity="0"/></radialGradient></defs>' +
+          '<g class="orb-planes">' +
+            '<path class="orb-ring orb-ring-outer" d="M 1353.82 1.94 C 1383.48 120.91 1141.66 283.64 813.71 365.41 C 485.75 447.17 195.84 417.02 166.18 298.06 C 136.52 179.09 378.34 16.36 706.29 -65.41 C 1034.25 -147.17 1324.16 -117.02 1353.82 1.94 Z"/>' +
+            '<path class="orb-ring orb-ring-main" d="M 1256.79 26.14 C 1280.57 121.52 1077.43 254.3 803.06 322.71 C 528.69 391.12 286.99 369.25 263.21 273.86 C 239.43 178.48 442.57 45.7 716.94 -22.71 C 991.31 -91.12 1233.01 -69.25 1256.79 26.14 Z"/>' +
+            '<path class="orb-ring orb-ring-cross" d="M 1173.34 268.52 C 1152.64 340.73 950.8 346.19 722.51 280.73 C 494.23 215.27 325.95 103.68 346.66 31.48 C 367.36 -40.73 569.2 -46.19 797.49 19.27 C 1025.77 84.73 1194.05 196.32 1173.34 268.52 Z"/>' +
+            '<path class="orb-ring orb-ring-inner" d="M 1066.61 73.55 C 1078.91 122.85 951.59 197.05 782.26 239.27 C 612.92 281.49 465.68 275.75 453.39 226.45 C 441.09 177.15 568.41 102.95 737.74 60.73 C 907.08 18.51 1054.32 24.25 1066.61 73.55 Z"/>' +
+            '<circle class="orb-core" cx="760" cy="150" r="48"/>' +
+            '<circle class="orb-core-ring" cx="760" cy="150" r="68"/>' +
+            '<path class="orb-axis" d="M 120 150 H 1090 M 760 5 V 295"/>' +
+          '</g>' +
+          '<g class="orb-stars">' +
+            '<circle cx="72" cy="44" r="1.8"/><circle cx="148" cy="118" r="1.2"/><circle cx="232" cy="42" r="1.5"/><circle cx="318" cy="96" r="1.1"/><circle cx="402" cy="30" r="1.6"/><circle cx="486" cy="72" r="1.2"/><circle cx="566" cy="38" r="1.4"/><circle cx="646" cy="118" r="1.1"/><circle cx="108" cy="214" r="1.2"/><circle cx="286" cy="246" r="1.3"/><circle cx="438" cy="216" r="1.1"/><circle cx="602" cy="262" r="1.5"/><circle cx="986" cy="36" r="1.4"/><circle cx="1062" cy="178" r="1.2"/><circle cx="1014" cy="264" r="1.3"/><circle cx="908" cy="276" r="1.2"/>' +
+          '</g>' +
+          '<g class="orb-track">' +
+            '<path class="orb-lane" d="M 392 300 C 560 284, 676 232, 790 170 S 968 74, 1140 96"/>' +
+            '<path class="orb-lane orb-lane-dash" d="M 392 300 C 560 284, 676 232, 790 170 S 968 74, 1140 96"/>' +
+            '<circle class="orb-node" cx="560" cy="270" r="4.5"/><circle class="orb-node" cx="790" cy="170" r="4.5"/><circle class="orb-node" cx="1016" cy="84" r="4.5"/>' +
+            '<g class="orb-ship">' +
+              '<circle class="orb-ship-glow" cx="1000" cy="254" r="39" fill="url(#orbitGlow)"/>' +
+              '<path class="orb-ship-jet" d="M 968.21 260.76 L 938.96 266.97 M 967.67 258.21 L 948.33 261 M 968.75 263.3 L 949.95 268.63"/>' +
+              '<path class="orb-ship-tail" d="M 973.22 253.05 L 964.51 249.58 L 968.13 254.13 Z M 975.92 265.76 L 969.37 272.47 L 970.83 266.84 Z"/>' +
+              '<path class="orb-ship-wing" d="M 993.56 248.72 L 979.42 238.44 L 971.79 240.06 L 984.66 250.62 Z M 996.27 261.44 L 987.52 276.59 L 979.89 278.21 L 987.36 263.33 Z"/>' +
+              '<path class="orb-ship-body" d="M 973.22 253.05 L 1008.82 245.48 L 1027.98 248.05 L 1011.52 258.2 L 975.92 265.76 Z"/>' +
+              '<path class="orb-ship-nozzle" d="M 973.76 255.59 L 967.13 255.67 L 969.29 265.84 L 975.38 263.22 Z"/>' +
+              '<path class="orb-ship-cockpit" d="M 1005.66 249.34 L 1016.53 250.49 L 1007.06 255.95 Z"/>' +
+            '</g>' +
+          '</g>' +
+          ((WB.cosmosSvg && typeof WB.cosmosSvg.hero === 'function') ? WB.cosmosSvg.hero() : '') +
+        '</svg>' +
+        '<svg class="hero-construct" viewBox="0 0 1120 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' +
+          '<g class="hc-posters">' +
+            '<path class="hc-wedge" d="M 585 300 L 1120 48 L 1120 300 Z"/>' +
+            '<path class="hc-wedge-gold" d="M 585 300 L 1120 48 L 1120 63 L 616 300 Z"/>' +
+            '<path class="hc-slash" d="M 882 0 L 962 0 L 738 300 L 658 300 Z"/>' +
+            '<circle class="hc-disc" cx="748" cy="152" r="128"/>' +
+            '<circle class="hc-disc-inner" cx="748" cy="152" r="92"/>' +
+            '<path class="hc-spoke" d="M 604 252 L 892 52"/>' +
+            '<path class="hc-block-cream" d="M 928 34 L 1012 34 L 990 58 L 906 58 Z"/>' +
+            '<path class="hc-block-gold" d="M 1012 34 L 1042 34 L 1020 58 L 990 58 Z"/>' +
+            '<circle class="hc-disc-left" cx="86" cy="150" r="214"/>' +
+            '<circle class="hc-ring-left" cx="86" cy="150" r="176"/>' +
+          '</g>' +
         '</svg>' +
         '<div class="overview-copy">' +
           '<div class="overview-topline">' +
@@ -520,7 +578,7 @@
     win.addEventListener('resize', onResize);
     root.addEventListener('keydown', onKey);
     fitStage();
-    /* 首帧后与字体就绪后再测一次：避免样式/字体尚未稳定时把舞台锁在旧高度，英雄区留出大块空白 */
+    
     if (win.requestAnimationFrame) win.requestAnimationFrame(fitStage);
     win.setTimeout(fitStage, 80);
     if (doc.fonts && doc.fonts.ready && doc.fonts.ready.then) doc.fonts.ready.then(fitStage);
@@ -535,12 +593,13 @@
     clearInterval(heroTimer);
     heroTimer = win.setInterval(function () {
       if (paused || hover || focused || doc.hidden) return;
+      if (win.WB && WB.onboarding && WB.onboarding.isOpen && WB.onboarding.isOpen()) return;
       elapsed += 1;
       if (elapsed >= HERO_MS / 1000) go(cur + 1, 1);
     }, 1000);
     syncPauseBtn();
     syncPlaying();
-    if (!car.classList.contains('is-playing')) { /* pause state from manual? keep paused false */ }
+    if (!car.classList.contains('is-playing')) {  }
     root.__heroStop = function () {
       clearInterval(heroTimer); heroTimer = 0;
       car.removeEventListener('click', onClick);

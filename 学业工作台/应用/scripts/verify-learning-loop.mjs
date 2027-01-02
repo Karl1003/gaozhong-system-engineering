@@ -351,9 +351,11 @@ app.whenReady().then(async () => {
     });
 
     await runStep('step9-deeplink-cold', '深链回归（冷启动新 partition）：#map 四层、#labkit/WL-01、#lesson/WL-3-1、#card、#practice、#subject', async (ev, ctx, check) => {
-      const sesCold = session.fromPartition('persist:verify-loop-cold');
+      const coldPart = 'verify-loop-cold-' + Date.now();
+      const sesCold = session.fromPartition(coldPart);
+      await sesCold.clearStorageData();
       saveDownload(sesCold);
-      const win2 = new BrowserWindow({ show: false, width: 1440, height: 900, webPreferences: { partition: 'persist:verify-loop-cold', contextIsolation: true, nodeIntegration: false } });
+      const win2 = new BrowserWindow({ show: false, width: 1440, height: 900, webPreferences: { partition: coldPart, contextIsolation: true, nodeIntegration: false } });
       attach(win2);
       win = win2;
       await wait(300);
@@ -389,7 +391,7 @@ app.whenReady().then(async () => {
       routes.subject = await loadInfo('#subject/SX');
       ctx.evidence = { mapSteps, mapConsole, mapPageErr, routes };
       check('#labkit/WL-01 iframe 指向 WL-01 物理演示', routes.labkit.info.iframeSrc && /物理演示\.html/.test(routes.labkit.info.iframeSrc) && /wl01/i.test(routes.labkit.info.iframeSrc), routes.labkit.info.iframeSrc);
-      check('#lesson/WL-3-1 冷启动直达：自动开始 active WL-3-1 并显示学习会话', routes.lesson.info.active && routes.lesson.info.active.secId === 'WL-3-1' && routes.lesson.info.active.status === 'active' && /重力与弹力|学习会话/.test(routes.lesson.info.body), { active: routes.lesson.info.active, h1: routes.lesson.info.h1, body: routes.lesson.info.body.slice(0, 200) });
+      check('#lesson/WL-3-1 冷启动直达：先显示直达课节页且不自动建学习块', !routes.lesson.info.active && /重力与弹力/.test(routes.lesson.info.body) && /学习会话/.test(routes.lesson.info.body) && /开始这一节/.test(routes.lesson.info.body), { active: routes.lesson.info.active, h1: routes.lesson.info.h1, body: routes.lesson.info.body.slice(0, 200) });
       check('#card/WL-GN-013 直达卡片显示「重力」', /重力/.test(routes.card.info.h1 + routes.card.info.body), routes.card.info.h1);
       check('#practice 正常出题页', /做题|跟课练|自由|题型/.test(routes.practice.info.body) && !routes.practice.info.hasMissing, routes.practice.info.h1);
       check('#subject/SX 显示数学且无缺失', /数学/.test(routes.subject.info.h1 + routes.subject.info.body) && !routes.subject.info.hasMissing, routes.subject.info.h1);

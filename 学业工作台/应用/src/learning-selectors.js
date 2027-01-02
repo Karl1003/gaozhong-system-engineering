@@ -5,27 +5,13 @@
 
   function pad(n) { return String(n).padStart(2, '0'); }
   function dateStr(d) { return (d || new Date()).getFullYear() + '-' + pad((d || new Date()).getMonth() + 1) + '-' + pad((d || new Date()).getDate()); }
-  function timeMin(s) {
-    var m = /^(\d{1,2}):(\d{2})$/.exec(String(s || ''));
-    if (!m) return -1;
-    var h = Number(m[1]), mi = Number(m[2]);
-    return h > 23 || mi > 59 ? -1 : h * 60 + mi;
-  }
+  function timeMin(s) { var m = /^(\d{1,2}):(\d{2})$/.exec(String(s || '')); if (!m) return -1; var h = Number(m[1]), mi = Number(m[2]); return h > 23 || mi > 59 ? -1 : h * 60 + mi; }
   function norm(s) { return String(s || '').toLowerCase().replace(/[\s·・,，。.、:：;；()（）【】\[\]「」“”"'\-_/]/g, ''); }
   function toArray(v) { return Array.isArray(v) ? v : []; }
   function uid(prefix) { return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6); }
   function attemptRules() { return (WB.LearningStore && WB.LearningStore.attempt) || null; }
-  function attemptQid(ev) {
-    var R = attemptRules();
-    if (R) return R.qid(ev);
-    var refs = (ev && ev.refs) || {};
-    return typeof refs.questionId === 'string' ? refs.questionId : '';
-  }
-  function attemptSelf(ev) {
-    var R = attemptRules();
-    if (R) return R.isSelf(ev);
-    return !!(ev && ev.kind === 'quiz_attempt' && ev.value && ev.value.self === true);
-  }
+  function attemptQid(ev) { var R = attemptRules(); if (R) return R.qid(ev); var refs = (ev && ev.refs) || {}; return typeof refs.questionId === 'string' ? refs.questionId : ''; }
+  function attemptSelf(ev) { var R = attemptRules(); if (R) return R.isSelf(ev); return !!(ev && ev.kind === 'quiz_attempt' && ev.value && ev.value.self === true); }
   function attemptVerdictOf(ev) {
     var R = attemptRules();
     if (R) return R.verdict(ev);
@@ -58,16 +44,8 @@
   }
   function extraOpt(opts, key) { return opts && !isCtx(opts) ? opts[key] : undefined; }
   function nodeLabel(state) { return state === '待验证' ? '待验证（自评会了，未验证）' : state; }
-  function qOf(ctx, idx, qid) {
-    if (!idx.qRel) idx.qRel = {};
-    if (!(qid in idx.qRel)) idx.qRel[qid] = questionRelation(ctx, qid);
-    return idx.qRel[qid];
-  }
-  function activeQ(ctx, idx, qid) {
-    if (!idx.qActive) idx.qActive = {};
-    if (!(qid in idx.qActive)) idx.qActive[qid] = questionActive(qOf(ctx, idx, qid));
-    return idx.qActive[qid];
-  }
+  function qOf(ctx, idx, qid) { if (!idx.qRel) idx.qRel = {}; if (!(qid in idx.qRel)) idx.qRel[qid] = questionRelation(ctx, qid); return idx.qRel[qid]; }
+  function activeQ(ctx, idx, qid) { if (!idx.qActive) idx.qActive = {}; if (!(qid in idx.qActive)) idx.qActive[qid] = questionActive(qOf(ctx, idx, qid)); return idx.qActive[qid]; }
 
   function gather(opts) {
     opts = opts || {};
@@ -108,12 +86,8 @@
 
   function subjectName(sub) { return sub.name || sub.code || ''; }
   function subjectByCode(ctx, code) { return ctx.subjects.find(function (s) { return s.code === code; }) || null; }
-  function cardById(ctx, id) {
-    return ctx.cards.find(function (c) { return c.id === id; }) || null;
-  }
-  function shardFor(ctx, subjectCode) {
-    return (ctx.shards && ctx.shards[subjectCode]) || null;
-  }
+  function cardById(ctx, id) { return ctx.cards.find(function (c) { return c.id === id; }) || null; }
+  function shardFor(ctx, subjectCode) { return (ctx.shards && ctx.shards[subjectCode]) || null; }
   function relationFor(ctx, secId) {
     if (!secId) return null;
     var codes = Object.keys(ctx.shards || {});
@@ -122,6 +96,23 @@
       if (shard && shard.sections && shard.sections[secId]) return shard;
     }
     return null;
+  }
+  function sectionSupport(ctx, secId) {
+    var out = function (ok, reason, code) { return { supported: ok, reason: reason, code: code || '', subjectCode: code || '' }; };
+    if (!secId) return out(false, 'missing', '');
+    var rec = sectionLookup(ctx).byId[secId];
+    if (!rec) return out(false, 'missing', '');
+    var code = rec.sub.code, idx = root.WB_LEARNING_INDEX, meta = idx && idx.subjects ? idx.subjects[code] : null;
+    if (idx && idx.subjects) {
+      if (!meta) return out(false, 'subject', code);
+      if (meta.sections && meta.sections.indexOf(secId) < 0) return out(false, 'section', code);
+      return out(true, '', code);
+    }
+    if (ctx.shards && Object.keys(ctx.shards).length) {
+      var ok = Object.keys(ctx.shards).some(function (sc) { var s = ctx.shards[sc]; return s && s.sections && s.sections[secId]; });
+      return ok ? out(true, '', code) : out(false, 'section', code);
+    }
+    return out(true, '', code);
   }
   function questionRelation(ctx, qid) {
     if (!qid) return null;
@@ -922,19 +913,32 @@
     var code = extraOpt(opts, 'subject') || extraOpt(opts, 'code') || (ctx.ls && ctx.ls.lastSubject && ctx.ls.lastSubject()) || 'SX';
     var sub = subjectByCode(ctx, code) || ctx.subjects[0];
     if (!sub) return null;
+    var idx = withQueues(ctx);
     var lookup = sectionLookup(ctx);
     var all = lookup.list.filter(function (r) { return r.sub.code === sub.code; });
-    var pool = all.filter(function (r) { return !isReadingOnlyId(r.id); });
+    var pool = all.filter(function (r) { return sectionSupport(ctx, r.id).supported && !isReadingOnlyId(r.id); });
     if (!pool.length) return null;
     var pos = ctx.ls && ctx.ls.getPos ? ctx.ls.getPos(sub.code) : { ci: 0, si: 0 };
     var startIdx = all.findIndex(function (r) { return r.ci === pos.ci && r.si === pos.si; });
     if (startIdx < 0) startIdx = 0;
-    var idx = withQueues(ctx);
     var cur = all[startIdx];
+    var curSupport = sectionSupport(ctx, cur.id);
     var curState = sectionSummary(ctx, cur, idx, idx);
     var after = pool.filter(function (r) { return (r.ci > cur.ci) || (r.ci === cur.ci && r.si > cur.si); });
-    var pick = after.length ? after[0] : pool[0];
-    var reason = curState.state === '未学' ? '当前这一节还没开始，用 10 分钟先看一遍' : '当前这一节已有进展，提前看下一节';
+    var pick = cur, reason = '';
+    if (curSupport.supported && !isReadingOnlyId(cur.id) && curState.state === '未学') {
+      pick = cur;
+      reason = '当前这一节还没开始，用 10 分钟先看一遍';
+    } else if (after.length) {
+      pick = after[0];
+      reason = curSupport.supported && !isReadingOnlyId(cur.id) ? '当前这一节已有进展，提前看下一节' : '当前起点先看下一节可学习内容';
+    } else if (pool.indexOf(cur) >= 0) {
+      pick = cur;
+      reason = '当前这一节已有进展，回头再巩固一遍';
+    } else {
+      pick = pool[0];
+      reason = '当前起点暂无可学习的挂节内容，从第一节可学习内容开始';
+    }
     return sectionAction(pick, 'preview', 10, reason);
   }
   function errorAction(ctx, idx) {
@@ -1116,13 +1120,18 @@
     var candidates = [];
 
     if (ctx.active) {
-      var step = toArray(ctx.active.steps)[Number(ctx.active.stepIndex) || 0] || { title: '继续' };
-      candidates.push({
-        id: 'resume:' + ctx.active.id, kind: ctx.active.kind || 'lesson', resume: true, blockId: ctx.active.id,
-        title: '继续：' + (ctx.active.title || '上次的学习'), reason: '上次停在「' + (step.title || '进行中') + '」，还没收口',
-        minutes: Math.max(5, Math.min(Number(ctx.active.minutes) || 25, cap)), primaryLabel: '继续', steps: toArray(ctx.active.steps),
-        targetRefs: ctx.active.targetRefs || {}, priority: 5, stepIndex: Number(ctx.active.stepIndex) || 0
-      });
+      var activeRefs = ctx.active.targetRefs || {};
+      var activeKind = ctx.active.kind || 'lesson';
+      var activeSupported = !((activeKind === 'lesson' || activeKind === 'preview') && activeRefs.secId) || sectionSupport(ctx, activeRefs.secId).supported;
+      if (activeSupported) {
+        var step = toArray(ctx.active.steps)[Number(ctx.active.stepIndex) || 0] || { title: '继续' };
+        candidates.push({
+          id: 'resume:' + ctx.active.id, kind: ctx.active.kind || 'lesson', resume: true, blockId: ctx.active.id,
+          title: '继续：' + (ctx.active.title || '上次的学习'), reason: '上次停在「' + (step.title || '进行中') + '」，还没收口',
+          minutes: Math.max(5, Math.min(Number(ctx.active.minutes) || 25, cap)), primaryLabel: '继续', steps: toArray(ctx.active.steps),
+          targetRefs: ctx.active.targetRefs || {}, priority: 5, stepIndex: Number(ctx.active.stepIndex) || 0
+        });
+      }
     }
     ctx.tasks.forEach(function (t) {
       if (!t || t.done) return;
@@ -1475,6 +1484,7 @@
     gather: gather, norm: norm, deriveIndex: deriveIndex, sectionLookup: sectionLookup,
     findSectionByText: findSectionByText, matchCardSection: matchCardSection,
     nextActions: nextActions, overview: overview, summary: summary,
+    sectionSupport: sectionSupport,
     subjectState: subjectState, sectionState: sectionState, dueQueue: dueQueue,
     errorQueue: errorQueue, prepPack: prepPack, prepPackMarkdown: prepPackMarkdown, quickAction: quickAction, reciteEvidence: reciteEvidence, templateEvidence: templateEvidence,
     examState: examState, examChecklist: examChecklist, examPaper: examPaper,

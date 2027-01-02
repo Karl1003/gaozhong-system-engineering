@@ -13,49 +13,102 @@
 <link rel="apple-touch-icon" href="assets/app-icon-192.png?v=9d9a6313">
 <title>守中致通 · 学业工作台 · Centered Flow</title>
 <link rel="icon" href="assets/app-icon-192.png?v=9d9a6313">
-<link rel="stylesheet" href="config/fonts.css?v=fa1333e0">
-<link rel="stylesheet" href="config/theme.css?v=f12f39d9">
-<link rel="stylesheet" href="styles/app-inline.css?v=ee9ceb00">
-<link rel="stylesheet" href="styles/module-today.css?v=f55b2bfb">
-<link rel="stylesheet" href="styles/module-progress.css?v=3600ebb1">
-<link rel="stylesheet" href="styles/module-topic.css?v=b3c06eeb">
-<link rel="stylesheet" href="styles/module-methods.css?v=8f0a34f2">
-<link rel="stylesheet" href="styles/module-practice.css?v=29e0cd8a">
-<link rel="stylesheet" href="styles/module-status.css?v=fa9384d4">
-<link rel="stylesheet" href="styles/module-toolbox.css?v=c7ceb21d">
-<link rel="stylesheet" href="styles/module-labkit.css?v=a7f35ecc">
-<link rel="stylesheet" href="styles/module-board.css?v=40bc17a0">
-<link rel="stylesheet" href="styles/module-build.css?v=18025c75">
-<link rel="stylesheet" href="styles/bases.css?v=cd7e8ce1">
-<link rel="stylesheet" href="styles/increments.css?v=30973f3c">
-<link rel="stylesheet" href="styles/depth.css?v=ef4f7bd6">
-<link rel="stylesheet" href="styles/settings.css?v=2a446f8d">
-<link rel="stylesheet" href="styles/soviet.css?v=d9ed5460">
-<link rel="stylesheet" href="styles/read.css?v=36512862">
-<link rel="stylesheet" href="styles/mobile-app.css?v=3839398d">
-<link rel="stylesheet" href="styles/m5d114.css?v=7abd9542">
-<link rel="stylesheet" href="styles/module-knowledge.css?v=f84a3d15">
-<link rel="stylesheet" href="styles/panel-layout.css?v=30c510b5">
-<link rel="stylesheet" href="styles/readability.css?v=c495f978">
-<link rel="stylesheet" href="styles/learning.css?v=304444c6">
-<link rel="stylesheet" href="styles/contrast.css?v=3d7f4ec0">
-<link rel="stylesheet" href="styles/today-cycle.css?v=1ce3b7a9">
-<link rel="stylesheet" href="styles/type-fit.css?v=4b78c9a7">
-<link rel="stylesheet" href="styles/text-clarity.css?v=4d1adbed">
-<link rel="stylesheet" href="styles/onboarding.css?v=8ec5751b">
-<link rel="stylesheet" href="styles/hard-ranges.css?v=74dc89b2">
-<link rel="stylesheet" href="styles/golden-layout.css?v=3bcc9465">
-<link rel="stylesheet" href="styles/typography-pass.css?v=5dc81839">
-<link rel="stylesheet" href="styles/redesign-v2.css">
-<link rel="stylesheet" href="styles/bases-deep.css">
-<link rel="stylesheet" href="styles/craft-pass.css?v=90a7d607">
-<link rel="stylesheet" href="styles/a-tokens.css?v=9a3be9ee">
-<link rel="stylesheet" href="styles/foundry-v3.css">
-<script>window.APP_VERSION="6.2.1-M5D181";window.APP_DISPLAY_VERSION="v6.2.1";</script></head>
+<link rel="stylesheet" href="config/fonts.css">
+<link rel="stylesheet" href="config/theme.css">
+<link rel="stylesheet" href="styles/bases.css">
+<link rel="stylesheet" href="styles/app-inline.css">
+<link rel="stylesheet" href="styles/module-today.css">
+<link rel="stylesheet" href="styles/module-progress.css">
+<link rel="stylesheet" href="styles/module-topic.css">
+<link rel="stylesheet" href="styles/module-methods.css">
+<link rel="stylesheet" href="styles/module-practice.css">
+<link rel="stylesheet" href="styles/module-status.css">
+<link rel="stylesheet" href="styles/module-toolbox.css">
+<link rel="stylesheet" href="styles/module-labkit.css">
+<link rel="stylesheet" href="styles/module-board.css">
+<link rel="stylesheet" href="styles/module-build.css">
+<link rel="stylesheet" href="styles/module-knowledge.css">
+<link rel="stylesheet" href="styles/increments.css">
+<link rel="stylesheet" href="styles/depth.css">
+<link rel="stylesheet" href="styles/settings.css">
+<link rel="stylesheet" href="styles/soviet.css">
+<link rel="stylesheet" href="styles/read.css">
+<link rel="stylesheet" href="styles/mobile-app.css">
+<link rel="stylesheet" href="styles/learning.css">
+<link rel="stylesheet" href="styles/today-cycle.css">
+<link rel="stylesheet" href="styles/type-fit.css">
+<link rel="stylesheet" href="styles/onboarding.css">
+<link rel="stylesheet" href="styles/readability.css">
+<link rel="stylesheet" href="styles/layout.css">
+<link rel="stylesheet" href="styles/identity.css">
+<script>window.APP_VERSION="6.2.3-M5D183";window.APP_DISPLAY_VERSION="v6.2.3";</script></head>
 <body data-theme="light" data-wb-base="coldlight">
+<svg class="wb-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <symbol id="wi-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="15.6,8.4 13.3,13.3 8.4,15.6 10.7,10.7"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="wi-pulse" viewBox="0 0 24 24"><polyline points="2,12 6,12 8.5,5 12.5,19 15,12 22,12"/></symbol>
+    <symbol id="wi-book" viewBox="0 0 24 24"><path d="M3 5h6a3 3 0 0 1 3 3v12a3 3 0 0 0-3-2H3z"/><path d="M21 5h-6a3 3 0 0 0-3 3v12a3 3 0 0 1 3-2h6z"/></symbol>
+    <symbol id="wi-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.1-2.1 2.6-2.6z"/></symbol>
+    <symbol id="wi-scales" viewBox="0 0 24 24"><path d="M12 3v18M8 21h8M4 7h16M8 4h8"/><path d="M5 7l-3 6h6zM19 7l-3 6h6z"/></symbol>
+    <symbol id="wi-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+    <symbol id="wi-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="wi-install" viewBox="0 0 24 24"><path d="M12 3v11M7 10l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="wi-collapse" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16"/><path d="M9 4v16M16 9l-3 3 3 3"/></symbol>
+    <symbol id="wi-expand" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16"/><path d="M9 4v16M13 9l3 3-3 3"/></symbol>
+    <symbol id="wi-density" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><rect x="3" y="4" width="2.5" height="2.5"/><rect x="3" y="10" width="2.5" height="2.5"/><rect x="3" y="16" width="2.5" height="2.5"/></symbol>
+    <symbol id="wi-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="wi-back" viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></symbol>
+    <symbol id="wi-play" viewBox="0 0 24 24"><polygon points="7,4 20,12 7,20"/></symbol>
+    <symbol id="wi-pause" viewBox="0 0 24 24"><rect x="7" y="5" width="3.5" height="14"/><rect x="13.5" y="5" width="3.5" height="14"/></symbol>
+    <symbol id="wi-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+    <symbol id="wi-pencil" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16zM14 5l3 3M4 20h4"/></symbol>
+    <symbol id="wi-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.6 2.2c-.8.5-1.1 1-1.1 2"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="wi-type" viewBox="0 0 24 24"><path d="M4 7V4h16v3M12 4v16M9 20h6"/></symbol>
+    <symbol id="wi-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></symbol>
+    <symbol id="wi-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></symbol>
+    <symbol id="wi-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></symbol>
+    <symbol id="wi-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16"/><path d="M15 4v16"/><path d="M18 8h1M18 12h1"/></symbol>
+    <symbol id="wi-panel-off" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16"/><path d="M15 4v16M12 9l-3 3 3 3"/></symbol>
+    <symbol id="wi-fold-up" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7M4 4h16"/></symbol>
+    <symbol id="wi-fold-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7M4 20h16"/></symbol>
+    <symbol id="wi-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></symbol>
+    <symbol id="wi-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+    <symbol id="wi-loop" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8M20 4v4h-4M20 12a8 8 0 0 1-13.7 5.7L4 16M4 20v-4h4"/></symbol>
+    <symbol id="wi-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></symbol>
+    <symbol id="wi-shell" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16"/><path d="M7 9l3 2.5L7 14M13 14h4"/></symbol>
+    <symbol id="wi-route" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h4a4 4 0 0 0 4-4V10a4 4 0 0 1 4-4"/></symbol>
+    <symbol id="wi-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+    <symbol id="wi-learn" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6"/></symbol>
+    <symbol id="wi-assistant" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14"/><path d="M8 21l4-3 4 3M12 7v6M9 10h6"/></symbol>
+    <symbol id="wi-style" viewBox="0 0 24 24"><polygon points="12,2 21,12 12,22 3,12"/><polygon points="12,7 16.5,12 12,17 7.5,12"/><path d="M2 21L22 3"/></symbol>
+    <symbol id="wi-lab" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-6 11h16l-6-11V3M8 15h8"/></symbol>
+    <symbol id="wi-star" viewBox="0 0 24 24"><polygon points="12,2.5 14.9,8.6 21.5,9.5 16.7,14.1 17.9,20.7 12,17.5 6.1,20.7 7.3,14.1 2.5,9.5 9.1,8.6"/></symbol>
+    <symbol id="wi-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="wi-bolt" viewBox="0 0 24 24"><polygon points="13,2 4,14 11,14 10,22 20,10 13,10"/></symbol>
+    <symbol id="wi-layers" viewBox="0 0 24 24"><polygon points="12,3 21,8 12,13 3,8"/><path d="M3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="wi-pen" viewBox="0 0 24 24"><path d="M12 3l7 7-9 11-6-6zM12 3l1 8-3 3"/><circle cx="10" cy="14" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="wi-sigma" viewBox="0 0 24 24"><path d="M18 5H6l6 7-6 7h12"/></symbol>
+    <symbol id="wi-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M4.5 7h15M4.5 17h15"/></symbol>
+    <symbol id="wi-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-30 12 12)"/><circle cx="12" cy="12" r="9.5" opacity=".35"/></symbol>
+    <symbol id="wi-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-6 11h16l-6-11V3M8 15h8"/><path d="M11 18h2"/></symbol>
+    <symbol id="wi-dna" viewBox="0 0 24 24"><path d="M7 3c0 6 10 6 10 12s-10 6-10 6M17 3c0 6-10 6-10 12s10 6 10 6"/><path d="M8 7h8M8 17h8M10 12h4"/></symbol>
+    <symbol id="wi-ledger" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5zM16 3v4h3M9 9h6M9 13h6M9 17h4"/></symbol>
+    <symbol id="wi-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+    <symbol id="wi-emblem-learn" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity=".18" stroke="none" d="M12 1.6 20.5 5v6.6c0 4.9-3.5 8.8-8.5 10.8-5-2-8.5-5.9-8.5-10.8V5z"/><path fill="none" stroke="currentColor" stroke-width="1.4" d="M12 2.9 19.2 5.7v5.8c0 4.2-2.9 7.5-7.2 9.4-4.3-1.9-7.2-5.2-7.2-9.4V5.7z"/><path fill="currentColor" fill-opacity=".9" stroke="none" d="M6.3 8.2c1.5.1 2.9.6 4.2 1.5v6.5c-1.3-.8-2.7-1.2-4.2-1.3z"/><path fill="currentColor" stroke="none" d="M17.7 8.2c-1.5.1-2.9.6-4.2 1.5v6.5c1.3-.8 2.7-1.2 4.2-1.3z"/><path fill="currentColor" fill-opacity=".55" stroke="none" d="M12 5.8l.8 1.9 2 .2-1.5 1.4.4 2-1.7-1-1.7 1 .4-2-1.5-1.4 2-.2z"/></symbol>
+    <symbol id="wi-emblem-tool" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity=".18" stroke="none" d="M12 1.5 21 6.7v10.6L12 22.5 3 17.3V6.7z"/><path fill="none" stroke="currentColor" stroke-width="1.4" d="M12 3 19.6 7.4v9.2L12 21 4.4 16.6V7.4z"/><g fill="currentColor" stroke="none"><path fill-rule="evenodd" d="M12 6.4a5.6 5.6 0 1 0 0 11.2a5.6 5.6 0 1 0 0-11.2zm0 2.8a2.8 2.8 0 1 0 0 5.6a2.8 2.8 0 1 0 0-5.6z"/><rect x="11" y="3.6" width="2" height="3.4" rx=".4"/><rect x="11" y="17" width="2" height="3.4" rx=".4"/><rect x="3.6" y="11" width="3.4" height="2" rx=".4"/><rect x="17" y="11" width="3.4" height="2" rx=".4"/><rect x="11" y="3.6" width="2" height="3.4" rx=".4" transform="rotate(45 12 12)"/><rect x="11" y="17" width="2" height="3.4" rx=".4" transform="rotate(45 12 12)"/><rect x="3.6" y="11" width="3.4" height="2" rx=".4" transform="rotate(45 12 12)"/><rect x="17" y="11" width="3.4" height="2" rx=".4" transform="rotate(45 12 12)"/></g><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="wi-emblem-law" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity=".18" stroke="none" d="M12 1.6 20.5 5v6.6c0 4.9-3.5 8.8-8.5 10.8-5-2-8.5-5.9-8.5-10.8V5z"/><path fill="none" stroke="currentColor" stroke-width="1.4" d="M12 2.9 19.2 5.7v5.8c0 4.2-2.9 7.5-7.2 9.4-4.3-1.9-7.2-5.2-7.2-9.4V5.7z"/><g fill="currentColor" stroke="none"><rect x="11.1" y="6" width="1.8" height="11.7" rx=".4"/><rect x="5.2" y="7.6" width="13.6" height="1.6" rx=".5"/><path fill-opacity=".8" d="M4.1 9.2h5.2L7.1 13H6.3zM14.7 9.2h5.2L17.7 13h-.8z"/><path d="M8 18.6h8v1.6H8z"/><path fill-opacity=".55" d="M12 13.2l1.1 1.8-1.1 1.8-1.1-1.8z"/></g></symbol>
+    <symbol id="wi-medal-subjects" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity=".2" stroke="none" d="M12 1 14.1 5.8 19 4.2 18 9.4 22.8 12 18 14.6 19 19.8 14.1 18.2 12 23 9.9 18.2 5 19.8 6 14.6 1.2 12 6 9.4 5 4.2 9.9 5.8Z"/><path fill="currentColor" stroke="none" d="M12 4.3 13.5 8 17.4 7.5 15.1 10.5 16.2 14.4 12.4 12.8 8.6 14.4 9.7 10.5 7.4 7.5 11.3 8Z"/><path fill="none" stroke="currentColor" stroke-width="1.1" d="M4.8 12h2.4M16.8 12h2.4M12 2.8v2.2M12 19v2.2"/><circle cx="12" cy="10.9" r="1.5" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="wi-medal-ledger" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity=".2" stroke="none" d="M12 1.8 19.8 4.4v6.9c0 4.6-3.1 8.3-7.8 10.3-4.7-2-7.8-5.7-7.8-10.3V4.4z"/><path fill="none" stroke="currentColor" stroke-width="1.4" d="M12 3.2 18.4 5.3v6c0 3.9-2.6 7-6.4 8.8-3.8-1.8-6.4-4.9-6.4-8.8v-6z"/><path fill="currentColor" fill-opacity=".85" stroke="none" d="M8.2 7.6h5.5l2.1 2v6.8H8.2z"/><path fill="currentColor" fill-opacity=".4" stroke="none" d="M13.4 7.6v2.2h2.2z"/><path fill="currentColor" fill-opacity=".32" stroke="none" d="M9.7 11.6h4.6v.9H9.7zM9.7 13.8h4.6v.9H9.7z"/><path fill="currentColor" fill-opacity=".55" stroke="none" d="M12 16.9l.8 1.5-.8 1.5-.8-1.5z"/></symbol>
+    <symbol id="wi-medal-next" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity=".2" stroke="none" d="M12 1.5 21 12 12 22.5 3 12z"/><path fill="none" stroke="currentColor" stroke-width="1.4" d="M12 3.4 19 12l-7 8.6L5 12z"/><path fill="currentColor" stroke="none" d="M9.1 7.4h1.7L16.2 12l-5.4 4.6H9.1L14.2 12z"/><path fill="currentColor" fill-opacity=".55" stroke="none" d="M6.6 10.9h2.2v2.2H6.6z"/></symbol>
+    <symbol id="wi-medal-loop" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity=".2" stroke="none" d="M12 1.6 20.5 5v6.6c0 4.9-3.5 8.8-8.5 10.8-5-2-8.5-5.9-8.5-10.8V5z"/><path fill="none" stroke="currentColor" stroke-width="1.4" d="M12 2.9 19.2 5.7v5.8c0 4.2-2.9 7.5-7.2 9.4-4.3-1.9-7.2-5.2-7.2-9.4V5.7z"/><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"><path d="M8.1 9.4a4.8 4.8 0 0 1 8.1-1.7M16.2 5.6v2.6h-2.6M15.9 14.6a4.8 4.8 0 0 1-8.1 1.7M7.8 18.4v-2.6h2.6"/></g><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="wi-medal-board" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity=".2" stroke="none" d="M12 1.7 20.6 6.7v10.6L12 22.3 3.4 17.3V6.7z"/><path fill="none" stroke="currentColor" stroke-width="1.4" d="M12 3.3 19 7.5v9L12 20.7 5 16.5v-9z"/><g fill="currentColor" stroke="none"><rect x="7.6" y="8.2" width="3" height="3"/><rect x="13.4" y="8.2" width="3" height="3"/><rect x="7.6" y="12.8" width="3" height="3" fill-opacity=".55"/><rect x="13.4" y="12.8" width="3" height="3" fill-opacity=".55"/></g><path fill="none" stroke="currentColor" stroke-width="1" d="M10.6 9.7h2.8M10.6 14.3h2.8M9.1 11.2v1.6M15.1 11.2v1.6" opacity=".7"/></symbol>
+    <symbol id="wi-medal-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity=".16" stroke="none"/><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path fill="currentColor" stroke="none" d="M11.1 6.2h1.8v5.2l3.2 2-.9 1.5-4.1-2.6z"/><path fill="currentColor" stroke="none" d="M12 1.8l1 1.7h-2zM12 22.2l-1-1.7h2zM1.8 12l1.7-1v2zM22.2 12l-1.7 1v-2z"/></symbol>
+    <symbol id="wi-medal-build" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity=".2" stroke="none" d="M12 1.5 21 6.6v10.8L12 22.5 3 17.4V6.6z"/><path fill="none" stroke="currentColor" stroke-width="1.4" d="M12 3 19.4 7.3v9.4L12 21 4.6 16.7V7.3z"/><g fill="currentColor" stroke="none"><path d="M6.4 8.2 12 5.3l5.6 2.9z"/><rect x="7.5" y="9.4" width="1.8" height="5.6"/><rect x="11.1" y="9.4" width="1.8" height="5.6"/><rect x="14.7" y="9.4" width="1.8" height="5.6"/><rect x="6.4" y="15.9" width="11.2" height="1.9"/></g></symbol>
+    <symbol id="wi-medal-lab" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity=".18" stroke="none" d="M12 1.5 21 6.6v10.8L12 22.5 3 17.4V6.6z"/><path fill="none" stroke="currentColor" stroke-width="1.4" d="M12 3 19.4 7.3v9.4L12 21 4.6 16.7V7.3z"/><path fill="currentColor" fill-opacity=".9" stroke="none" d="M9.7 6.2h4.6v1.2h-1.1v3.4l3.4 5.8c.4.7-.1 1.5-.9 1.5H8.3c-.8 0-1.3-.8-.9-1.5l3.4-5.8V7.4H9.7z"/><path fill="currentColor" fill-opacity=".35" stroke="none" d="M9.4 14.2h5.2l1.6 2.8H7.8z"/><circle cx="11.2" cy="15.2" r=".8" fill="currentColor" stroke="none"/><circle cx="13.4" cy="16.4" r=".6" fill="currentColor" stroke="none"/></symbol>
+  </defs>
+</svg>
 <a class="skip-link" id="skipToMain" href="#view">跳到主内容</a>
 <script>
-/* 首帧前定主题与基底，避免先亮后暗/先冷后纸的闪跳 */
 (function(){try{
   var s=JSON.parse(localStorage.getItem('wb-settings-v1')||'{}');
   var h=new Date().getHours();
@@ -71,77 +124,128 @@
     <div class="rail-resizer" id="railResizer" role="separator" aria-orientation="vertical" aria-label="拖动调整侧栏宽度，双击复位" tabindex="0" title="拖动调整侧栏宽度，双击复位"></div>
     <div class="rail-tools">
       <button class="theme-btn rail-density" id="railDensityBtn" title="侧栏：紧凑（点击切图标）" aria-label="切换侧栏紧凑或图标">▤</button>
-      <button class="theme-btn rail-hide" id="railHideBtn" type="button" title="收起侧栏（Alt+S）" aria-label="收起侧栏" aria-expanded="true">«</button>
+      <button class="theme-btn rail-hide" id="railHideBtn" type="button" title="收起侧栏（Alt+S）" aria-label="收起侧栏" aria-expanded="true"><span data-wb-icon="collapse">«</span></button>
     </div>
-    <div class="brand">
-      <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="守中致通"><circle cx="24" cy="24" r="19"/><rect x="11.35" y="11.35" width="25.3" height="25.3"/><path d="M24 0.8V9.15M24 13.55V19.2M24 28.8V34.45M24 38.85V47.2"/><circle class="mark-pin" cx="24" cy="24" r="2.6"/></svg>
-      <div><b>守中致通</b><span>Centered Flow</span><span class="brand-ver" id="brandVersion" title="当前产品版本"></span></div>
-    </div>
-    <nav class="nav" id="nav">
-      <details class="rail-group" open>
-        <summary class="rail-group-head"><span class="rail-group-kicker">共享底座</span><b>总览 · 学情</b></summary>
-        <div class="rail-group-body">
-          <button data-nav="today" class="rail-main" title="总览 · 今天"><span class="ico">◈</span><span>总览 · 今天</span><span class="count" id="railTaskCount">0 待办</span></button>
-          <button data-nav="progress" class="rail-main rail-main-sub" title="学情 · 周报（不用开右栏也能看）" aria-label="打开学情周报"><span class="ico">◔</span><span>学情 · 周报</span><span class="count">周报</span></button>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <details class="rail-group rail-home rail-tree" data-rail-branch="home" open>
+        <summary class="rail-group-head rail-home-head" data-rail-target="today" title="守中致通 · 一体 · 总览与学情">
+          <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="守中致通"><circle cx="24" cy="24" r="19"/><rect x="11.35" y="11.35" width="25.3" height="25.3"/><path d="M24 0.8V9.15M24 13.55V19.2M24 28.8V34.45M24 38.85V47.2"/><circle class="mark-pin" cx="24" cy="24" r="2.6"/></svg>
+          <span class="rail-home-name"><b>守中致通</b></span>
+          <span class="rail-branch-count" id="railTaskCount">0 待办</span>
+          <span class="rail-home-caret" aria-hidden="true">▾</span>
+        </summary>
+        <div class="rail-group-body rail-tree-body">
+          <button data-nav="today" class="rail-main rail-l2" title="总览 · 今天"><span class="ico" data-wb-icon="compass">◈</span><span>总览</span></button>
+          <div class="rail-node" data-rail-node="progress">
+            <div class="rail-row">
+              <button data-nav="progress" class="rail-main rail-l2" title="学情 · 学习决策台"><span class="ico" data-wb-icon="pulse">◔</span><span>学情</span></button>
+              <button type="button" class="rail-caret" data-rail-toggle aria-expanded="false" aria-label="展开学情子目录" title="展开或收起学情子目录">▸</button>
+            </div>
+            <div class="rail-sub" data-rail-kids>
+              <button type="button" class="rail-leaf" data-nav="progress" data-pg-tab="status" title="学情 · 状态">状态</button>
+              <button type="button" class="rail-leaf" data-nav="progress" data-pg-tab="archive" title="学情 · 计划与档案">计划与档案</button>
+            </div>
+          </div>
         </div>
       </details>
-      <details class="rail-group" open>
-        <summary class="rail-group-head"><span class="rail-group-kicker">三台并列</span><b>学习 · 工具 · 治理</b></summary>
-        <div class="rail-group-body">
-          <div class="rail-node" data-node="knowledge">
+      <details class="rail-group rail-tree" data-rail-branch="learn">
+        <summary class="rail-group-head rail-branch-head" data-rail-target="knowledge" title="解行相应 · 学习运行系统">
+          <span class="ico rail-branch-ico" data-wb-icon="emblem-learn">▤</span>
+          <b>解行相应</b>
+          <span class="rail-branch-count" id="railCountSubjects">—</span>
+          <span class="rail-branch-caret" aria-hidden="true">▾</span>
+        </summary>
+        <div class="rail-group-body rail-tree-body">
+          <div class="rail-node" data-rail-node="knowledge">
             <div class="rail-row">
-              <button data-nav="knowledge" class="rail-main" title="解行相应 · 学习运行系统（会话机）"><span class="ico">▤</span><span>解行相应</span><span class="count" id="railCountSubjects">—</span></button>
-              <button class="rail-caret" type="button" data-action="rail-toggle" data-node="knowledge" aria-label="展开或收起解行相应（学习运行系统）">▸</button>
+              <button data-nav="knowledge" class="rail-main rail-l2" title="解行相应 · 学习主台"><span class="ico" data-wb-icon="book">▤</span><span>学习主台</span></button>
+              <button type="button" class="rail-caret" data-rail-toggle aria-expanded="false" aria-label="展开学习主台子目录" title="展开或收起学习主台子目录">▸</button>
             </div>
-            <div class="rail-sub rail-sub-subjects" data-sub="knowledge">
-              <button data-action="open-subject" data-subject="YW" title="语文目录（必背在语文目录之下）">语文</button>
-              <button data-action="open-subject" data-subject="SX" title="数学目录">数学</button>
-              <button data-action="open-subject" data-subject="YY" title="英语目录（英语必背在英语目录之下）">英语</button>
-              <button data-action="open-subject" data-subject="WL" title="物理目录">物理</button>
-              <button data-action="open-subject" data-subject="HX" title="化学目录">化学</button>
-              <button data-action="open-subject" data-subject="SW" title="生物目录">生物</button>
-              <button data-action="open-subject" data-subject="LJ" title="逻辑与思维目录">逻辑与思维</button>
-              <button data-nav="topic" title="解行相应 · 专题总览">专题总览</button>
-              <button data-nav="labkit" title="解行相应 · 实验目录与模型联动">实验与模型</button>
-              <button data-nav="practice" title="解行相应 · 真实题库">真实题库</button>
+            <div class="rail-sub rail-sub-subjects" data-rail-kids>
+              <a class="rail-leaf" href="#/subject/YW" title="语文目录">语文</a>
+              <a class="rail-leaf" href="#/subject/SX" title="数学目录">数学</a>
+              <a class="rail-leaf" href="#/subject/YY" title="英语目录">英语</a>
+              <a class="rail-leaf" href="#/subject/WL" title="物理目录">物理</a>
+              <a class="rail-leaf" href="#/subject/HX" title="化学目录">化学</a>
+              <a class="rail-leaf" href="#/subject/SW" title="生物目录">生物</a>
+              <a class="rail-leaf" href="#topic" title="专题总览">专题</a>
+              <a class="rail-leaf" href="#map" title="逻辑地图">地图</a>
+              <a class="rail-leaf" href="#figures" title="配图库">配图</a>
             </div>
           </div>
-          <div class="rail-node" data-node="toolbox">
+          <button data-nav="labkit" class="rail-main rail-l2" title="实验与模型 · 实验目录"><span class="ico" data-wb-icon="medal-lab">△</span><span>实验与模型</span></button>
+          <button data-nav="practice" class="rail-main rail-l2" title="真实题库"><span class="ico" data-wb-icon="target">◎</span><span>真实题库</span></button>
+          <button data-nav="methods" class="rail-main rail-l2" title="思维方法"><span class="ico" data-wb-icon="layers">≡</span><span>思维方法</span></button>
+          <button data-nav="periodic" class="rail-main rail-l2" title="元素周期表"><span class="ico" data-wb-icon="atom">⚛</span><span>元素周期表</span></button>
+          <button data-nav="board" class="rail-main rail-l2" title="板块总览"><span class="ico" data-wb-icon="grid">▦</span><span>板块总览</span></button>
+        </div>
+      </details>
+      <details class="rail-group rail-tree" data-rail-branch="tool">
+        <summary class="rail-group-head rail-branch-head" data-rail-target="toolbox" title="巧传成范 · 工具执行系统">
+          <span class="ico rail-branch-ico" data-wb-icon="emblem-tool">⚒</span>
+          <b>巧传成范</b>
+          <span class="rail-branch-count" id="railCountTools">—</span>
+          <span class="rail-branch-caret" aria-hidden="true">▾</span>
+        </summary>
+        <div class="rail-group-body rail-tree-body">
+          <div class="rail-node" data-rail-node="toolbox">
             <div class="rail-row">
-              <button data-nav="toolbox" class="rail-main" title="巧传成范 · 工具执行系统（调用机）"><span class="ico">⚒</span><span>巧传成范</span><span class="count" id="railCountTools">—</span></button>
-              <button class="rail-caret" type="button" data-action="rail-toggle" data-node="toolbox" aria-label="展开或收起巧传成范（工具执行系统）">▸</button>
+              <button data-nav="toolbox" class="rail-main rail-l2" title="巧传成范 · 工具台"><span class="ico" data-wb-icon="tool">⚒</span><span>工具台</span></button>
+              <button type="button" class="rail-caret" data-rail-toggle aria-expanded="false" aria-label="展开工具分组" title="展开或收起工具分组">▸</button>
             </div>
-            <div class="rail-sub rail-sub-tools" data-sub="toolbox"></div>
+            <div class="rail-sub rail-sub-tools" data-rail-kids>
+              <button type="button" class="rail-leaf" data-nav="toolbox" data-tool-group="全部" title="全部工具">全部</button>
+              <button type="button" class="rail-leaf" data-nav="toolbox" data-tool-group="entry" title="入口工具">入口</button>
+              <button type="button" class="rail-leaf" data-nav="toolbox" data-tool-group="lab" title="实验室工具">实验室</button>
+              <button type="button" class="rail-leaf" data-nav="toolbox" data-tool-group="learning" title="学习工具">学习</button>
+              <button type="button" class="rail-leaf" data-nav="toolbox" data-tool-group="calculation" title="计算工具">计算</button>
+              <button type="button" class="rail-leaf" data-nav="toolbox" data-tool-group="text" title="文本工具">文本</button>
+              <button type="button" class="rail-leaf" data-nav="toolbox" data-tool-group="efficiency" title="效率工具">效率</button>
+              <button type="button" class="rail-leaf" data-nav="toolbox" data-tool-group="ai" title="AI 工具">AI</button>
+            </div>
           </div>
-          <div class="rail-node" data-node="build">
+          <button data-nav="labkit" class="rail-main rail-l2" title="实验与交互台"><span class="ico" data-wb-icon="lab">⚗</span><span>实验与交互台</span></button>
+        </div>
+      </details>
+      <details class="rail-group rail-tree" data-rail-branch="build">
+        <summary class="rail-group-head rail-branch-head" data-rail-target="build" title="法依程式 · 治理控制机">
+          <span class="ico rail-branch-ico" data-wb-icon="emblem-law">▥</span>
+          <b>法依程式</b>
+          <span class="rail-branch-count" id="railCountPanels">—</span>
+          <span class="rail-branch-caret" aria-hidden="true">▾</span>
+        </summary>
+        <div class="rail-group-body rail-tree-body">
+          <div class="rail-node" data-rail-node="build">
             <div class="rail-row">
-              <button data-nav="build" class="rail-main" title="法依程式 · 治理控制机"><span class="ico">▥</span><span>法依程式</span><span class="count" id="railCountPanels">—</span></button>
-              <button class="rail-caret" type="button" data-action="rail-toggle" data-node="build" aria-label="展开或收起法依程式（治理控制机）">▸</button>
+              <button data-nav="build" class="rail-main rail-l2" title="法依程式 · 工程总台"><span class="ico" data-wb-icon="medal-build">▥</span><span>工程总台</span></button>
+              <button type="button" class="rail-caret" data-rail-toggle aria-expanded="false" aria-label="展开工程总台子目录" title="展开或收起工程总台子目录">▸</button>
             </div>
-            <div class="rail-sub rail-sub-build" data-sub="build"></div>
+            <div class="rail-sub rail-sub-build" data-rail-kids>
+              <a class="rail-leaf" href="全景图.html" target="_blank" rel="noopener" title="打开工程面貌总图">工程面貌</a>
+              <a class="rail-leaf" href="内容健康度看板.html" target="_blank" rel="noopener" title="打开内容健康度看板">内容健康</a>
+            </div>
           </div>
+          <button data-nav="status" class="rail-main rail-l2" title="系统状态与自检"><span class="ico" data-wb-icon="shield">✓</span><span>系统状态</span></button>
         </div>
       </details>
     </nav>
     <div class="rail-sys" id="railSys" role="group" aria-label="设置">
-      <button type="button" id="installAppBtn" class="rail-install" hidden title="安装到桌面" aria-label="安装到桌面"><span class="ico">⤓</span><b>安装</b></button>
-      <button type="button" id="desktopInstallBtn" class="rail-install" hidden data-desktop-install="" title="下载 Windows 桌面安装包" aria-label="下载 Windows 桌面安装包"><span class="ico">⤓</span><b>安装软件</b></button>
-      <button type="button" id="funcBtn" title="全部功能（Alt+F）" aria-label="打开全部功能清单" aria-keyshortcuts="Alt+F"><span class="ico">▦</span><b>功能</b></button>
-      <button type="button" data-action="open-settings" title="设置"><span class="ico">⚙</span><b>设置</b></button>
+      <button type="button" id="installAppBtn" class="rail-install" hidden title="安装到桌面" aria-label="安装到桌面"><span class="ico" data-wb-icon="install">⤓</span><b>安装</b></button>
+      <button type="button" id="desktopInstallBtn" class="rail-install" hidden data-desktop-install="" title="下载 Windows 桌面安装包" aria-label="下载 Windows 桌面安装包"><span class="ico" data-wb-icon="install">⤓</span><b>安装软件</b></button>
+      <button type="button" id="funcBtn" title="后端功能总账（Alt+F）" aria-label="打开后端功能总账" aria-keyshortcuts="Alt+F"><span class="ico" data-wb-icon="ledger">▦</span><b>功能</b></button>
+      <button type="button" data-action="open-settings" title="设置"><span class="ico" data-wb-icon="gear">⚙</span><b>设置</b></button>
     </div>
     <button class="rail-foot" type="button" data-nav="status" title="打开系统状态与自检" aria-label="打开系统状态与自检">
-      <b>守中致通</b><br>
-      本地优先 · 零外部依赖<br>
-      <span id="railStatus">系统状态读取中</span>
+      <b><span class="rail-foot-ico" data-wb-icon="shield">✓</span>状态</b><span id="railStatus">读取中</span>
     </button>
   </aside>
-  <button class="rail-restore" id="railRestoreBtn" type="button" title="展开侧栏（Alt+S）" aria-label="展开侧栏">» 侧栏</button>
+  <button class="rail-restore" id="railRestoreBtn" type="button" title="展开侧栏（Alt+S）" aria-label="展开侧栏"><span data-wb-icon="expand">»</span><span>侧栏</span></button>
   <div class="main">
     <header class="topbar">
-      <button class="theme-btn mobile-nav-btn" id="mobileNavBtn" type="button" title="打开导航" aria-label="打开导航" aria-expanded="false" aria-controls="nav">☰</button>
-      <button class="theme-btn" id="backBtn" title="返回上一页" aria-label="返回上一页">←</button>
-      <div class="crumb"><span id="crumbKicker">日循环</span><b id="crumbTitle">今日</b></div>
-      <button class="theme-btn next-best-btn" id="nextBestBtn" type="button" data-action="next-best" title="一键下一步（Alt+N）：自动开始今日任务 / 今日课表 / 到期复习 / 上次位置" aria-label="一键下一步（Alt+N）" aria-keyshortcuts="Alt+N"><span class="next-best-ico" aria-hidden="true">▶</span><span class="next-best-label">下一步</span></button>
+      <button class="theme-btn mobile-nav-btn" id="mobileNavBtn" type="button" title="打开导航" aria-label="打开导航" aria-expanded="false" aria-controls="nav"><span data-wb-icon="menu">☰</span></button>
+      <button class="theme-btn" id="backBtn" title="返回上一页" aria-label="返回上一页"><span data-wb-icon="back">←</span></button>
+      <div class="crumb"><span class="crumb-ico" id="crumbIco" aria-hidden="true"></span><span id="crumbKicker">日循环</span><b id="crumbTitle">今日</b></div>
+      <button class="theme-btn next-best-btn" id="nextBestBtn" type="button" data-action="next-best" title="一键下一步（Alt+N）：自动开始今日任务 / 今日课表 / 到期复习 / 上次位置" aria-label="一键下一步（Alt+N）" aria-keyshortcuts="Alt+N"><span class="next-best-ico" aria-hidden="true"><span data-wb-icon="play">▶</span></span><span class="next-best-label">下一步</span></button>
       <div class="search-wrap">
         <label class="search">
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
@@ -151,18 +255,18 @@
         <div class="search-pop" id="searchPop"></div>
       </div>
       <div class="topbar-actions">
-      <button class="theme-btn" id="bgmToggleBtn" type="button" title="背景音乐：播放 / 暂停（可选择，随时切换）" aria-label="背景音乐：播放或暂停" aria-pressed="false">♪</button>
-      <button class="theme-btn" id="quickNoteBtn" type="button" data-action="open-global-note" title="快速记一笔（Alt+M）" aria-label="快速记一笔（Alt+M）" aria-keyshortcuts="Alt+M">✎</button>
-      <button class="theme-btn" id="explainBtn" type="button" title="说明（快捷键 ?）" aria-label="显示或隐藏页面说明" aria-pressed="false">?</button>
-      <button class="theme-btn" id="typePickerBtn" type="button" title="点字改字体（Alt+G）：开启后点页面上任意文字，只改这一处" aria-label="点字改字体（Alt+G）" aria-pressed="false" aria-keyshortcuts="Alt+G">Aa</button>
-      <button class="theme-btn" id="connectBtn" type="button" title="连接：当前可用的工具 / 面板 / 实验室（Alt+L）" aria-label="打开连接面板（Alt+L）" aria-keyshortcuts="Alt+L">⇄</button>
+      <button class="theme-btn" id="bgmToggleBtn" type="button" title="背景音乐：播放 / 暂停（可选择，随时切换）" aria-label="背景音乐：播放或暂停" aria-pressed="false"><span data-wb-icon="music">♪</span></button>
+      <button class="theme-btn" id="quickNoteBtn" type="button" data-action="open-global-note" title="快速记一笔（Alt+M）" aria-label="快速记一笔（Alt+M）" aria-keyshortcuts="Alt+M"><span data-wb-icon="pencil">✎</span></button>
+      <button class="theme-btn" id="explainBtn" type="button" title="说明（快捷键 ?）" aria-label="显示或隐藏页面说明" aria-pressed="false"><span data-wb-icon="help">?</span></button>
+      <button class="theme-btn" id="typePickerBtn" type="button" title="点字改字体（Alt+G）：开启后点页面上任意文字，只改这一处" aria-label="点字改字体（Alt+G）" aria-pressed="false" aria-keyshortcuts="Alt+G"><span data-wb-icon="type">Aa</span></button>
+      <button class="theme-btn" id="connectBtn" type="button" title="连接：当前可用的工具 / 面板 / 实验室（Alt+L）" aria-label="打开连接面板（Alt+L）" aria-keyshortcuts="Alt+L"><span data-wb-icon="link">⇄</span></button>
       <button class="theme-btn" id="themeToggleBtn" type="button" title="切换到夜间" aria-label="切换昼夜主题" aria-pressed="false">☾</button>
       <button class="theme-btn" id="rightRailBtn" title="右栏：显示（点击隐藏）" aria-label="显示或隐藏右栏">◫</button>
-      <button class="theme-btn topbar-fold" id="topbarFoldBtn" type="button" title="收起顶栏（Alt+T）" aria-label="收起顶栏">⌃</button>
+      <button class="theme-btn topbar-fold" id="topbarFoldBtn" type="button" title="收起顶栏（Alt+T）" aria-label="收起顶栏"><span data-wb-icon="fold-up">⌃</span></button>
       </div>
       <div class="topbar-resizer" id="topbarResizer" role="separator" aria-orientation="horizontal" aria-label="拖动调整顶栏高度，双击恢复默认" tabindex="0" title="拖动调整顶栏高度，双击恢复默认"></div>
     </header>
-    <button class="topbar-restore" id="topbarRestoreBtn" type="button" title="展开顶栏（Alt+T）" aria-label="展开顶栏">⌄ 顶栏</button>
+    <button class="topbar-restore" id="topbarRestoreBtn" type="button" title="展开顶栏（Alt+T）" aria-label="展开顶栏"><span data-wb-icon="fold-down">⌄</span><span>顶栏</span></button>
     <main id="view" tabindex="-1"></main>
   </div>
   <aside class="right" id="rightRail"></aside>
@@ -176,92 +280,97 @@
 <script src="data/resources.js?v=075f313d"></script>
 <script src="data/card-brief.js?v=342bedde"></script>
 <script src="data/map.js?v=67fa883e"></script>
-<script src="data/learning-index.js?v=a146959b"></script>
+<script src="data/learning-index.js?v=4b94170d"></script>
 <script src="data/learning-index-SX.js?v=051d9fae"></script>
 <script defer src="data/templates.js?v=ae2c78fe"></script>
 <script src="data/grammar.js?v=f5b257d0"></script>
 <script defer src="data/recite-extra.js?v=fcc10651" onload="window.dispatchEvent(new Event('wb-recite-extra'))"></script>
 <script src="data/answer-bank.js?v=a24ccb56"></script>
 <script src="data/curriculum.js?v=12697a2f"></script>
-<script src="data/final-exam.js?v=466dee69"></script>
+<script src="data/final-exam.js?v=d473cabb"></script>
 <script src="data/stage-pack.js?v=6cad68ad"></script>
 <script src="data/content-factory.js?v=2ae802e3"></script>
 <script src="data/card-book.js?v=efdcd69a"></script>
-<script defer src="data/module-contract.js?v=98b32cb2"></script>
-<script src="src/data.js?v=c2dee3b2"></script>
-<script src="src/counts.js?v=f610b8df"></script>
-<script src="src/engineering.js?v=d6966b50"></script>
+<script defer src="data/module-contract.js?v=474aa6f9"></script>
+<script src="src/data.js?v=172b4a27"></script>
+<script src="src/counts.js?v=56765e36"></script>
+<script src="src/engineering.js?v=b9b82566"></script>
 <script src="data/face.js?v=eae0fda9"></script>
-<script src="data/architecture.js?v=dc39e8b6"></script>
-<script src="data/panel-slots.js?v=56e72273"></script>
-<script src="src/lab-icons.js?v=499ed4f1"></script>
-<script src="src/view-registry.js?v=75a6174d"></script>
-<script src="src/registry.js?v=981d9c06"></script>
-<script src="src/router.js?v=735af7c0"></script>
+<script src="data/architecture.js?v=1a02b4c4"></script>
+<script src="data/panel-slots.js?v=9ac48963"></script>
+<script src="src/lab-icons.js?v=fd03a5ed"></script>
+<script src="src/wb-icons.js?v=7a7955fe"></script>
+<script src="src/visual-grammar.js?v=84f2e38e"></script>
+<script src="src/practice-focus.js?v=c239503e"></script>
+<script src="src/view-registry.js?v=8e924e55"></script>
+<script src="src/registry.js?v=b183d902"></script>
+<script src="src/router.js?v=9b9016f5"></script>
 <script src="src/learning-store.js?v=13d394b3"></script>
 <script src="data/recitation-policy.js?v=9ff4cba5"></script>
-<script src="src/learning-selectors.js?v=f16ba137"></script>
-<script src="src/learning-session.js?v=da80b4b8"></script>
-<script src="src/dash-layout.js?v=2cf47b9e"></script>
+<script src="src/learning-selectors.js?v=add4a0a1"></script>
+<script src="src/section-brief.js?v=c115950c"></script>
+<script src="src/learning-session.js?v=d6086071"></script>
+<script src="src/dash-layout.js?v=3d717ad3"></script>
 <script defer src="src/timetable-seed.js?v=bc875673"></script>
-<script defer src="src/learning-state.js?v=ff0775ed"></script>
+<script defer src="src/learning-state.js?v=7dc1fc78"></script>
 <script defer src="src/study-import.js?v=d2b05407"></script>
-<script src="src/modules/today.js?v=519cf10c"></script>
-<script src="src/review-engine.js?v=7e872a99"></script>
-<script src="src/schedule-engine.js?v=d790677f"></script>
-<script src="src/stage-pack.js?v=e8638da9"></script>
-<script src="src/today-start.js?v=aa86c4b2"></script>
-<script src="src/stage-console.js?v=af0c5ca8"></script>
-<script src="src/modules/progress.js?v=447a2cae"></script>
-<script src="src/progress-status.js?v=dde4c1f4"></script>
+<script src="src/modules/today.js?v=ef88b6a7"></script>
+<script src="src/review-engine.js?v=d240697d"></script>
+<script src="src/schedule-engine.js?v=f8060d3d"></script>
+<script src="src/stage-pack.js?v=537ab58e"></script>
+<script src="src/today-start.js?v=56dc25cd"></script>
+<script src="src/stage-console.js?v=1eaf36e4"></script>
+<script src="src/modules/progress.js?v=ce5f648d"></script>
+<script src="src/progress-status.js?v=b5f8b542"></script>
 <script src="src/exam-mode.js?v=c131dbec"></script>
-<script src="src/final-exam.js?v=cda5c16d"></script>
-<script src="src/modules/status.js?v=95af02ff"></script>
-<script src="src/modules/methods.js?v=75f79e8c"></script>
-<script src="src/practice-bank.js?v=0607634f"></script>
-<script src="src/modules/practice.js?v=a054c43f"></script>
-<script defer src="src/modules/board.js?v=1198bdb8"></script>
-<script src="src/modules/toolbox.js?v=2ff49799"></script>
+<script src="src/final-exam.js?v=f3945b54"></script>
+<script src="src/modules/status.js?v=22329f0d"></script>
+<script src="src/modules/methods.js?v=3db3a523"></script>
+<script src="src/practice-bank.js?v=4084e3e6"></script>
+<script src="src/modules/practice.js?v=d8b1fc57"></script>
+<script defer src="src/modules/board.js?v=2bc4a5f4"></script>
+<script src="src/modules/toolbox.js?v=fa091126"></script>
 <script src="src/content-factory.js?v=6d87cf7c"></script>
-<script src="src/modules/build.js?v=93e3ea51"></script>
-<script src="src/modules/knowledge.js?v=a889919b"></script>
+<script src="src/modules/build.js?v=410013cb"></script>
+<script src="src/modules/knowledge.js?v=5c268e61"></script>
 <script src="src/modules/figures.js?v=0069ac38"></script>
-<script src="src/modules/card.js?v=394bb746"></script>
+<script src="src/modules/card.js?v=571edd77"></script>
 <script src="src/modules/periodic.js?v=2775e8c7"></script>
-<script src="src/modules/subject.js?v=e26ba466"></script>
-<script src="src/modules/lab.js?v=55dcabf5"></script>
-<script src="src/modules/subview.js?v=ebac7448"></script>
-<script src="src/modules/map.js?v=8fc2f806"></script>
-<script src="src/modules/lesson.js?v=b237eb9e"></script>
-<script src="src/modules/missing.js?v=ca22128a"></script>
-<script defer src="src/modules/cursor-fx.js?v=1984b3da"></script>
-<script src="src/modules/tool-bridge.js?v=f75fc8a9"></script>
-<script src="src/modules.index.js?v=09c64cfe"></script>
-<script src="src/subview-filter.js?v=20412c66"></script>
-<script src="src/subview.js?v=f4e058c0"></script>
-<script defer src="src/map.js?v=2c20549d"></script>
-<script src="src/store.js?v=9dbbb7e4"></script>
-<script src="src/logic.js?v=9c2dd3fe"></script>
-<script src="src/app.js?v=5ed66ed2"></script>
+<script src="src/modules/subject.js?v=45960dd7"></script>
+<script src="src/modules/lab.js?v=b773bfe4"></script>
+<script src="src/modules/subview.js?v=2a7f58bb"></script>
+<script src="src/modules/map.js?v=f313bdba"></script>
+<script src="src/modules/lesson.js?v=9ac762ac"></script>
+<script src="src/modules/missing.js?v=a85620ba"></script>
+<script defer src="src/modules/cursor-fx.js?v=d0dbf63e"></script>
+<script src="src/modules/tool-bridge.js?v=43f2efdc"></script>
+<script src="src/modules.index.js?v=ce8ee89f"></script>
+<script src="src/subview-filter.js?v=f8cf1a03"></script>
+<script src="src/subview.js?v=d32b7d23"></script>
+<script defer src="src/map.js?v=d0e1b8cf"></script>
+<script src="src/store.js?v=4727cf87"></script>
+<script src="src/logic.js?v=3f60e762"></script>
+<script src="src/app.js?v=2883388b"></script>
 <script src="src/deep-link.js?v=9e4601d2"></script>
 <script src="src/learning-metrics.js?v=eebb65e4"></script>
-<script src="src/learning-palette.js?v=7bc4e7ef"></script>
-<script defer src="src/modules/topic.js?v=516ff43a"></script>
-<script defer src="src/modules/labkit.js?v=2e98be94"></script>
-<script defer src="src/connect.js?v=251e99ca"></script>
-<script src="src/actions.js?v=e07dfe7c"></script>
-<script src="src/func-catalog.js?v=4d2715ab"></script>
-<script src="src/chrome.js?v=d5dfe4b2"></script>
-<script defer src="src/reading.js?v=58a3274e"></script>
-<script defer src="src/type-fit.js?v=53c0ac80"></script>
-<script defer src="src/modules/pack-render.js?v=b35a28d7"></script>
-<script defer src="src/modules/export-ui.js?v=cf2948f2"></script>
-<script defer src="src/glossary.js?v=e2b7457f"></script>
+<script src="src/learning-palette.js?v=373db27d"></script>
+<script defer src="src/modules/topic.js?v=970fbb50"></script>
+<script defer src="src/modules/labkit.js?v=d82c9b71"></script>
+<script src="config/function-map.js?v=dd5d5f50"></script>
+<script defer src="src/connect.js?v=d35549d3"></script>
+<script src="src/actions.js?v=da272dda"></script>
+<script src="src/func-catalog.js?v=275b32f8"></script>
+<script src="src/chrome.js?v=350d1894"></script>
+<script defer src="src/reading.js?v=88483327"></script>
+<script defer src="src/type-fit.js?v=93c7df8b"></script>
+<script defer src="src/modules/pack-render.js?v=c731d125"></script>
+<script defer src="src/modules/export-ui.js?v=1200b858"></script>
+<script defer src="src/glossary.js?v=dbafbe5a"></script>
 <script defer src="src/explain.js?v=c761c07e"></script>
-<script src="src/app-boot.js?v=2d3a2e98"></script>
+<script src="src/app-boot.js?v=09feb8e1"></script>
 <script src="src/assistant-draft.js?v=1390a591"></script>
 <script src="data/assistant-admission.js?v=bab1b22f"></script>
-<script defer src="src/assistant.js?v=006f3cb8"></script>
+<script defer src="src/assistant.js?v=308854cf"></script>
 <script defer src="src/assistant-actions.js?v=dc59d662"></script>
 <script defer src="src/assistant-context.js?v=faef1453"></script>
 <script defer src="src/assistant-router.js?v=68f62769"></script>
@@ -269,19 +378,17 @@
 <script defer src="src/assistant-cards.js?v=e4362467"></script>
 <script defer src="src/assistant-core.js?v=8eb0d8d5"></script>
 <script defer src="src/assistant-bridge.js?v=ed5a5a34"></script>
-<script defer src="src/tri-rail.js?v=2f7a24e7"></script>
-<script defer src="src/onboarding.js?v=5b969b1b"></script>
+<script defer src="src/tri-rail.js?v=95e41dda"></script>
+<script defer src="src/onboarding.js?v=7a0fa208"></script>
 
-<script src="config/bases.js?v=fcd9f1e5"></script>
-<script defer src="config/sound.js?v=ee289eb8"></script>
-<script src="config/settings.js?v=5f6d91ec"></script>
+<script src="config/bases.js?v=b13ce256"></script>
+<script defer src="config/sound.js?v=c38c91c2"></script>
+<script src="config/settings.js?v=19cd728d"></script>
 <script defer src="src/modules/sound-sfx.js?v=fd64ad97"></script>
-<script defer src="src/modules/sound.js?v=e068d994"></script>
-<script defer src="src/device-input.js?v=de75b2fa"></script>
+<script defer src="src/modules/sound.js?v=1e6954bd"></script>
+<script defer src="src/device-input.js?v=d47dba36"></script>
 <script defer src="src/build-arch.js?v=d86f166a"></script>
 <script defer src="src/late-ready.js?v=ed03dafc"></script>
-<script defer src="src/redesign-v2.js"></script>
-<script defer src="src/foundry-v3.js"></script>
 </body>
 </html>
 

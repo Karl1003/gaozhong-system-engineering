@@ -1,4 +1,4 @@
-/* module: board | M5 知识库板块页视图模块（一个文件一个模块） */
+
 (function (WB) {
   'use strict';
 
@@ -80,6 +80,28 @@
     return `<section class="page" data-board-page><div class="page-head"><div><div class="kicker">解行相应 · 板块</div><h1>板块未找到</h1><div class="sub">这个地址没有对应的板块。</div></div><div class="actions"><button type="button" class="btn ghost small" data-nav="knowledge">← 返回解行相应</button></div></div></section>`;
   }
 
+  function overviewHtml(d, e) {
+    const boards = d.boards || [];
+    if (!boards.length) return fallbackHtml();
+    const counts = {};
+    try {
+      if (typeof DATA !== 'undefined' && DATA && Array.isArray(DATA.cards)) {
+        DATA.cards.forEach(function (c) { if (c && c.bid) counts[c.bid] = (counts[c.bid] || 0) + 1; });
+      }
+    } catch (err) {  }
+    return `<section class="page board-page" data-board-overview>
+      <div class="page-head"><div><div class="kicker">解行相应 · 板块</div><h1>板块总览</h1><div class="sub" data-ex>共 ${boards.length} 个板块 · 按学科分组，点一个进入板块看卡与考法。</div></div><div class="actions"><button type="button" class="btn ghost small" data-nav="knowledge">← 返回解行相应</button></div></div>
+      <div class="grid g4">${boards.map(function (b) {
+        const n = counts[b.id];
+        return `<button type="button" class="card hover board-card" data-action="open-board-page" data-id="${e(b.id)}" style="text-align:left;width:100%;font:inherit;color:inherit">
+          <div class="top"><span class="pill blue">${e(b.subject || '')}</span></div>
+          <h3>${e(b.title || '板块')}</h3>
+          <div class="meta"><span>${n != null ? n + ' 张卡' : '进入板块'}</span><span>打开 →</span></div>
+        </button>`;
+      }).join('')}</div>
+    </section>`;
+  }
+
   function cardHtml(c, d, e) {
     const st = stateOf(c.id, d);
     const title = String(c.title || '');
@@ -130,7 +152,7 @@
     return `<section class="card bd-panel bd-exam" aria-labelledby="bd-exam-title">
       <div class="bd-panel-head">
         <div class="section-title"><h2 id="bd-exam-title">考法速览</h2><p data-ex>这块考什么、怎么下手</p></div>
-        <a class="btn ghost small" href="#subject/${e(code)}/exam">完整考试栏 →</a>
+        <a class="btn ghost small" href="#/subject/${e(code)}/exam">完整考试栏 →</a>
       </div>
       <div class="bd-exam-grid">${rows.join('')}</div>
     </section>`;
@@ -140,17 +162,15 @@
     if (!Array.isArray(tools) || !tools.length) return '';
     const items = tools.filter(function (t) { return t && !isBlank(t.title); });
     if (!items.length) return '';
-    return `<section class="card bd-panel bd-tools" aria-labelledby="bd-tools-title">
-      <div class="bd-panel-head">
-        <div class="section-title"><h2 id="bd-tools-title">这块能用的工具</h2><p data-ex>点开直接用</p></div>
-      </div>
+    return `<details class="card bd-panel bd-tools" aria-labelledby="bd-tools-title">
+      <summary class="bd-summary"><span class="bd-summary-main"><b id="bd-tools-title">这块能用的工具</b><small>${items.length} 个 · 点开直接用</small></span></summary>
       <div class="bd-tool-list">${items.map(function (t) {
         return `<button type="button" class="bd-tool" data-action="open-tool" data-id="${e(t.id)}">
           <span class="bd-tool-main"><b>${e(t.title)}</b>${t.why ? `<small>${e(t.why)}</small>` : ''}</span>
           <span class="bd-tool-go" aria-hidden="true">打开 →</span>
         </button>`;
       }).join('')}</div>
-    </section>`;
+    </details>`;
   }
 
   function sectionsHtml(sections, e) {
@@ -176,7 +196,7 @@
     const e = escOf(ctx);
     const d = boardData(ctx);
     const b = d.board;
-    if (!b) return fallbackHtml();
+    if (!b) return overviewHtml(d, e);
 
     const cards = d.cards;
     const code = d.subjectCode;
@@ -194,7 +214,7 @@
     const exam = normalizeExam(b.exam);
     const tools = Array.isArray(b.tools) ? b.tools.filter(function (t) { return t && !isBlank(t.title); }) : [];
     const support = examHtml(b.exam, e, code) + toolsHtml(b.tools, e);
-    const gapNote = (!support && cards.length) ? `<p class="bd-gap-note">这块还没登记考法或工具。先过知识卡；通用答题格式看 <a href="#subject/${e(code)}/exam">学科考试栏 →</a></p>` : '';
+    const gapNote = (!support && cards.length) ? `<p class="bd-gap-note">这块还没登记考法或工具。先过知识卡；通用答题格式看 <a href="#/subject/${e(code)}/exam">学科考试栏 →</a></p>` : '';
     const taskBtn = d.linkedTask
       ? `<button type="button" class="btn ghost small" data-nav="today" title="${e(d.linkedTask.title || '')}">已在今日任务</button>`
       : `<button type="button" class="btn ghost small" data-action="board-add-task" data-board="${e(b.id)}" data-subject="${e(b.subject)}" data-title="${e(b.title)}">排进今日</button>`;

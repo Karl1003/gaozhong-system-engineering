@@ -1,0 +1,421 @@
+{
+  "time": "2027-01-02T09:59:47.115Z",
+  "checks": {
+    "页面启动并可进入全真实验室": {
+      "pass": true,
+      "detail": "true"
+    },
+    "默认进入沉浸实验态：聚焦态、无展开抽屉、3D 舞台全宽（≥1200）": {
+      "pass": true,
+      "detail": "{\"focus\":true,\"pane\":null,\"stage\":{\"display\":\"block\",\"x\":0,\"y\":0,\"w\":1280,\"h\":760,\"right\":1280,\"bottom\":760},\"left\":{\"display\":\"none\",\"x\":0,\"y\":0,\"w\":0,\"h\":0,\"right\":0,\"bottom\":0},\"right\":{\"display\":\"none\",\"x\":0,\"y\":0,\"w\":0,\"h\":0,\"right\":0,\"bottom\":0},\"steps\":{\"display\":\"none\",\"x\":0,\"y\":0,\"w\":0,\"h\":0,\"right\":0,\"bottom\":0},\"rail\":{\"display\":\"flex\",\"x\":1202,\"y\":231,\"w\":64,\"h\":298,\"right\":1266,\"bottom\":529},\"tools\":{\"display\":\"flex\",\"x\":400,\"y\":704,\"w\":479,\"h\":44,\"right\":880,\"bottom\":748},\"hint\":{\"display\":\"flex\",\"x\":260,\"y\":648,\"w\":760,\"h\":52,\"right\":1020,\"bottom\":700},\"inset\":{\"display\":\"none\",\"x\":0,\"y\":0,\"w\":0,\"h\":0,\"right\":0,\"bottom\":0},\"top\":{\"display\":\"flex\",\"x\":0,\"y\":0,\"w\":1280,\"h\":48,\"right\":1280,\"bottom\":48},\"tasksBtn\":{\"display\":\"flex\",\"x\":1010,\"y\":8,\"w\":128,\"h\":32,\"right\":1138,\"bottom\":40}}"
+    },
+    "沉浸态常驻元素：右侧工具轨 5 项、底部工具条 6 项、步骤提示与工具条不重叠": {
+      "pass": true,
+      "detail": "{\"rail\":{\"display\":\"flex\",\"x\":1202,\"y\":231,\"w\":64,\"h\":298,\"right\":1266,\"bottom\":529},\"tools\":{\"display\":\"flex\",\"x\":400,\"y\":704,\"w\":479,\"h\":44,\"right\":880,\"bottom\":748},\"hint\":{\"display\":\"flex\",\"x\":260,\"y\":648,\"w\":760,\"h\":52,\"right\":1020,\"bottom\":700}}"
+    },
+    "沉浸态精简顶栏：只保留标准布局、实验记录本、离开实验台；工具条保留重新开始/最佳视角/全屏/物件归位/操作说明/退出实验": {
+      "pass": true,
+      "detail": "标准布局|✎ 实验记录本 0|离开实验台 · Esc"
+    },
+    "沉浸态内仍可直接执行操作：①号滴氯水完成第 1 步": {
+      "pass": true,
+      "detail": "{\"done\":true,\"cls\":\"lbw-toast on tone-ok\"}"
+    },
+    "步骤抽屉：展开显示 7 步，第 1 步已完成、第 2 步为当前（2/7），含当前步骤提示与关闭按钮": {
+      "pass": true,
+      "detail": "{\"pane\":\"steps\",\"display\":\"flex\",\"rows\":7,\"done\":1,\"cur\":1,\"head\":\"步骤 2 / 7\",\"firstDoneText\":\"✓向①号 KBr 溶液滴加氯水，振荡后观察水层颜色\",\"curText\":\"3向②号 KI 溶液滴加氯水，振荡后观察水层颜色\",\"box\":{\"x\":10,\"y\":62,\"w\":330,\"h\":634,\"right\":340,\"bottom\":696}}"
+    },
+    "实验抽屉：显示本工位 4 张实验卡与实验便签，抽屉不超出视口": {
+      "pass": true,
+      "detail": "{\"pane\":\"tasks\",\"display\":\"flex\",\"tasks\":4,\"x\":10,\"right\":322,\"w\":312,\"goal\":true,\"note\":true}"
+    },
+    "物件抽屉：展开显示选中物件、读数与现象、实验结论与记录，且贴右不超视口": {
+      "pass": true,
+      "detail": "{\"pane\":\"obj\",\"display\":\"flex\",\"hasSel\":true,\"hasReads\":true,\"hasResult\":true,\"x\":958,\"w\":312,\"right\":1270}"
+    },
+    "点台面物件标签：选中①号试管并自动展开物件抽屉": {
+      "pass": true,
+      "detail": "{\"sel\":\"t1\",\"pane\":\"obj\",\"selName\":\"①号 2 mL KBr 溶液（无色）\"}"
+    },
+    "知识点入口：从右侧工具轨打开真实资料库，有当前实验映射时定位当前实验、无映射时落到实验总览": {
+      "pass": true,
+      "detail": "{\"open\":true,\"tab\":\"experiments\",\"display\":\"flex\",\"textLen\":11220}"
+    },
+    "记录入口：从右侧工具轨直接翻开实验记录本": {
+      "pass": true,
+      "detail": "{\"open\":true,\"display\":\"flex\"}"
+    },
+    "切换标准布局：三栏常显、舞台收窄到 700–900、抽屉与工具轨隐藏": {
+      "pass": true,
+      "detail": "{\"focus\":false,\"pane\":null,\"stage\":{\"display\":\"block\",\"x\":280,\"y\":60,\"w\":704,\"h\":690,\"right\":984,\"bottom\":750},\"left\":{\"display\":\"flex\",\"x\":10,\"y\":60,\"w\":262,\"h\":690,\"right\":272,\"bottom\":750},\"right\":{\"display\":\"flex\",\"x\":992,\"y\":60,\"w\":278,\"h\":690,\"right\":1270,\"bottom\":750},\"steps\":{\"display\":\"none\",\"x\":0,\"y\":0,\"w\":0,\"h\":0,\"right\":0,\"bottom\":0},\"rail\":{\"display\":\"none\",\"x\":0,\"y\":0,\"w\":0,\"h\":0,\"right\":0,\"bottom\":0},\"tools\":{\"display\":\"none\",\"x\":0,\"y\":0,\"w\":0,\"h\":0,\"right\":0,\"bottom\":0},\"hint\":{\"display\":\"flex\",\"x\":291,\"y\":662,\"w\":682,\"h\":77,\"right\":973,\"bottom\":739},\"inset\":{\"display\":\"none\",\"x\":0,\"y\":0,\"w\":0,\"h\":0,\"right\":0,\"bottom\":0},\"top\":{\"display\":\"flex\",\"x\":0,\"y\":0,\"w\":1280,\"h\":52,\"right\":1280,\"bottom\":52},\"tasksBtn\":{\"display\":\"flex\",\"x\":570,\"y\":10,\"w\":128,\"h\":32,\"right\":698,\"bottom\":42}}"
+    },
+    "切回沉浸实验态：舞台恢复全宽且布局无溢出": {
+      "pass": true,
+      "detail": "{\"focus\":true,\"pane\":null,\"stage\":{\"display\":\"block\",\"x\":0,\"y\":0,\"w\":1280,\"h\":760,\"right\":1280,\"bottom\":760},\"left\":{\"display\":\"none\",\"x\":0,\"y\":0,\"w\":0,\"h\":0,\"right\":0,\"bottom\":0},\"right\":{\"display\":\"none\",\"x\":0,\"y\":0,\"w\":0,\"h\":0,\"right\":0,\"bottom\":0},\"steps\":{\"display\":\"none\",\"x\":0,\"y\":0,\"w\":0,\"h\":0,\"right\":0,\"bottom\":0},\"rail\":{\"display\":\"flex\",\"x\":1202,\"y\":231,\"w\":64,\"h\":298,\"right\":1266,\"bottom\":529},\"tools\":{\"display\":\"flex\",\"x\":400,\"y\":704,\"w\":479,\"h\":44,\"right\":880,\"bottom\":748},\"hint\":{\"display\":\"flex\",\"x\":260,\"y\":623,\"w\":760,\"h\":77,\"right\":1020,\"bottom\":700},\"inset\":{\"display\":\"none\",\"x\":0,\"y\":0,\"w\":0,\"h\":0,\"right\":0,\"bottom\":0},\"top\":{\"display\":\"flex\",\"x\":0,\"y\":0,\"w\":1280,\"h\":48,\"right\":1280,\"bottom\":48},\"tasksBtn\":{\"display\":\"flex\",\"x\":1010,\"y\":8,\"w\":128,\"h\":32,\"right\":1138,\"bottom\":40}}"
+    },
+    "重新开始：清空本实验进度与滴瓶液位，保持沉浸态": {
+      "pass": true,
+      "detail": "{\"steps\":[false,false,false,false,false,false,false],\"cl\":0.78,\"sel\":null,\"pane\":null,\"toast\":\"本实验已重置，台面恢复初始状态。\"}"
+    }
+  },
+  "states": {
+    "init": {
+      "focus": true,
+      "pane": null,
+      "stage": {
+        "display": "block",
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 760,
+        "right": 1280,
+        "bottom": 760
+      },
+      "left": {
+        "display": "none",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "right": {
+        "display": "none",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "steps": {
+        "display": "none",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "rail": {
+        "display": "flex",
+        "x": 1202,
+        "y": 231,
+        "w": 64,
+        "h": 298,
+        "right": 1266,
+        "bottom": 529
+      },
+      "tools": {
+        "display": "flex",
+        "x": 400,
+        "y": 704,
+        "w": 479,
+        "h": 44,
+        "right": 880,
+        "bottom": 748
+      },
+      "hint": {
+        "display": "flex",
+        "x": 260,
+        "y": 648,
+        "w": 760,
+        "h": 52,
+        "right": 1020,
+        "bottom": 700
+      },
+      "inset": {
+        "display": "none",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "top": {
+        "display": "flex",
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 48,
+        "right": 1280,
+        "bottom": 48
+      },
+      "tasksBtn": {
+        "display": "flex",
+        "x": 1010,
+        "y": 8,
+        "w": 128,
+        "h": 32,
+        "right": 1138,
+        "bottom": 40
+      }
+    },
+    "stepsPane": {
+      "pane": "steps",
+      "display": "flex",
+      "rows": 7,
+      "done": 1,
+      "cur": 1,
+      "head": "步骤 2 / 7",
+      "firstDoneText": "✓向①号 KBr 溶液滴加氯水，振荡后观察水层颜色",
+      "curText": "3向②号 KI 溶液滴加氯水，振荡后观察水层颜色",
+      "box": {
+        "x": 10,
+        "y": 62,
+        "w": 330,
+        "h": 634,
+        "right": 340,
+        "bottom": 696
+      }
+    },
+    "tasksPane": {
+      "pane": "tasks",
+      "display": "flex",
+      "tasks": 4,
+      "x": 10,
+      "right": 322,
+      "w": 312,
+      "goal": true,
+      "note": true
+    },
+    "objPane": {
+      "pane": "obj",
+      "display": "flex",
+      "hasSel": true,
+      "hasReads": true,
+      "hasResult": true,
+      "x": 958,
+      "w": 312,
+      "right": 1270
+    },
+    "tagClick": {
+      "sel": "t1",
+      "pane": "obj",
+      "selName": "①号 2 mL KBr 溶液（无色）"
+    },
+    "refs": {
+      "open": true,
+      "tab": "experiments",
+      "display": "flex",
+      "textLen": 11220
+    },
+    "notebook": {
+      "open": true,
+      "display": "flex"
+    },
+    "standard": {
+      "focus": false,
+      "pane": null,
+      "stage": {
+        "display": "block",
+        "x": 280,
+        "y": 60,
+        "w": 704,
+        "h": 690,
+        "right": 984,
+        "bottom": 750
+      },
+      "left": {
+        "display": "flex",
+        "x": 10,
+        "y": 60,
+        "w": 262,
+        "h": 690,
+        "right": 272,
+        "bottom": 750
+      },
+      "right": {
+        "display": "flex",
+        "x": 992,
+        "y": 60,
+        "w": 278,
+        "h": 690,
+        "right": 1270,
+        "bottom": 750
+      },
+      "steps": {
+        "display": "none",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "rail": {
+        "display": "none",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "tools": {
+        "display": "none",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "hint": {
+        "display": "flex",
+        "x": 291,
+        "y": 662,
+        "w": 682,
+        "h": 77,
+        "right": 973,
+        "bottom": 739
+      },
+      "inset": {
+        "display": "none",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "top": {
+        "display": "flex",
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 52,
+        "right": 1280,
+        "bottom": 52
+      },
+      "tasksBtn": {
+        "display": "flex",
+        "x": 570,
+        "y": 10,
+        "w": 128,
+        "h": 32,
+        "right": 698,
+        "bottom": 42
+      }
+    },
+    "backToFocus": {
+      "focus": true,
+      "pane": null,
+      "stage": {
+        "display": "block",
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 760,
+        "right": 1280,
+        "bottom": 760
+      },
+      "left": {
+        "display": "none",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "right": {
+        "display": "none",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "steps": {
+        "display": "none",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "rail": {
+        "display": "flex",
+        "x": 1202,
+        "y": 231,
+        "w": 64,
+        "h": 298,
+        "right": 1266,
+        "bottom": 529
+      },
+      "tools": {
+        "display": "flex",
+        "x": 400,
+        "y": 704,
+        "w": 479,
+        "h": 44,
+        "right": 880,
+        "bottom": 748
+      },
+      "hint": {
+        "display": "flex",
+        "x": 260,
+        "y": 623,
+        "w": 760,
+        "h": 77,
+        "right": 1020,
+        "bottom": 700
+      },
+      "inset": {
+        "display": "none",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "top": {
+        "display": "flex",
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 48,
+        "right": 1280,
+        "bottom": 48
+      },
+      "tasksBtn": {
+        "display": "flex",
+        "x": 1010,
+        "y": 8,
+        "w": 128,
+        "h": 32,
+        "right": 1138,
+        "bottom": 40
+      }
+    },
+    "reset": {
+      "steps": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "cl": 0.78,
+      "sel": null,
+      "pane": null,
+      "toast": "本实验已重置，台面恢复初始状态。"
+    }
+  },
+  "errors": [],
+  "fail": [],
+  "pass": true,
+  "summary": {
+    "checks": 14,
+    "total": 14,
+    "jsErrors": 0
+  }
+}

@@ -17,7 +17,7 @@
     cam: null, cssW: 960, cssH: 560, dpr: 1, yaw: DEF_VIEW.yaw, pitch: DEF_VIEW.pitch, zoom: 1, fit: 1.54,
     press: null, drag: null, orbit: null, dirty: true, raf: 0, lastDraw: 0, toastTimer: 0, pose: null,
     pulse: null, phens: [], phenEls: {}, nbHost: null, resSeen: '', el: null, canvas: null, ctx: null, ro: null, keysBound: false,
-    refsOpen: false, refsTab: 'auto', refsQuery: ''
+    refsOpen: false, refsTab: 'auto', refsQuery: '', focus: true, pane: null
   };
   function $(id) { return root.document.getElementById(id); }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -120,8 +120,9 @@
     var o = root.document.createElement('div'); o.id = 'lbw'; o.className = 'lbw'; o.setAttribute('aria-hidden', 'true');
     o.innerHTML =
       '<div class="lbw-top">' +
-        '<div class="lbw-title"><span class="lbw-badge">台面操作模式</span><b class="lbw-station" id="lbwStation"></b><span class="lbw-sub" id="lbwSub"></span></div>' +
+        '<div class="lbw-title"><span class="lbw-badge" id="lbwModeBadge">台面操作模式</span><b class="lbw-station" id="lbwStation"></b><span class="lbw-sub" id="lbwSub"></span></div>' +
         '<div class="lbw-top-actions">' +
+          '<button type="button" class="lbw-tbtn lbw-focusbtn" id="lbwFocusBtn" data-lbw="focus">沉浸实验态</button>' +
           '<button type="button" class="lbw-tbtn lbw-nbbtn" data-lbw="notebook">✎ 实验记录本 <i id="lbwNbCount">0</i></button>' +
           '<button type="button" class="lbw-tbtn lbw-refbtn" data-lbw="refs">▤ 真实资料库</button>' +
           '<button type="button" class="lbw-tbtn lbw-sfxbtn" id="lbwSfxBtn" data-lbw="sfx">🔊 音效</button>' +
@@ -133,6 +134,7 @@
       '</div>' +
       '<div class="lbw-main" id="lbwMain">' +
         '<aside class="lbw-left">' +
+          '<button type="button" class="lbw-pane-x" data-lbw="pane-close" aria-label="收起面板">×</button>' +
           '<section class="lbw-card"><div class="lbw-ch">实验卡 <span id="lbwTaskCount"></span></div><div id="lbwTasks"></div></section>' +
           '<section class="lbw-card"><div class="lbw-ch">实验便签 <em id="lbwNoteBadge" hidden>已记录</em></div><div id="lbwNote"></div></section>' +
         '</aside>' +
@@ -146,9 +148,25 @@
             '<div class="lbw-inset" id="lbwInset"><h5>目镜视野 <span id="lbwInsetSub"></span></h5><canvas id="lbwInsetCv" width="320" height="210"></canvas></div>' +
             '<div class="lbw-hint"><div class="lbw-hint-l"><span class="num" id="lbwStepNum"></span><span class="dots" id="lbwDots"></span></div><div class="txt"><b id="lbwStepText"></b><span id="lbwStepHint"></span><span class="last" id="lbwLast"></span></div></div>' +
           '</div>' +
+          '<div class="lbw-frail" id="lbwFRail" aria-label="实验工具">' +
+            '<button type="button" data-lbw="pane" data-pane="tasks"><i>实</i><span>实验</span></button>' +
+            '<button type="button" data-lbw="pane" data-pane="steps"><i>步</i><span>步骤</span></button>' +
+            '<button type="button" data-lbw="pane" data-pane="obj"><i>物</i><span>物件</span></button>' +
+            '<button type="button" data-lbw="refs"><i>知</i><span>知识</span></button>' +
+            '<button type="button" data-lbw="notebook"><i>记</i><span>记录</span></button>' +
+          '</div>' +
+          '<div class="lbw-ftools" id="lbwFTools">' +
+            '<button type="button" data-lbw="focus-redo">↺ 重新开始</button>' +
+            '<button type="button" data-lbw="cam-reset">◎ 最佳视角</button>' +
+            '<button type="button" id="lbwFullBtn" data-lbw="focus-full">⛶ 全屏</button>' +
+            '<button type="button" data-lbw="tidy">⇥ 物件归位</button>' +
+            '<button type="button" data-lbw="help">? 操作说明</button>' +
+            '<button type="button" class="lbw-fexit" data-lbw="leave">⇤ 退出实验</button>' +
+          '</div>' +
           '<div class="lbw-modal" id="lbwHelp"><div class="lbw-modal-card">' +
             '<h3>台面操作说明</h3><ul>' +
               '<li><b>选实验：</b>左栏「实验卡」切换本工位承接的不同实验，每个实验独立保存进度。</li>' +
+              '<li><b>沉浸实验态：</b>进入实验台默认全屏展开 3D 台面；右侧工具条按需展开「实验 / 步骤 / 物件」，点「知识」看真实资料，点「记录」写记录本。底部工具条可重新开始、回到最佳视角、全屏、归位物件与退出；顶部「标准布局」可切回三栏常显布局。</li>' +
               '<li><b>直接拖：</b>按住台面上可移动的物件拖动摆放；拖到另一件上方时目标亮起暖金命中环、源物件倾斜并显示“松手·动作”，松手即执行操作（试剂瓶→烧杯/试管、玻璃棒→烧杯、电极→烧杯、装片→显微镜、吸水纸→显微镜、称量纸→烧杯、钩码→弹簧架、培养皿→培养箱/灭菌锅、烧杯→量热器、锥形瓶→滴定台、滴瓶→锥形瓶/试管/研钵、玻璃棒→研钵/滤纸条、滤纸条→烧杯、试管→水浴锅）。拖错目标物件会弹回原位，拖到空白桌面可重新摆放。</li>' +
               '<li><b>反馈不丢：</b>每次操作的结果会留在底部步骤栏「最近操作」一行，直到你切换实验或重做；台面会亮起现象标签（如“暗红色加深”“产生气泡”“生成沉淀”）并闪一圈光，右栏「读数与现象」同步列出；道具放乱可点顶部「物件归位」。</li>' +
               '<li><b>点选操作：</b>在台面上单击物件，右栏显示名称、用途与当前可执行的动作；点动作按钮即可调节参数或执行一步操作。固定仪器（导轨、电源、开关、激光器、动镜等）也能点选。</li>' +
@@ -165,10 +183,12 @@
           '</div></div>' +
         '</section>' +
         '<aside class="lbw-right">' +
+          '<button type="button" class="lbw-pane-x" data-lbw="pane-close" aria-label="收起面板">×</button>' +
           '<section class="lbw-card"><div class="lbw-ch">选中物件 <span>点台面物件</span></div><div id="lbwSelBody"></div></section>' +
           '<section class="lbw-card"><div class="lbw-ch">读数与现象</div><div id="lbwReads"></div></section>' +
           '<section class="lbw-card"><div class="lbw-ch">实验结论与记录</div><div id="lbwResult"></div><button type="button" class="lbw-redo" data-lbw="redo">重做本实验（清空台面）</button></section>' +
         '</aside>' +
+        '<aside class="lbw-fsteps" id="lbwFSteps" aria-label="实验步骤"></aside>' +
       '</div>' +
       '<div class="lbw-gate" id="lbwGate"><div class="lbw-gate-card"><h3><i>!</i>个人防护未就绪</h3><p id="lbwGateText"></p><div class="lbw-gate-items" id="lbwGateItems"></div><div class="lbw-gate-row"><button type="button" class="lbw-gbtn" data-lbw="gate-ppe">一键穿戴并进入</button><button type="button" class="lbw-gbtn ghost" data-lbw="gate-back">返回 3D 漫游</button></div></div></div>';
     root.document.body.appendChild(o);
@@ -187,6 +207,8 @@
     root.addEventListener('pointercancel', onUp);
     if (root.ResizeObserver) { V.ro = new root.ResizeObserver(function () { if (V.open && V.mainOn) resize(); }); V.ro.observe($('lbwWrap')); }
     root.addEventListener('resize', function () { if (V.open && V.mainOn) resize(); });
+    root.document.addEventListener('fullscreenchange', syncFullBtn);
+    root.document.addEventListener('webkitfullscreenchange', syncFullBtn);
   }
 
   function onClick(e) {
@@ -195,9 +217,14 @@
     if (!b) { if (e.target && e.target.id === 'lbwRefs') closeRefs(); return; }
     if (b.hasAttribute('data-task')) { var d = K.get(b.getAttribute('data-task')); if (d) selectTask(d); return; }
     if (b.hasAttribute('data-act')) { doAction(b.getAttribute('data-act')); return; }
-    if (b.hasAttribute('data-tag')) { select(b.getAttribute('data-tag')); return; }
+    if (b.hasAttribute('data-tag')) { select(b.getAttribute('data-tag')); if (V.focus) setPane('obj'); return; }
     var cmd = b.getAttribute('data-lbw');
-    if (cmd === 'notebook') showNotebook();
+    if (cmd === 'focus') toggleFocus();
+    else if (cmd === 'pane') { var pn = b.getAttribute('data-pane'); setPane(V.pane === pn ? null : pn); }
+    else if (cmd === 'pane-close') setPane(null);
+    else if (cmd === 'focus-redo') redoTask();
+    else if (cmd === 'focus-full') toggleFullscreen();
+    else if (cmd === 'notebook') showNotebook();
     else if (cmd === 'cam-reset') resetView();
     else if (cmd === 'tidy') tidyBench();
     else if (cmd === 'home') { var hu = b.getAttribute('data-uid'), ho = hu ? findObj(V.S, hu) : null; if (ho && !ho.fixed) { K.home(ho); toast('已把「' + (ho.label || ho.model) + '」放回原位。', ''); postChange(); } }
@@ -403,7 +430,7 @@
   function onUp(e) {
     if (!V.open) return;
     if (V.drag) { var d = V.drag; V.drag = null; V.dropHover = null; hideDropHint(); V.canvas.classList.remove('grabbing'); finishDrag(d, e ? e.clientX : null, e ? e.clientY : null); return; }
-    if (V.press) { var p = V.press; V.press = null; select(p.uid); return; }
+    if (V.press) { var p = V.press; V.press = null; select(p.uid); if (V.focus) setPane('obj'); return; }
     if (V.orbit) { V.orbit = null; V.canvas.classList.remove('grabbing'); }
   }
   function findDropTarget(o, cx, cy) {
@@ -518,6 +545,58 @@
     postChange();
   }
   function resetView() { V.yaw = DEF_VIEW.yaw; V.pitch = DEF_VIEW.pitch; V.zoom = DEF_VIEW.zoom; V.dirty = true; }
+  function fullscreenEl() { return root.document.fullscreenElement || root.document.webkitFullscreenElement || null; }
+  function syncFullBtn() {
+    var b = $('lbwFullBtn'); if (!b) return;
+    b.textContent = fullscreenEl() ? '⛶ 退出全屏' : '⛶ 全屏';
+  }
+  function syncFocusUi() {
+    if (!V.el) return;
+    V.el.classList.toggle('focus', !!V.focus);
+    ['tasks', 'steps', 'obj'].forEach(function (p) {
+      V.el.classList.toggle('pane-' + p, !!(V.focus && V.pane === p));
+    });
+    var badge = $('lbwModeBadge'); if (badge) badge.textContent = V.focus ? '沉浸实验态' : '台面操作模式';
+    var fb = $('lbwFocusBtn'); if (fb) fb.textContent = V.focus ? '标准布局' : '沉浸实验态';
+    var railBtns = V.el.querySelectorAll('.lbw-frail [data-lbw="pane"]');
+    for (var i = 0; i < railBtns.length; i++) {
+      var pn = railBtns[i].getAttribute('data-pane');
+      railBtns[i].classList.toggle('on', !!(V.focus && V.pane === pn));
+    }
+    syncFullBtn();
+  }
+  function scheduleResize() {
+    if (!V.open) return;
+    root.requestAnimationFrame(function () {
+      if (!V.open) return;
+      resize(); updateCam(); V.dirty = true; positionLabels();
+    });
+  }
+  function setPane(p) {
+    V.pane = V.focus && (p === 'tasks' || p === 'steps' || p === 'obj') ? p : null;
+    syncFocusUi();
+  }
+  function toggleFocus() {
+    V.focus = !V.focus;
+    V.pane = null;
+    if (V.api && V.api.memory) V.api.memory.labBenchFocus = V.focus;
+    syncFocusUi(); scheduleResize();
+    toast(V.focus ? '已切到沉浸实验态：3D 台面全屏显示，右侧工具条按需展开。' : '已切到标准布局：左实验卡、右读数栏常显。', '', false);
+  }
+  function toggleFullscreen() {
+    var d = root.document, el = V.el;
+    if (fullscreenEl()) {
+      var ex = d.exitFullscreen || d.webkitExitFullscreen;
+      if (ex) { try { var p0 = ex.call(d); if (p0 && p0.catch) p0.catch(function () {}); } catch (e) { } }
+      return;
+    }
+    var rq = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (!rq) { toast('当前环境不支持网页全屏，可按 F11 全屏。', 'warn'); return; }
+    try {
+      var p = rq.call(el);
+      if (p && p.catch) p.catch(function () { toast('全屏请求被浏览器拦截，可按 F11 全屏。', 'warn'); });
+    } catch (e) { toast('当前环境不支持网页全屏，可按 F11 全屏。', 'warn'); }
+  }
 
   function select(uid) {
     if (uid && !entry(uid)) uid = null;
@@ -576,6 +655,7 @@
     V.resSeen = ''; V.pulse = null; V.phens = [];
     setLast('', '');
     postChange();
+    if (V.focus && !silent) setPane(null);
     if (!silent) toast('已切换到「' + def.title + '」：' + def.goal, '', false);
   }
   function closeHelp() { var h = $('lbwHelp'); if (h) h.classList.remove('on'); }
@@ -779,6 +859,19 @@
       dots.innerHTML = dh;
     }
   }
+  function renderSteps() {
+    var box = $('lbwFSteps'); if (!box) return;
+    var def = V.task, S = V.S, steps = def ? (def.steps || []) : [], idx = -1;
+    for (var i = 0; i < steps.length; i++) { if (!call(steps[i].done, null, [S], false)) { idx = i; break; } }
+    var rows = '';
+    for (var si = 0; si < steps.length; si++) {
+      var done = !!call(steps[si].done, null, [S], false), cur = si === idx;
+      rows += '<div class="lbw-step-row' + (done ? ' done' : '') + (cur ? ' cur' : '') + '"><i>' + (done ? '✓' : (si + 1)) + '</i><div><b>' + esc(steps[si].text) + '</b>' + (cur && steps[si].hint ? '<span>' + esc(steps[si].hint) + '</span>' : '') + '</div></div>';
+    }
+    box.innerHTML = '<div class="lbw-fdrawer-h"><b>实验步骤</b><span>' + (idx < 0 ? '全部完成' : '步骤 ' + (idx + 1) + ' / ' + steps.length) + '</span><button type="button" class="lbw-pane-x in" data-lbw="pane-close" aria-label="收起步骤">×</button></div>' +
+      '<div class="lbw-fgoal">' + esc(def && def.goal ? def.goal : '') + '</div>' +
+      '<div class="lbw-step-list">' + (rows || '<p class="lbw-note-line">本实验暂无步骤清单。</p>') + '</div>';
+  }
   function renderSel() {
     var el = $('lbwSelBody'), e = V.sel ? entry(V.sel) : null;
     if (!e) {
@@ -849,7 +942,7 @@
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
     try { ctx.save(); V.task.inset(ctx, cv.width, cv.height, V.S); ctx.restore(); } catch (e) { ctx.restore(); }
   }
-  function updateAll() { renderTasks(); renderNote(); renderHint(); renderSel(); renderReads(); renderResult(); renderPhens(); updateInset(); updateNbCount(); }
+  function updateAll() { renderTasks(); renderNote(); renderHint(); renderSteps(); renderSel(); renderReads(); renderResult(); renderPhens(); updateInset(); updateNbCount(); }
   function renderPhens() {
     var box = $('lbwPhen'); if (!box) { V.phens = phenomenonList(); return; }
     var list = phenomenonList(), keep = {};
@@ -1101,7 +1194,10 @@
     if (tag === 'TEXTAREA' || tag === 'INPUT') return;
     if (e.code === 'Escape') {
       e.preventDefault(); e.stopImmediatePropagation();
-      if (V.refsOpen) closeRefs(); else if ($('lbwHelp') && $('lbwHelp').classList.contains('on')) closeHelp(); else leave();
+      if (V.refsOpen) closeRefs(); else if ($('lbwHelp') && $('lbwHelp').classList.contains('on')) closeHelp(); else if (fullscreenEl()) {
+        var ex = root.document.exitFullscreen || root.document.webkitExitFullscreen;
+        if (ex) { try { var pe = ex.call(root.document); if (pe && pe.catch) pe.catch(function () {}); } catch (e1) { } }
+      } else leave();
       return;
     }
     var block = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'KeyR', 'KeyF', 'Space', 'Enter', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyG', 'KeyH', 'KeyN', 'KeyV', 'KeyL', 'KeyT', 'KeyP', 'KeyM', 'KeyC', 'Digit1', 'Digit2', 'Digit3'];
@@ -1140,6 +1236,10 @@
     V.station = st; V.api = api; V.tasks = K.byStation(st.id);
     V.open = true; V.mainOn = false; V.task = null; V.S = null; V.sel = null; V.hover = null; V.press = null; V.drag = null; V.orbit = null; V.env = []; V.envKey = null; V.scene = null; V.objs = []; V.items = []; V.dropHover = null; V.pulse = null; V.resSeen = ''; V.sfxLast = null; V.sfxCount = 0; sfxSync();
     resetView();
+    var mem0 = api.memory || {};
+    V.focus = mem0.labBenchFocus !== false;
+    V.pane = null;
+    syncFocusUi();
     $('lbwStation').textContent = st.fpName || st.name || '实验台';
     $('lbwSub').textContent = (typeof api.subjectName === 'function' ? call(api.subjectName, api, [], '') : '') + ' · 台面操作模式 · 本工位 ' + V.tasks.length + ' 项实验';
     V.el.classList.add('on'); V.el.setAttribute('aria-hidden', 'false'); root.document.documentElement.classList.add('lbw-lock');
@@ -1150,7 +1250,12 @@
   }
   function close() {
     if (!V.open) return;
-    V.open = false; V.mainOn = false;
+    V.open = false; V.mainOn = false; V.pane = null;
+    if (fullscreenEl()) {
+      var ex = root.document.exitFullscreen || root.document.webkitExitFullscreen;
+      if (ex) { try { var pf = ex.call(root.document); if (pf && pf.catch) pf.catch(function () {}); } catch (e0) { } }
+    }
+    syncFocusUi();
     if (nbv() && nbv().isOpen()) call(nbv().close, nbv(), [], null);
     V.el && V.el.classList.remove('nb-open');
     if (V.raf) root.cancelAnimationFrame(V.raf); V.raf = 0;
@@ -1174,9 +1279,12 @@
   root.LabBenchWork = {
     version: '1.0.0', handles: handles, open: open, close: close, leave: leave, isOpen: function () { return V.open; },
     select: select, act: function (uid, id) { select(uid); doAction(id); }, record: recordResult, redo: redoTask, openRefs: openRefs, closeRefs: closeRefs, objData: function (uid) { var e = entry(uid); return e && e.o ? e.o.data : null; }, resize: function () { if (V.open && V.mainOn) { resize(); updateCam(); V.dirty = true; } },
+    setFocus: function (on) { if (typeof on === 'boolean' && on !== V.focus) toggleFocus(); return V.focus; },
+    setPane: function (p) { setPane(p || null); return V.pane; },
     state: function () {
       return {
         open: V.open, mainOn: V.mainOn, station: V.station ? V.station.id : null, subject: V.api ? V.api.subject : null,
+        focus: V.focus, pane: V.pane,
         task: V.task ? V.task.id : null, sel: V.sel, recorded: V.S ? !!V.S.recorded : false,
         tasks: V.tasks.map(function (d) { var s = peekState(d); return { id: d.id, title: d.title, recorded: !!(s && s.recorded) }; }),
         objects: V.objs.map(function (e) { return { uid: e.o.uid, model: e.o.model, label: e.o.label, x: +e.o.x.toFixed(3), z: +e.o.z.toFixed(3), fixed: !!e.o.fixed }; }),

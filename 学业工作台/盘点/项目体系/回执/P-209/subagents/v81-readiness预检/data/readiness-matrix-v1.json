@@ -1,0 +1,429 @@
+{
+  "schema": "p209/formalization-readiness/v1",
+  "version": "v1",
+  "generatedAt": "2027-01-02T00:00:00+08:00",
+  "basis": "第81棒 C 组只读预检：以《隔离盘点/v46-六科整卷限时模考闭环总览-v2-20270102/六科整卷限时模考闭环总览-v2-20270102.md》§6 七闸门队列（L202-L216）与 §4 源瑕疵登记（L136-L145）为闸门口径主源；交叉核对第80棒《20270102-应试专项冲刺-六科总览v2与六科统一入口v46.md》§四/§八、subagents/v80-六科复核/复核报告-第80棒.md 与 一致性检查清单.md（M1-M17、30 项对照）；六包 v40-v45 的 README、reports/verify-report.json、reports/build-report.json 与 data/exam-model-v1.json 实测（2027-01-02 磁盘）；20261231-湖北高考六科考试时长官方核定.md L11/L13/L19；v44-化学2024正式化 候选工程 evidence/ 与 reports/（candidate-not-formal）；v42-语文Q10口径对齐候选（108/108、parity 8/8）。所有 source 均为仓库相对路径并经 Test-Path 核实。本矩阵为隔离预检，不构成正式化批准；六科 formalizationApproved 全 false。",
+  "gateLegend": {
+    "G1": "用户/主对话正式化口令（上线包红线）",
+    "G2": "外部校验（Ajv/Python 元与实例、v1 兼容、deep-equal、pin）",
+    "G3": "U-* 销项与规则分层",
+    "G4": "跨浏览器/窄屏/触屏",
+    "G5": "验证≠确认：能用五步＋周报四数",
+    "G6": "图片证据留存与体积治理",
+    "G7": "正式契约前边界：不写 P-204、不接应用"
+  },
+  "subjects": [
+    {
+      "key": "chem",
+      "subject": "化学",
+      "pkg": "v40-化学2024回炉复测闭环",
+      "formalBaseline": "v40 隔离限时模考+R2_RELEARN 回炉复测基线（隔离验收 PASS 109/109，7 截图）；另有 v44-化学2024正式化 候选工程（自我状态 candidate-not-formal，候选目录级外部校验全绿）与 prototype/v2-split v1.17 正式原型位 D4 样板旁证；二者均非已发布正式数据，不计入六卡。",
+      "gates": {
+        "G1": {
+          "status": "blocked",
+          "evidence": "第79/80棒仅授权隔离构建与只读盘点，无「升正式/接应用/出包」口令；上线包红线要求未明确不得生成上线包/zip/部署。v46 总览 §6 G1 六科均为 ⬜（化/生/语/物/数/英），化学 D4 样板窗是既有正式化验证路径但≠接入学业工作台应用。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离盘点/v46-六科整卷限时模考闭环总览-v2-20270102/六科整卷限时模考闭环总览-v2-20270102.md"
+        },
+        "G2": {
+          "status": "hold",
+          "evidence": "仅 v44F 候选工程在候选目录范围内外部校验全绿：reports/verify-report.json overallPass=true，A_externalMetaAndInstances/B_v1CompatSelftest/C_hb016SampleIntegrity 三闸 true；evidence/external-validation-summary.json 记 ajvV37/39/40Errors=0、pythonErrors=0、pinFailures=0、deepequalMismatchesV39/V40=0，v1-compat-selftest 11/11。但 v46 §6 G2 明确六张隔离卡（含化学 v40 本身）未走正式 schema 外部校验，完成外部校验的是 v44F 候选窗；正式 schema 未发布，候选状态 candidate-not-formal，且 M17 时长字段差异溯源未关闭，故六卡矩阵判 hold 而非 pass。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v44-化学2024正式化/evidence/external-validation-summary.json"
+        },
+        "G3": {
+          "status": "hold",
+          "evidence": "assumptionFlags 为空（无 U-* 评分假设），但规则分层与来源仍有缺口：①M17——v39/v40 隔离 model 与 v2-split 正式副本各差 59 B，差异仅在 exam.durationNote，v39/v40 verify 为 runtime-report 不 pin model sha、runDate 停在 2027-01-01，溯源交并行窗（一致性检查清单 M17）；②v46 §4.1-④ 年份错配——v40 durationNote 引 20261231 核定件解释 2024 卷时长，而该件核的是 2026 高考，75 分钟是否等于 2024 卷官方时长缺 2024 独立官方件；③隔离骨架规则未进正式规则层。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离盘点/v46-六科整卷限时模考闭环总览-v2-20270102/六科整卷限时模考闭环总览-v2-20270102.md"
+        },
+        "G4": {
+          "status": "hold",
+          "evidence": "v40 README §九 自陈仅 Edge 157.0.4341.42 无头 1280×980 离线 file:// 实测，未在其他浏览器/移动端逐项手测；v46 §6 G4 六科 Chrome/Firefox/窄屏/触屏 0 覆盖。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离盘点/v46-六科整卷限时模考闭环总览-v2-20270102/六科整卷限时模考闭环总览-v2-20270102.md"
+        },
+        "G5": {
+          "status": "blocked",
+          "evidence": "v40 verify 109/109 与 10 步 Edge 运行态属验证层；隔离包仅写 localStorage（p209-v40-chem2024-exam-v1），不接调度/容量/复习引擎、不写 P-204，用户真实「能用五步」与周报四数（到期复习完成率/回炉3天复错率/建议更换率/容量超支率）均未发生；v46 §6 G5 六科均为 ⬜（确认层），自测分数不能替代确认。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离盘点/v46-六科整卷限时模考闭环总览-v2-20270102/六科整卷限时模考闭环总览-v2-20270102.md"
+        },
+        "G6": {
+          "status": "hold",
+          "evidence": "v40 七张截图在磁盘 reports/*.png（290,389 B 等）但仓库根 .gitignore L66 `*.png` 忽略、不入 Git；报告 JSON/脚本在库；assets 325 文件 706,475 B（v40 README 产物表与本次实测一致），归档位（数据区/对象存储）与截图 sha256 策略未定；v46 §6 G6 状态 🟡。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离盘点/v46-六科整卷限时模考闭环总览-v2-20270102/六科整卷限时模考闭环总览-v2-20270102.md"
+        },
+        "G7": {
+          "status": "pass",
+          "evidence": "v46 §6 G7 记 ✅/➖ 持续保持：本次只读采集未发现越界写入；v40 README §九 明示不升正式 schema/样例位、不接 v2-split 或 学业工作台/应用/、不写 P-204/P-203/P-201；v44F 位于隔离试跑目录（其 README scope 声明未改正式源）。正式契约发布前继续禁止接应用。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离盘点/v46-六科整卷限时模考闭环总览-v2-20270102/六科整卷限时模考闭环总览-v2-20270102.md"
+        }
+      },
+      "openItems": [
+        "M17：v39/v40 与 v2-split 正式副本 59 B durationNote 差异溯源（并行窗），v47 不跨阶段共用哈希 pin",
+        "2024 化学 75 分钟缺 2024 独立官方来源（现引 2026 核定件存在年份错配，v46 §4.1-④）",
+        "325 张继承切片图公式未转写（706,475 B）；Q18 缺(3)、Q19 缺(1)(4) 解析；93 条源缺陷/47 项复核留 v37",
+        "正式 schema 未发布：v40 卡本身未做 Ajv/Python 外部校验，v44F 仅候选工程级证据",
+        "G4 单浏览器；G5 五步确认与周报四数未发生；G6 截图归档策略未定"
+      ],
+      "assumptionFlags": [],
+      "blockers": [
+        {"id": "M17", "severity": "P1", "owner": "并行窗/验收线（学科负责人配合）", "desc": "v39/v40 隔离 model 比 v2-split 正式副本各大 59 B，逐字节差异仅在 exam.durationNote；v39/v40 verify 不 pin model sha、runDate=2027-01-01，无法从报告证明验收运行时字节等于当前字节。", "next": "溯源 durationNote 改动时点（是否验收后编辑），必要时复跑 v39/v40 verify 并补 model sha pin；结论登记后再评估化学正式化，本轮不改冻结包。"},
+        {"id": "CHEM-YEAR-SRC", "severity": "P2", "owner": "学科负责人/内容侧", "desc": "2024 卷时长引用 2026 高考官方核定件，年份不匹配；75 分钟数值虽与 2026 化学一致，但无 2024 独立官方件支撑。", "next": "补 2024 湖北化学官方时长来源并登记，或把隔离表述改写为「沿用近年口径的练习设定」，不得把 2026 核定写成 2024 官方依据。"},
+        {"id": "CHEM-ASSET-GAP", "severity": "P2", "owner": "内容侧", "desc": "325 张图片资产（题面101+选项50+答案32+解析142）公式未转写，Q18/Q19 三处解析缺失，93 条源缺陷原样保留。", "next": "另立公式转写、缺解析补全与源缺陷复核单；隔离层不擅改，补全后走内容验收。"}
+      ],
+      "assets": {"figures": 0, "katexSegments": 0, "imagesOnDisk": 325, "assetsFiles": 325, "assetsBytes": 706475, "caliberNote": "figures/katexSegments 沿用 SPEC 硬规则10 基线口径（v40 无独立 figure 节点、KaTeX 0 段，故 0/0）；imagesOnDisk=assets/ 实测 325 个图片文件（buildCounts.images=325，706,475 B，多为公式/选项表/答案/解析切片），与 figures 口径不同，单列不覆盖。"},
+      "nextMinimalAction": "并行窗关闭 M17 溯源并补 2024 时长来源（判据：一致性检查清单 M17 有处置记录＋来源路径入档，且 v40 冻结包字节/哈希不变）；在此之前化学仅维持隔离基线，不申请 G1 口令下的正式化。",
+      "formalizationApproved": false
+    },
+    {
+      "key": "bio",
+      "subject": "生物",
+      "pkg": "v41-生物2026限时模考闭环",
+      "formalBaseline": "v41 隔离限时模考+回炉复测基线（隔离验收 PASS 102/102，9 截图，pageErrors/consoleErrors=[] 已记录）；无正式 schema/样例位。",
+      "gates": {
+        "G1": {
+          "status": "blocked",
+          "evidence": "无升正式/接应用/出包口令，仅第75棒隔离构建授权；v46 §6 G1 六科均 ⬜。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离盘点/v46-六科整卷限时模考闭环总览-v2-20270102/六科整卷限时模考闭环总览-v2-20270102.md"
+        },
+        "G2": {
+          "status": "hold",
+          "evidence": "v41 verify-report.json 为 p209/exam-runtime-report/v1 内部运行态报告（assertions=102/passed=102），未使用正式 JSON Schema、无 Ajv/Python 元与实例校验、无 v1 兼容/deep-equal/pin 外部报告；v46 §6 G2 六张隔离卡均 ⬜。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v41-生物2026限时模考闭环/reports/verify-report.json"
+        },
+        "G3": {
+          "status": "hold",
+          "evidence": "U-Bio16 未销项：Q19-Q22 源文仅给「共 64 分」未逐题标分，页面按每题 16 分均分作整题自评显示假设（exam.subjectiveEachScore=16、scoreNote 明示非官方评分细则，buildCounts 无逐题分值）；另有 7 项源文瑕疵（Q19(4) 多「中」字、Q19(1) ## 分隔符、Q22 CaMKII8/CaMKⅡδ 混写与双逗号等）原样保留；规则分层未做。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v41-生物2026限时模考闭环/README.md"
+        },
+        "G4": {
+          "status": "hold",
+          "evidence": "v41 README §九 自陈仅 Edge 157.0.4341.42 无头 1280×980 实测，未在其他浏览器/移动端逐项手测；v46 §6 G4 六科 0 覆盖 Chrome/Firefox/窄屏/触屏。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离盘点/v46-六科整卷限时模考闭环总览-v2-20270102/六科整卷限时模考闭环总览-v2-20270102.md"
+        },
+        "G5": {
+          "status": "blocked",
+          "evidence": "102/102 与 10 步 Edge 运行态仅证明考试闭环可跑；localStorage 键 p209-v41-bio2026-exam-v1 不接调度/复习引擎、不写 P-204，真实五步使用与周报四数未发生；v46 §6 G5 ⬜。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离盘点/v46-六科整卷限时模考闭环总览-v2-20270102/六科整卷限时模考闭环总览-v2-20270102.md"
+        },
+        "G6": {
+          "status": "hold",
+          "evidence": "9 张截图在磁盘 reports/*.png 但被 .gitignore L66 `*.png` 忽略；8 张 assets 原图 2,064,315 B（六科 assets 字节最大，含 1.22 MB 的 doc-0002.png），图内文字未转写、doc-0006 仅 55×84 低清；归档策略与截图 sha256 未固化，v46 §6 G6 🟡。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离盘点/v46-六科整卷限时模考闭环总览-v2-20270102/六科整卷限时模考闭环总览-v2-20270102.md"
+        },
+        "G7": {
+          "status": "pass",
+          "evidence": "v46 §6 G7 持续保持：只读采集未发现越界写入；v41 README §九 明示不升正式 schema/样例位、不接 v2-split/应用/content/P-204，仅写本地 localStorage。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离盘点/v46-六科整卷限时模考闭环总览-v2-20270102/六科整卷限时模考闭环总览-v2-20270102.md"
+        }
+      },
+      "openItems": [
+        "U-Bio16：Q19-Q22 每题 16 分为均分显示假设（scoreAssumed），官方逐题分值未核，未销项",
+        "7 项源文瑕疵只登记未修（Q19(4) 衍字「中」、## 分隔、CaMKII 命名混写、英文标点等）",
+        "8 张原图未做图内文字转写，Q19 doc-0006 55×84 低清；assets 2,064,315 B 归档策略未定",
+        "G2 正式外部校验未做；G4 单浏览器；G5 五步确认/周报四数未发生；G6 截图不入 Git"
+      ],
+      "assumptionFlags": ["U-Bio16"],
+      "blockers": [
+        {"id": "U-Bio16", "severity": "P1", "owner": "学科负责人/习题负责人", "desc": "非选择题 64 分被均分为 4×16 分仅用于整题自评显示，源文无逐题分值；正式评分契约不能把均分当作官方细则。", "next": "核官方/真题逐题分值并落 A 态依据；若维持整题自评，则在正式 schema 显式标 scoreAssumed 且不拆小问分值。"},
+        {"id": "BIO-SRC-DEFECT", "severity": "P2", "owner": "内容 owner/教师", "desc": "Q19(4) 衍字、Q19(1) ## 可接受答案分隔、Q22 符号混写与双逗号等 7 项源瑕疵原样保留，可能影响正式题面质量。", "next": "整理源缺陷单交内容侧确认后走源修订流程；隔离包冻结不改。"},
+        {"id": "BIO-ASSET", "severity": "P2", "owner": "主线/内容侧", "desc": "8 图 2.06 MB 且图内数据不可检索，低清小图存在可读性风险；截图与资产缺 Git/对象存储归档。", "next": "立图内文字转写与低清图替换单；G6 归档位与 sha256 策略由主线统一决定。"}
+      ],
+      "assets": {"figures": 8, "katexSegments": 0, "imagesOnDisk": 8, "assetsFiles": 8, "assetsBytes": 2064315, "caliberNote": "figures=buildCounts.images=8 张题干原图（doc-0001..0008，分布 Q10/Q14/Q15/Q18/Q19×2/Q21/Q22），另 3 张 Markdown 表转 HTML 不计图；KaTeX 0 段（化学式为纯文本）。"},
+      "nextMinimalAction": "学科/习题侧核 Q19-Q22 官方逐题分值，或书面确认维持「整题自评＋scoreAssumed=U-Bio16」并在规则层登记 A/B 态；判据：分值依据文件或裁定落文，v41 冻结包字节不变，再排入正式化评审。",
+      "formalizationApproved": false
+    },
+    {
+      "key": "yuwen",
+      "subject": "语文",
+      "pkg": "v42-语文2026限时模考闭环",
+      "formalBaseline": "v42 冻结口径 A 隔离基线（隔离验收 PASS 103/103，5 截图，27/123、9/13）；口径 B 仅在 v42-语文Q10口径对齐候选 单列（108/108、parity 8/8），不计入六卡 845/144/38。",
+      "gates": {
+        "G1": {
+          "status": "blocked",
+          "evidence": "无升正式/接应用/出包口令；v46 §6 G1 六科均 ⬜；Q10 口径 B 虽经用户裁定，但裁定的是判分口径与下一阶段落地，不是正式化口令。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离盘点/v46-六科整卷限时模考闭环总览-v2-20270102/六科整卷限时模考闭环总览-v2-20270102.md"
+        },
+        "G2": {
+          "status": "hold",
+          "evidence": "v42 verify-report.json 为 p209/exam-verify-report/v1 内部报告（result 为通过枚举值、assertions=103、assertionsPassed=103；隔离验收 PASS 103/103），无正式 schema 外部校验；Q10 候选窗 108/108 同样是隔离 verify，未走 Ajv/Python 正式校验；v46 §6 G2 六卡 ⬜。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v42-语文2026限时模考闭环/reports/verify-report.json"
+        },
+        "G3": {
+          "status": "hold",
+          "evidence": "YU-Q10-B(下一阶段)：用户 2027-01-02 晚裁定口径 B＝multi-exact 集合全等（Q10=BEH，客观 10 题 30 分/主观 12 题 120 分），候选窗 108/108、parity 8/8；但只读题库 gk2026-hb-YW.json 的 Q10 仍误标 kind=subjective（源瑕疵 D2），v29 pack、v2-split 语文 pack、验收-应试模块.mjs 基线四同步未完成，原 v42 永久冻结为口径 A（27/123、9/13、103/103）；另有阅读 III 分值冲突（源 L239 22 分 vs 题库逐题 20 分，差 2）与 Q17/Q20/Q22 异文待核、Q17 kind=fill 与 type 不一致。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v42-语文Q10口径对齐候选/README.md"
+        },
+        "G4": {
+          "status": "hold",
+          "evidence": "v42 报告未记录浏览器（v46 §6 G4 注明「v42 未记浏览器」），runtime 仅 steps/screenshots；六科均无 Chrome/Firefox/窄屏/触屏覆盖，G4 整体 ⬜。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离盘点/v46-六科整卷限时模考闭环总览-v2-20270102/六科整卷限时模考闭环总览-v2-20270102.md"
+        },
+        "G5": {
+          "status": "blocked",
+          "evidence": "103/103 为隔离验证层；语文卡不接调度/容量/复习引擎、不写 P-204，真实五步使用与周报四数未发生；v46 §6 G5 ⬜；123/150 分为 13 题整题自评（含作文 60），自评不计掌握，不能替代确认。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离盘点/v46-六科整卷限时模考闭环总览-v2-20270102/六科整卷限时模考闭环总览-v2-20270102.md"
+        },
+        "G6": {
+          "status": "hold",
+          "evidence": "v42 五张截图在磁盘但被 .gitignore L66 `*.png` 忽略；v42 assets 目录为空（0 图 0 资产字节）；报告 JSON/脚本在库，截图归档策略未定；v46 §6 G6 🟡。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离盘点/v46-六科整卷限时模考闭环总览-v2-20270102/六科整卷限时模考闭环总览-v2-20270102.md"
+        },
+        "G7": {
+          "status": "pass",
+          "evidence": "v46 §6 G7 持续保持：v42 与 Q10 候选均在隔离试跑目录，未改正式题库/pack/验收基线（D2 仅登记未改），未写 P-204、未接应用；候选 storageKey 带 -q10align-candidate 后缀与原包隔离。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离盘点/v46-六科整卷限时模考闭环总览-v2-20270102/六科整卷限时模考闭环总览-v2-20270102.md"
+        }
+      },
+      "openItems": [
+        "YU-Q10-B(下一阶段)：口径 B 已裁但 D2 题库/v29 pack/v2-split 语文 pack/验收基线四同步未落地；六卡仍用冻结 A，B 仅候选 108/108 单列",
+        "D2：正式题库 gk2026-hb-YW.json Q10 误标 subjective，需走只读题库修改流程（kind=duanju、scoringMode=multi-exact、acceptedLetters=BEH、A-H options）",
+        "阅读 III 分值冲突 22 vs 20（差 2 分）；Q17「朔/阴」、Q20 主语、Q22 异文待学科核定；Q17 kind=fill/type=简答不一致",
+        "M5 token 同号问题：v42 与 Q10 候选报告均无 token 字段，storageKey 已用后缀区分，正式化需统一 token 规范并勘误缺口账",
+        "G2/G4/G5/G6 缺口同六科共性；主观 123/150（82.0%）整题自评，作文 60 分量规未建"
+      ],
+      "assumptionFlags": ["YU-Q10-B(下一阶段)"],
+      "blockers": [
+        {"id": "YU-Q10-FOUR-SYNC", "severity": "P1", "owner": "主对话（规则/基线）+学科负责人（题库 D2）+习题负责人", "desc": "口径 B 虽经用户裁定且候选工程 108/108、parity 8/8 全绿，但正式题库 D2、v29 pack、v2-split 语文 pack、验收-应试模块.mjs 基线四件未同步，A/B 两套数字长期并存（M9）。", "next": "走正式题库 D2 修改流程并四同步、复跑验收基线与候选 parity；全部完成并经主对话终判前，原 v42 保持冻结、B 不得写成已生效。"},
+        {"id": "YU-SCORE-CONFLICT", "severity": "P2", "owner": "学科负责人", "desc": "阅读 III 源 MD L239 标 5 小题 22 分，题库逐题合计 20 分（差 2）；Q17/Q20/Q22 异文与 Q17 题型字段不一致待核。", "next": "对照官方评分细则核定分值与异文，形成内容裁定后再随 D2 一并修改。"},
+        {"id": "YU-TOKEN", "severity": "P2", "owner": "主对话/验收线", "desc": "v42 原包与 Q10 候选的 token 规范缺失/同号表述与磁盘不符（M5），缺口账第五十四轮「同 token」登记需勘误。", "next": "正式化时按 token 规范区分两包，缺口账按更新含存档流程勘误，不改第五十四轮原文。"}
+      ],
+      "assets": {"figures": 0, "katexSegments": 0, "imagesOnDisk": 0, "assetsFiles": 0, "assetsBytes": 0, "caliberNote": "v42 assets/ 为空；语文卷无题干图片资产，KaTeX 0 段（文本/表格为主）。"},
+      "nextMinimalAction": "启动 Q10 口径 B 落地最小闭环：先改只读题库 D2（Q10 multi-exact/BEH），再同步 v29 pack、v2-split 语文 pack 与验收基线，复跑候选 108/108 与 v2-split-parity 8/8；判据：四件同批变更且基线全绿、token 可区分，原 v42 冻结包哈希不变。",
+      "formalizationApproved": false
+    },
+    {
+      "key": "wuli",
+      "subject": "物理",
+      "pkg": "v43-物理2026限时模考闭环",
+      "formalBaseline": "v43 隔离限时模考+回炉复测基线（隔离验收 PASS 220/220，5 截图，runtime.browser=Edg/157.0.4341.42；报告未持久化 error 数组）；无正式 schema/样例位。",
+      "gates": {
+        "G1": {
+          "status": "blocked",
+          "evidence": "无升正式/接应用/出包口令；v46 §6 G1 六科均 ⬜。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离盘点/v46-六科整卷限时模考闭环总览-v2-20270102/六科整卷限时模考闭环总览-v2-20270102.md"
+        },
+        "G2": {
+          "status": "hold",
+          "evidence": "v43 verify-report.json 为 p209/exam-verify-report/v1 内部报告（ok=true、assertions=220、assertionsPassed=220、failed=0），无 Ajv/Python 正式 schema 校验、无 v1 兼容/deep-equal/pin 外部报告；v46 §6 G2 六卡 ⬜。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v43-物理2026限时模考闭环/reports/verify-report.json"
+        },
+        "G3": {
+          "status": "hold",
+          "evidence": "U-Multi-4/2/0 未销项：多选 3 题×4 分固定档（全对 4/选对不全 2/错选 0）有源卷规则文字，v46 §4 定性为「隔离实现有出处，正式化时复核」，未进正式判据；D1 题库 originalSha256=f507f08c… 与 HB-005 源 MD 1d594311… 不一致且 3 条 sourceRefs 外部 URL 未联网复核；D10 非选逐题分值 8/9/9/16/18 在 MD 无逐题前缀（仅 L133 合计 60 闭合，疑出自 HTML 打印版）；D11 Q15(3) 双源形式（数值图 vs 三段严格不等式多项式，数值等价、临界等号待核）；D12 Q13 图注与 doc-0089 不符；D13 Q5 解析受力等式笔误（最终 F=mg、答案 C 正确）；D8 图计数旧文档「11 文件」已勘误为 11 题/12 文件（M6，包冻结不改 SPEC 旧句）。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/20270102-应试专项冲刺-物理2026限时模考闭环.md"
+        },
+        "G4": {
+          "status": "hold",
+          "evidence": "v43 README L110 自陈仅 Edge Chromium 157 无头实测，未测 Firefox/Safari/移动端；v46 §6 G4 六科 Chrome/Firefox/窄屏/触屏 0 覆盖。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离盘点/v46-六科整卷限时模考闭环总览-v2-20270102/六科整卷限时模考闭环总览-v2-20270102.md"
+        },
+        "G5": {
+          "status": "blocked",
+          "evidence": "220/220 为隔离验证层；不接调度/容量/复习引擎、不写 P-204，真实五步使用与周报四数未发生；v46 §6 G5 ⬜；主观 60 分（5 题）整题自评，自评不计掌握。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离盘点/v46-六科整卷限时模考闭环总览-v2-20270102/六科整卷限时模考闭环总览-v2-20270102.md"
+        },
+        "G6": {
+          "status": "hold",
+          "evidence": "5 张截图在磁盘但被 .gitignore L66 `*.png` 忽略；assets 12 个题干图文件 1,580,275 B（11 道有图题，Q11 含 doc-0061/doc-0073 两图），387 个 KaTeX 渲染段（build-report counts.katexRendered=387）；截图/资产归档与 sha256 策略未定，v46 §6 G6 🟡。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离盘点/v46-六科整卷限时模考闭环总览-v2-20270102/六科整卷限时模考闭环总览-v2-20270102.md"
+        },
+        "G7": {
+          "status": "pass",
+          "evidence": "v46 §6 G7 持续保持：v43 为隔离试跑目录只读消费 HB-005 源 MD/图片，未改源、未写 P-204、未接应用；本次只读预检未发现越界写入。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离盘点/v46-六科整卷限时模考闭环总览-v2-20270102/六科整卷限时模考闭环总览-v2-20270102.md"
+        }
+      },
+      "openItems": [
+        "U-Multi-4/2/0：固定档部分分有源文但待教研/官方复核，未进正式判据；不得与数学 6k/n 混写",
+        "D1：题库 originalSha256 与 HB-005 MD 不一致（校核块对应另一 HTML 源），3 条 sourceRefs 未联网复核（本轮不联网）",
+        "D10/U1：非选逐题分值 8/9/9/16/18 缺 MD 前缀，出处疑为 HTML 打印版；D11 Q15(3) 多项式形式与临界等号待核；D12 Q13 图注不符；D13 Q5 解析笔误（答案 C 正确）",
+        "D8/M6：SPEC 旧句「11 个文件」与磁盘 12 PNG 矛盾，已以 11 题/12 文件/12 引用为准，冻结包不改",
+        "报告未持久化 pageErrors/consoleErrors（M2），不能写「报告实测 0 error」；G2/G4/G5/G6 共性缺口"
+      ],
+      "assumptionFlags": ["U-Multi-4/2/0"],
+      "blockers": [
+        {"id": "WULI-D1-SHA", "severity": "P1", "owner": "主线/验收线（联网另授权）", "desc": "题库 verification.originalSha256=f507f08c… 与 HB-005 源 MD 哈希 1d594311… 不一致，校核块疑似对应另一 HTML 源；3 条外部 sourceRefs 未复核。", "next": "核清题库来源链并在获联网授权后复核 URL；来源链未闭合前不把 v43 当作可正式化的真题数据基线。"},
+        {"id": "U-Multi-4/2/0", "severity": "P1", "owner": "习题负责人/教研", "desc": "多选固定档部分分进入自动判分（3 题 12 分），虽有源卷文字但未完成正式复核与 A 态登记。", "next": "取官方评分细则/教研确认，按「依据＋影响面＋回归命令」三要素落 A 态；无依据前维持隔离 B 态、不进正式 schema 默认值。"},
+        {"id": "WULI-D10-D13", "severity": "P2", "owner": "学科负责人/习题负责人", "desc": "D10 逐题分值缺前缀、D11 Q15(3) 形式等价待核、D12 图注不符、D13 Q5 解析笔误，均属内容正确性/分值出处问题。", "next": "交学科负责人对照官方评分细则与原卷逐条核定，结论转内容修订单；隔离包只登记不改。"},
+        {"id": "WULI-ASSET-FORMULA", "severity": "P2", "owner": "主线/内容侧", "desc": "12 图 1,580,275 B＋387 KaTeX 段，公式与图注渲染/归档压力为非数学科最高；G6 归档策略未定。", "next": "正式化评审时把 figure/KaTeX 纳入正式 schema 评审稿，并定截图/资产归档与 sha256 策略。"}
+      ],
+      "assets": {"figures": 12, "katexSegments": 387, "imagesOnDisk": 12, "assetsFiles": 12, "assetsBytes": 1580275, "caliberNote": "figures=build-counts.figureFiles=12（11 道有图题，Q11 两图；fignotes=9），均为题干图；U-Vis 详解区 3 图（doc-0131/0228/0247）不取。katexRendered=387（build-report.counts）。"},
+      "nextMinimalAction": "先闭合 D1 来源链与 D10/D11/D13 内容核定（可离线做哈希比对与原卷对照，联网复核另授权），并把 U-Multi-4/2/0 交教研裁定；判据：D 项逐条关闭或转单、U-Multi 有 A/B 态书面结论，v43 冻结包不改。",
+      "formalizationApproved": false
+    },
+    {
+      "key": "shuxue",
+      "subject": "数学",
+      "pkg": "v44-数学2026限时模考闭环",
+      "formalBaseline": "v44-数学 隔离限时模考+回炉复测基线（隔离验收 PASS 218/218，6 截图；runtime.pageErrors/consoleErrors=[] 为嵌套字段）；包已冻结，时长按 DR-12 只登记不改。",
+      "gates": {
+        "G1": {
+          "status": "blocked",
+          "evidence": "无升正式/接应用/出包口令；v46 §6 G1 六科均 ⬜。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离盘点/v46-六科整卷限时模考闭环总览-v2-20270102/六科整卷限时模考闭环总览-v2-20270102.md"
+        },
+        "G2": {
+          "status": "hold",
+          "evidence": "v44 数学 verify-report.json 为 p209/exam-verify-report/v1 内部报告（ok=true、assertions=218、assertionsPassed=218、failed=0），无正式 schema 外部校验；v46 §6 G2 六卡 ⬜。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v44-数学2026限时模考闭环/reports/verify-report.json"
+        },
+        "G3": {
+          "status": "hold",
+          "evidence": "U-Multi-6k/n 未销项：多选 3 题×6 分，部分选对按 6×选对个数÷正确项数 比例折算，源 MD 仅述「部分选对得部分分」，比例公式为隔离假设、无官方细则；U-Fill：3 道填空 15 分与 5 道解答 77 分合计 92 分/8 题整题自评（selfScoreCount=8；subjectiveCount=5 仅解答题，M3）；U-Vis 详解辅助图不取；U-Time-120-登记：20261231 核定件 L11 已核数学 120 分钟，但冻结 v44 model durationNote 仍保留「待核 U-Time」历史字样（M7），按 DR-12 只登记、不改冻结包字段与哈希，规则分层（A1 依据落正式规则层）未做。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v44-数学2026限时模考闭环/README.md"
+        },
+        "G4": {
+          "status": "hold",
+          "evidence": "v44 verify 报告 runtime.browser=Edg/157.0.4341.42（1280×980），仅 Edge 单环境；v46 §6 G4 Chrome/Firefox/窄屏/触屏 0 覆盖。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离盘点/v46-六科整卷限时模考闭环总览-v2-20270102/六科整卷限时模考闭环总览-v2-20270102.md"
+        },
+        "G5": {
+          "status": "blocked",
+          "evidence": "218/218 为隔离验证层；不接调度/容量/复习引擎、不写 P-204，真实五步使用与周报四数未发生；92/150 分为 8 题自评，自评不计掌握，不能用模考分数替代确认；v46 §6 G5 ⬜。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离盘点/v46-六科整卷限时模考闭环总览-v2-20270102/六科整卷限时模考闭环总览-v2-20270102.md"
+        },
+        "G6": {
+          "status": "hold",
+          "evidence": "6 张截图在磁盘但被 .gitignore L66 `*.png` 忽略；assets 1 个题干图 doc-0115.png（98,952 B），1298 个 KaTeX 渲染段为六科最高；index.html 2,421,212 B 为六科最大（六卡合计 4,670,888 B，本次实测与 v46 §6 G6 一致）；归档策略未定。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离盘点/v46-六科整卷限时模考闭环总览-v2-20270102/六科整卷限时模考闭环总览-v2-20270102.md"
+        },
+        "G7": {
+          "status": "pass",
+          "evidence": "v46 §6 G7 持续保持：v44 数学为隔离试跑包，未改正式题库/应用/content/法/总表，未写 P-204；DR-12 明确不改冻结 v44 的时长字段与哈希。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离盘点/v46-六科整卷限时模考闭环总览-v2-20270102/六科整卷限时模考闭环总览-v2-20270102.md"
+        }
+      },
+      "openItems": [
+        "U-Multi-6k/n：比例折算为隔离假设，缺官方多选部分分细则，未进正式判据（与物理 4/2/0 分列，禁止统一公式）",
+        "U-Fill：3 道填空 15 分整题自评、无机器判分；8 题自评共 92 分（selfScoreCount=8，勿用 subjectiveCount=5）",
+        "U-Time-120-登记：官方 L11 已核 120 分钟，冻结包 durationNote 历史「待核 U-Time」字样不回改（M7/DR-12），正式规则分层未做",
+        "U-Vis：详解辅助图不取，图片分级策略待正式化评审",
+        "1298 KaTeX 段/2.42 MB index 渲染与体积治理；G2/G4/G5/G6 共性缺口"
+      ],
+      "assumptionFlags": ["U-Multi-6k/n", "U-Time-120-登记"],
+      "blockers": [
+        {"id": "U-Multi-6k/n", "severity": "P1", "owner": "习题负责人/教研", "desc": "数学多选比例部分分公式（6×选对个数/正确项数）无官方细则支撑，属 B 态隔离假设；若进正式自动判分将影响 3 题 18 分。", "next": "取得官方评分细则或教研书面确认后按三要素升 A；无依据则维持隔离、不进正式 schema 判分默认值。"},
+        {"id": "SHUXUE-SELF-SCORE", "severity": "P1", "owner": "学科负责人/习题负责人", "desc": "92/150（61.3%）为 8 道填空/解答整题自评，其中 3 道填空 15 分本可结构化判分但当前仅自评；自评不计掌握的硬边界需在正式契约保留。", "next": "定填空归一化机判方案或自评量规（含解答分步要点），明确不写 Mastery；成本中，正式化评审时议。"},
+        {"id": "M7-TIME-LAYER", "severity": "P2", "owner": "主对话（规则分层）", "desc": "官方 120 分钟依据已登记（20261231 核定件 L11/L19），但冻结 v44 包内 durationNote 仍为「待核 U-Time」历史措辞，规则层与冻结快照存在时间差。", "next": "在正式规则层登记 A1 依据与来源，不回改 v44 model/README/报告与哈希（DR-12）。"},
+        {"id": "SHUXUE-FORMULA-VOLUME", "severity": "P2", "owner": "主线/前端", "desc": "1298 KaTeX 段、index 2.42 MB 为六科最高，离线单文件解析/渲染耗时与体积仅作性能观察，正式化需评估拆分与字体 vendor 许可（KaTeX MIT）。", "next": "正式化评审补性能基线与资源许可清单；G6 归档策略一并落地。"}
+      ],
+      "assets": {"figures": 1, "katexSegments": 1298, "imagesOnDisk": 1, "assetsFiles": 1, "assetsBytes": 98952, "caliberNote": "figures=build-counts.figures=1（题干图 doc-0115.png，figureQuestions=1）；katexRendered=1298、katexErrors=0（build-report.counts）；U-Vis 详解辅助图不入包。"},
+      "nextMinimalAction": "取数学多选官方部分分细则裁定 U-Multi-6k/n，并对 3 道填空给出「机判 or 维持自评」的书面选择与量规；判据：规则分层登记落文、v44 冻结包与 sha 不变、时长仅按 DR-12 引用核定件 L11/L19。",
+      "formalizationApproved": false
+    },
+    {
+      "key": "yingyu",
+      "subject": "英语",
+      "pkg": "v45-英语2026非听力限时模考闭环",
+      "formalBaseline": "v45 非听力裁剪卷隔离基线（隔离验收 PASS 93/93，6 截图，errors 对象记录 pageerrors/consoleErrors=[]）；回忆版、非官方全卷，听力 1-20 整体裁掉。",
+      "gates": {
+        "G1": {
+          "status": "blocked",
+          "evidence": "无升正式/接应用/出包口令；v46 §6 G1 六科均 ⬜。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离盘点/v46-六科整卷限时模考闭环总览-v2-20270102/六科整卷限时模考闭环总览-v2-20270102.md"
+        },
+        "G2": {
+          "status": "hold",
+          "evidence": "v45 verify-report.json 为 p209/exam-verify-report/v1 第四种方言（token/verdict/pass/total/env/errors；verdict 为通过枚举值，隔离验收 PASS 93/93），无正式 schema 外部校验；v46 §6 G2 六卡 ⬜。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v45-英语2026非听力限时模考闭环/reports/verify-report.json"
+        },
+        "G3": {
+          "status": "hold",
+          "evidence": "四个标记均未完成正式销项：U-Time-100-练习默认（官方外语 L13=120 分钟为含听力全卷，裁剪练习设定 100 分钟，DR-04 推荐维持 A，双标不得互纠）；U-Fill（语法填空 10 题 15 分整题自评）；U-Writing（应用文 15＋读后续写 25＝40 分整题自评）；U-Listen-已裁（听力 1-20 题 30 分因全库无 mp3 整体裁掉，DR-11 不处理、不伪造音频，不回流）。源瑕疵 S1-S8：S1/S2/S3 听力与阅读/七选五小题数笔误、S4 七选五被误标 subjective/填空（build 归一为 single-choice）、S5 回忆版无标准化答案块、S6 无考试时长、S7 节标题/前缀缺失、S8 Q63 that##which 并列答案不自动判；另 4 个 png 经核为二维码不取。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v45-英语2026非听力限时模考闭环/README.md"
+        },
+        "G4": {
+          "status": "hold",
+          "evidence": "v45 verify 报告 env=edgeVersion Edg/157.0.4341.42、viewport 1280×980，仅 Edge 单环境；v46 §6 G4 Chrome/Firefox/窄屏/触屏 0 覆盖。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离盘点/v46-六科整卷限时模考闭环总览-v2-20270102/六科整卷限时模考闭环总览-v2-20270102.md"
+        },
+        "G5": {
+          "status": "blocked",
+          "evidence": "93/93 为隔离验证层；不接调度/容量/复习引擎、不写 P-204，真实五步使用与周报四数未发生；55/120 分为 12 题自评（语法填空 15＋写作 40），自评不计掌握；v46 §6 G5 ⬜。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离盘点/v46-六科整卷限时模考闭环总览-v2-20270102/六科整卷限时模考闭环总览-v2-20270102.md"
+        },
+        "G6": {
+          "status": "hold",
+          "evidence": "6 张截图在磁盘但被 .gitignore L66 `*.png` 忽略；assets 为空（0 图 0 资产字节，4 个二维码 png 不取）；index.html 459,532 B；报告 JSON 与脚本在库，归档策略未定；v46 §6 G6 🟡。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离盘点/v46-六科整卷限时模考闭环总览-v2-20270102/六科整卷限时模考闭环总览-v2-20270102.md"
+        },
+        "G7": {
+          "status": "pass",
+          "evidence": "v46 §6 G7 持续保持：v45 为隔离裁剪卷，未伪造音频、未改源/题库/应用，未写 P-204；听力裁剪为用户口径下的整体移除而非接入正式链路。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/隔离盘点/v46-六科整卷限时模考闭环总览-v2-20270102/六科整卷限时模考闭环总览-v2-20270102.md"
+        }
+      },
+      "openItems": [
+        "U-Time-100-练习默认：100 分钟为裁剪练习设定，官方外语 120 分钟（含听力，核定件 L13）不可混用或互相纠正",
+        "U-Fill：语法填空 10 题 15 分自评；U-Writing：应用文 15＋读后续写 25＝40 分自评，量规/机判未建",
+        "U-Listen-已裁：听力 1-20 题 30 分整体裁掉、不回流；音频四前置条件满足前不立项（DR-11）",
+        "回忆版非官方全卷（S5）：120 分/47 题（题号沿用 21-67）为非标准裁剪结构；S1-S8 源瑕疵待内容侧",
+        "G2/G4/G5/G6 共性缺口；errors 为对象方言（pageerrors 小写键），与 v40/v41 顶层数组不同"
+      ],
+      "assumptionFlags": ["U-Time-100-练习默认", "U-Fill", "U-Writing", "U-Listen-已裁"],
+      "blockers": [
+        {"id": "YINGYU-OBJECT-IDENTITY", "severity": "P1", "owner": "用户（终判）+主对话", "desc": "v45 是无听力的回忆版裁剪练习样机（120 分/47 题/100 分钟），不是官方全卷；正式化对象若定义为「英语整卷」，存在结构性缺口（听力 30 分无音频）。", "next": "先由用户裁定正式化对象：裁剪练习产品（保留五句口径与双时长标）或待音频/听力题库齐备的全卷；裁定前不进入正式 schema 判分契约。"},
+        {"id": "YINGYU-SELF-SCORE", "severity": "P1", "owner": "学科/习题负责人", "desc": "语法填空 15 分与写作 40 分共 55 分（占卷面 45.8%）为 12 题整题自评，缺机判或量规；U-Time 练习默认与官方 120 含听力口径需在规则层分层。", "next": "建语法填空归一化判据与应用文/读后续写量规，或正式确认维持自评且不计掌握；规则层登记 A/B 态与双时长来源。"},
+        {"id": "YINGYU-S1-S8", "severity": "P2", "owner": "内容侧", "desc": "S1-S8 源瑕疵（小题数笔误、七选五题型误标、回忆版无答案块、Q63 并列答案等）只登记未改，可能影响正式题面与答案结构。", "next": "转内容/教师核定单；Q63 维持 that/which 并列展示且不自动判，源修订走正式流程。"},
+        {"id": "YINGYU-LISTEN-AUDIO", "severity": "P2", "owner": "用户/主线（音频资产）", "desc": "听力 1-20 题 30 分因全库无 mp3 整体裁掉；无音频、不编题、不编答案是硬边界。", "next": "在音频与听力题库四前置条件满足前不立项；不得用 TTS 或编造音频替代（用户既有口径）。"}
+      ],
+      "assets": {"figures": 0, "katexSegments": 0, "imagesOnDisk": 0, "assetsFiles": 0, "assetsBytes": 0, "caliberNote": "v45 assets/ 为空；源 MD 中 4 个 png 经核全为二维码，按 U-Vis 类取舍不取；build-report katexRendered=0、figure=0。"},
+      "nextMinimalAction": "请用户先裁定「正式化对象＝裁剪练习卷还是待补听力全卷」；若维持裁剪，最小动作是把 U-Time-100/U-Fill/U-Writing/U-Listen-已裁 四条在规则层登记 A/B 态并补写作/语法自评量规，S1-S8 转内容单；判据：对象裁定落文＋规则登记，v45 冻结包不改、不造音频。",
+      "formalizationApproved": false
+    }
+  ],
+  "ranking": [
+    {
+      "rank": 1,
+      "key": "chem",
+      "rationale": "六科中唯一具备正式化候选工程级外部校验证据与正式原型旁证、且无 U-* 评分假设标记的一科：v44F 候选窗 overallPass=true、外部 7 项全绿（ajvV37/39/40 错误 0、python 错误 0、pin 失败 0、v39/v40 deep-equal 不一致 0）、v1 兼容自测 11/11、HB-016 样例 6 工件完整；六卡内 v40 隔离验收 PASS 109/109、7 截图且 page/consoleErrors=[]，并已有 prototype/v2-split v1.17 D4 样板（第80棒复核 §5.6 旁证），与 v46 §7.3「化学先行」、DR-02 一致。未排更前的限制：G1 无口令、G5 未确认，M17（59 B durationNote 差异）与 2024 时长独立来源未闭合，且 v44F 是候选目录级证据、不等于 v40 六卡通过正式 schema 外部校验（G2 仍 hold）。",
+      "blockingGates": ["G1", "G5"],
+      "evidence": "reports/verify-report.json(suite=P209_V44_VERIFY, overallPass=true, scope=仅候选目录 v44)；evidence/external-validation-summary.json(counts 全 0、deepequalMismatchesV39/V40=0)；reports/v1-compat-selftest.json(11/11)；v40 reports/verify-report.json(109/109、pageErrors=[]、consoleErrors=[])；v46 总览 §6 G2/G3 与 §7.3；一致性检查清单 M17。"
+    },
+    {
+      "rank": 2,
+      "key": "bio",
+      "rationale": "非化学科中规则假设最少、运行证据最干净、资产规模可控的一科：v41 隔离验收 PASS 102/102、9 截图，pageErrors/consoleErrors=[] 已持久化；22 题/100 分/75 分钟，客观 36（18 题）自动＋主观 64（4 题）整题自评；唯一标记 U-Bio16 是主观题的显示均分假设（不进入自动判分与掌握判定），销项路径明确（核官方逐题分值或在正式 schema 标 scoreAssumed）；8 张题干图 2.06 MB、3 张表，无跨 pack/题库同步、无哈希差异悬案。排在物理之前的原因：物理 U-Multi-4/2/0 影响 3 道客观题 12 分自动判分且 D1 来源哈希不一致、D10/D11/D13 内容待核，公式资产 387 KaTeX/12 图更重；生物假设仅影响自评显示分，正确性风险面更小。",
+      "blockingGates": ["G1", "G5"],
+      "evidence": "v41 reports/verify-report.json(assertions=102/passed=102、pageErrors=[]、consoleErrors=[])；v41 README L10/L69(U-Bio16、subjectiveEachScore=16、scoreNote)；v46 总览 §6 G3「🟡 生 B1 16 分假设在隔离层未销项」、§4.1 生物瑕疵；assets 实测 8 文件 2,064,315 B。"
+    },
+    {
+      "rank": 3,
+      "key": "wuli",
+      "rationale": "内部断言数六科最高（220/220，静态 132＋运行态 88），多选 4/2/0 固定档有源卷文字（隔离实现有出处，正式化时复核），工程完成度高；但正式化前置内容缺口多于生物：D1 题库 originalSha256 与源 MD 不一致且 3 条外链未核、D10 逐题分值缺前缀、D11 Q15(3) 双源形式待核、D12 图注不符、D13 Q5 解析笔误（答案 C 正确），U-Multi 进入客观自动判分须教研确认；资产侧 12 图 1,580,275 B＋387 KaTeX 段，且报告未持久化错误数组（M2，不能写实测 0 error）。若 D1/D10/D11/D13 与 U-Multi 销项，可上移至第 2 位。",
+      "blockingGates": ["G1", "G5"],
+      "evidence": "v43 reports/verify-report.json(ok=true、220/220、runtime.browser=Edg/157、无 error 数组)；v43 reports/build-report.json counts(figures=12、figureQuestions=11、katexRendered=387)；20270102-物理回执 L92(D1/D8/D10/D11/D12/D13)；v46 总览 §4.1-物理、§6 G3。"
+    },
+    {
+      "rank": 4,
+      "key": "yuwen",
+      "rationale": "口径 B 已由用户裁定且候选工程 108/108、parity 8/8 全绿，工程基准齐备，是「决策已做、落地最重」的一科：正式化必须先改只读题库 D2（Q10 误标 subjective→multi-exact/BEH）并完成 v29 pack、v2-split 语文 pack、验收基线四同步，当前六卡仍冻结口径 A（27/123、9/13、103/103），B 单列不计入 845/144；另有阅读 III 22 vs 20 分值冲突、Q17/Q20/Q22 异文、token 同号（M5）；主观 123/150＝82.0% 整题自评（含作文 60），自动率 A 口径仅 18.0%，正式评分契约的量规缺口最大。跨正式源/多工件同步成本中高，故列第 4；它不是被否定，而是落地顺序在生物/物理之后。",
+      "blockingGates": ["G1", "G5"],
+      "evidence": "v42-语文Q10口径对齐候选 reports/verify-report.json(108/108) 与 reports/v2-split-parity.json(8/8)；v46 总览 L90、§4.1-语文、§5 A4、§7.3；v42 reports/verify-report.json(103/103、无 errors 键)；一致性检查清单 M9。"
+    },
+    {
+      "rank": 5,
+      "key": "shuxue",
+      "rationale": "隔离验收 PASS 218/218、6 截图且 runtime 内嵌错误数组为空，但正式评分契约的客观化基础最弱：U-Multi-6k/n 比例折算无官方细则（源仅「部分选对得部分分」），不得进正式判据；92/150＝61.3% 为 8 题整题自评（3 填空 15＋5 解答 77；selfScoreCount=8，勿用 subjectiveCount=5），填空缺机判；U-Vis 详解图取舍未分层；时长 120 分钟虽经 20261231 核定件 L11 核实，冻结 v44 的 durationNote 历史字样按 DR-12 不改、规则分层未做（M7）；资产侧 1298 KaTeX 段与 2.42 MB index 均为六科最高。",
+      "blockingGates": ["G1", "G5"],
+      "evidence": "v44-数学 reports/verify-report.json(ok=true、218/218、runtime.pageErrors=[]、consoleErrors=[])；build-report counts(selfScore=8、fill=3、katexRendered=1298、figures=1)；20261231 核定件 L11（数学 120 已核）；v46 总览 §6 G3 数、§4.1；一致性检查清单 M3/M7。"
+    },
+    {
+      "rank": 6,
+      "key": "yingyu",
+      "rationale": "隔离验收 PASS 93/93、6 截图且 errors 对象记录空数组，工程质量并不差；排末位是因为「正式化对象身份」最不确定且待裁假设最多（4 个标记为六科之最）：v45 是回忆版、非官方全卷的非听力裁剪练习样机（120 分/47 题、题号沿用 21-67、练习默认 100 分钟），听力 30 分因全库无 mp3 整体裁掉且 DR-11 明确不处理、不造音频；U-Fill 语法填空 15 分与 U-Writing 写作 40 分共 55/120（45.8%）自评，量规未建；S1-S8 源瑕疵含 Q63 that##which 并列答案、S4 七选五题型误标。在用户裁定正式化对象、写作/语法量规落地、听力音频前置条件满足前，不建议作为首批正式化候选；这是否定其「首批优先级」，不是否定隔离样板本身。",
+      "blockingGates": ["G1", "G5"],
+      "evidence": "v45 reports/verify-report.json(verdict 为通过枚举值、隔离验收 PASS 93/93、errors={pageerrors:[],consoleErrors:[]}、env Edg/157)；v45 README 五句口径与 S1-S8；20261231 核定件 L13（外语 120 含听力）；v46 总览 §4.1-英语、§6 G3/G5、DR-04/DR-11。"
+    }
+  ],
+  "recommendation": {
+    "primary": "chem",
+    "why": "在 G1 正式化口令六科均未取得、G5 真实确认六科均未发生的前提下，化学是唯一同时具备「候选工程级外部校验全绿（Ajv/Python/v1 兼容/deep-equal/pin）＋正式原型位 v2-split v1.17 D4 旁证＋零 U-* 评分假设＋109/109 隔离验收 PASS」的科目，且 v46 §7.3 与 DR-02 已给「化学先行」口径。但这只是候选排序第一：M17 溯源、2024 时长独立来源、325 图公式转写与 G4/G6 缺口须在 G1 口令前/后按闸关闭，v44F 证据范围仅限候选目录，不代表 v40 六卡已通过正式 schema 校验，更不构成正式化批准。",
+    "second": "bio",
+    "notRecommended": ["shuxue", "yingyu"],
+    "caveat": "notRecommended 仅指「不作为首批正式化候选」，不否定隔离样板：数学受 U-Multi-6k/n 无官方细则、92/150 自评占比与最重公式资产制约；英语受裁剪回忆版身份、4 项假设标记与听力音频缺口制约。物理（wuli）与语文（yuwen）为第二批条件候选：物理先闭合 D1/D10/D11/D13 与 U-Multi 教研复核，语文先完成 Q10 口径 B 的 D2＋四同步；若物理 D 项与 U-Multi 快速销项，排序可上移。六科 G1 均 blocked（上线包红线：无明确口令不出包/不部署），G5 均 blocked（验证≠确认，须用户真实五步使用与周报四数，且须另立调度/周报任务与口令）；所有通过结论均为「隔离验收 PASS」，正式化批准数为 0。"
+  },
+  "summary": {
+    "subjects": 6,
+    "formalizationApprovedCount": 0,
+    "gatesPass": {"chem": 1, "bio": 1, "yuwen": 1, "wuli": 1, "shuxue": 1, "yingyu": 1}
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "token": "P209_V47_KERNEL_PRECHECK_VERIFY",
+  "schema": "p209/v47-kernel-precheck-verify-report/v1",
+  "version": "v1",
+  "verdict": "PASS",
+  "pass": 872,
+  "total": 872,
+  "steps": [
+    {
+      "step": 1,
+      "name": "包文件在位与交付页禁令",
+      "pass": 15,
+      "total": 15
+    },
+    {
+      "step": 2,
+      "name": "决策登记 decision-registry-v1",
+      "pass": 224,
+      "total": 224
+    },
+    {
+      "step": 3,
+      "name": "统一索引与六包报告归一",
+      "pass": 168,
+      "total": 168
+    },
+    {
+      "step": 4,
+      "name": "只读性、构建 pin 与产物哈希",
+      "pass": 71,
+      "total": 71
+    },
+    {
+      "step": 5,
+      "name": "readiness 矩阵结构",
+      "pass": 292,
+      "total": 292
+    },
+    {
+      "step": 6,
+      "name": "readiness 纪律与人读版报告",
+      "pass": 48,
+      "total": 48
+    },
+    {
+      "step": 7,
+      "name": "跨件口径一致（845/144/38/932/43）",
+      "pass": 28,
+      "total": 28
+    },
+    {
+      "step": 8,
+      "name": "验收报告自身与 errors 记录口径",
+      "pass": 26,
+      "total": 26
+    }
+  ],
+  "checkedAt": "2027-01-02T00:00:00+08:00",
+  "errors": {
+    "pageerrors": [],
+    "consoleErrors": [],
+    "nonBrowser": true
+  },
+  "pkg": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v47-六科闭环内核预检",
+  "generatedAt": "2027-01-02T00:00:00+08:00",
+  "readOnly": true,
+  "missingRequired": [],
+  "failures": [],
+  "failureCount": 0
+}

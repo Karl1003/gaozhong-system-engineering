@@ -1,0 +1,533 @@
+{
+  "schema": "p209/build-report/v1",
+  "token": "P209_V47_KERNEL_PRECHECK_BUILD",
+  "version": "v47-kernel-precheck-v1",
+  "builtAt": "2027-01-02T00:00:00+08:00",
+  "ok": true,
+  "assertionCount": 85,
+  "passedCount": 85,
+  "failedCount": 0,
+  "checks": [
+    {
+      "id": "TRIAL-ROOT",
+      "ok": true,
+      "message": "隔离试跑目录已定位：学业工作台/盘点/项目体系/回执/P-209/隔离试跑（锚点 v40 data/exam-model-v1.json）"
+    },
+    {
+      "id": "REPO-ROOT",
+      "ok": true,
+      "message": "仓库根已定位：.（含 AGENTS.md 与 学业工作台/）"
+    },
+    {
+      "id": "REPORT-CHEM",
+      "ok": true,
+      "message": "报告可读且为 JSON：学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v40-化学2024回炉复测闭环/reports/verify-report.json（25599 B）"
+    },
+    {
+      "id": "DIALECT-CHEM",
+      "ok": true,
+      "message": "方言探测=D1-runtime-v1，期望 D1-runtime-v1（schema=p209/exam-runtime-report/v1）"
+    },
+    {
+      "id": "ASSERT-EQUAL-CHEM",
+      "ok": true,
+      "message": "断言 pass=109 / total=109（equal=true）"
+    },
+    {
+      "id": "ASSERT-EXPECT-CHEM",
+      "ok": true,
+      "message": "断言数与 SPEC 契约一致：109/109（期望 109/109）"
+    },
+    {
+      "id": "PNG-CHEM",
+      "ok": true,
+      "message": "reports/*.png 磁盘计数=7（期望 7）"
+    },
+    {
+      "id": "MODEL-VALUES-CHEM",
+      "ok": true,
+      "message": "exam-model：questions=19（期望 19），totalScore=100（期望 100）"
+    },
+    {
+      "id": "ERRORS-CHEM",
+      "ok": true,
+      "message": "errors.recorded=true（期望 true），识别位置=root.pageErrors/consoleErrors，pageErrors=[Array 0]，consoleErrors=[Array 0]"
+    },
+    {
+      "id": "MODEL-CHEM",
+      "ok": true,
+      "message": "模型可读且为 JSON：学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v40-化学2024回炉复测闭环/data/exam-model-v1.json（190043 B）"
+    },
+    {
+      "id": "REPORT-BIO",
+      "ok": true,
+      "message": "报告可读且为 JSON：学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v41-生物2026限时模考闭环/reports/verify-report.json（28179 B）"
+    },
+    {
+      "id": "DIALECT-BIO",
+      "ok": true,
+      "message": "方言探测=D1-runtime-v1，期望 D1-runtime-v1（schema=p209/exam-runtime-report/v1）"
+    },
+    {
+      "id": "ASSERT-EQUAL-BIO",
+      "ok": true,
+      "message": "断言 pass=102 / total=102（equal=true）"
+    },
+    {
+      "id": "ASSERT-EXPECT-BIO",
+      "ok": true,
+      "message": "断言数与 SPEC 契约一致：102/102（期望 102/102）"
+    },
+    {
+      "id": "PNG-BIO",
+      "ok": true,
+      "message": "reports/*.png 磁盘计数=9（期望 9）"
+    },
+    {
+      "id": "MODEL-VALUES-BIO",
+      "ok": true,
+      "message": "exam-model：questions=22（期望 22），totalScore=100（期望 100）"
+    },
+    {
+      "id": "ERRORS-BIO",
+      "ok": true,
+      "message": "errors.recorded=true（期望 true），识别位置=root.pageErrors/consoleErrors，pageErrors=[Array 0]，consoleErrors=[Array 0]"
+    },
+    {
+      "id": "MODEL-BIO",
+      "ok": true,
+      "message": "模型可读且为 JSON：学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v41-生物2026限时模考闭环/data/exam-model-v1.json（77689 B）"
+    },
+    {
+      "id": "REPORT-YUWEN",
+      "ok": true,
+      "message": "报告可读且为 JSON：学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v42-语文2026限时模考闭环/reports/verify-report.json（23452 B）"
+    },
+    {
+      "id": "DIALECT-YUWEN",
+      "ok": true,
+      "message": "方言探测=D2-verify-v1-result，期望 D2-verify-v1-result（schema=p209/exam-verify-report/v1）"
+    },
+    {
+      "id": "ASSERT-EQUAL-YUWEN",
+      "ok": true,
+      "message": "断言 pass=103 / total=103（equal=true）"
+    },
+    {
+      "id": "ASSERT-EXPECT-YUWEN",
+      "ok": true,
+      "message": "断言数与 SPEC 契约一致：103/103（期望 103/103）"
+    },
+    {
+      "id": "PNG-YUWEN",
+      "ok": true,
+      "message": "reports/*.png 磁盘计数=5（期望 5）"
+    },
+    {
+      "id": "MODEL-VALUES-YUWEN",
+      "ok": true,
+      "message": "exam-model：questions=22（期望 22），totalScore=150（期望 150）"
+    },
+    {
+      "id": "ERRORS-YUWEN",
+      "ok": true,
+      "message": "errors.recorded=false（期望 false），无 errors 对象/字段，值为 null"
+    },
+    {
+      "id": "MODEL-YUWEN",
+      "ok": true,
+      "message": "模型可读且为 JSON：学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v42-语文2026限时模考闭环/data/exam-model-v1.json（90491 B）"
+    },
+    {
+      "id": "REPORT-WULI",
+      "ok": true,
+      "message": "报告可读且为 JSON：学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v43-物理2026限时模考闭环/reports/verify-report.json（81405 B）"
+    },
+    {
+      "id": "DIALECT-WULI",
+      "ok": true,
+      "message": "方言探测=D3-verify-v1-ok，期望 D3-verify-v1-ok（schema=p209/exam-verify-report/v1）"
+    },
+    {
+      "id": "ASSERT-EQUAL-WULI",
+      "ok": true,
+      "message": "断言 pass=220 / total=220（equal=true）"
+    },
+    {
+      "id": "ASSERT-EXPECT-WULI",
+      "ok": true,
+      "message": "断言数与 SPEC 契约一致：220/220（期望 220/220）"
+    },
+    {
+      "id": "PNG-WULI",
+      "ok": true,
+      "message": "reports/*.png 磁盘计数=5（期望 5）"
+    },
+    {
+      "id": "MODEL-VALUES-WULI",
+      "ok": true,
+      "message": "exam-model：questions=15（期望 15），totalScore=100（期望 100）"
+    },
+    {
+      "id": "ERRORS-WULI",
+      "ok": true,
+      "message": "errors.recorded=false（期望 false），无 errors 对象/字段，值为 null"
+    },
+    {
+      "id": "MODEL-WULI",
+      "ok": true,
+      "message": "模型可读且为 JSON：学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v43-物理2026限时模考闭环/data/exam-model-v1.json（66152 B）"
+    },
+    {
+      "id": "REPORT-SHUXUE",
+      "ok": true,
+      "message": "报告可读且为 JSON：学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v44-数学2026限时模考闭环/reports/verify-report.json（120543 B）"
+    },
+    {
+      "id": "DIALECT-SHUXUE",
+      "ok": true,
+      "message": "方言探测=D3-verify-v1-ok，期望 D3-verify-v1-ok（schema=p209/exam-verify-report/v1）"
+    },
+    {
+      "id": "ASSERT-EQUAL-SHUXUE",
+      "ok": true,
+      "message": "断言 pass=218 / total=218（equal=true）"
+    },
+    {
+      "id": "ASSERT-EXPECT-SHUXUE",
+      "ok": true,
+      "message": "断言数与 SPEC 契约一致：218/218（期望 218/218）"
+    },
+    {
+      "id": "PNG-SHUXUE",
+      "ok": true,
+      "message": "reports/*.png 磁盘计数=6（期望 6）"
+    },
+    {
+      "id": "MODEL-VALUES-SHUXUE",
+      "ok": true,
+      "message": "exam-model：questions=19（期望 19），totalScore=150（期望 150）"
+    },
+    {
+      "id": "ERRORS-SHUXUE",
+      "ok": true,
+      "message": "errors.recorded=true（期望 true），识别位置=runtime.pageErrors/consoleErrors，pageErrors=[Array 0]，consoleErrors=[Array 0]"
+    },
+    {
+      "id": "MODEL-SHUXUE",
+      "ok": true,
+      "message": "模型可读且为 JSON：学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v44-数学2026限时模考闭环/data/exam-model-v1.json（76623 B）"
+    },
+    {
+      "id": "REPORT-YINGYU",
+      "ok": true,
+      "message": "报告可读且为 JSON：学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v45-英语2026非听力限时模考闭环/reports/verify-report.json（9348 B）"
+    },
+    {
+      "id": "DIALECT-YINGYU",
+      "ok": true,
+      "message": "方言探测=D4-verdict-token，期望 D4-verdict-token（schema=p209/exam-verify-report/v1）"
+    },
+    {
+      "id": "ASSERT-EQUAL-YINGYU",
+      "ok": true,
+      "message": "断言 pass=93 / total=93（equal=true）"
+    },
+    {
+      "id": "ASSERT-EXPECT-YINGYU",
+      "ok": true,
+      "message": "断言数与 SPEC 契约一致：93/93（期望 93/93）"
+    },
+    {
+      "id": "PNG-YINGYU",
+      "ok": true,
+      "message": "reports/*.png 磁盘计数=6（期望 6）"
+    },
+    {
+      "id": "MODEL-VALUES-YINGYU",
+      "ok": true,
+      "message": "exam-model：questions=47（期望 47），totalScore=120（期望 120）"
+    },
+    {
+      "id": "ERRORS-YINGYU",
+      "ok": true,
+      "message": "errors.recorded=true（期望 true），识别位置=root.errors，pageErrors=[Array 0]，consoleErrors=[Array 0]"
+    },
+    {
+      "id": "MODEL-YINGYU",
+      "ok": true,
+      "message": "模型可读且为 JSON：学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v45-英语2026非听力限时模考闭环/data/exam-model-v1.json（105453 B）"
+    },
+    {
+      "id": "REPORT-V39",
+      "ok": true,
+      "message": "报告可读且为 JSON：学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v39-化学2024限时模考闭环/reports/verify-report.json（16863 B）"
+    },
+    {
+      "id": "DIALECT-V39",
+      "ok": true,
+      "message": "方言探测=D1-runtime-v1，期望 D1-runtime-v1（schema=p209/exam-runtime-report/v1）"
+    },
+    {
+      "id": "ASSERT-EQUAL-V39",
+      "ok": true,
+      "message": "断言 pass=87 / total=87（equal=true）"
+    },
+    {
+      "id": "ASSERT-EXPECT-V39",
+      "ok": true,
+      "message": "断言数与 SPEC 契约一致：87/87（期望 87/87）"
+    },
+    {
+      "id": "PNG-V39",
+      "ok": true,
+      "message": "reports/*.png 磁盘计数=5（期望 5）"
+    },
+    {
+      "id": "MODEL-VALUES-V39",
+      "ok": true,
+      "message": "exam-model：questions=19（期望 19），totalScore=100（期望 100）"
+    },
+    {
+      "id": "ERRORS-V39",
+      "ok": true,
+      "message": "errors.recorded=true（期望 true），识别位置=root.pageErrors/consoleErrors，pageErrors=[Array 0]，consoleErrors=[Array 0]"
+    },
+    {
+      "id": "MODEL-V39",
+      "ok": true,
+      "message": "模型可读且为 JSON：学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v39-化学2024限时模考闭环/data/exam-model-v1.json（189730 B）"
+    },
+    {
+      "id": "ORDER-KEYS",
+      "ok": true,
+      "message": "包顺序固定为 chem,bio,yuwen,wuli,shuxue,yingyu（实得 chem,bio,yuwen,wuli,shuxue,yingyu）"
+    },
+    {
+      "id": "TOTAL-CARDS",
+      "ok": true,
+      "message": "packages.length=6（期望 6）"
+    },
+    {
+      "id": "TOTAL-ASSERTIONS",
+      "ok": true,
+      "message": "六卡断言合计 total=845 / pass=845（契约期望 845）"
+    },
+    {
+      "id": "TOTAL-SCREENSHOTS",
+      "ok": true,
+      "message": "六卡磁盘截图合计=38（期望 38）"
+    },
+    {
+      "id": "TOTAL-WITH-V39",
+      "ok": true,
+      "message": "含 v39：断言 845+87=932（期望 932），截图 38+5=43（期望 43）"
+    },
+    {
+      "id": "ALL-EQUAL",
+      "ok": true,
+      "message": "六卡 pass===total 且 verdict=PASS：true"
+    },
+    {
+      "id": "UNRECOGNIZED-EMPTY",
+      "ok": true,
+      "message": "unrecognized.length=0"
+    },
+    {
+      "id": "TOKEN-MATRIX",
+      "ok": true,
+      "message": "token 矩阵：v45=P209_V45_YINGYU_EXAM_VERIFY，其余五卡 null（实得 chem=null，bio=null，yuwen=null，wuli=null，shuxue=null，yingyu=P209_V45_YINGYU_EXAM_VERIFY）"
+    },
+    {
+      "id": "CHECKEDAT-PRESENT",
+      "ok": true,
+      "message": "六卡 checkedAt 均取到可用时间字符串：chem=2027-01-01，bio=2027-01-01，yuwen=2027-01-01T03:57:04.530Z，wuli=2027-01-02T09:34:08.916Z，shuxue=2027-01-02T10:40:35.021Z，yingyu=2027-01-02T11:23:14.941Z"
+    },
+    {
+      "id": "ENV-MATRIX",
+      "ok": true,
+      "message": "env 仅 v45 有对象，其余为 null（v45.env={\"edgeVersion\":\"Edg/157.0.4341.42\",\"viewport\":{\"width\":1280,\"height\":980}}）"
+    },
+    {
+      "id": "STEPS-PRESENT",
+      "ok": true,
+      "message": "六卡 steps 均归一为正整数：chem=10，bio=10，yuwen=8，wuli=8，shuxue=8，yingyu=8"
+    },
+    {
+      "id": "PIN-DISK-01",
+      "ok": true,
+      "message": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v40-化学2024回炉复测闭环/reports/verify-report.json 25599 B 35595e1b4897… 与磁盘一致"
+    },
+    {
+      "id": "PIN-DISK-02",
+      "ok": true,
+      "message": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v41-生物2026限时模考闭环/reports/verify-report.json 28179 B 0c84bcdcd297… 与磁盘一致"
+    },
+    {
+      "id": "PIN-DISK-03",
+      "ok": true,
+      "message": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v42-语文2026限时模考闭环/reports/verify-report.json 23452 B 9f7cbe854d01… 与磁盘一致"
+    },
+    {
+      "id": "PIN-DISK-04",
+      "ok": true,
+      "message": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v43-物理2026限时模考闭环/reports/verify-report.json 81405 B 85a3bac03670… 与磁盘一致"
+    },
+    {
+      "id": "PIN-DISK-05",
+      "ok": true,
+      "message": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v44-数学2026限时模考闭环/reports/verify-report.json 120543 B 74905f1e171f… 与磁盘一致"
+    },
+    {
+      "id": "PIN-DISK-06",
+      "ok": true,
+      "message": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v45-英语2026非听力限时模考闭环/reports/verify-report.json 9348 B 3a17df83af4f… 与磁盘一致"
+    },
+    {
+      "id": "PIN-DISK-07",
+      "ok": true,
+      "message": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v39-化学2024限时模考闭环/reports/verify-report.json 16863 B 68250fd532cc… 与磁盘一致"
+    },
+    {
+      "id": "PIN-DISK-08",
+      "ok": true,
+      "message": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v40-化学2024回炉复测闭环/data/exam-model-v1.json 190043 B ca3fff244243… 与磁盘一致"
+    },
+    {
+      "id": "PIN-DISK-09",
+      "ok": true,
+      "message": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v41-生物2026限时模考闭环/data/exam-model-v1.json 77689 B ffcf23918da0… 与磁盘一致"
+    },
+    {
+      "id": "PIN-DISK-10",
+      "ok": true,
+      "message": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v42-语文2026限时模考闭环/data/exam-model-v1.json 90491 B 7ce42d68c42a… 与磁盘一致"
+    },
+    {
+      "id": "PIN-DISK-11",
+      "ok": true,
+      "message": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v43-物理2026限时模考闭环/data/exam-model-v1.json 66152 B 95a7d1880668… 与磁盘一致"
+    },
+    {
+      "id": "PIN-DISK-12",
+      "ok": true,
+      "message": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v44-数学2026限时模考闭环/data/exam-model-v1.json 76623 B b6692c9fcbce… 与磁盘一致"
+    },
+    {
+      "id": "PIN-DISK-13",
+      "ok": true,
+      "message": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v45-英语2026非听力限时模考闭环/data/exam-model-v1.json 105453 B c4e352a54875… 与磁盘一致"
+    },
+    {
+      "id": "OUTPUT-INDEX-HASH",
+      "ok": true,
+      "message": "data/unified-report-index-v1.json 落盘 5912 B 38e4dff4708a66da… 与内存序列化一致"
+    },
+    {
+      "id": "OUTPUT-MD-HASH",
+      "ok": true,
+      "message": "统一报告契约-v1.md 落盘 10655 B f51efd11e60aa361… 与内存序列化一致"
+    },
+    {
+      "id": "DETERMINISTIC-JSON",
+      "ok": true,
+      "message": "索引 JSON 反序列化后重序列化字节一致（无键序漂移）"
+    }
+  ],
+  "totals": {
+    "cards": 6,
+    "assertions": 845,
+    "allEqual": true,
+    "screenshots": 38,
+    "withV39": {
+      "assertions": 932,
+      "screenshots": 43
+    }
+  },
+  "pins": [
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v40-化学2024回炉复测闭环/reports/verify-report.json",
+      "bytes": 25599,
+      "sha256": "35595e1b4897136e8c601ddd73c82114529eaaeb2eb989ac84facecc27bb21ef"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v41-生物2026限时模考闭环/reports/verify-report.json",
+      "bytes": 28179,
+      "sha256": "0c84bcdcd297f82318c82a34dc7771ee0063d482d381a9a6a571dccd90f824a0"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v42-语文2026限时模考闭环/reports/verify-report.json",
+      "bytes": 23452,
+      "sha256": "9f7cbe854d01edac6618787d69e6b6fd10066bf9357f1a8f33fd28baecc64903"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v43-物理2026限时模考闭环/reports/verify-report.json",
+      "bytes": 81405,
+      "sha256": "85a3bac0367053da6306a64ec2ae751a88a6f9dcea07804796c4a41fd6c9d32f"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v44-数学2026限时模考闭环/reports/verify-report.json",
+      "bytes": 120543,
+      "sha256": "74905f1e171f58a6986751b8c2ab2c893004347cbc8abdac1b27eed381c7b179"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v45-英语2026非听力限时模考闭环/reports/verify-report.json",
+      "bytes": 9348,
+      "sha256": "3a17df83af4fb38972d99878c3527e262afad08ece1ac820cef6f790f5825f43"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v39-化学2024限时模考闭环/reports/verify-report.json",
+      "bytes": 16863,
+      "sha256": "68250fd532cc9518f7ac9a80fa052a0cfd9bc98a243ce91882e691056351c4f5"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v40-化学2024回炉复测闭环/data/exam-model-v1.json",
+      "bytes": 190043,
+      "sha256": "ca3fff2442433c1b7e73a76d1f5d7ba7f0a5c5d292a22367434e6abfdb1436bf"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v41-生物2026限时模考闭环/data/exam-model-v1.json",
+      "bytes": 77689,
+      "sha256": "ffcf23918da0de20cac264d63a86ca9fd801a0572117b162c1097c72b0e78656"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v42-语文2026限时模考闭环/data/exam-model-v1.json",
+      "bytes": 90491,
+      "sha256": "7ce42d68c42a4d8c56175c95b07e228227eb26be7296f30bddd2d7dc4eb90b15"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v43-物理2026限时模考闭环/data/exam-model-v1.json",
+      "bytes": 66152,
+      "sha256": "95a7d18806688a6235d796d058f066b9fdf7548e008049616d3b5ed7359088eb"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v44-数学2026限时模考闭环/data/exam-model-v1.json",
+      "bytes": 76623,
+      "sha256": "b6692c9fcbce90ae2e7d7160d5f87816df308170cade11686efbf40993272ff2"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v45-英语2026非听力限时模考闭环/data/exam-model-v1.json",
+      "bytes": 105453,
+      "sha256": "c4e352a54875416d9cb0667801662a4cbebce81d644927bf4e239e5a72994a59"
+    }
+  ],
+  "outputs": {
+    "data/unified-report-index-v1.json": {
+      "bytes": 5912,
+      "sha256": "38e4dff4708a66daf34c5413887a0a0b5f10ec8074f20e39f96e503129a09e22"
+    },
+    "统一报告契约-v1.md": {
+      "bytes": 10655,
+      "sha256": "f51efd11e60aa361227873f5f2c474e352c1ae45731b9ee99b55648d8796807b"
+    }
+  },
+  "deterministic": true,
+  "generator": {
+    "script": "scripts/build.mjs",
+    "contract": "exam-loop-report-v1",
+    "schema": "p209/exam-loop-report/unified/v1",
+    "fixedGeneratedAt": "2027-01-02T00:00:00+08:00",
+    "zeroDependency": true,
+    "note": "build-report.json 自身不入 outputs，避免自引用 sha256；输出根可用 --out/V47_BUILD_OUT 重定向。"
+  }
+}

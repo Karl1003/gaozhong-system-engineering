@@ -1,0 +1,200 @@
+{
+  "schema": "p209/exam-loop-report/unified/v1",
+  "contract": "exam-loop-report-v1",
+  "version": "v1",
+  "generatedAt": "2027-01-02T00:00:00+08:00",
+  "packages": [
+    {
+      "key": "chem",
+      "subject": "化学",
+      "pkg": "v40-化学2024回炉复测闭环",
+      "reportPath": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v40-化学2024回炉复测闭环/reports/verify-report.json",
+      "reportBytes": 25599,
+      "reportSha256": "35595e1b4897136e8c601ddd73c82114529eaaeb2eb989ac84facecc27bb21ef",
+      "dialect": "D1-runtime-v1",
+      "verdict": "PASS",
+      "token": null,
+      "assertions": {
+        "pass": 109,
+        "total": 109,
+        "equal": true
+      },
+      "steps": 10,
+      "screenshotsOnDisk": 7,
+      "errors": {
+        "recorded": true,
+        "pageErrors": [],
+        "consoleErrors": []
+      },
+      "env": null,
+      "checkedAt": "2027-01-01",
+      "questions": 19,
+      "totalScore": 100
+    },
+    {
+      "key": "bio",
+      "subject": "生物",
+      "pkg": "v41-生物2026限时模考闭环",
+      "reportPath": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v41-生物2026限时模考闭环/reports/verify-report.json",
+      "reportBytes": 28179,
+      "reportSha256": "0c84bcdcd297f82318c82a34dc7771ee0063d482d381a9a6a571dccd90f824a0",
+      "dialect": "D1-runtime-v1",
+      "verdict": "PASS",
+      "token": null,
+      "assertions": {
+        "pass": 102,
+        "total": 102,
+        "equal": true
+      },
+      "steps": 10,
+      "screenshotsOnDisk": 9,
+      "errors": {
+        "recorded": true,
+        "pageErrors": [],
+        "consoleErrors": []
+      },
+      "env": null,
+      "checkedAt": "2027-01-01",
+      "questions": 22,
+      "totalScore": 100
+    },
+    {
+      "key": "yuwen",
+      "subject": "语文",
+      "pkg": "v42-语文2026限时模考闭环",
+      "reportPath": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v42-语文2026限时模考闭环/reports/verify-report.json",
+      "reportBytes": 23452,
+      "reportSha256": "9f7cbe854d01edac6618787d69e6b6fd10066bf9357f1a8f33fd28baecc64903",
+      "dialect": "D2-verify-v1-result",
+      "verdict": "PASS",
+      "token": null,
+      "assertions": {
+        "pass": 103,
+        "total": 103,
+        "equal": true
+      },
+      "steps": 8,
+      "screenshotsOnDisk": 5,
+      "errors": {
+        "recorded": false,
+        "pageErrors": null,
+        "consoleErrors": null
+      },
+      "env": null,
+      "checkedAt": "2027-01-01T03:57:04.530Z",
+      "questions": 22,
+      "totalScore": 150
+    },
+    {
+      "key": "wuli",
+      "subject": "物理",
+      "pkg": "v43-物理2026限时模考闭环",
+      "reportPath": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v43-物理2026限时模考闭环/reports/verify-report.json",
+      "reportBytes": 81405,
+      "reportSha256": "85a3bac0367053da6306a64ec2ae751a88a6f9dcea07804796c4a41fd6c9d32f",
+      "dialect": "D3-verify-v1-ok",
+      "verdict": "PASS",
+      "token": null,
+      "assertions": {
+        "pass": 220,
+        "total": 220,
+        "equal": true
+      },
+      "steps": 8,
+      "screenshotsOnDisk": 5,
+      "errors": {
+        "recorded": false,
+        "pageErrors": null,
+        "consoleErrors": null
+      },
+      "env": null,
+      "checkedAt": "2027-01-02T09:34:08.916Z",
+      "questions": 15,
+      "totalScore": 100
+    },
+    {
+      "key": "shuxue",
+      "subject": "数学",
+      "pkg": "v44-数学2026限时模考闭环",
+      "reportPath": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v44-数学2026限时模考闭环/reports/verify-report.json",
+      "reportBytes": 120543,
+      "reportSha256": "74905f1e171f58a6986751b8c2ab2c893004347cbc8abdac1b27eed381c7b179",
+      "dialect": "D3-verify-v1-ok",
+      "verdict": "PASS",
+      "token": null,
+      "assertions": {
+        "pass": 218,
+        "total": 218,
+        "equal": true
+      },
+      "steps": 8,
+      "screenshotsOnDisk": 6,
+      "errors": {
+        "recorded": true,
+        "pageErrors": [],
+        "consoleErrors": []
+      },
+      "env": null,
+      "checkedAt": "2027-01-02T10:40:35.021Z",
+      "questions": 19,
+      "totalScore": 150
+    },
+    {
+      "key": "yingyu",
+      "subject": "英语",
+      "pkg": "v45-英语2026非听力限时模考闭环",
+      "reportPath": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v45-英语2026非听力限时模考闭环/reports/verify-report.json",
+      "reportBytes": 9348,
+      "reportSha256": "3a17df83af4fb38972d99878c3527e262afad08ece1ac820cef6f790f5825f43",
+      "dialect": "D4-verdict-token",
+      "verdict": "PASS",
+      "token": "P209_V45_YINGYU_EXAM_VERIFY",
+      "assertions": {
+        "pass": 93,
+        "total": 93,
+        "equal": true
+      },
+      "steps": 8,
+      "screenshotsOnDisk": 6,
+      "errors": {
+        "recorded": true,
+        "pageErrors": [],
+        "consoleErrors": []
+      },
+      "env": {
+        "edgeVersion": "Edg/157.0.4341.42",
+        "viewport": {
+          "width": 1280,
+          "height": 980
+        }
+      },
+      "checkedAt": "2027-01-02T11:23:14.941Z",
+      "questions": 47,
+      "totalScore": 120
+    }
+  ],
+  "predecessorV39": {
+    "pkg": "v39-化学2024限时模考闭环",
+    "dialect": "D1-runtime-v1",
+    "assertions": {
+      "pass": 87,
+      "total": 87,
+      "equal": true
+    },
+    "screenshotsOnDisk": 5,
+    "reportPath": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v39-化学2024限时模考闭环/reports/verify-report.json",
+    "reportSha256": "68250fd532cc9518f7ac9a80fa052a0cfd9bc98a243ce91882e691056351c4f5"
+  },
+  "totals": {
+    "cards": 6,
+    "assertions": 845,
+    "allEqual": true,
+    "screenshots": 38,
+    "withV39": {
+      "assertions": 932,
+      "screenshots": 43
+    }
+  },
+  "unrecognized": [],
+  "readOnly": true
+}

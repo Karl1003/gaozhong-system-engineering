@@ -219,7 +219,7 @@ test('流程拆分与课代表：物理 21 流程、速度选择器 5 步、四�
   const mainKeys = Object.keys(P).filter((k) => k.indexOf('chem:') === 0 || k.indexOf('bio:') === 0);
   const phyKeys = Object.keys(P).filter((k) => k.indexOf('phy:') === 0);
   assert.strictEqual(mainKeys.length, 15);
-  assert.strictEqual(phyKeys.length, 22);
+  assert.strictEqual(phyKeys.length, 23);
   assert(P['phy:selector'] && P['phy:selector'].steps.length === 5 && P['phy:selector'].source.includes('速度选择器'));
   assert(P['phy:selector'].steps.every((s) => s.t && s.do && s.why && s.trap));
   assert(P['phy:selector'].steps[0].why.includes('qE=qvB₁') && P['phy:selector'].steps[2].why.includes('qvB₁>qE'));
@@ -245,10 +245,10 @@ test('联动登记：数据桥 / 单位配方 / 视图路由 / 契约 support+su
   assert(sup && sup.api === 'PhySelector' && sup.source === 'phy-selector.js' && sup.style === 'phy-selector.css' && sup.kind === 'support');
   assert.strictEqual(contract.suites[sup.suite], 'scripts/check-phy-selector.cjs');
   assert(bridge.includes("'phy-selector': '速度选择器'") && bridge.includes("'phy-selector': '#14b8a6'") && bridge.includes('物理演示.html#selector'));
-  assert(bridge.includes("var VERSION = '1.22.0'"));
-  assert.strictEqual(units.version, '1.17.0');
+  assert(bridge.includes("var VERSION = '1.23.0'"));
+  assert.strictEqual(units.version, '1.18.0');
   assert.strictEqual(units.unitsOf('phy').length,  50);
-  assert.strictEqual(units.recipesOf('phy').length,  20);
+  assert.strictEqual(units.recipesOf('phy').length, 21);
   const u1 = units.unitById('phy-velocity-selector');
   assert(u1 && u1.name === '速度选择器' && u1.note.includes('v=E/B₁') && u1.note.includes('与 m、q 无关'));
   const recipe = units.recipeById('phy-selector');

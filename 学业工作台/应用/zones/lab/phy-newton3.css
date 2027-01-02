@@ -1,0 +1,46 @@
+#phy-newton3 .n3-canvas-wrap canvas{width:100%;height:390px;display:block;border-radius:12px;touch-action:none}
+#phy-newton3 .n3-canvas-wrap canvas:focus-visible{outline:2px solid var(--acc,#22d3ee);outline-offset:-3px}
+#phy-newton3 .n3-canvas-wrap canvas.n3-dragging{cursor:ew-resize}
+#phy-newton3 .card{min-width:0}
+#phy-newton3 .n3-metrics{grid-template-columns:repeat(4,1fr);margin-top:12px}
+#phy-newton3 .n3-metrics .metric b{font-size:12.5px;line-height:1.35}
+#phy-newton3 .n3-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 2px;font-size:11.5px;color:#cfe0ee;line-height:1.5;padding:6px 10px}
+#phy-newton3 .n3-legend span{display:inline-flex;align-items:center;gap:5px}
+#phy-newton3 .n3-key{display:inline-block;width:14px;height:4px;border-radius:2px;background:#22d3ee}
+#phy-newton3 .n3-key-b{background:#f472b6}
+#phy-newton3 .n3-key-pair{background:#fbbf24;width:8px;height:8px;border-radius:50%}
+#phy-newton3 .n3-states{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+#phy-newton3 .n3-states .btn{flex:1 1 84px;padding:7px 9px;border-radius:8px}
+#phy-newton3 .n3-states .btn.on{background:#0ea5e9;border-color:#0ea5e9;color:#04131f;font-weight:700}
+#phy-newton3 .control{margin-bottom:10px}
+#phy-newton3 .control label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted,#536476);margin-bottom:4px;line-height:1.45}
+#phy-newton3 .control label b{color:var(--text,#15212b);font-family:ui-monospace,Consolas,monospace;white-space:nowrap}
+#phy-newton3 .control input[type="range"]{width:100%}
+#phy-newton3 .n3-hint{font-size:11.5px;line-height:1.6;margin:4px 0 10px}
+#phy-newton3 .n3-formula-card,#phy-newton3 .n3-conc-card{margin-top:10px}
+#phy-newton3 .n3-formula{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;line-height:1.7;margin:0;overflow-wrap:anywhere}
+#phy-newton3 #n3Conclusion{font-size:11.5px;line-height:1.65;margin:0}
+#phy-newton3 .n3-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+#phy-newton3 #n3SaveMsg{min-height:18px;margin:8px 0 0}
+#phy-newton3 .n3-trials{margin-top:12px}
+#phy-newton3 .n3-trials-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 6px}
+#phy-newton3 .n3-trials-head h3{margin:0}
+#phy-newton3 .n3-trial-table{width:100%;border-collapse:collapse}
+#phy-newton3 .n3-trial-table td,#phy-newton3 .n3-trial-table th{padding:4px;font-size:11.5px;border-bottom:1px solid rgba(139,155,176,.18);vertical-align:top}
+#phy-newton3 .n3-trial-table th{color:var(--muted,#536476);font-weight:600;text-align:left;line-height:1.3}
+#phy-newton3 .n3-trial-table td:nth-child(1),#phy-newton3 .n3-trial-table td:nth-child(2),#phy-newton3 .n3-trial-table td:nth-child(3),#phy-newton3 .n3-trial-table td:nth-child(4),#phy-newton3 .n3-trial-table td:nth-child(5),#phy-newton3 .n3-trial-table td:nth-child(6){white-space:nowrap;font-family:ui-monospace,Consolas,monospace}
+#phy-newton3 .n3-trial-table td:last-child{white-space:normal;line-height:1.4;min-width:150px}
+#phy-newton3 .n3-trial-table td.note{white-space:normal;min-width:160px;line-height:1.45}
+@media (max-width:760px){
+  #phy-newton3 .n3-metrics{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  #phy-newton3 .n3-canvas-wrap canvas{height:520px}
+  #phy-newton3 .n3-metrics .metric b{font-size:12px}
+  #phy-newton3 .n3-trial-table td,#phy-newton3 .n3-trial-table th{padding:4px;font-size:11px}
+  #phy-newton3 .n3-states .btn{flex:1 1 42%}
+  #phy-newton3 .n3-actions .btn{flex:1 1 auto}
+}
+@media (prefers-reduced-motion:reduce){
+  #phy-newton3 .n3-states .btn{transition:none}
+}

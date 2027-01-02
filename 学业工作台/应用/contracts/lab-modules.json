@@ -52,7 +52,8 @@
     "lab-phy-spectrum": "scripts/check-phy-spectrum.cjs",
     "lab-phy-wave-link": "scripts/check-lab-wave-link.cjs",
     "lab-phy-particle-link": "scripts/check-lab-particle-link.cjs",
-    "lab-phy-friction": "scripts/check-phy-friction.cjs"
+    "lab-phy-friction": "scripts/check-phy-friction.cjs",
+    "lab-phy-newton3": "scripts/check-phy-newton3.cjs"
   },
   "tokenSources": [
     "lab-bases.css",
@@ -2684,6 +2685,29 @@
       "kind": "support",
       "source": "phy-friction-view.js",
       "suite": "lab-phy-friction",
+      "pages": [
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "phy-newton3",
+      "title": "探究作用力与反作用力交互实验模型（两只轻质弹簧测力计挂钩对拉：静止/匀速/加速三状态两示数恒等、差值 0、等大反向共线异体同时同性质六要素与 CSV）",
+      "api": "PhyNewton3Model",
+      "kind": "support",
+      "source": "phy-newton3.js",
+      "style": "phy-newton3.css",
+      "suite": "lab-phy-newton3",
+      "pages": [
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "phy-newton3-view",
+      "title": "作用力与反作用力测力计对拉视图（画布双测力计与等长反向箭头、六要素核验面板、画布拖动与键盘、三状态动画、自动扫描、测量表/CSV、记录本与全真力学平台互通）",
+      "api": "PhyNewton3",
+      "kind": "support",
+      "source": "phy-newton3-view.js",
+      "suite": "lab-phy-newton3",
       "pages": [
         "物理演示.html"
       ]

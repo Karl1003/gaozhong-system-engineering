@@ -1,0 +1,440 @@
+{
+  "suites": {
+    "narrow": {
+      "metrics": {
+        "F": "6.00 N",
+        "A": "6.00 N",
+        "B": "6.00 N",
+        "diff": "0.00 N",
+        "a": "0.00 m·s⁻²",
+        "state": "静止",
+        "dir": "A 拉 B 向左 · B 拉 A 向右",
+        "model": "轻质测力计",
+        "pill": "静止",
+        "caption": "静止：F_A = F_B = 6.00 N，差值 0.00 N",
+        "count": "0 组",
+        "rows": 1,
+        "msg": "",
+        "run": "▶ 自动扫描",
+        "getState": {
+          "F": 6,
+          "mode": "static",
+          "trials": 0,
+          "visible": true,
+          "sweeping": false,
+          "phase": 0.5,
+          "motionOffset": 0
+        }
+      },
+      "layout": {
+        "clientWidth": 380,
+        "scrollWidth": 380,
+        "bodyScrollWidth": 380,
+        "canvas": {
+          "w": 308,
+          "h": 520,
+          "top": 2028
+        },
+        "section": {
+          "w": 344
+        },
+        "cssH": "520px"
+      }
+    },
+    "reduce": {
+      "afterAccel": {
+        "F": "6.00 N",
+        "A": "6.00 N",
+        "B": "6.00 N",
+        "diff": "0.00 N",
+        "a": "2.00 m·s⁻²",
+        "state": "加速",
+        "dir": "A 拉 B 向左 · B 拉 A 向右",
+        "model": "轻质测力计",
+        "pill": "加速",
+        "caption": "加速：F_A = F_B = 6.00 N，差值 0.00 N",
+        "count": "0 组",
+        "rows": 1,
+        "msg": "",
+        "run": "▶ 自动扫描",
+        "getState": {
+          "F": 6,
+          "mode": "accelerating",
+          "trials": 0,
+          "visible": true,
+          "sweeping": false,
+          "phase": 0.7071067811865476,
+          "motionOffset": 0
+        }
+      },
+      "rafAccel": 0,
+      "afterRun": {
+        "F": "10.00 N",
+        "A": "10.00 N",
+        "B": "10.00 N",
+        "diff": "0.00 N",
+        "a": "2.00 m·s⁻²",
+        "state": "加速",
+        "dir": "A 拉 B 向左 · B 拉 A 向右",
+        "model": "轻质测力计",
+        "pill": "加速",
+        "caption": "加速：F_A = F_B = 10.00 N，差值 0.00 N",
+        "count": "0 组",
+        "rows": 1,
+        "msg": "",
+        "run": "↻ 重新扫描",
+        "getState": {
+          "F": 10,
+          "mode": "accelerating",
+          "trials": 0,
+          "visible": true,
+          "sweeping": false,
+          "phase": 0.7071067811865476,
+          "motionOffset": 0
+        }
+      },
+      "rafN": 0,
+      "btn": "↻ 重新扫描"
+    },
+    "initial": {
+      "tab": {
+        "on": "newton3",
+        "hash": "#newton3",
+        "display": "block",
+        "model": "1.0.0",
+        "view": true,
+        "canvas": true
+      },
+      "metrics": {
+        "F": "6.00 N",
+        "A": "6.00 N",
+        "B": "6.00 N",
+        "diff": "0.00 N",
+        "a": "0.00 m·s⁻²",
+        "state": "静止",
+        "dir": "A 拉 B 向左 · B 拉 A 向右",
+        "model": "轻质测力计",
+        "pill": "静止",
+        "caption": "静止：F_A = F_B = 6.00 N，差值 0.00 N",
+        "count": "0 组",
+        "rows": 1,
+        "msg": "",
+        "run": "▶ 自动扫描",
+        "getState": {
+          "F": 6,
+          "mode": "static",
+          "trials": 0,
+          "visible": true,
+          "sweeping": false,
+          "phase": 0.5,
+          "motionOffset": 0
+        }
+      },
+      "sticky": {
+        "parentIsBody": true,
+        "position": "fixed",
+        "w": 89,
+        "h": 30,
+        "left": 1326,
+        "top": 1087,
+        "cls": "lab-sticky collapsed",
+        "aria": "实验便签"
+      }
+    },
+    "states": {
+      "uniform": {
+        "F": "8.50 N",
+        "A": "8.50 N",
+        "B": "8.50 N",
+        "diff": "0.00 N",
+        "a": "0.00 m·s⁻²",
+        "state": "匀速",
+        "dir": "A 拉 B 向左 · B 拉 A 向右",
+        "model": "轻质测力计",
+        "pill": "匀速",
+        "caption": "匀速：F_A = F_B = 8.50 N，差值 0.00 N",
+        "count": "0 组",
+        "rows": 1,
+        "msg": "",
+        "run": "▶ 自动扫描",
+        "getState": {
+          "F": 8.5,
+          "mode": "uniform",
+          "trials": 0,
+          "visible": true,
+          "sweeping": false,
+          "phase": 0.7412999999999997,
+          "motionOffset": 4.3433999999999955
+        }
+      },
+      "accelerating": {
+        "F": "3.50 N",
+        "A": "3.50 N",
+        "B": "3.50 N",
+        "diff": "0.00 N",
+        "a": "2.00 m·s⁻²",
+        "state": "加速",
+        "dir": "A 拉 B 向左 · B 拉 A 向右",
+        "model": "轻质测力计",
+        "pill": "加速",
+        "caption": "加速：F_A = F_B = 3.50 N，差值 0.00 N",
+        "count": "0 组",
+        "rows": 1,
+        "msg": "",
+        "run": "▶ 自动扫描",
+        "getState": {
+          "F": 3.5,
+          "mode": "accelerating",
+          "trials": 0,
+          "visible": true,
+          "sweeping": false,
+          "phase": 0.8824999999999998,
+          "motionOffset": 5.018512499999995
+        }
+      },
+      "phaseA": 0.8824999999999998,
+      "phaseB": 1.2083049999999997,
+      "keyRight": {
+        "F": "3.60 N",
+        "A": "3.60 N",
+        "B": "3.60 N",
+        "diff": "0.00 N",
+        "a": "2.00 m·s⁻²",
+        "state": "加速",
+        "dir": "A 拉 B 向左 · B 拉 A 向右",
+        "model": "轻质测力计",
+        "pill": "加速",
+        "caption": "加速：F_A = F_B = 3.60 N，差值 0.00 N",
+        "count": "0 组",
+        "rows": 1,
+        "msg": "",
+        "run": "▶ 自动扫描",
+        "getState": {
+          "F": 3.6,
+          "mode": "accelerating",
+          "trials": 0,
+          "visible": true,
+          "sweeping": false,
+          "phase": 1.5199149999999992,
+          "motionOffset": -4.851331069949987
+        }
+      },
+      "pageUp": {
+        "F": "4.60 N",
+        "A": "4.60 N",
+        "B": "4.60 N",
+        "diff": "0.00 N",
+        "a": "2.00 m·s⁻²",
+        "state": "加速",
+        "dir": "A 拉 B 向左 · B 拉 A 向右",
+        "model": "轻质测力计",
+        "pill": "加速",
+        "caption": "加速：F_A = F_B = 4.60 N，差值 0.00 N",
+        "count": "0 组",
+        "rows": 1,
+        "msg": "",
+        "run": "▶ 自动扫描",
+        "getState": {
+          "F": 4.6,
+          "mode": "accelerating",
+          "trials": 0,
+          "visible": true,
+          "sweeping": false,
+          "phase": 1.7182199999999994,
+          "motionOffset": -7.570800568799995
+        }
+      },
+      "keyStatic": {
+        "F": "4.60 N",
+        "A": "4.60 N",
+        "B": "4.60 N",
+        "diff": "0.00 N",
+        "a": "0.00 m·s⁻²",
+        "state": "静止",
+        "dir": "A 拉 B 向左 · B 拉 A 向右",
+        "model": "轻质测力计",
+        "pill": "静止",
+        "caption": "静止：F_A = F_B = 4.60 N，差值 0.00 N",
+        "count": "0 组",
+        "rows": 1,
+        "msg": "",
+        "run": "▶ 自动扫描",
+        "getState": {
+          "F": 4.6,
+          "mode": "static",
+          "trials": 0,
+          "visible": true,
+          "sweeping": false,
+          "phase": 0.5,
+          "motionOffset": 0
+        }
+      },
+      "zero": {
+        "F": "0.00 N",
+        "A": "0.00 N",
+        "B": "0.00 N",
+        "diff": "0.00 N",
+        "a": "0.00 m·s⁻²",
+        "state": "静止",
+        "dir": "无拉力（F = 0）",
+        "model": "轻质测力计",
+        "pill": "静止",
+        "caption": "F = 0 N：两示数同时为 0 N，同时产生、同时消失",
+        "count": "0 组",
+        "rows": 1,
+        "msg": "",
+        "run": "▶ 自动扫描",
+        "getState": {
+          "F": 0,
+          "mode": "static",
+          "trials": 0,
+          "visible": true,
+          "sweeping": false,
+          "phase": 0.5,
+          "motionOffset": 0
+        }
+      },
+      "dragged": {
+        "F": "7.00 N",
+        "A": "7.00 N",
+        "B": "7.00 N",
+        "diff": "0.00 N",
+        "a": "0.00 m·s⁻²",
+        "state": "静止",
+        "dir": "A 拉 B 向左 · B 拉 A 向右",
+        "model": "轻质测力计",
+        "pill": "静止",
+        "caption": "静止：F_A = F_B = 7.00 N，差值 0.00 N",
+        "count": "0 组",
+        "rows": 1,
+        "msg": "",
+        "run": "▶ 自动扫描",
+        "getState": {
+          "F": 7,
+          "mode": "static",
+          "trials": 0,
+          "visible": true,
+          "sweeping": false,
+          "phase": 0.5,
+          "motionOffset": 0
+        }
+      },
+      "recorded": {
+        "F": "8.50 N",
+        "A": "8.50 N",
+        "B": "8.50 N",
+        "diff": "0.00 N",
+        "a": "0.00 m·s⁻²",
+        "state": "匀速",
+        "dir": "A 拉 B 向左 · B 拉 A 向右",
+        "model": "轻质测力计",
+        "pill": "匀速",
+        "caption": "匀速：F_A = F_B = 8.50 N，差值 0.00 N",
+        "count": "2 组",
+        "rows": 2,
+        "msg": "",
+        "run": "▶ 自动扫描",
+        "getState": {
+          "F": 8.5,
+          "mode": "uniform",
+          "trials": 2,
+          "visible": true,
+          "sweeping": false,
+          "phase": 0.8332499999999992,
+          "motionOffset": 5.998499999999985
+        }
+      },
+      "tableText": "1\t加速\t2.00\t4.20\t4.20\t0.00\t加速 · 两测力计示数相等：F_A = F_B = 4.20 N；A 拉 B 向左、B 拉 A 向右，沿同一直线\n2\t匀速\t0.00\t8.50\t8.50\t0.00\t匀速 · 两测力计示数相等：F_A = F_B = 8.50 N；A 拉 B 向左、B 拉 A 向右，沿同一直线",
+      "csv": {
+        "hasBlob": true,
+        "size": 382,
+        "text": "次数,运动状态,加速度a/(m·s^-2),测力计A示数/N,测力计B示数/N,差值|F_A-F_B|/N,说明\r\n1,加速,2.00,4.20,4.20,0.00,加速 · 两测力计示数相等：F_A = F_B = 4.20 N；A 拉 B 向左、B 拉 A 向右，沿同一直线\r\n2,匀速,0.00,8.50,8.50,0.00,匀速 · 两测力计示数相等：F_A = F_B = 8.50 N；A 拉 B 向左、B 拉 A 向右，沿同一直线",
+        "msg": "已导出 CSV：2 组数据。"
+      },
+      "saved": {
+        "nbCount": 1,
+        "nbLast": {
+          "time": "2027/1/2 18:04:53",
+          "lab": "物理",
+          "experiment": "探究作用力与反作用力的关系",
+          "summary": "对拉拉力 F=8.50 N，状态=匀速（a=0.00 m·s⁻²）；A 示数=8.50 N，B 示数=8.50 N，差值=0.00 N；记录 2 组"
+        },
+        "brCount": 1,
+        "brLast": {
+          "time": "2027-01-02T10:04:53.225Z",
+          "source": "phy-newton3",
+          "subject": "phy",
+          "stationId": "mech",
+          "experiment": "用弹簧测力计探究作用力和反作用力的关系",
+          "summary": "对拉拉力 F=8.50 N，状态=匀速（a=0.00 m·s⁻²）；A 示数=8.50 N，B 示数=8.50 N，差值=0.00 N；记录 2 组"
+        },
+        "msg": "已保存：记录 2 组 · 记录本✓ · 全真数据桥✓（来源「作用力与反作用力」· 力学实验区）。",
+        "count": "2 组"
+      },
+      "reset": {
+        "F": "6.00 N",
+        "A": "6.00 N",
+        "B": "6.00 N",
+        "diff": "0.00 N",
+        "a": "0.00 m·s⁻²",
+        "state": "静止",
+        "dir": "A 拉 B 向左 · B 拉 A 向右",
+        "model": "轻质测力计",
+        "pill": "静止",
+        "caption": "静止：F_A = F_B = 6.00 N，差值 0.00 N",
+        "count": "2 组",
+        "rows": 2,
+        "msg": "",
+        "run": "▶ 自动扫描",
+        "getState": {
+          "F": 6,
+          "mode": "static",
+          "trials": 2,
+          "visible": true,
+          "sweeping": false,
+          "phase": 0.5,
+          "motionOffset": 0
+        }
+      }
+    },
+    "scan": {
+      "running": {
+        "sweeping": true,
+        "F": 6.8,
+        "btn": "⏸ 暂停扫描",
+        "pressed": "true"
+      },
+      "paused": {
+        "F": "6.80 N",
+        "A": "6.80 N",
+        "B": "6.80 N",
+        "diff": "0.00 N",
+        "a": "0.00 m·s⁻²",
+        "state": "静止",
+        "dir": "A 拉 B 向左 · B 拉 A 向右",
+        "model": "轻质测力计",
+        "pill": "静止",
+        "caption": "静止：F_A = F_B = 6.80 N，差值 0.00 N",
+        "count": "2 组",
+        "rows": 2,
+        "msg": "",
+        "run": "▶ 自动扫描",
+        "getState": {
+          "F": 6.8,
+          "mode": "static",
+          "trials": 2,
+          "visible": true,
+          "sweeping": false,
+          "phase": 0.5,
+          "motionOffset": 0
+        }
+      }
+    }
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pass": true
+}

@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="phy-circuit.css">
     <link rel="stylesheet" href="phy-pendulum.css">
     <link rel="stylesheet" href="phy-friction.css">
+    <link rel="stylesheet" href="phy-newton3.css">
 <link rel="stylesheet" href="phy-equilibrium.css">
 <link rel="stylesheet" href="phy-lens.css">
 <link rel="stylesheet" href="phy-em.css">
@@ -72,6 +73,7 @@
         <button class="subtab on" data-phy="incline" role="tab" aria-selected="true">斜面小车</button>
         <button class="subtab" data-phy="spring" role="tab" aria-selected="false">探究弹簧形变</button>
         <button class="subtab" data-phy="friction" role="tab" aria-selected="false">静摩擦力随拉力变化</button>
+        <button class="subtab" data-phy="newton3" role="tab" aria-selected="false">作用力与反作用力 · 测力计对拉</button>
         <button class="subtab" data-phy="projectile" role="tab" aria-selected="false">探究平抛运动</button>
         <button class="subtab" data-phy="circuit" role="tab" aria-selected="false">电路 · 欧姆定律</button>
         <button class="subtab" data-phy="pendulum" role="tab" aria-selected="false">单摆测重力加速度</button>
@@ -457,7 +459,76 @@
           <div class="card soft fr-conc-card"><h3 style="margin:0 0 6px">实验结论</h3><p class="note" id="frConclusion">—</p></div>
         </div>
       </div>
-      <p class="footer-note">模型说明：水平面上的物块，正压力 N = mg（g = 9.8 m·s⁻²）；滑动前静摩擦力与拉力等大反向（f_s = F），拉力达到最大静摩擦 f_max = μ_s N 时物块开始滑动，滑动后取 f_k = μ_k N 且与拉力大小无关；忽略弹簧测力计与物块的质量、空气阻力。滑动阶段的位移动画放慢并循环，只作状态示意。</p>
+      <p class="footer-note">模型说明：两只轻质弹簧测力计挂钩相连水平对拉，忽略测力计质量；A 拉 B 与 B 拉 A 等大、反向、共线，分别作用在两个测力计上，同时产生、同时消失，性质都是弹力。静止、匀速、加速三种状态下两示数始终相等；实际测力计有质量，极快加速时两示数会有极微小差异，高中阶段按理想轻质测力计处理。F = 0 时两示数同时为 0，说明作用力与反作用力同时消失。</p>
+    </div>
+    <div id="phy-newton3" style="display:none">
+      <div class="workflow" id="n3Flow" aria-label="探究作用力与反作用力的关系实验流程">
+        <span class="flow-step on"><b>1</b>两只测力计校零后挂钩相连，平放或竖直对拉</span>
+        <span class="flow-step"><b>2</b>改变对拉拉力，同时读 A、B 两示数并比较</span>
+        <span class="flow-step"><b>3</b>在静止、匀速、加速三种状态下重复读数</span>
+        <span class="flow-step"><b>4</b>记录多组数据，验证等大、反向、共线、异体</span>
+        <span class="flow-step"><b>5</b>导出 CSV，保存到记录本与全真数据桥</span>
+      </div>
+      <div class="apparatus-bar" aria-label="探究作用力与反作用力的关系实验器材">
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="4" y="7" width="28" height="10" rx="2" fill="none"/><path d="M8 10 L28 10 M12 7 L12 11 M17 7 L17 11 M22 7 L22 11" fill="none"/><path d="M32 12 L38 12" fill="none"/></svg><b>弹簧测力计 A</b>·0～10 N</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="8" y="7" width="28" height="10" rx="2" fill="none"/><path d="M12 10 L32 10 M18 7 L18 11 M23 7 L23 11 M28 7 L28 11" fill="none"/><path d="M2 12 L8 12" fill="none"/></svg><b>弹簧测力计 B</b>·0～10 N</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><circle cx="17" cy="12" r="5" fill="none"/><circle cx="23" cy="12" r="5" fill="none"/></svg><b>挂钩相连</b>·对拉</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M6 18 L34 18 M12 18 L20 6 L28 18" fill="none"/></svg><b>轻质模型</b>·质量不计</span>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <div class="canvas-wrap n3-canvas-wrap">
+            <canvas id="n3Canvas" width="760" height="390" tabindex="0" aria-label="探究作用力和反作用力的关系交互实验：两只弹簧测力计 A、B 挂钩相连水平对拉，A 在左、B 在右；测力计上方箭头分别显示 B 拉 A 向右、A 拉 B 向左，两箭头等长反向；右侧面板并列显示 A、B 两测力计示数与差值，并核验等大、反向、共线、异体、同时、同性质六要素；可切换静止、匀速、加速三种状态，在画布上左右拖动或聚焦后用方向键改变对拉拉力，按 1、2、3 切换运动状态，Home 归零、End 到 10 N，也可自动扫描、记录测量表并导出 CSV"></canvas>
+            <div class="legend n3-legend">
+              <span><i class="n3-key"></i>B 拉 A（作用在 A）</span>
+              <span><i class="n3-key n3-key-b"></i>A 拉 B（作用在 B）</span>
+              <span><i class="n3-key n3-key-pair"></i>挂钩相连 · 同时产生/消失</span>
+            </div>
+          </div>
+          <p class="sci-figcaption"><b>图 1 · 测力计对拉与六要素核验</b><span id="n3Caption">—</span></p>
+          <div class="metrics n3-metrics">
+            <div class="metric"><span>钩间对拉拉力 F</span><b id="n3MF">6.00 N</b></div>
+            <div class="metric"><span>测力计 A 示数</span><b id="n3MAreading">6.00 N</b></div>
+            <div class="metric"><span>测力计 B 示数</span><b id="n3MBreading">6.00 N</b></div>
+            <div class="metric"><span>差值 |F_A − F_B|</span><b id="n3MDiff">0.00 N</b></div>
+            <div class="metric"><span>加速度 a</span><b id="n3MA">0.00 m·s⁻²</b></div>
+            <div class="metric"><span>运动状态</span><b id="n3MState">静止</b></div>
+            <div class="metric"><span>两力方向</span><b id="n3MDir">A 拉 B 向左 · B 拉 A 向右</b></div>
+            <div class="metric"><span>模型</span><b id="n3MModel">轻质测力计</b></div>
+          </div>
+          <div class="n3-actions">
+            <button class="btn primary" id="n3Run" type="button" aria-pressed="false">▶ 自动扫描</button>
+            <button class="btn" id="n3Reset" type="button">复位</button>
+            <button class="btn" id="n3Record" type="button">记录一组数据</button>
+            <button class="btn small" id="n3Csv" type="button">导出 CSV</button>
+            <button class="btn small" id="n3Save" type="button">保存到记录本</button>
+            <a class="btn small" id="n3FullLink" href="全真实验室.html#station-mech">去全真实验室看记录</a>
+          </div>
+          <p class="note" id="n3SaveMsg" role="status">保存后同时写入实验记录本与全真数据桥（来源「作用力与反作用力」· 力学实验区）。</p>
+          <div class="card soft n3-trials">
+            <div class="n3-trials-head"><h3>测量记录</h3><span class="pill" id="n3Count">0 组</span></div>
+            <div class="table-wrap">
+              <table class="n3-trial-table">
+                <thead><tr><th>次数</th><th>运动状态</th><th>加速度 a / (m·s⁻²)</th><th>A 示数 / N</th><th>B 示数 / N</th><th>差值 / N</th><th>说明</th></tr></thead>
+                <tbody id="n3Rows"><tr><td colspan="7" class="note">切换静止、匀速、加速三种状态，分别点击“记录一组数据”，比较 A、B 两测力计示数与差值。</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>运动状态与拉力</h2><span class="pill" id="n3State">静止</span></div>
+          <div class="n3-states" role="group" aria-label="选择运动状态">
+            <button class="btn on" type="button" data-n3-state="static" aria-pressed="true">静止</button>
+            <button class="btn" type="button" data-n3-state="uniform" aria-pressed="false">匀速</button>
+            <button class="btn" type="button" data-n3-state="accelerating" aria-pressed="false">加速</button>
+          </div>
+          <div class="control"><label><span>钩间对拉拉力 F（两测力计读数）</span><b id="n3FVal">6.00 N</b></label><input type="range" id="n3F" min="0" max="10" step="0.1" value="6" aria-label="钩间对拉拉力 F"></div>
+          <p class="note n3-hint" id="n3Hint">把两只弹簧测力计校零后挂钩相连，改变对拉拉力并同时读两示数；切换静止、匀速、加速三种状态重复读数。可直接在画布上左右拖动改拉力，聚焦画布后用 ←/→ 微调，按 1/2/3 切换运动状态。</p>
+          <div class="card soft n3-formula-card"><h3 style="margin:0 0 6px">实时计算</h3><p class="note n3-formula" id="n3Formula">—</p></div>
+          <div class="card soft n3-conc-card"><h3 style="margin:0 0 6px">实验结论</h3><p class="note" id="n3Conclusion">—</p></div>
+        </div>
+      </div>
+      <p class="footer-note">模型说明：两只轻质弹簧测力计挂钩相连水平对拉，忽略测力计质量；A 拉 B 与 B 拉 A 等大、反向、共线，分别作用在两个测力计上，同时产生、同时消失，性质都是弹力。静止、匀速、加速三种状态下两示数始终相等；实际测力计有质量，极快加速时两示数会有极微小差异，高中阶段按理想轻质测力计处理。F = 0 时两示数同时为 0，说明作用力与反作用力同时消失。</p>
     </div>
   <div id="phy-projectile" style="display:none">
       <div class="workflow" id="projFlow" aria-label="平抛运动实验流程">
@@ -2240,6 +2311,8 @@
 <script src="lab-particle-link.js"></script>
 <script src="phy-friction.js"></script>
 <script src="phy-friction-view.js"></script>
+<script src="phy-newton3.js"></script>
+<script src="phy-newton3-view.js"></script>
 <script src="phy-basics.js"></script>
 <script src="lab-boot.js"></script>
 <script src="phy-projectile.js"></script>

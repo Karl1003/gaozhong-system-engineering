@@ -171,12 +171,12 @@ test('视图 DOM 契约、键盘/拖动/减少动态与数据去向', () => {
   return 'DOM id ' + new Set(ids).size + ' 项全命中 · 键盘拖拽/reduce/rAF 门控/记录本+数据桥+CSV 均在';
 });
 
-test('共享登记链：数据桥 1.22、单位 1.17（50 单位/20 配方）、流程 5 步、教练题与 host', () => {
-  assert.strictEqual(B.VERSION, '1.22.0');
+test('共享登记链：数据桥 1.23、单位 1.18（50 单位/21 配方）、流程 5 步、教练题与 host', () => {
+  assert.strictEqual(B.VERSION, '1.23.0');
   assert.strictEqual(B.sourceLabel('phy-friction'), '静摩擦力');
   assert.strictEqual(B.SOURCE_COLORS['phy-friction'], '#fb923c');
-  assert.strictEqual(U.version, '1.17.0');
-  assert.strictEqual(U.unitsOf('phy').length, 50); assert.strictEqual(U.recipesOf('phy').length, 20);
+  assert.strictEqual(U.version, '1.18.0');
+  assert.strictEqual(U.unitsOf('phy').length, 50); assert.strictEqual(U.recipesOf('phy').length, 21);
   const r = U.recipesOf('phy').find(x => x.id === 'phy-friction');
   assert(r && r.linkTab === 'friction' && r.name.includes('静摩擦力'));
   assert.strictEqual(U.match('phy-friction', { 'phy-block': 1, 'phy-spring-scale': 1, 'phy-board': 1, 'phy-weight': 2 }).ok, true);
@@ -196,7 +196,7 @@ test('共享登记链：数据桥 1.22、单位 1.17（50 单位/20 配方）、
   assert.strictEqual(U.stationFor, undefined);
   const uview = fs.readFileSync(path.join(LAB, 'lab-units-view.js'), 'utf8');
   assert(uview.includes("recipe.linkTab==='friction') return 'mech'"));
-  return 'Bridge 1.22.0 / Units 1.17.0（50/20）/ 流程 5 步 / PREDICT 4 选 1 / 工位 mech';
+  return 'Bridge 1.23.0 / Units 1.18.0（50/21）/ 流程 5 步 / PREDICT 4 选 1 / 工位 mech';
 });
 
 console.log('\ncheck-phy-friction: ' + pass + ' pass' + (process.exitCode ? ', FAIL' : ', ALL PASS'));

@@ -1,0 +1,94 @@
+{
+  "stage": "接力 38 · 必修一 P0 物理实验 WL-29「用弹簧测力计探究作用力和反作用力的关系」交互演示（PhyNewton3）",
+  "date": "2027-01-02",
+  "summary": "新增物理交互实验 PhyNewton3 v1.0.0（模型 160 行 + 视图 582 行 + 样式 46 行），挂载物理演示页 #newton3，对应 B6 W1 目录提案卡 WL-29；以两只轻质弹簧测力计挂钩对拉演示作用力与反作用力：静止、匀速、加速三状态两示数恒等（差值 0.00 N）、等大/反向/共线/异体/同时/同性质六要素核验、F=0 同时归零、画布拖动与键盘微调、自动扫描、测量表/CSV、记录本与全真数据桥互通；数据桥 1.23.0、最小单位 1.18.0（物理 50 单位/21 配方）、流程 phy:newton3 5 步、教练 LABS/PREDICT 同步。",
+  "module": {
+    "id": "phy-newton3",
+    "name": "用弹簧测力计探究作用力和反作用力的关系",
+    "hashRoute": "#newton3",
+    "model": "phy-newton3.js（PhyNewton3Model，UMD，无注释，160 行）",
+    "view": "phy-newton3-view.js（PhyNewton3，582 行，无注释）",
+    "style": "phy-newton3.css（46 行，无 !important）",
+    "physics": {
+      "range": "0–10 N，步进 0.1 N，两只轻质弹簧测力计",
+      "default": { "F": 6.0, "mode": "static", "a": 0, "v": 0 },
+      "states": "静止 static（a=0）/ 匀速 uniform（a=0，v=0.60 m·s⁻¹）/ 加速 accelerating（a=2.00 m·s⁻²）；轻质模型下三状态 readingA=readingB=F、diff=0",
+      "defaultValues": { "readingA": 6.0, "readingB": 6.0, "diff": 0.0, "a": 0, "state": "静止", "dir": "A 拉 B 向左 · B 拉 A 向右" },
+      "zero": "F=0 时两示数同时为 0.00 N、差值 0.00 N，方向显示「无拉力（F = 0）」，说明作用力与反作用力同时消失",
+      "sixElements": ["等大 F_A = F_B", "反向 方向相反", "共线 同一直线", "异体 分别作用 A、B", "同时 同时产生、消失", "同性质 都是弹力"],
+      "idealNote": "实际测力计有质量，极快加速时两示数会有极微小差异，高中阶段按理想轻质测力计处理"
+    },
+    "interactions": ["画布舞台区指针左右拖动改拉力 F（0–10 N，步进 0.1 N）", "画布键盘 Arrow ±0.1 N / PageUp·Down ±1 N / Home 0 / End 10 / 1·2·3 切三状态", "自动扫描 8 s 0→10 N（sweepRaw 连续累积，reduce 直接跳 10 N 且不启动 rAF）", "三状态按钮与 F 滑杆", "记录一组数据（上限 40 组）、导出 CSV、保存到记录本与全真数据桥", "三状态位移动画 uniform ±9 px / accelerating 平方曲线 ±9 px，reduce 位移 0 且不启 rAF"]
+  },
+  "wiring": {
+    "物理演示.html": "样式 link；子标签 data-phy=newton3（friction 后）；#phy-newton3 完整静态区块（5 步流程/4 器材/画布/8 指标/动作/三状态按钮+F 滑杆/公式/结论/轻质说明）；脚本顺序 phy-friction.js → phy-friction-view.js → phy-newton3.js → phy-newton3-view.js → phy-basics.js",
+    "phy-basics.js": "切页显示 #phy-newton3、onHide/onShow 调用 PhyNewton3",
+    "plugin.json": "hashRoutes 物理演示.html 增 #newton3（契约机检）",
+    "lab-data-bridge.js": "1.23.0：SOURCE_LABELS/SOURCE_COLORS/TERMINAL_SOURCE_LABELS 增 phy-newton3（作用力与反作用力 / #c084fc），TERMINAL_DEMO_LINKS 回跳 物理演示.html#newton3",
+    "lab-units.js": "1.18.0：新增 phy-newton3 配方（两只弹簧测力计 ×2，linkTab=newton3，物理 50 单位 / 21 配方）",
+    "lab-units-view.js": "newton3 配方映射力学工位 mech",
+    "lab-procedures-phy.js": "phy:newton3 5 步（t/do/why/trap 齐全，物理 23 流程）",
+    "lab-coach-data.js": "LABS 增 phy:newton3 host #phy-newton3 .canvas-wrap；PREDICT 增 4 选 1 题（答案索引 0）"
+  },
+  "files": {
+    "zones/lab/phy-newton3.js": { "new": true, "lines": 160, "blob": "eb6a374e3741499476dbf5e5feb01d11b56c542d" },
+    "zones/lab/phy-newton3-view.js": { "new": true, "lines": 582, "blob": "4ae734f494c15eb68e4d26fcc8169d0c4c85dc11" },
+    "zones/lab/phy-newton3.css": { "new": true, "lines": 46, "blob": "a01a666fe20f0c640ef9344a789f684dc44553a4" },
+    "zones/lab/物理演示.html": { "lines": 2395, "blob": "753c4bff" },
+    "zones/lab/phy-basics.js": { "lines": 571, "blob": "a13767b7", "cleanNote": "HEAD + newton3 三处挂钩；工作树混有并行线 hash pushState 与 sensor 重排，提交用 clean blob" },
+    "zones/lab/lab-data-bridge.js": { "lines": 702, "blob": "cdf66bc5", "cleanNote": "HEAD + 1.23 标签/配色/终端标签/回跳；工作树混有并行线去注释，提交用 clean blob" },
+    "zones/lab/lab-units.js": { "lines": 583, "blob": "ee64ef8d", "cleanNote": "HEAD + 1.18/newton3 配方；工作树混有并行线去注释与缩进改动，提交用 clean blob" },
+    "zones/lab/lab-units-view.js": { "lines": 391, "blob": "f89365f6", "cleanNote": "HEAD + newton3→mech；工作树混有并行线去注释，提交用 clean blob" },
+    "zones/lab/lab-procedures-phy.js": { "lines": 366, "blob": "cf97ba21" },
+    "zones/lab/lab-coach-data.js": { "lines": 300, "blob": "048b377d" },
+    "zones/lab/plugin.json": { "lines": 1578, "blob": "7668acbd" },
+    "contracts/lab-modules.json": { "lines": 2716, "blob": "490d8647", "cleanNote": "HEAD + updated/ suite lab-phy-newton3/2 条 support；剔除并行线 legacy 棘轮改动（math-lab 4014、lab-coach 1335 保持 HEAD）" },
+    "scripts/check-phy-newton3.cjs": { "new": true, "lines": 191, "blob": "8c9afa74", "cases": 11 },
+    "scripts/check-lab-a11y.cjs": { "cases": 16, "blob": "16e8119e" },
+    "scripts/check-lab-data-bridge.cjs": { "cases": 33, "blob": "89003cac" },
+    "scripts/check-lab-units.cjs": { "cases": 85, "blob": "a378b92a" },
+    "scripts/check-phy-ampere.cjs": { "blob": "14b97233" },
+    "scripts/check-phy-comm.cjs": { "blob": "52920418" },
+    "scripts/check-phy-cyclo.cjs": { "blob": "88539502" },
+    "scripts/check-phy-friction.cjs": { "blob": "2801cb37" },
+    "scripts/check-phy-mass.cjs": { "blob": "942604ff" },
+    "scripts/check-phy-osc.cjs": { "blob": "4d6133a1" },
+    "scripts/check-phy-resonance.cjs": { "blob": "669bfcbf" },
+    "scripts/check-phy-selector.cjs": { "blob": "7a965cc6" },
+    "scripts/check-phy-sensor.cjs": { "blob": "578973e9" },
+    "scripts/check-phy-spectrum.cjs": { "blob": "e0e83b81" }
+  },
+  "checks": {
+    "check-phy-newton3": { "pass": true, "cases": 11 },
+    "check-lab-contract": { "pass": true, "modules": 106, "support": 91, "pages": 19, "runtime": 231, "legacy": 5 },
+    "check-lab-data-bridge": { "pass": true, "cases": 33 },
+    "check-lab-units": { "pass": true, "cases": 85, "physUnits": 50, "physRecipes": 21 },
+    "check-lab-a11y": { "pass": true, "cases": 16 },
+    "stagedTree": { "total": 46, "failed": 0, "note": "D:/Temp/r38/staged = HEAD(5c9b2bd4) + 21 份 clean 版本 + 4 份新增文件（clean-blobs-manifest.json / clean-blobs-hashes.json）" }
+  },
+  "smoke": {
+    "script": "smoke-r38.mjs",
+    "worktree": { "result": "result/r38-smoke.json", "pass": true, "errors": { "exceptions": [], "consoleErrors": [], "logErrors": [] } },
+    "stagedTree": { "result": "staged-check/result/r38-smoke.json", "pass": true, "errors": { "exceptions": [], "consoleErrors": [], "logErrors": [] } },
+    "screenshots": ["r38-newton3-1440.png", "r38-newton3-accelerate-1440.png", "r38-newton3-zero-1440.png", "r38-newton3-390.png", "r38-newton3-390-canvas.png", "r38-newton3-reduce-1440.png"],
+    "verified": ["#newton3 深链路由与静态区块显示", "默认 F=6.00 N，A/B 示数 6.00 N、差值 0.00 N、静止、a=0.00 m·s⁻²，方向 A 拉 B 向左 · B 拉 A 向右", "匀速 F=8.50 N：A=B=8.50 N、a=0.00 m·s⁻²、差值 0.00 N", "加速 F=3.50 N：A=B=3.50 N、a=2.00 m·s⁻²、差值 0.00 N，rAF 相位推进", "画布键盘 ArrowRight 3.5→3.6 N、PageUp→4.6 N、按键 1 切静止", "Home 到 F=0：两示数 0.00 N、差值 0.00 N、方向「无拉力（F = 0）」、说明含同时产生同时消失", "画布舞台 70% 拖动 → F=7.00 N，A/B 均为 7.00 N", "记录两组（加速 4.20 N、匀速 8.50 N）→ 表 2 行 2 组；CSV 382 字节，7 列表头与两行 4.20,4.20,0.00 / 8.50,8.50,0.00", "保存写入 LabNotebook 1 条与 LabDataBridge 1 条 source=phy-newton3/station=mech，提示来源「作用力与反作用力」·力学实验区", "复位回 F=6.00 N / 静止并保留 2 组测量记录", "自动扫描启动 sweeping=true / 按钮「⏸ 暂停扫描」/aria-pressed=true 且 F 从 6.0 推进到 6.9，再次点击暂停", "390 宽 client=scroll=body=380，画布 308×520，无横向溢出", "reduce 加速切换 rAF=0、motionOffset=0；reduce 自动扫描直接跳到 F=10.00 N、A=B=10.00 N、差值 0.00 N、rAF=0", "#labSticky 为 body 级 fixed 89×30 收起胶囊"]
+  },
+  "keyValues": {
+    "default": { "F": "6.00 N", "A": "6.00 N", "B": "6.00 N", "diff": "0.00 N", "a": "0.00 m·s⁻²", "state": "静止" },
+    "uniform": { "F": "8.50 N", "A": "8.50 N", "B": "8.50 N", "diff": "0.00 N", "a": "0.00 m·s⁻²", "state": "匀速" },
+    "accelerating": { "F": "3.50 N", "A": "3.50 N", "B": "3.50 N", "diff": "0.00 N", "a": "2.00 m·s⁻²", "state": "加速" },
+    "zero": { "F": "0.00 N", "A": "0.00 N", "B": "0.00 N", "diff": "0.00 N", "dir": "无拉力（F = 0）" },
+    "sticky": { "position": "fixed", "parentIsBody": true, "w": 89, "h": 30, "cls": "lab-sticky collapsed" },
+    "narrow390": { "clientWidth": 380, "scrollWidth": 380, "bodyScrollWidth": 380, "canvas": "308×520" },
+    "reduce": { "accelRafN": 0, "motionOffset": 0, "runRafN": 0, "F": "10.00 N", "A": "10.00 N", "B": "10.00 N", "diff": "0.00 N", "sweeping": false }
+  },
+  "cleanBlobs": {
+    "manifest": "clean-blobs-manifest.json",
+    "hashes": "clean-blobs-hashes.json",
+    "mixedFiles": ["lab-data-bridge.js", "lab-units.js", "lab-units-view.js", "phy-basics.js", "contracts/lab-modules.json"],
+    "note": "5 个共享文件工作树含并行线未提交改动，提交时以 clean blob cacheinfo 入 index；其余 16 个修改文件工作树即本线净改动；4 个新增文件直接入 index"
+  },
+  "packaged": false,
+  "deployed": false,
+  "overwrittenInstall": false
+}

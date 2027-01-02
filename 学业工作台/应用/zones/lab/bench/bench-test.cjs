@@ -583,7 +583,7 @@ const solvers = {
   'chem-hood-mix': (def, S) => { A(def, S, 'b_naclo', 'pour'); A(def, S, 'b_hcl', 'pour'); A(def, S, 'rod', 'stir'); const r = rec(def, S); if (!r.exp.includes('次氯酸盐')) throw new Error('wrong reaction ' + r.exp); },
   'chem-bench-electro': (def, S) => { A(def, S, 'b_h2so4', 'pour'); A(def, S, 'el_zn', 'insert'); A(def, S, 'el_cu', 'insert'); A(def, S, 'galvo', 'connect'); const r = rec(def, S); if (!r.ok) throw new Error('electro should deflect'); },
   'chem-bench-plating': (def, S) => { A(def, S, 'b_cuso4', 'pour'); A(def, S, 'el_nail', 'insert'); A(def, S, 'el_cu', 'insert'); A(def, S, 'power', 'toggle'); const r = rec(def, S); if (!r.ok) throw new Error('plating should ok'); },
-  'chem-bench-electrolysis': (def, S) => { A(def, S, 'b_cucl2', 'pour'); const r1 = A(def, S, 'el_pos', 'insert'), r2 = A(def, S, 'el_neg', 'insert'); if (!r1 || r1.tone !== 'ok' || !r2 || r2.tone !== 'ok' || !O(S, 'el_pos').data.in || !O(S, 'el_neg').data.in) throw new Error('electrode insert failed'); if (O(S, 'beaker').data.liquidColor.join() !== '58,142,178') throw new Error('CuCl2 color wrong'); A(def, S, 'power', 'toggle'); if (!O(S, 'power').data.on || !O(S, 'el_pos').data.bubbles || !O(S, 'el_neg').data.coated || O(S, 'beaker').data.liquidColor[0] !== 198) throw new Error('electrolysis power failed'); const rp = D(def, S, 'paper', 'el_pos'); if (!rp || !rp.handled || !O(S, 'paper').data.blue || !S.flags.tested || O(S, 'paper').x >= O(S, 'el_pos').x) throw new Error('test paper failed ' + (rp && rp.msg)); if (!def.phenomenon(S).some(p => p.uid === 'el_pos' && /Cl₂/.test(p.text)) || !def.phenomenon(S).some(p => p.uid === 'paper' && /变蓝/.test(p.text))) throw new Error('Cl2 phenomena missing'); const r = rec(def, S); if (!r.sum.includes('CuCl₂') || !r.sum.includes('Cu + Cl₂↑') || !r.sum.includes('淀粉碘化钾')) throw new Error('electrolysis result wrong ' + r.sum); },
+  'chem-bench-electrolysis': (def, S) => { A(def, S, 'b_cucl2', 'pour'); const am0 = O(S, 'ammeter'); if (!am0 || am0.model !== 'meterBox' || am0.data.kind !== 'A' || am0.data.angle !== 0) throw new Error('ammeter initial state wrong'); if (!def.readouts(S).some(x => /电流表/.test(x.label) && /0\.00 A/.test(x.value))) throw new Error('ammeter readout missing'); const r1 = A(def, S, 'el_pos', 'insert'), r2 = A(def, S, 'el_neg', 'insert'); if (!r1 || r1.tone !== 'ok' || !r2 || r2.tone !== 'ok' || !O(S, 'el_pos').data.in || !O(S, 'el_neg').data.in) throw new Error('electrode insert failed'); if (O(S, 'beaker').data.liquidColor.join() !== '58,142,178') throw new Error('CuCl2 color wrong'); A(def, S, 'power', 'toggle'); if (!O(S, 'power').data.on || !O(S, 'el_pos').data.bubbles || !O(S, 'el_neg').data.coated || O(S, 'beaker').data.liquidColor[0] !== 198) throw new Error('electrolysis power failed'); if (O(S, 'ammeter').data.angle !== 32 || !def.readouts(S).some(x => /电流表/.test(x.label) && x.value === '0.32 A')) throw new Error('ammeter running readout wrong'); if (def.result(S) != null) throw new Error('result should wait for power off'); const rTakeOn = A(def, S, 'el_neg', 'takeOut'); if (!rTakeOn || rTakeOn.tone !== 'warn' || !O(S, 'el_neg').data.in) throw new Error('takeOut while power on should reject'); const rInsOn = A(def, S, 'el_pos', 'insert'); if (!rInsOn || rInsOn.tone !== 'warn') throw new Error('insert while power on should reject'); const rp = D(def, S, 'paper', 'el_pos'); if (!rp || !rp.handled || !O(S, 'paper').data.blue || !S.flags.tested || O(S, 'paper').x >= O(S, 'el_pos').x) throw new Error('test paper failed ' + (rp && rp.msg)); if (!def.phenomenon(S).some(p => p.uid === 'el_pos' && /Cl₂/.test(p.text)) || !def.phenomenon(S).some(p => p.uid === 'paper' && /变蓝/.test(p.text)) || !def.phenomenon(S).some(p => p.uid === 'ammeter' && /0\.32 A/.test(p.text))) throw new Error('electrolysis phenomena missing'); const off = A(def, S, 'power', 'toggle'); if (!off || off.tone !== 'ok' || O(S, 'power').data.on || O(S, 'ammeter').data.angle !== 0 || O(S, 'el_neg').data.coated !== true || O(S, 'el_pos').data.bubbles !== false) throw new Error('power off observe state wrong'); if (!S.flags.tested || !def.steps[4].done(S)) throw new Error('power off step not done'); if (!def.readouts(S).some(x => /电流表/.test(x.label) && /0\.00 A/.test(x.value))) throw new Error('ammeter off readout wrong'); if (!def.phenomenon(S).some(p => p.uid === 'ammeter' && /回零/.test(p.text))) throw new Error('ammeter off phenomenon missing'); const r = rec(def, S); if (!r.sum.includes('CuCl₂') || !r.sum.includes('Cu + Cl₂↑') || !r.sum.includes('淀粉碘化钾') || !r.sum.includes('0.32 A')) throw new Error('electrolysis result wrong ' + r.sum); },
   'chem-bench-waterbath': (def, S) => { for (let i = 0; i < 5; i++) A(def, S, 'bath', 'temp'); if (O(S, 'bath').data.temp !== 37) throw new Error('temp not 37: ' + O(S, 'bath').data.temp); A(def, S, 'bath', 'run'); D(def, S, 'iodine', 'bath'); const r = rec(def, S); if (!r.ok) throw new Error('37C should not turn blue'); },
   'chem-hood-ester': (def, S) => { A(def, S, 'b_ethanol', 'add'); A(def, S, 'chips', 'add'); A(def, S, 'b_h2so4', 'add'); A(def, S, 'b_ch3cooh', 'add'); A(def, S, 'delivery', 'up'); A(def, S, 'lamp', 'heat'); rec(def, S); if (!O(S, 'receiver').data.oil) throw new Error('no oil layer'); },
   'chem-instrument-ph': (def, S) => { A(def, S, 'b_hcl', 'pour'); A(def, S, 'electrode', 'toBuffer'); A(def, S, 'meter', 'calibrate'); A(def, S, 'electrode', 'rinse'); A(def, S, 'electrode', 'toSample'); const r = rec(def, S); if (!r.sum.includes('1.00')) throw new Error('ph wrong ' + r.sum); },
@@ -971,11 +971,26 @@ const negFails = [];
   try {
     let def = K.get('chem-bench-electrolysis'), S = newState(def);
     A(def, S, 'b_cucl2', 'pour'); A(def, S, 'el_pos', 'insert'); A(def, S, 'el_neg', 'insert'); A(def, S, 'power', 'toggle');
+    const rTakeOn = A(def, S, 'el_neg', 'takeOut'), rInsOn = A(def, S, 'el_pos', 'insert');
+    if (!rTakeOn || rTakeOn.tone !== 'warn' || !O(S, 'el_neg').data.in || !O(S, 'power').data.on || !O(S, 'el_neg').data.coated || !O(S, 'el_pos').data.bubbles) negFails.push('electrolysis takeOut/insert while power on should warn without reset');
+    if (!rInsOn || rInsOn.tone !== 'warn') negFails.push('electrolysis insert while power on should warn');
+    const rPaperBeaker = D(def, S, 'paper', 'beaker');
+    if (!rPaperBeaker || rPaperBeaker.tone !== 'warn' || S.flags.tested || O(S, 'paper').data.blue || !O(S, 'paper').data.wet) negFails.push('electrolysis paper into beaker should warn and stay unblue');
+    if (def.result(S) != null) negFails.push('electrolysis result should be null while power on');
     const r = D(def, S, 'paper', 'el_neg');
     if (!r || r.tone !== 'warn' || S.flags.tested || O(S, 'paper').data.blue) negFails.push('electrolysis paper on cathode should reject');
-    A(def, S, 'power', 'toggle'); A(def, S, 'el_pos', 'takeOut'); A(def, S, 'el_neg', 'takeOut'); A(def, S, 'beaker', 'clean');
-    if (O(S, 'power').data.on || O(S, 'beaker').data.contents.length) negFails.push('electrolysis reset after taking out');
-  } catch (e) { negFails.push('electrolysis cathode negative: ' + e.message); }
+    A(def, S, 'power', 'toggle');
+    const rOffTest = D(def, S, 'paper', 'el_pos');
+    if (!rOffTest || rOffTest.tone !== 'warn' || S.flags.tested || O(S, 'paper').data.blue) negFails.push('electrolysis test after power off should warn and stay unblue');
+    A(def, S, 'el_pos', 'takeOut'); A(def, S, 'el_neg', 'takeOut'); A(def, S, 'beaker', 'clean');
+    if (O(S, 'power').data.on || O(S, 'beaker').data.contents.length || O(S, 'ammeter').data.angle !== 0) negFails.push('electrolysis reset after taking out');
+  } catch (e) { negFails.push('electrolysis S2 negative: ' + e.message); }
+  try {
+    let def = K.get('chem-bench-electrolysis'), S = newState(def);
+    A(def, S, 'b_cucl2', 'pour'); A(def, S, 'el_pos', 'insert'); A(def, S, 'el_neg', 'insert');
+    const rt0 = D(def, S, 'paper', 'el_pos');
+    if (!rt0 || rt0.tone !== 'warn' || S.flags.tested || O(S, 'paper').data.blue) negFails.push('electrolysis test before power should warn');
+  } catch (e) { negFails.push('electrolysis pre-power negative: ' + e.message); }
   try {
     let def = K.get('chem-bench-complex'), S = newState(def);
     const r1 = A(def, S, 'b_nh3', 'to-t2'), r2 = A(def, S, 'b_etoh', 'to-t2'), r3 = A(def, S, 'b_kscn', 'to-t4'), r4 = A(def, S, 'b_naoh', 'to-t1'), r5 = D(def, S, 'b_cuso4', 't3');
@@ -1550,6 +1565,20 @@ if (negFails.length) process.exitCode = 1;
   for (const [rid, cid, rel] of [['chem-bench-titration', 'HX-LAB-11', 'variant'], ['chem-bench-electrolysis', 'HX-LAB-15', 'exact'], ['chem-bench-precip', 'HX-LAB-16', 'exact'], ['chem-hood-ester-hydrolysis', 'HX-LAB-18', 'variant'], ['chem-hood-ester', 'HX-LAB-18', 'variant'], ['chem-bench-complex', 'HX-LAB-17', 'exact'], ['chem-bench-hydrolysis', 'HX-LAB-12', 'exact'], ['chem-fuel-cell', 'HX-LAB-14', 'exact'], ['chem-ethanol-acetic', 'HX-LAB-9', 'exact'], ['chem-bench-rate', 'HX-LAB-7', 'exact'], ['chem-rate-catalyst', 'HX-LAB-7', 'exact'], ['chem-instrument-volflask', 'HX-LAB-2.10', 'exact'], ['chem-iron-conversion', 'HX-LAB-2', 'exact'], ['chem-sugar', 'HX-LAB-20', 'exact'], ['chem-functional-groups', 'HX-LAB-19', 'exact'], ['chem-flame-test', 'HX-LAB-2.6', 'exact'], ['chem-bench-iron', 'HX-LAB-2', 'exact'], ['phy-mech-spring', 'WL-04', 'exact'], ['phy-optics-double', 'WL-19', 'exact'], ['bio-prep-pcr', 'SW-36', 'partial'], ['bio-prep-gel', 'SW-36', 'partial'], ['chem-bench-salt', 'HX-LAB-4', 'related']]) {
     const i = CAT && CAT.info ? CAT.info(rid) : null;
     if (!i || !i.card || i.card.id !== cid || i.relation !== rel) fails.push('link ' + rid + ' != ' + cid + '/' + rel);
+  }
+  if (LC && Array.isArray(LC.labs)) {
+    for (const lab of LC.labs) {
+      if (lab.bench3d && !(lab.safety && String(lab.safety).trim())) fails.push('mapped card safety empty ' + lab.id);
+    }
+    const hx15 = LC.labs.find(x => x.id === 'HX-LAB-15');
+    const hx15def = K.get('chem-bench-electrolysis');
+    if (!hx15 || !/重金属废液/.test(hx15.safety || '') || !/NaOH/.test(hx15.safety || '') || !/通风/.test(hx15.safety || '')) fails.push('HX-LAB-15 safety keywords missing');
+    if (!hx15 || !hx15.bench3d || !/电流表/.test(hx15.bench3d.note || '') || !/断开电源/.test(hx15.bench3d.note || '')) fails.push('HX-LAB-15 bench3d note missing ammeter/power-off detail');
+    if (hx15 && hx15def && hx15def.safety && hx15def.safety[0] && !String(hx15.safety || '').includes(hx15def.safety[0].replace(/[。；]+$/, ''))) fails.push('HX-LAB-15 safety not sourced from recipe');
+    for (const id of ['HX-LAB-2.1', 'HX-LAB-2.2', 'HX-LAB-2.3', 'HX-LAB-2.7', 'HX-LAB-2.8', 'HX-LAB-4.1', 'HX-LAB-3.5b', 'HX-LAB-5', 'HX-LAB-2.5', 'HX-LAB-2.6', 'HX-LAB-3.2', 'HX-LAB-3.5', 'HX-LAB-9', 'HX-LAB-19']) {
+      const lab = LC.labs.find(x => x.id === id);
+      if (!lab || !String(lab.safety || '').trim()) fails.push('HY-005 high-risk safety missing ' + id);
+    }
   }
   const extInfo = CAT && CAT.info ? CAT.info('phy-modern') : null;
   if (!extInfo || extInfo.mapped || !extInfo.extension || extInfo.extension.kind !== 'extension') fails.push('extension info phy-modern');

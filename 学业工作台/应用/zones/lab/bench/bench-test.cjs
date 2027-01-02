@@ -7,6 +7,7 @@ global.FullLab3DCore = require(path.join(__dirname, '..', '3d', 'fulllab-3d-core
 global.FullLab3DVessels = require(path.join(__dirname, '..', '3d', 'fulllab-3d-vessels.js'));
 function load(rel) { vm.runInThisContext(fs.readFileSync(path.join(__dirname, rel), 'utf8'), { filename: rel }); }
 load('bench-models.js');
+load('bench-readout.js');
 load('bench-geom.js');
 const dir = path.join(__dirname, 'models');
 const files = fs.readdirSync(dir).filter(f => f.endsWith('.js')).sort();
@@ -18,7 +19,8 @@ const samples = {
   glassRod: [{}, { tipColor: [58, 108, 54] }], alcoholLamp: [{ lit: true }], tripod: [{}], roundFlask: [{ level: 0.5, liquidColor: [220, 200, 150], chips: true, boiling: true, steam: true }],
   deliveryTube: [{ dip: 'in' }], weighPaper: [{ lift: 0.05, powder: true, powderColor: [240, 240, 238] }], sampleDish: [{ color: [230, 230, 230], liquid: true }],
   dropperBottle: [{ color: [180, 100, 40], glass: 'amber', level: 0.5 }, { glass: 'clear', empty: true }], washBottle: [{ alcohol: true }, { empty: true, flow: true }], balance: [{ leveled: true, display: '2.35' }], phMeter: [{ calibrated: true, display: '7.00' }],
-  phElectrode: [{ in: true }], electrodeStrip: [{ metal: 'zn', coated: true, deposit: true, bubbles: true, lead: true }], galvanometer: [{ needle: 30 }],
+  phElectrode: [{ in: true }], electrodeStrip: [{ metal: 'zn', coated: true, deposit: true, bubbles: true, lead: true }, { metal: 'c', kind: 'graphite', bubbles: true, bubbleIntensity: 1.1 }], galvanometer: [{ needle: 30 }],
+  graduatedCylinder: [{ capacityMl: 100, volumeMl: 20, liquidColor: [206, 228, 238] }, { capacityMl: 10, volumeMl: 5, parallax: 'down' }],
   powerSupply: [{ on: true }], waterBath: [{ running: true, tubeColor: [150, 170, 240], noTubes: true, tubeCount: 0 }, { running: true, tubeCount: 1 }], slideKit: [{ liquid: true, sample: true, flattened: true, covered: true }],
   microscope: [{ slide: true, objective: 40, light: 1 }], petriDish: [{ colonies: 6, lid: true }], inoculationLoop: [{ sterilized: true, glowing: true, hasSample: true }],
   pcrMachine: [{ tubes: true, running: true }], pcrTube: [{ color: [180, 210, 240] }], electrophoresis: [{ loaded: 2, on: true, ran: true }],
@@ -98,7 +100,8 @@ const variants = [
   ['tubeClampStand', {}],
   ['esterDeliveryTube', { rig: false }],
   ['esterDeliveryTube', { rig: true, dip: false, flow: true }],
-  ['esterDeliveryTube', { rig: true, dip: true }]
+  ['esterDeliveryTube', { rig: true, dip: true }],
+  ['graduatedCylinder', { capacityMl: 100, volumeMl: 20, liquidColor: [206, 228, 238] }]
 ];
 for (const [id, data] of variants) {
   try {
@@ -125,6 +128,8 @@ const animSamples = [
   ['evaporatingDish', { lift: 0.18, solution: false, liquidColor: [208, 234, 244], steam: false, steamFadeAt: 10, steamFadeDur: 2.6, solid: true, solidAt: 10, solidDur: 2.3 }],
   ['funnel', { wet: true, wetAt: 10, wetDur: 1.4, residue: true, residueAt: 10, residueDur: 1.6, resColor: [156, 132, 100], resColorFrom: [216, 219, 208], resColorAt: 10, resColorDur: 1.2, dripping: true, dripAt: 10, dripDur: 3.6 }],
   ['electrodeStrip', { metal: 'cu', anodeDissolve: true, dissolveAt: 10, dissolveDur: 2.4, bubbles: true, bubbleIntensity: 1.2 }],
+  ['electrodeStrip', { metal: 'c', kind: 'graphite', in: true, bubbles: true, bubbleIntensity: 1.1 }],
+  ['graduatedCylinder', { capacityMl: 100, volumeMl: 20, volumeFrom: 0, volumeAt: 10, volumeDur: 0.6 }],
   ['electrodeStrip', { metal: 'fe', kind: 'nail', coated: true, coatedAt: 10, coatedDur: 3.0, deposit: true, depositAt: 10, depositDur: 3.0 }],
   ['galvanometer', { needleFrom: 0, needle: 36, needleAt: 10, needleDur: 1.35 }],
   ['weighPaper', { lift: 0.143, liftFrom: 0, liftAt: 10, liftDur: 0.7, powder: true, powderAt: 10, powderDur: 1.4, powderColor: [236, 238, 238], powderColorFrom: [200, 220, 235], powderColorAt: 10, powderColorDur: 1 }],
@@ -345,8 +350,55 @@ for (const [id, data] of animSamples) {
     if (!(o12 > 0 && o14 > 0 && o14 <= o12 && o18 === 0 && wb.build(wbOil, 14, true).some(x => col(x) === '224,96,132') && wb.build(Object.assign({}, wbOil, { oil: false }), 14, true).length < wb.build(wbOil, 14, true).length)) animFails.push('waterBath oilFadeDur 6.0 wrong ' + [o12, o14, o18, o18b].join('/'));
   } catch (e) { animFails.push('precip/hydrolysis anim threw ' + e.message); }
 })();
+(function () {
+  try {
+    const C = global.FullLab3DCore, gc = M.get('graduatedCylinder');
+    const gD = { capacityMl: 100, volumeMl: 20, volumeFrom: 0, volumeAt: 10, volumeDur: 0.6 };
+    const g0 = gc.build(gD, 10, true), gMid = gc.build(gD, 10.3, true), gEnd = gc.build(gD, 12, true);
+    const liqTop = o => { const a = o.filter(x => Array.isArray(x.color) && x.color.join() === '206,228,238'); return a.length ? Math.max.apply(null, a.map(x => C.itemBounds(x).max[1])) : -1; };
+    if (!(liqTop(g0) < 0 && liqTop(gMid) > 0 && liqTop(gEnd) > liqTop(gMid))) animFails.push('graduatedCylinder volume rise wrong ' + [liqTop(g0), liqTop(gMid), liqTop(gEnd)].join('/'));
+    const ring = gEnd.filter(x => Array.isArray(x.color) && x.color.join() === '230,252,255').length, dish = gEnd.filter(x => Array.isArray(x.color) && x.color.join() === '194,216,226').length;
+    if (!(ring >= 1 && dish >= 1)) animFails.push('graduatedCylinder meniscus missing ' + ring + '/' + dish);
+    if (gc.build({ capacityMl: 100, volumeMl: 20, parallax: 'down' }, 30, true).some(x => x.pos.some(v => !Number.isFinite(v)))) animFails.push('graduatedCylinder parallax non-finite');
+    const mb = M.get('meterBox'), mD = { kind: 'A', angleFrom: 0, angle: 32, angleAt: 10, angleDur: 0.45 };
+    const nx = o => o.find(x => Array.isArray(x.color) && x.color.join() === '192,44,40').pos[0];
+    const m0 = nx(mb.build(mD, 10, true)), mMid = nx(mb.build(mD, 10.2, true)), mEnd = nx(mb.build(mD, 30, true));
+    if (!(mEnd < mMid && mMid < m0 && Math.abs(m0) < 0.002)) animFails.push('meterBox angle tween wrong ' + [m0, mMid, mEnd].join('/'));
+  } catch (e) { animFails.push('readout anim threw ' + e.message); }
+})();
 console.log('ANIM ' + JSON.stringify({ samples: animSamples.length, fails: animFails.slice(0, 8), count: animFails.length }));
 if (animFails.length) process.exitCode = 1;
+
+const rdFails = [];
+(function () {
+  try {
+    const RD = global.LabBenchReadout;
+    if (!RD || RD.VERSION !== '1.0.0') { rdFails.push('missing LabBenchReadout'); return; }
+    if (RD.fmt(20, 1, 'mL') !== '20.0 mL' || RD.fmt(80, 1, '℃') !== '80.0℃' || RD.fmt(36, 0, '°') !== '36°' || RD.fmt(null, 2, 'A') !== '-- A' || RD.fmt(2.5, 2, 'V', { empty: '--' }) !== '2.50 V') rdFails.push('RD.fmt mismatch');
+    if (RD.time(8) !== '00:08.0' || RD.time(59.96) !== '01:00.0' || RD.time(65.3) !== '01:05.3' || RD.time(-1) !== '00:00.0') rdFails.push('RD.time mismatch ' + [RD.time(8), RD.time(59.96), RD.time(65.3), RD.time(-1)].join(','));
+    const tw = { display: '5.85', displayFrom: '0.00', displayAt: 10, displayDur: 0.9 };
+    const mid = RD.tween(tw, 10.45, 'display', 5.85, 2, 0.9);
+    if (!(mid > 0 && mid < 5.85 && RD.tween(tw, 30, 'display', 5.85, 2, 0.9) === 5.85 && RD.tween({ display: 5.85 }, 30, 'display', 5.85, 2, 0.9) === 5.85)) rdFails.push('RD.tween basic wrong ' + mid);
+    if (RD.tween(tw, 10.899, 'display', 5.85, 2, 0.9) !== 5.85) rdFails.push('RD.tween snap wrong ' + RD.tween(tw, 10.899, 'display', 5.85, 2, 0.9));
+    const g20 = RD.read('graduatedCylinder', { capacityMl: 100, volumeMl: 20 }, 30);
+    const gDown = RD.read('graduatedCylinder', { capacityMl: 100, volumeMl: 20, parallax: 'down' }, 30);
+    const gUp = RD.read('graduatedCylinder', { capacityMl: 100, volumeMl: 20, parallax: 'up' }, 30);
+    const g10 = RD.read('graduatedCylinder', { capacityMl: 10, volumeMl: 5 }, 30);
+    if (g20.text !== '20.0 mL' || g20.state !== 'steady' || gDown.text !== '20.8 mL' || gDown.state !== 'biased' || gUp.text !== '19.2 mL' || g10.text !== '5.0 mL') rdFails.push('RD graduated read wrong ' + [g20.text, gDown.text, gUp.text, g10.text].join('/'));
+    if (RD.state('graduatedCylinder', { capacityMl: 100, volumeMl: 120 }, 30) !== 'over' || RD.state('graduatedCylinder', { capacityMl: 10, volumeMl: 50 }, 30) !== 'over' || RD.state('graduatedCylinder', { capacityMl: 100, volumeMl: 0 }, 30) !== 'off') rdFails.push('RD graduated states wrong');
+    if (RD.state('stopwatch', { seconds: 8, running: false }, 30) !== 'steady' || RD.state('stopwatch', { seconds: 2.5, running: true }, 30) !== 'tweening' || RD.state('stopwatch', { seconds: 0 }, 30) !== 'off') rdFails.push('RD stopwatch states wrong');
+    const swT = RD.read('stopwatch', { seconds: 5, secondsFrom: 0, secondsAt: 10, secondsDur: 1 }, 10.5);
+    if (!(swT.text > '00:00.0' && swT.text < '00:05.0' && RD.read('stopwatch', { seconds: 5, secondsFrom: 0, secondsAt: 10, secondsDur: 1 }, 30).text === '00:05.0')) rdFails.push('RD stopwatch tween wrong ' + swT.text);
+    if (RD.read('galvanometer', { needle: 36 }, 30).text !== '右偏 36°' || RD.read('galvanometer', { needle: 0 }, 30).text !== '不偏转 0°' || RD.read('galvanometer', { needle: -20 }, 30).text !== '左偏 20°') rdFails.push('RD galvanometer text wrong');
+    const mA = RD.read('meterBox', { kind: 'A', angle: 32 }, 30), mV = RD.read('meterBox', { kind: 'V', angle: 50 }, 30), mOver = RD.read('meterBox', { kind: 'A', angle: 60 }, 30), mRev = RD.read('meterBox', { kind: 'A', angle: -12 }, 30), mV2 = RD.read('meterBox', { kind: 'V', angle: 0, voltage: 1.8 }, 30), mV15 = RD.read('meterBox', { kind: 'V', angle: 0, range: 15 }, 30);
+    if (mA.text !== '0.32 A' || mA.state !== 'steady' || RD.meterLabel({ kind: 'A', angle: 32 }) !== '量程 0.6 A · 分度 0.02 A') rdFails.push('RD meter A wrong ' + mA.text + ' / ' + RD.meterLabel({ kind: 'A' }));
+    if (mV.text !== '2.50 V' || mOver.text !== '0.60 A' || mOver.state !== 'over' || mRev.text !== '-0.12 A' || mRev.state !== 'reverse' || mV2.text !== '1.80 V' || mV15.text !== '0.0 V' || RD.meterLabel({ kind: 'V', range: 15 }) !== '量程 15 V · 分度 0.5 V') rdFails.push('RD meter V/neg wrong ' + [mV.text, mOver.text, mRev.text, mV2.text, mV15.text].join('/'));
+    const mTw = RD.read('meterBox', { kind: 'A', angle: 32, angleFrom: 0, angleAt: 10, angleDur: 0.45 }, 10.2);
+    if (mTw.state !== 'tweening' || !(mTw.value > 0 && mTw.value < 0.32)) rdFails.push('RD meter tween wrong ' + mTw.value + '/' + mTw.state);
+  } catch (e) { rdFails.push('exception: ' + e.message); }
+})();
+console.log('UNIT-RD ' + JSON.stringify({ fails: rdFails }));
+if (rdFails.length) process.exitCode = 1;
 
 const screenFails = [];
 (function () {
@@ -382,6 +434,21 @@ const screenFails = [];
     const w0 = wb({ running: false, temp: 37 }, 30), w1 = wb({ running: true, temp: 60 }, 30);
     if (!Array.isArray(w0) || w0[0].text !== '25.0℃' || w0[1].text !== '设定 37℃ 待机') screenFails.push('waterBath idle=' + JSON.stringify(w0));
     if (!Array.isArray(w1) || w1[0].text !== '60.0℃' || w1[1].text !== '设定 60℃ 恒温') screenFails.push('waterBath running=' + JSON.stringify(w1));
+    const gcS = M.get('graduatedCylinder').screen, swS = M.get('stopwatch').screen, gaS = M.get('galvanometer').screen, mbS = M.get('meterBox').screen;
+    if (typeof gcS !== 'function' || typeof swS !== 'function' || typeof gaS !== 'function' || typeof mbS !== 'function') { screenFails.push('missing RD screen fn'); return; }
+    const txt = o => o.map(x => x.text).join('|');
+    const gc1 = gcS({ capacityMl: 100, volumeMl: 20 }, 30), gc2 = gcS({ capacityMl: 100, volumeMl: 20, parallax: 'down' }, 30), gc3 = gcS({ capacityMl: 100, volumeMl: 20, parallax: 'up' }, 30), gc4 = gcS({ capacityMl: 10, volumeMl: 5 }, 30);
+    if (!(gc1.slice(0, 3).map(x => x.text).join('|') === '20.0 mL|100 mL 量筒 · 分度 1 mL|平视读数' && gc1.some(x => x.text === '100') && gc1.some(x => x.text === '20'))) screenFails.push('graduated screen 100=' + txt(gc1));
+    if (!(gc2[0].text === '20.8 mL' && gc2[2].text === '俯视：读数偏大')) screenFails.push('graduated screen down=' + txt(gc2));
+    if (!(gc3[0].text === '19.2 mL' && gc3[2].text === '仰视：读数偏小')) screenFails.push('graduated screen up=' + txt(gc3));
+    if (!(gc4[0].text === '5.0 mL' && gc4[1].text === '10 mL 量筒 · 分度 0.1 mL')) screenFails.push('graduated screen 10=' + txt(gc4));
+    const sw1 = swS({ seconds: 8, running: false }, 30), sw2 = swS({ seconds: 2.5, running: true }, 30), sw3 = swS({ seconds: 0 }, 30);
+    if (!(sw1.map(x => x.text).join('|') === '00:08.0|秒表 · 分度 0.1 s|已停表' && sw2[0].text === '00:02.5' && sw2[2].text === '计时中' && sw3[0].text === '00:00.0' && sw3[2].text === '未开始')) screenFails.push('stopwatch screen=' + [txt(sw1), txt(sw2), txt(sw3)].join(';;'));
+    const ga1 = gaS({ needle: 36 }, 30), ga2 = gaS({ needle: 0 }, 30), ga3 = gaS({ needle: -20 }, 30);
+    if (!(ga1.map(x => x.text).join('|') === '右偏 36°|灵敏电流计 · 零位居中' && ga2[0].text === '不偏转 0°' && ga3[0].text === '左偏 20°')) screenFails.push('galvanometer screen=' + [txt(ga1), txt(ga2), txt(ga3)].join(';;'));
+    const m1 = mbS({ kind: 'A', angle: 32 }, 30), m2 = mbS({ kind: 'V', angle: 50 }, 30), m3 = mbS({ kind: 'A', angle: 60 }, 30), m4 = mbS({ kind: 'A', angle: -12 }, 30), m5 = mbS({ kind: 'V', angle: 0, voltage: 1.8 }, 30), m6 = mbS({ kind: 'V', angle: 0, range: 15 }, 30);
+    if (!(m1.map(x => x.text).join('|') === '0.32 A|量程 0.6 A · 分度 0.02 A|正接')) screenFails.push('meterBox A screen=' + txt(m1));
+    if (!(m2[0].text === '2.50 V' && m3[0].text === '0.60 A' && m3[2].text === '超量程' && m4[0].text === '-0.12 A' && m4[2].text === '反接' && m5[0].text === '1.80 V' && m6[0].text === '0.0 V' && m6[1].text === '量程 15 V · 分度 0.5 V')) screenFails.push('meterBox V/neg screen=' + [txt(m2), txt(m3), txt(m4), txt(m5), txt(m6)].join(';;'));
   } catch (e) { screenFails.push('exception: ' + e.message); }
 })();
 console.log('SCREENS ' + JSON.stringify({ fails: screenFails }));
@@ -440,6 +507,7 @@ load('recipes/chem-bench-precip.js');
 load('recipes/chem-hood-ester-hydrolysis.js');
 load('recipes/chem-complex.js');
 load('recipes/chem-hydrolysis.js');
+load('recipes/chem-bench-electro-pairs.js');
 load('recipes/chem-salt.js');
 load('recipes/bio.js');
 load('recipes/bio-more.js');
@@ -582,6 +650,74 @@ const solvers = {
   'chem-bench-mix': (def, S) => { A(def, S, 'b_hcl', 'pour'); A(def, S, 'b_naoh', 'pour'); A(def, S, 'rod', 'stir'); const r = rec(def, S); if (!r.exp.includes('中和')) throw new Error('wrong reaction ' + r.exp); },
   'chem-hood-mix': (def, S) => { A(def, S, 'b_naclo', 'pour'); A(def, S, 'b_hcl', 'pour'); A(def, S, 'rod', 'stir'); const r = rec(def, S); if (!r.exp.includes('次氯酸盐')) throw new Error('wrong reaction ' + r.exp); },
   'chem-bench-electro': (def, S) => { A(def, S, 'b_h2so4', 'pour'); A(def, S, 'el_zn', 'insert'); A(def, S, 'el_cu', 'insert'); A(def, S, 'galvo', 'connect'); const r = rec(def, S); if (!r.ok) throw new Error('electro should deflect'); },
+  'chem-bench-electro-pairs': (def, S) => {
+    const act = (uid, id, now, label) => { const r = A(def, S, uid, id, now); if (!r) throw new Error(label + ' returned null'); return r; };
+    const drop = (src, dst, tone, label) => { const r = D(def, S, src, dst); if (!r || !r.handled || (tone && r.tone !== tone)) throw new Error(label + ' failed ' + (r && r.tone) + ' ' + (r && r.msg)); return r; };
+    if (O(S, 'el_c').data.kind !== 'graphite' || O(S, 'el_c').data.metal !== 'c' || K.byModel(S, 'electrodeStrip').length !== 4) throw new Error('electro-pairs layout wrong');
+    const rn1 = D(def, S, 'el_zn', 'beaker');
+    if (!rn1 || rn1.handled || rn1.tone !== 'warn' || O(S, 'el_zn').data.in) throw new Error('N1 insert without acid should warn');
+    const rn2 = act('galvo', 'connect', 1000, 'connect hollow');
+    if (rn2.tone !== 'warn' || S.flags.connected) throw new Error('N2 connect without electrodes should warn');
+    drop('b_h2so4', 'beaker', 'ok', 'pour acid');
+    if (!S.flags.solution || O(S, 'beaker').data.contents.join() !== 'h2so4' || O(S, 'beaker').data.level !== 0.55) throw new Error('acid state wrong');
+    drop('el_zn', 'beaker', '', 'zn insert');
+    const rn3 = act('galvo', 'connect', 1000, 'connect one');
+    if (rn3.tone !== 'warn' || S.flags.connected) throw new Error('N2 single electrode connect should warn');
+    drop('el_cu', 'beaker', '', 'cu insert');
+    let t = 20000;
+    const doConnect = (angle, key) => {
+      const r = act('galvo', 'connect', t, 'connect ' + key);
+      const g = O(S, 'galvo').data;
+      if (r.tone === 'warn' || r.tone === 'bad' || !S.flags.connected || g.needle !== angle || S.flags.current.key !== key) throw new Error('connect ' + key + ' wrong tone=' + r.tone + ' msg=' + r.msg + ' needle=' + g.needle);
+      return r;
+    };
+    const doRecord = (count, key) => {
+      const early = act('galvo', 'record', t, 'record too early');
+      if (early.tone !== 'warn' || S.flags.trialResults.length !== count - 1) throw new Error('record before pointer stable should warn ' + key);
+      t += 1600;
+      const r = act('galvo', 'record', t, 'record ' + key);
+      if (r.tone !== 'ok' || S.flags.trialResults.length !== count || S.flags.connected || S.flags.current || S.flags.trialResults[count - 1].key !== key) throw new Error('record ' + key + ' wrong ' + r.msg);
+      return r;
+    };
+    doConnect(36, 'zn-cu');
+    if (!O(S, 'el_zn').data.anodeDissolve || !O(S, 'el_cu').data.bubbles || O(S, 'el_zn').data.bubbles || O(S, 'el_cu').data.anodeDissolve) throw new Error('Zn-Cu electrode effects wrong');
+    const ph1 = def.phenomenon(S);
+    if (!ph1.some(p => p.uid === 'galvo' && /36°/.test(p.text)) || !ph1.some(p => p.uid === 'el_zn' && /Zn 片逐渐溶解/.test(p.text)) || !ph1.some(p => p.uid === 'el_cu' && /气泡/.test(p.text))) throw new Error('Zn-Cu phenomena wrong');
+    const rTakeOn = act('el_cu', 'takeOut', t, 'takeOut while connected');
+    if (rTakeOn.tone !== 'warn' || !O(S, 'el_cu').data.in) throw new Error('N5 takeOut before record should warn');
+    const rInsOn = act('el_fe', 'insert', t, 'third insert');
+    if (rInsOn.tone !== 'warn' || O(S, 'el_fe').data.in) throw new Error('N3 third electrode should be rejected');
+    doRecord(1, 'zn-cu');
+    if (O(S, 'galvo').data.needle !== 36 || def.result(S) != null) throw new Error('after record needle or result wrong');
+    if (!act('el_cu', 'takeOut', t + 100, 'takeOut cu').tone && O(S, 'el_cu').data.in) throw new Error('Cu takeOut failed');
+    if (O(S, 'el_zn').data.anodeDissolve || O(S, 'el_cu').data.bubbles || O(S, 'galvo').data.needle !== 0) throw new Error('takeOut should reset effects and needle');
+    drop('el_c', 'beaker', '', 'graphite insert');
+    if (!O(S, 'el_c').data.in || O(S, 'el_c').x <= O(S, 'el_zn').x) throw new Error('Zn-C layout wrong');
+    doConnect(32, 'zn-c');
+    if (!O(S, 'el_zn').data.anodeDissolve || !O(S, 'el_c').data.bubbles || O(S, 'el_c').data.anodeDissolve) throw new Error('Zn-C electrode effects wrong');
+    if (!def.phenomenon(S).some(p => p.uid === 'el_c' && /石墨棒表面产生气泡/.test(p.text))) throw new Error('Zn-C graphite bubbles phenomenon missing');
+    doRecord(2, 'zn-c');
+    act('el_zn', 'takeOut', t + 100, 'takeOut zn');
+    act('el_c', 'takeOut', t + 200, 'takeOut graphite');
+    drop('el_cu', 'beaker', '', 'cu back'); drop('el_c', 'beaker', '', 'graphite back');
+    const rNeg = doConnect(0, 'cu-c');
+    if (S.flags.current.ok || rNeg.tone === 'bad' || O(S, 'el_cu').data.bubbles || O(S, 'el_c').data.bubbles || O(S, 'el_cu').data.anodeDissolve) throw new Error('Cu-C negative row wrong');
+    if (!def.phenomenon(S).some(p => p.uid === 'galvo' && /不偏转/.test(p.text)) || !def.phenomenon(S).some(p => p.uid === 'el_c' && /无明显变化/.test(p.text))) throw new Error('Cu-C negative phenomena missing');
+    doRecord(3, 'cu-c');
+    const rRecordedAgain = act('galvo', 'connect', t + 50, 'reconnect recorded pair');
+    if (rRecordedAgain.tone !== 'warn') throw new Error('reconnect recorded pair should warn');
+    act('el_cu', 'takeOut', t + 100, 'takeOut cu 2'); act('el_c', 'takeOut', t + 200, 'takeOut graphite 2');
+    drop('el_fe', 'beaker', '', 'fe insert'); drop('el_cu', 'beaker', '', 'cu insert 2');
+    doConnect(20, 'fe-cu');
+    if (!O(S, 'el_fe').data.anodeDissolve || !O(S, 'el_cu').data.bubbles) throw new Error('Fe-Cu electrode effects wrong');
+    doRecord(4, 'fe-cu');
+    const rTakeBeforeRecord = act('el_fe', 'takeOut', t + 50, 'takeOut after record');
+    if (rTakeBeforeRecord.tone === 'warn' || O(S, 'el_fe').data.in) throw new Error('takeOut after record should work');
+    const r = rec(def, S);
+    if (!r.ok || r.lines.length !== 5 || !r.title.includes('HX-LAB-6') || !r.exp.includes('原电池电极组合对比') || !r.sum.includes('36°') || !r.sum.includes('32°') || !r.sum.includes('20°') || !r.sum.includes('Cu–C 不偏转') || !r.sum.includes('电子由负极')) throw new Error('electro-pairs result wrong ' + r.sum);
+    const rd = def.readouts(S);
+    if (!rd.some(x => x.label === 'Zn–Cu' && /36°/.test(x.value)) || !rd.some(x => x.label === 'Fe–Cu' && /20°/.test(x.value)) || !rd.some(x => x.label === '已记录' && x.value === '4 / 4')) throw new Error('electro-pairs matrix readouts wrong');
+  },
   'chem-bench-plating': (def, S) => { A(def, S, 'b_cuso4', 'pour'); A(def, S, 'el_nail', 'insert'); A(def, S, 'el_cu', 'insert'); A(def, S, 'power', 'toggle'); const r = rec(def, S); if (!r.ok) throw new Error('plating should ok'); },
   'chem-bench-electrolysis': (def, S) => { A(def, S, 'b_cucl2', 'pour'); const am0 = O(S, 'ammeter'); if (!am0 || am0.model !== 'meterBox' || am0.data.kind !== 'A' || am0.data.angle !== 0) throw new Error('ammeter initial state wrong'); if (!def.readouts(S).some(x => /电流表/.test(x.label) && /0\.00 A/.test(x.value))) throw new Error('ammeter readout missing'); const r1 = A(def, S, 'el_pos', 'insert'), r2 = A(def, S, 'el_neg', 'insert'); if (!r1 || r1.tone !== 'ok' || !r2 || r2.tone !== 'ok' || !O(S, 'el_pos').data.in || !O(S, 'el_neg').data.in) throw new Error('electrode insert failed'); if (O(S, 'beaker').data.liquidColor.join() !== '58,142,178') throw new Error('CuCl2 color wrong'); A(def, S, 'power', 'toggle'); if (!O(S, 'power').data.on || !O(S, 'el_pos').data.bubbles || !O(S, 'el_neg').data.coated || O(S, 'beaker').data.liquidColor[0] !== 198) throw new Error('electrolysis power failed'); if (O(S, 'ammeter').data.angle !== 32 || !def.readouts(S).some(x => /电流表/.test(x.label) && x.value === '0.32 A')) throw new Error('ammeter running readout wrong'); if (def.result(S) != null) throw new Error('result should wait for power off'); const rTakeOn = A(def, S, 'el_neg', 'takeOut'); if (!rTakeOn || rTakeOn.tone !== 'warn' || !O(S, 'el_neg').data.in) throw new Error('takeOut while power on should reject'); const rInsOn = A(def, S, 'el_pos', 'insert'); if (!rInsOn || rInsOn.tone !== 'warn') throw new Error('insert while power on should reject'); const rp = D(def, S, 'paper', 'el_pos'); if (!rp || !rp.handled || !O(S, 'paper').data.blue || !S.flags.tested || O(S, 'paper').x >= O(S, 'el_pos').x) throw new Error('test paper failed ' + (rp && rp.msg)); if (!def.phenomenon(S).some(p => p.uid === 'el_pos' && /Cl₂/.test(p.text)) || !def.phenomenon(S).some(p => p.uid === 'paper' && /变蓝/.test(p.text)) || !def.phenomenon(S).some(p => p.uid === 'ammeter' && /0\.32 A/.test(p.text))) throw new Error('electrolysis phenomena missing'); const off = A(def, S, 'power', 'toggle'); if (!off || off.tone !== 'ok' || O(S, 'power').data.on || O(S, 'ammeter').data.angle !== 0 || O(S, 'el_neg').data.coated !== true || O(S, 'el_pos').data.bubbles !== false) throw new Error('power off observe state wrong'); if (!S.flags.tested || !def.steps[4].done(S)) throw new Error('power off step not done'); if (!def.readouts(S).some(x => /电流表/.test(x.label) && /0\.00 A/.test(x.value))) throw new Error('ammeter off readout wrong'); if (!def.phenomenon(S).some(p => p.uid === 'ammeter' && /回零/.test(p.text))) throw new Error('ammeter off phenomenon missing'); const r = rec(def, S); if (!r.sum.includes('CuCl₂') || !r.sum.includes('Cu + Cl₂↑') || !r.sum.includes('淀粉碘化钾') || !r.sum.includes('0.32 A')) throw new Error('electrolysis result wrong ' + r.sum); },
   'chem-bench-waterbath': (def, S) => { for (let i = 0; i < 5; i++) A(def, S, 'bath', 'temp'); if (O(S, 'bath').data.temp !== 37) throw new Error('temp not 37: ' + O(S, 'bath').data.temp); A(def, S, 'bath', 'run'); D(def, S, 'iodine', 'bath'); const r = rec(def, S); if (!r.ok) throw new Error('37C should not turn blue'); },
@@ -953,6 +1089,27 @@ const negFails = [];
     A(def, S, 'b_h2so4', 'pour'); A(def, S, 'el_cu', 'insert'); A(def, S, 'el_cu2', 'insert'); A(def, S, 'galvo', 'connect');
     if (def.result(S).ok) negFails.push('Cu-Cu should not deflect');
   } catch (e) { negFails.push('electro negative: ' + e.message); }
+  try {
+    let def = K.get('chem-bench-electro-pairs'), S = newState(def);
+    const r1 = D(def, S, 'el_zn', 'beaker');
+    if (!r1 || r1.handled || r1.tone !== 'warn' || O(S, 'el_zn').data.in) negFails.push('electro-pairs N1 insert without acid');
+    D(def, S, 'b_h2so4', 'beaker'); D(def, S, 'el_zn', 'beaker'); D(def, S, 'el_cu', 'beaker');
+    const r2 = def.act(S, O(S, 'galvo'), 'connect', 1000);
+    if (!S.flags.connected || r2.tone === 'warn') negFails.push('electro-pairs setup connect failed');
+    const r3 = A(def, S, 'el_fe', 'insert');
+    if (!r3 || r3.tone !== 'warn' || O(S, 'el_fe').data.in || !S.flags.connected) negFails.push('electro-pairs N4 insert while connected');
+    const r4 = A(def, S, 'el_cu', 'takeOut');
+    if (!r4 || r4.tone !== 'warn' || !O(S, 'el_cu').data.in || !S.flags.connected) negFails.push('electro-pairs N5 takeOut before record');
+    const r5 = A(def, S, 'beaker', 'empty');
+    if (!r5 || r5.tone !== 'warn' || !O(S, 'beaker').data.contents.length) negFails.push('electro-pairs N7 empty with electrodes');
+    const r6 = A(def, S, 'galvo', 'record', 1000);
+    if (!r6 || r6.tone !== 'warn' || S.flags.trialResults.length) negFails.push('electro-pairs record before pointer stable');
+    const r7 = def.blankDrop(S, O(S, 'waste'));
+    if (!r7 || r7.tone !== 'bad' || O(S, 'waste').data.contents.join() !== 'waste_acid') negFails.push('electro-pairs N9 waste to sink');
+    const r8 = D(def, S, 'el_fe', 'waste');
+    if (!r8 || r8.handled || r8.tone !== 'warn' || O(S, 'el_fe').data.in) negFails.push('electro-pairs electrode to waste');
+    if (def.result(S) != null) negFails.push('electro-pairs N8 result before four trials');
+  } catch (e) { negFails.push('electro-pairs negative: ' + e.message); }
   try {
     let def = K.get('chem-bench-plating'), S = newState(def);
     A(def, S, 'b_nacl', 'pour'); A(def, S, 'el_nail', 'insert'); A(def, S, 'el_cu', 'insert'); const r = A(def, S, 'power', 'toggle');
@@ -1525,6 +1682,28 @@ const negFails = [];
     if (!r || !r.handled || r.tone !== 'warn') negFails.push('hydrolysis tube into tube should warn');
   } catch (e) { negFails.push('hydrolysis negative: ' + e.message); }
 })();
+(function () {
+  try {
+    const RD = global.LabBenchReadout;
+    if (!RD) { negFails.push('RD negative: missing module'); return; }
+    const r1 = RD.read('graduatedCylinder', { capacityMl: 100, volumeMl: 120 }, 30);
+    if (!(r1.state === 'over' && r1.text === '100.0 mL' && !r1.valid)) negFails.push('RD-N1 over-capacity wrong ' + JSON.stringify(r1));
+    if (RD.read('graduatedCylinder', { capacityMl: 100, volumeMl: 20, parallax: 'down' }, 30).text !== '20.8 mL') negFails.push('RD-N2 down bias wrong');
+    if (RD.read('graduatedCylinder', { capacityMl: 100, volumeMl: 20, parallax: 'up' }, 30).text !== '19.2 mL') negFails.push('RD-N3 up bias wrong');
+    const r4 = RD.read('graduatedCylinder', { capacityMl: 10, volumeMl: 50 }, 30);
+    if (!(r4.state === 'over' && r4.text === '10.0 mL')) negFails.push('RD-N4 10mL over wrong ' + JSON.stringify(r4));
+    const r6 = RD.read('stopwatch', { seconds: 0, running: false }, 30);
+    if (!(r6.state === 'off' && r6.text === '00:00.0')) negFails.push('RD-N6 stopwatch zero wrong ' + JSON.stringify(r6));
+    const r7 = RD.read('graduatedCylinder', { capacityMl: 100, volumeMl: 20, volumeFrom: 0, volumeAt: 10, volumeDur: 0.6 }, 10.2);
+    if (!(r7.state === 'tweening' && r7.text !== '20.0 mL' && !r7.valid)) negFails.push('RD-N7 tweening record gate wrong ' + JSON.stringify(r7));
+    const r8 = RD.read('meterBox', { kind: 'A', angle: 62 }, 30);
+    if (!(r8.state === 'over' && r8.text === '0.60 A' && !r8.valid)) negFails.push('RD-N8 meter over wrong ' + JSON.stringify(r8));
+    const r9 = RD.read('meterBox', { kind: 'A', angle: -12 }, 30);
+    if (!(r9.state === 'reverse' && r9.text === '-0.12 A' && !r9.valid)) negFails.push('RD-N9 meter reverse wrong ' + JSON.stringify(r9));
+    const r10 = RD.read('galvanometer', { needle: 0 }, 30);
+    if (!(r10.text === '不偏转 0°' && r10.state === 'off')) negFails.push('RD-N10 galvo zero wrong ' + JSON.stringify(r10));
+  } catch (e) { negFails.push('RD negative: ' + e.message); }
+})();
 console.log('NEG ' + JSON.stringify({ negFails }));
 if (negFails.length) process.exitCode = 1;
 
@@ -1558,11 +1737,11 @@ if (negFails.length) process.exitCode = 1;
   for (const id of mappedRecipes) if (!allRecipes.has(id)) fails.push('catalog references unknown recipe ' + id);
   for (const id of cardRecipeIds) if (!mappedRecipes.has(id)) fails.push('card recipe not in union ' + id);
   if (mappedCards !== 28) fails.push('mappedCards expected 28 got ' + mappedCards);
-  if (mappedRecipes.size !== 43) fails.push('mappedRecipes expected 43 got ' + mappedRecipes.size);
+  if (mappedRecipes.size !== 44) fails.push('mappedRecipes expected 44 got ' + mappedRecipes.size);
   if (ext.length !== 10) fails.push('extensions expected 10 got ' + ext.length);
   if (LC && LC.bench3d && LC.bench3d.mappedCards !== mappedCards) fails.push('ledger mappedCards drift');
   if (LC && LC.bench3d && LC.bench3d.mappedRecipes !== cardRecipeIds.size) fails.push('ledger mappedRecipes drift');
-  for (const [rid, cid, rel] of [['chem-bench-titration', 'HX-LAB-11', 'variant'], ['chem-bench-electrolysis', 'HX-LAB-15', 'exact'], ['chem-bench-precip', 'HX-LAB-16', 'exact'], ['chem-hood-ester-hydrolysis', 'HX-LAB-18', 'variant'], ['chem-hood-ester', 'HX-LAB-18', 'variant'], ['chem-bench-complex', 'HX-LAB-17', 'exact'], ['chem-bench-hydrolysis', 'HX-LAB-12', 'exact'], ['chem-fuel-cell', 'HX-LAB-14', 'exact'], ['chem-ethanol-acetic', 'HX-LAB-9', 'exact'], ['chem-bench-rate', 'HX-LAB-7', 'exact'], ['chem-rate-catalyst', 'HX-LAB-7', 'exact'], ['chem-instrument-volflask', 'HX-LAB-2.10', 'exact'], ['chem-iron-conversion', 'HX-LAB-2', 'exact'], ['chem-sugar', 'HX-LAB-20', 'exact'], ['chem-functional-groups', 'HX-LAB-19', 'exact'], ['chem-flame-test', 'HX-LAB-2.6', 'exact'], ['chem-bench-iron', 'HX-LAB-2', 'exact'], ['phy-mech-spring', 'WL-04', 'exact'], ['phy-optics-double', 'WL-19', 'exact'], ['bio-prep-pcr', 'SW-36', 'partial'], ['bio-prep-gel', 'SW-36', 'partial'], ['chem-bench-salt', 'HX-LAB-4', 'related']]) {
+  for (const [rid, cid, rel] of [['chem-bench-electro-pairs', 'HX-LAB-6', 'exact'], ['chem-bench-titration', 'HX-LAB-11', 'variant'], ['chem-bench-electrolysis', 'HX-LAB-15', 'exact'], ['chem-bench-precip', 'HX-LAB-16', 'exact'], ['chem-hood-ester-hydrolysis', 'HX-LAB-18', 'variant'], ['chem-hood-ester', 'HX-LAB-18', 'variant'], ['chem-bench-complex', 'HX-LAB-17', 'exact'], ['chem-bench-hydrolysis', 'HX-LAB-12', 'exact'], ['chem-fuel-cell', 'HX-LAB-14', 'exact'], ['chem-ethanol-acetic', 'HX-LAB-9', 'exact'], ['chem-bench-rate', 'HX-LAB-7', 'exact'], ['chem-rate-catalyst', 'HX-LAB-7', 'exact'], ['chem-instrument-volflask', 'HX-LAB-2.10', 'exact'], ['chem-iron-conversion', 'HX-LAB-2', 'exact'], ['chem-sugar', 'HX-LAB-20', 'exact'], ['chem-functional-groups', 'HX-LAB-19', 'exact'], ['chem-flame-test', 'HX-LAB-2.6', 'exact'], ['chem-bench-iron', 'HX-LAB-2', 'exact'], ['phy-mech-spring', 'WL-04', 'exact'], ['phy-optics-double', 'WL-19', 'exact'], ['bio-prep-pcr', 'SW-36', 'partial'], ['bio-prep-gel', 'SW-36', 'partial'], ['chem-bench-salt', 'HX-LAB-4', 'related']]) {
     const i = CAT && CAT.info ? CAT.info(rid) : null;
     if (!i || !i.card || i.card.id !== cid || i.relation !== rel) fails.push('link ' + rid + ' != ' + cid + '/' + rel);
   }
@@ -1579,13 +1758,20 @@ if (negFails.length) process.exitCode = 1;
       const lab = LC.labs.find(x => x.id === id);
       if (!lab || !String(lab.safety || '').trim()) fails.push('HY-005 high-risk safety missing ' + id);
     }
+    const hxLabs = LC.labs.filter(x => x.id.indexOf('HX-LAB-') === 0);
+    const hxEmptySafety = hxLabs.filter(x => !String(x.safety || '').trim());
+    if (hxLabs.length !== 40 || hxEmptySafety.length) fails.push('HY-012 HX safety closure ' + hxLabs.length + '/' + hxEmptySafety.map(x => x.id).join(','));
+    for (const [id, re] of [['HX-LAB-1.1', /激光/], ['HX-LAB-1.3', /钡/], ['HX-LAB-3', /通风柜/], ['HX-LAB-8', /误吞|误食/], ['HX-LAB-2.9', /含银/]]) {
+      const lab = LC.labs.find(x => x.id === id);
+      if (!lab || !re.test(lab.safety || '')) fails.push('manual safety keyword missing ' + id);
+    }
   }
   const extInfo = CAT && CAT.info ? CAT.info('phy-modern') : null;
   if (!extInfo || extInfo.mapped || !extInfo.extension || extInfo.extension.kind !== 'extension') fails.push('extension info phy-modern');
   const html = fs.readFileSync(path.join(__dirname, '..', '全真实验室.html'), 'utf8');
   if (html.indexOf('experiments-data.js') < 0) fails.push('全真实验室.html missing experiments-data.js');
   if (html.indexOf('bench/bench-catalog.js') < 0) fails.push('全真实验室.html missing bench-catalog.js');
-  for (const src of ['bench/models/carbon-rod.js', 'bench/models/test-paper.js', 'bench/models/ph-paper.js', 'bench/models/spatula.js', 'bench/models/iron-wire.js', 'bench/models/copper-pieces.js', 'bench/models/zinc-granules.js', 'bench/models/sodium-piece.js', 'bench/models/flame-lamp.js', 'bench/models/platinum-wire.js', 'bench/models/cobalt-glass.js', 'bench/models/u-tube.js', 'bench/models/copper-wire.js', 'bench/models/combustion-dish.js', 'bench/models/tube-clamp-stand.js', 'bench/models/ester-delivery-tube.js', 'bench/recipes/chem-electrolysis.js', 'bench/recipes/chem-complex.js', 'bench/recipes/chem-hydrolysis.js', 'bench/recipes/chem-rate-catalyst.js', 'bench/recipes/chem-iron-conversion.js', 'bench/recipes/chem-sugar.js', 'bench/recipes/chem-functional-groups.js', 'bench/recipes/chem-flame-test.js', 'bench/recipes/chem-fuel-cell.js', 'bench/recipes/chem-ethanol-acetic.js', 'bench/recipes/chem-bench-precip.js', 'bench/recipes/chem-hood-ester-hydrolysis.js']) if (html.indexOf(src) < 0) fails.push('全真实验室.html missing ' + src);
+  for (const src of ['bench/bench-readout.js', 'bench/models/graduated-cylinder.js', 'bench/models/carbon-rod.js', 'bench/models/test-paper.js', 'bench/models/ph-paper.js', 'bench/models/spatula.js', 'bench/models/iron-wire.js', 'bench/models/copper-pieces.js', 'bench/models/zinc-granules.js', 'bench/models/sodium-piece.js', 'bench/models/flame-lamp.js', 'bench/models/platinum-wire.js', 'bench/models/cobalt-glass.js', 'bench/models/u-tube.js', 'bench/models/copper-wire.js', 'bench/models/combustion-dish.js', 'bench/models/tube-clamp-stand.js', 'bench/models/ester-delivery-tube.js', 'bench/recipes/chem-electrolysis.js', 'bench/recipes/chem-complex.js', 'bench/recipes/chem-hydrolysis.js', 'bench/recipes/chem-rate-catalyst.js', 'bench/recipes/chem-iron-conversion.js', 'bench/recipes/chem-sugar.js', 'bench/recipes/chem-functional-groups.js', 'bench/recipes/chem-flame-test.js', 'bench/recipes/chem-fuel-cell.js', 'bench/recipes/chem-ethanol-acetic.js', 'bench/recipes/chem-bench-precip.js', 'bench/recipes/chem-hood-ester-hydrolysis.js']) if (html.indexOf(src) < 0) fails.push('全真实验室.html missing ' + src);
   const st = CAT && CAT.stats ? CAT.stats() : {};
   console.log('CATALOG ' + JSON.stringify({ cards: (LC && LC.labs || []).length, mappedCards, cardRecipes: cardRecipeIds.size, allRecipes: allRecipes.size, extensions: ext.length, stats: st, fails }));
   if (fails.length) process.exitCode = 1;

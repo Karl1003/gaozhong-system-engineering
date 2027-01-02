@@ -10,10 +10,14 @@
   var DEPOS = [0.016, 0.03, 0.045].map(function (h) { return { h: h, mesh: C.box(0.054, h, 0.008) }; });
   function nearest(list, h) { var pick = list[0]; for (var i = 0; i < list.length; i++) if (Math.abs(list[i].h - h) < Math.abs(pick.h - h)) pick = list[i]; return pick; }
   var BUB = C.sphere(0.0042, 7, 4), PIT = C.sphere(0.0022, 5, 3), GRAIN = C.sphere(0.004, 6, 4);
-  var METAL = { zn: [170, 178, 180], cu: [190, 102, 58], fe: [106, 112, 118], ag: [206, 212, 214] };
-  M.add('electrodeStrip', '金属电极片', '金属电极：锌片、铜片、铁片或铁钉。原电池里较活泼金属作负极；电镀时待镀件作阴极、镀层金属作阳极。把电极片拖到烧杯里即可插入溶液。', [0.09, 0.23, 0.08], function (d, t) {
+  var GRAPHITE = C.cylinder(0.012, 0.014, 0.16, 10, true), GRAPHITE_CAP = C.cylinder(0.0145, 0.0145, 0.008, 10, true);
+  var METAL = { zn: [170, 178, 180], cu: [190, 102, 58], fe: [106, 112, 118], ag: [206, 212, 214], c: [50, 52, 56] };
+  M.add('electrodeStrip', '金属电极片', '金属电极：锌片、铜片、铁片或铁钉；石墨棒为深灰圆柱电极。原电池里较活泼金属作负极；电镀时待镀件作阴极、镀层金属作阳极。把电极拖到烧杯里即可插入溶液。', [0.09, 0.23, 0.08], function (d, t) {
     d = d || {}; var out = [], col = METAL[d.metal] || METAL.zn, tm = M.sec(t);
-    if (d.kind === 'nail') {
+    if (d.kind === 'graphite') {
+      out.push(it(GRAPHITE, [0, 0.086, 0], col, { spec: 0.28 }));
+      out.push(it(GRAPHITE_CAP, [0, 0.168, 0], [66, 68, 72], { spec: 0.32 }));
+    } else if (d.kind === 'nail') {
       out.push(it(NAIL, [0, 0.078, 0], col, { spec: 0.7 }));
       out.push(it(HEAD, [0, 0.148, 0], col, { spec: 0.75 }));
       if (d.coated) {

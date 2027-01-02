@@ -1,0 +1,193 @@
+{
+  "time": "2027-01-02T09:23:49.609Z",
+  "checks": {
+    "量筒与仪表预览页渲染完成（100 mL 60/20 mL、10 mL 7.5 mL、秒表、电流计、电流表）": {
+      "pass": true,
+      "detail": "READY-137-32"
+    },
+    "页面启动：71 模型 / 44 配方，LabBenchReadout 1.0.0 已加载": {
+      "pass": true,
+      "detail": "{\"models\":71,\"recipes\":44,\"rd\":\"1.0.0\"}"
+    },
+    "量筒屏显：100 mL 20.0 mL / 平视；俯视 20.8 mL；10 mL 5.0 mL；刻度 20/100 存在": {
+      "pass": true,
+      "detail": "{\"l\":[\"20.0 mL\",\"100 mL 量筒 · 分度 1 mL\",\"平视读数\"],\"down\":\"20.8 mL\",\"ten\":\"5.0 mL\",\"ticks\":2}"
+    },
+    "三表屏显：秒表 00:08.0 / 已停表，电流计 右偏 36°，电流表 0.32 A / 正接": {
+      "pass": true,
+      "detail": "{\"sw\":[\"00:08.0\",\"秒表 · 分度 0.1 s\",\"已停表\"],\"ga\":[\"右偏 36°\",\"灵敏电流计 · 零位居中\"],\"mb\":[\"0.32 A\",\"量程 0.6 A · 分度 0.02 A\",\"正接\"]}"
+    },
+    "速率实验台：秒表屏显随加酸更新为 00:08.0 / 已停表": {
+      "pass": true,
+      "detail": "{\"opened\":true,\"screen\":[\"00:08.0\",\"秒表 · 分度 0.1 s\",\"已停表\"],\"seconds\":8}"
+    },
+    "原电池实验台：灵敏电流计屏显 右偏 36° / 零位居中": {
+      "pass": true,
+      "detail": "{\"opened\":true,\"screen\":[\"右偏 36°\",\"灵敏电流计 · 零位居中\"],\"needle\":36}"
+    },
+    "电解实验台通电：电流表 0.32 A / 量程 0.6 A · 分度 0.02 A / 正接": {
+      "pass": true,
+      "detail": "{\"opened\":true,\"on\":[\"0.32 A\",\"量程 0.6 A · 分度 0.02 A\",\"正接\"],\"angle\":32}"
+    },
+    "电解实验台断电：电流表回 0.00 A / 正接 / 0.6 A 量程": {
+      "pass": true,
+      "detail": "[\"0.00 A\",\"量程 0.6 A · 分度 0.02 A\",\"正接\"]"
+    },
+    "电极组合台第 1 组 Zn–Cu：指针 36°、Zn 溶解、Cu 表面气泡；连接中插第三根被拦截": {
+      "pass": true,
+      "detail": "{\"opened\":true,\"first\":{\"needle\":36,\"znDissolve\":true,\"cuBubbles\":true},\"n4\":\"实验进行中：先记录本组并取出电极，再换电极。\",\"n4In\":false}"
+    },
+    "电极组合四组：Zn–Cu 36° → Zn–C 32°（石墨气泡）→ Cu–C 0° 不偏转 → Fe–Cu 20°（Fe 溶解）": {
+      "pass": true,
+      "detail": "{\"second\":{\"needle\":32,\"cBubbles\":true,\"in\":true},\"third\":{\"needle\":0,\"noBubbles\":true},\"fourth\":{\"needle\":20,\"feDissolve\":true,\"cuBubbles\":true}}"
+    },
+    "电极组合结果卡：4 组结论与电子流向写入记录本（HX-LAB-6 exact）": {
+      "pass": true,
+      "detail": "{\"result\":{\"ok\":true,\"title\":\"HX-LAB-6 化学能转化成电能 · 电极组合对比\",\"sum\":\"Zn–Cu 偏转 36°、Zn–C 偏转 32°、Fe–Cu 偏转 20°，均见负极溶解/正极气泡；Cu–C 不偏转；电子由负极经导线流向正极；构成原电池需两种活泼性不同的电极、电解质溶液与闭合回路。\",\"lines\":5},\"notebook\":{\"count\":1,\"title\":\"原电池电极组合对比（Zn–Cu / Zn–C / Cu–C / Fe–Cu）\",\"catalog\":{\"id\":\"HX-LAB-6\",\"relation\":\"exact\"},\"conclusion\":\"HX-LAB-6 化学能转化成电能 · 电极组合对比\"}}"
+    },
+    "学生端实验目录弹窗：HX-LAB-15 渲染安全提示（重金属废液 / Cl₂ / 断开电源）": {
+      "pass": true,
+      "detail": "电解氯化铜溶液（电解原理）\n化学  选择性必修1 化学反应原理 · 第四章 化学反应与电能 · 实验4-2 · 演示实验 · HX-LAB-15 · 分解反应 · 氧化还原（电解）  看分步演示 →  打开教材核心实验台 · 电解氯化铜溶液 →\n关闭\n原理\n装置\n操作\n现象\n结论\n考点\n易错\n卡片七要素完整\n分步演示入"
+    },
+    "学生端实验目录弹窗：HX-LAB-1.3 新补安全提示渲染（钡盐有毒 / 单独收集）": {
+      "pass": true,
+      "detail": "硫酸钠与氯化钡的离子反应\n化学  必修第一册 · 第一章 物质及其变化 · 第二节 离子反应 · 实验1-3 · 必做 · HX-LAB-1.3 · 复分解反应  看分步演示 →  打开教材核心实验台 · Na₂SO₄ 与 BaCl₂ 的离子反应 →  回解行相应看实验卡 →\n关闭\n原理\n装置\n操作\n现象\n结论\n易错\n"
+    },
+    "演示页教练抽屉：HX-LAB-2.10 安全提示正常渲染": {
+      "pass": true,
+      "detail": "{\"debug\":{\"on\":\"chem:prep\",\"cat\":\"HX-LAB-2.10\",\"safety\":\"容量瓶瓶颈细、易碎，拿取时握瓶身不要只提瓶塞；配好的溶液倒入试剂瓶贴签保存。\",\"tabs\":[\"purpose\",\"object\",\"equip\",\"formula\",\"essence*\",\"extension\",\"points\",\"traps\",\"basis\",\"steps\"],\"title\":\"配制一定物质的量浓度溶液\"},\"text\":\"表示单位体积溶液中所含溶质的物质的量。配制时先按 c = n/V 计算所需溶质质量并准确称量，在烧杯中溶解并用玻璃棒引流转移至容量瓶，洗涤烧杯和玻璃棒 2～3 次并将洗涤液全部转入容量瓶，最后定容到刻度线并摇匀。容量瓶只有一条刻度线，定容体积准确是配得目标浓度的关键。\\n\\n安全提示\\n\\n容量瓶瓶颈细、易碎，拿取时握瓶身不要只提瓶塞；配好的溶液倒入试剂瓶贴签保存。\"}"
+    }
+  },
+  "states": {
+    "boot": {
+      "ready": true,
+      "models": 71,
+      "recipes": 44,
+      "rd": "1.0.0",
+      "hasGm": true,
+      "g100": [
+        "20.0 mL",
+        "100 mL 量筒 · 分度 1 mL",
+        "平视读数"
+      ],
+      "g100ticks": 2,
+      "gDown": "20.8 mL",
+      "g10": "5.0 mL",
+      "sw": [
+        "00:08.0",
+        "秒表 · 分度 0.1 s",
+        "已停表"
+      ],
+      "ga": [
+        "右偏 36°",
+        "灵敏电流计 · 零位居中"
+      ],
+      "mb": [
+        "0.32 A",
+        "量程 0.6 A · 分度 0.02 A",
+        "正接"
+      ]
+    },
+    "rate": {
+      "opened": true,
+      "screen": [
+        "00:08.0",
+        "秒表 · 分度 0.1 s",
+        "已停表"
+      ],
+      "seconds": 8
+    },
+    "electro": {
+      "opened": true,
+      "screen": [
+        "右偏 36°",
+        "灵敏电流计 · 零位居中"
+      ],
+      "needle": 36
+    },
+    "electrolysis": {
+      "opened": true,
+      "on": [
+        "0.32 A",
+        "量程 0.6 A · 分度 0.02 A",
+        "正接"
+      ],
+      "angle": 32,
+      "off": [
+        "0.00 A",
+        "量程 0.6 A · 分度 0.02 A",
+        "正接"
+      ]
+    },
+    "pairs": {
+      "opened": true,
+      "first": {
+        "needle": 36,
+        "znDissolve": true,
+        "cuBubbles": true
+      },
+      "n4": "实验进行中：先记录本组并取出电极，再换电极。",
+      "n4In": false
+    },
+    "pairsSequence": {
+      "second": {
+        "needle": 32,
+        "cBubbles": true,
+        "in": true
+      },
+      "third": {
+        "needle": 0,
+        "noBubbles": true
+      },
+      "fourth": {
+        "needle": 20,
+        "feDissolve": true,
+        "cuBubbles": true
+      },
+      "result": {
+        "ok": true,
+        "title": "HX-LAB-6 化学能转化成电能 · 电极组合对比",
+        "sum": "Zn–Cu 偏转 36°、Zn–C 偏转 32°、Fe–Cu 偏转 20°，均见负极溶解/正极气泡；Cu–C 不偏转；电子由负极经导线流向正极；构成原电池需两种活泼性不同的电极、电解质溶液与闭合回路。",
+        "lines": 5
+      },
+      "notebook": {
+        "count": 1,
+        "title": "原电池电极组合对比（Zn–Cu / Zn–C / Cu–C / Fe–Cu）",
+        "catalog": {
+          "id": "HX-LAB-6",
+          "relation": "exact"
+        },
+        "conclusion": "HX-LAB-6 化学能转化成电能 · 电极组合对比"
+      }
+    },
+    "coach": {
+      "debug": {
+        "on": "chem:prep",
+        "cat": "HX-LAB-2.10",
+        "safety": "容量瓶瓶颈细、易碎，拿取时握瓶身不要只提瓶塞；配好的溶液倒入试剂瓶贴签保存。",
+        "tabs": [
+          "purpose",
+          "object",
+          "equip",
+          "formula",
+          "essence*",
+          "extension",
+          "points",
+          "traps",
+          "basis",
+          "steps"
+        ],
+        "title": "配制一定物质的量浓度溶液"
+      },
+      "text": "实验本质\nEssence\n复制本模块\n\n物质的量浓度表示单位体积溶液中所含溶质的物质的量。配制时先按 c = n/V 计算所需溶质质量并准确称量，在烧杯中溶解并用玻璃棒引流转移至容量瓶，洗涤烧杯和玻璃棒 2～3 次并将洗涤液全部转入容量瓶，最后定容到刻度线并摇匀。容量瓶只有一条刻度线，定容体积准确是配得目标浓度的关键。\n\n安全提示\n\n容量瓶瓶颈细、易碎，拿取时握瓶身不要只提瓶塞；配好的溶液倒入试剂瓶贴签保存。"
+    }
+  },
+  "errors": [],
+  "fail": [],
+  "pass": true,
+  "summary": {
+    "checks": 14,
+    "total": 14,
+    "jsErrors": 0
+  }
+}

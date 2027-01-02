@@ -992,8 +992,9 @@
       var labels = call(md.screen, null, [o.data || {}, now, o], null);
       if (!labels) continue;
       if (!Array.isArray(labels)) labels = [labels];
-      if (labels.length <= 3 && (V.hover === o.uid || V.sel === o.uid)) {
-        for (var q = 0; q < labels.length; q++) if (labels[q] && labels[q].text) { panels.push({ title: o.label || '仪器', lines: labels.filter(function (l) { return l && l.text; }) }); break; }
+      var lineLabels = labels.filter(function (l) { return l && l.text && !l.tick; });
+      if (lineLabels.length && lineLabels.length <= 3 && (V.hover === o.uid || V.sel === o.uid)) {
+        panels.push({ title: o.label || '仪器', lines: lineLabels });
       }
       for (var j = 0; j < labels.length; j++) {
         var lb = labels[j]; if (!lb || !lb.text) continue;

@@ -28,4 +28,13 @@
     out.push(it(LED, [0.038, 0.054, 0.02], d.running ? [78, 232, 142] : [42, 76, 64], { emissive: d.running ? 1.6 : 0.35 }));
     return out;
   }, [0, 0.13, 0]);
+  var RD = window.LabBenchReadout;
+  if (RD) RD.def('stopwatch', {
+    pos: [0, 0.090, 0.000], tiltX: -38, gap: 0.013, size: 0.016, maxW: 0.084, align: 'center', halo: 'rgba(8,24,21,0.72)',
+    lines: [
+      { fn: function (d, t) { return RD.read('stopwatch', d, t).text; }, color: function (d) { return d.running ? RD.COLORS.hi : ((Number(d.seconds) || 0) > 0 ? RD.COLORS.hi : RD.COLORS.off); } },
+      { fn: function () { return '秒表 · 分度 0.1 s'; }, size: 0.0075, maxW: 0.084, color: RD.COLORS.dim },
+      { fn: function (d) { var s = RD.state('stopwatch', d); return s === 'tweening' && d.running ? '计时中' : ((Number(d.seconds) || 0) > 0 ? '已停表' : '未开始'); }, size: 0.0075, maxW: 0.084, color: RD.COLORS.dim }
+    ]
+  });
 })();

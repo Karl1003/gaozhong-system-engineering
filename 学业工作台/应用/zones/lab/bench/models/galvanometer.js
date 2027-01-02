@@ -27,4 +27,12 @@
     wire(out, [0.06, 0.05, 0.062], [0.14, 0.02, 0.13], [36, 38, 44]);
     return out;
   }, [0, 0.2, 0]);
+  var RD = window.LabBenchReadout;
+  if (RD) RD.def('galvanometer', {
+    pos: [0, 0.037, 0.0290], gap: 0.013, size: 0.0115, maxW: 0.12, align: 'center', halo: 'rgba(8,24,21,0.72)',
+    lines: [
+      { fn: function (d, t) { return RD.read('galvanometer', d, t).text; }, color: function (d, t) { var v = RD.read('galvanometer', d, t).needle; return v > 0.5 ? RD.COLORS.hi : (v < -0.5 ? RD.COLORS.warn : RD.COLORS.dim); } },
+      { fn: function () { return '灵敏电流计 · 零位居中'; }, size: 0.0065, maxW: 0.12, color: RD.COLORS.dim }
+    ]
+  });
 })();

@@ -1,0 +1,454 @@
+{
+  "time": "2027-01-02T10:59:08.802Z",
+  "checks": {
+    "页面启动并可进入全真实验室": {
+      "pass": true,
+      "detail": "true"
+    },
+    "默认沉浸实验态正对实验台：视角=front、偏航≈-π/2、相机位于台面正前方": {
+      "pass": true,
+      "detail": "{\"focus\":true,\"pane\":null,\"view\":{\"name\":\"front\",\"yaw\":-1.571,\"pitch\":-0.4,\"zoom\":1,\"anim\":false,\"presets\":[\"front\",\"top\",\"left\",\"right\"],\"focus\":true},\"cam\":{\"x\":-0.04,\"y\":1.66,\"z\":2.128},\"drawers\":[{\"id\":\"left\",\"label\":\"玻璃仪器\",\"contents\":[\"试管×2\",\"玻璃棒\",\"小烧杯\",\"胶头滴管\"],\"open\":false,\"cur\":0},{\"id\":\"mid\",\"label\":\"耗材与试纸\",\"contents\":[\"滤纸叠\",\"pH 试纸本\",\"吸水纸\",\"药匙\"],\"open\":false,\"cur\":0},{\"id\":\"right\",\"label\":\"夹具与防护\",\"contents\":[\"试管夹\",\"橡胶塞×2\",\"火柴盒\",\"小毛刷\"],\"open\":false,\"cur\":0}],\"items\":202,\"label\":\"正对实验台\"}"
+    },
+    "沉浸态左上角出现半透明视角控制面板（正对/俯视/左视/右视/放大/缩小/演示）": {
+      "pass": true,
+      "detail": "{\"display\":\"flex\",\"x\":14,\"y\":60,\"w\":307,\"h\":61,\"alpha\":0.56,\"blur\":\"blur(8px)\"}"
+    },
+    "视角预设俯视：点击后进入平滑过渡（anim=true），过渡结束俯视参数到位": {
+      "pass": true,
+      "detail": "{\"animNow\":{\"name\":\"top\",\"anim\":true,\"pitch\":-0.4},\"top\":{\"name\":\"top\",\"yaw\":-1.571,\"pitch\":-1,\"zoom\":0.92,\"anim\":false,\"presets\":[\"front\",\"top\",\"left\",\"right\"],\"focus\":true},\"label\":\"俯视台面\"}"
+    },
+    "空白处拖动自由旋转：视角变为自定义且偏航/俯仰实际变化": {
+      "pass": true,
+      "detail": "{\"name\":\"自定义\",\"yaw\":-2.066,\"pitch\":-1.048,\"zoom\":0.92,\"anim\":false,\"presets\":[\"front\",\"top\",\"left\",\"right\"],\"focus\":true}"
+    },
+    "正对与放大按钮：回正到正对实验台，放大后 zoom 减小且标记为自定义": {
+      "pass": true,
+      "detail": "{\"frontBack\":{\"name\":\"front\",\"yaw\":-1.571,\"pitch\":-0.4,\"zoom\":1,\"anim\":false,\"presets\":[\"front\",\"top\",\"left\",\"right\"],\"focus\":true},\"zoomIn\":{\"name\":\"自定义\",\"yaw\":-1.571,\"pitch\":-0.4,\"zoom\":0.86,\"anim\":false,\"presets\":[\"front\",\"top\",\"left\",\"right\"],\"focus\":true}}"
+    },
+    "切回标准布局：视角自动恢复三栏默认视角（std）且非聚焦": {
+      "pass": true,
+      "detail": "{\"name\":\"std\",\"yaw\":-1.211,\"pitch\":-0.52,\"zoom\":1,\"anim\":false,\"presets\":[\"front\",\"top\",\"left\",\"right\"],\"focus\":false}"
+    },
+    "再切回沉浸态：自动正对实验台（front）": {
+      "pass": true,
+      "detail": "{\"name\":\"front\",\"yaw\":-1.571,\"pitch\":-0.4,\"zoom\":1,\"anim\":false,\"presets\":[\"front\",\"top\",\"left\",\"right\"],\"focus\":true}"
+    },
+    "台柜三只真实抽屉：有名称、有内置物品清单、初始全闭合": {
+      "pass": true,
+      "detail": "{\"count\":3,\"labels\":[\"玻璃仪器\",\"耗材与试纸\",\"夹具与防护\"],\"contents\":[4,4,4],\"items\":202}"
+    },
+    "悬浮抽屉面板：出现悬浮提示，含抽屉名称、点击说明与内置物品，且提示在视口内": {
+      "pass": true,
+      "detail": "{\"on\":true,\"text\":\"抽屉 · 玻璃仪器（点击拉开） · 内置：试管×2、玻璃棒、小烧杯、胶头滴管\",\"rect\":{\"x\":285,\"y\":528,\"w\":320,\"h\":48}}"
+    },
+    "点击抽屉面板：抽屉真实拉开（开口动画 0→1）且内置物品模型随之渲染（items 增加）": {
+      "pass": true,
+      "detail": "{\"quick\":{\"open\":true,\"cur\":0.561,\"items\":220},\"cur\":0.984,\"before\":202,\"after\":220}"
+    },
+    "再点抽屉面板：抽屉推回（cur≈0）且内置物品从台面渲染中撤下": {
+      "pass": true,
+      "detail": "{\"cur\":0.007,\"items\":202,\"before\":202}"
+    },
+    "沉浸态抽屉与悬浮窗半透明：顶栏/步骤抽屉/步骤行/工具轨/底部工具条/提示条均透出后方实验背景并带背景模糊": {
+      "pass": true,
+      "detail": "{\"topBg\":\"linear-gradient(rgba(247, 252, 253, 0.78), rgba(240, 246, 248, 0.42))\",\"topBlur\":\"blur(10px) saturate(1.1)\",\"fsteps\":0.64,\"fstepsBlur\":\"blur(10px) saturate(1.15)\",\"row\":0.74,\"rail\":0.58,\"tools\":0.62,\"hint\":0.68,\"cam\":0.56,\"left\":0.64}"
+    },
+    "实验抽屉（左浮层）半透明：抽屉底与内部卡片均为半透明玻璃、透出 3D 台面": {
+      "pass": true,
+      "detail": "{\"pane\":\"tasks\",\"leftBg\":0.64,\"cardBg\":0.6,\"leftBlur\":\"blur(10px) saturate(1.15)\"}"
+    },
+    "标准流程演示入口：点击后进入独立演示态，演示条显示进度/当前步骤/暂停/退出，视角正对实验台": {
+      "pass": true,
+      "detail": "{\"demo\":{\"taskId\":\"chem-halogen-displacement\",\"i\":0,\"total\":7,\"playing\":true,\"done\":false,\"failed\":null,\"text\":\"操作「氯水（浅黄绿色）」：滴入①号 KBr 溶液（2 滴）\",\"recorded\":false},\"focus\":true,\"view\":{\"name\":\"front\",\"yaw\":-1.571,\"pitch\":-0.4,\"zoom\":1,\"anim\":true,\"presets\":[\"front\",\"top\",\"left\",\"right\"],\"focus\":true},\"bar\":{\"hidden\":false,\"display\":\"block\",\"x\":380,\"y\":58,\"right\":900,\"bottom\":155},\"demoOn\":true,\"pane\":null}"
+    },
+    "演示自动推进：已执行多步，演示条同步当前步骤文字与进度": {
+      "pass": true,
+      "detail": "{\"i\":1,\"total\":7,\"playing\":true,\"text\":\"操作「CCl₄（无色，有毒易挥发）」：滴入①号试管（萃取）\",\"barText\":\"操作「CCl₄（无色，有毒易挥发）」：滴入①号试管（萃取）\",\"prog\":\"第 2 / 7 步\"}"
+    },
+    "演示暂停/继续：暂停期间步号停住，继续后恢复播放": {
+      "pass": true,
+      "detail": "{\"pause1\":{\"i\":2,\"playing\":false,\"btn\":\"继续\"},\"pause2\":{\"i\":2,\"playing\":false},\"resume\":{\"playing\":true,\"btn\":\"暂停\"}}"
+    },
+    "退出演示：演示条与演示态清除，用户自己的台面进度与最近反应原样恢复，记录本不被演示写入": {
+      "pass": true,
+      "detail": "{\"beforeDemo\":{\"steps\":[true,false,false,false,false,false,false],\"recorded\":false,\"nb\":0},\"after\":{\"steps\":[true,false,false,false,false,false,false],\"recorded\":false,\"nb\":0,\"demo\":null,\"barHidden\":true,\"demoOn\":false,\"lastReactionSame\":true}}"
+    },
+    "45 个实验配方标准流程演示全部在真实 Edge 中完整回放并生成结论，且不写入用户记录本": {
+      "pass": true,
+      "detail": "{\"count\":45,\"pass\":45,\"fails\":[],\"nbBefore45\":0,\"nbAfter45\":0}"
+    },
+    "默认节奏完整演示（焰色试验）：播放至“演示完成”，进度条 100%，结论已生成，暂停按钮变“已完成”": {
+      "pass": true,
+      "detail": "{\"done\":true,\"failed\":null,\"recorded\":true,\"prog\":\"完成 · 30 步\",\"text\":\"标准流程演示完成：焰色试验 · 钠、钾、钙、锶、钡、铜的焰色\",\"pauseBtn\":\"已完成\",\"result\":\"焰色试验 · 钠、钾、钙、锶、钡、铜的焰色\",\"barRect\":{\"x\":380,\"y\":58,\"w\":520,\"h\":97}}"
+    },
+    "全套演示结束后回到用户台面：无残留演示态、沉浸正对视角与工作台状态正常": {
+      "pass": true,
+      "detail": "{\"demo\":null,\"focus\":true,\"view\":{\"name\":\"front\",\"yaw\":-1.571,\"pitch\":-0.4,\"zoom\":1,\"anim\":false,\"presets\":[\"front\",\"top\",\"left\",\"right\"],\"focus\":true},\"notebook\":0,\"pane\":null}"
+    }
+  },
+  "states": {
+    "init": {
+      "focus": true,
+      "pane": null,
+      "view": {
+        "name": "front",
+        "yaw": -1.571,
+        "pitch": -0.4,
+        "zoom": 1,
+        "anim": false,
+        "presets": [
+          "front",
+          "top",
+          "left",
+          "right"
+        ],
+        "focus": true
+      },
+      "cam": {
+        "x": -0.04,
+        "y": 1.66,
+        "z": 2.128
+      },
+      "drawers": [
+        {
+          "id": "left",
+          "label": "玻璃仪器",
+          "contents": [
+            "试管×2",
+            "玻璃棒",
+            "小烧杯",
+            "胶头滴管"
+          ],
+          "open": false,
+          "cur": 0
+        },
+        {
+          "id": "mid",
+          "label": "耗材与试纸",
+          "contents": [
+            "滤纸叠",
+            "pH 试纸本",
+            "吸水纸",
+            "药匙"
+          ],
+          "open": false,
+          "cur": 0
+        },
+        {
+          "id": "right",
+          "label": "夹具与防护",
+          "contents": [
+            "试管夹",
+            "橡胶塞×2",
+            "火柴盒",
+            "小毛刷"
+          ],
+          "open": false,
+          "cur": 0
+        }
+      ],
+      "items": 202,
+      "label": "正对实验台"
+    },
+    "camBox": {
+      "display": "flex",
+      "x": 14,
+      "y": 60,
+      "w": 307,
+      "h": 61,
+      "alpha": 0.56,
+      "blur": "blur(8px)"
+    },
+    "topView": {
+      "animNow": {
+        "name": "top",
+        "anim": true,
+        "pitch": -0.4
+      },
+      "top": {
+        "name": "top",
+        "yaw": -1.571,
+        "pitch": -1,
+        "zoom": 0.92,
+        "anim": false,
+        "presets": [
+          "front",
+          "top",
+          "left",
+          "right"
+        ],
+        "focus": true
+      },
+      "label": "俯视台面"
+    },
+    "orbit": {
+      "name": "自定义",
+      "yaw": -2.066,
+      "pitch": -1.048,
+      "zoom": 0.92,
+      "anim": false,
+      "presets": [
+        "front",
+        "top",
+        "left",
+        "right"
+      ],
+      "focus": true
+    },
+    "viewReset": {
+      "frontBack": {
+        "name": "front",
+        "yaw": -1.571,
+        "pitch": -0.4,
+        "zoom": 1,
+        "anim": false,
+        "presets": [
+          "front",
+          "top",
+          "left",
+          "right"
+        ],
+        "focus": true
+      },
+      "zoomIn": {
+        "name": "自定义",
+        "yaw": -1.571,
+        "pitch": -0.4,
+        "zoom": 0.86,
+        "anim": false,
+        "presets": [
+          "front",
+          "top",
+          "left",
+          "right"
+        ],
+        "focus": true
+      }
+    },
+    "standard": {
+      "name": "std",
+      "yaw": -1.211,
+      "pitch": -0.52,
+      "zoom": 1,
+      "anim": false,
+      "presets": [
+        "front",
+        "top",
+        "left",
+        "right"
+      ],
+      "focus": false
+    },
+    "drawersInit": {
+      "count": 3,
+      "labels": [
+        "玻璃仪器",
+        "耗材与试纸",
+        "夹具与防护"
+      ],
+      "contents": [
+        4,
+        4,
+        4
+      ],
+      "items": 202
+    },
+    "drawerHover": {
+      "on": true,
+      "text": "抽屉 · 玻璃仪器（点击拉开） · 内置：试管×2、玻璃棒、小烧杯、胶头滴管",
+      "rect": {
+        "x": 285,
+        "y": 528,
+        "w": 320,
+        "h": 48
+      }
+    },
+    "drawerOpen": {
+      "openedQuick": {
+        "open": true,
+        "cur": 0.561,
+        "items": 220
+      },
+      "openedD": {
+        "drawer": {
+          "id": "left",
+          "label": "玻璃仪器",
+          "contents": [
+            "试管×2",
+            "玻璃棒",
+            "小烧杯",
+            "胶头滴管"
+          ],
+          "open": true,
+          "cur": 0.984
+        },
+        "items": 220,
+        "all": [
+          true,
+          false,
+          false
+        ]
+      }
+    },
+    "drawerClosed": {
+      "drawer": {
+        "id": "left",
+        "label": "玻璃仪器",
+        "contents": [
+          "试管×2",
+          "玻璃棒",
+          "小烧杯",
+          "胶头滴管"
+        ],
+        "open": false,
+        "cur": 0.007
+      },
+      "items": 202
+    },
+    "transparency": {
+      "topBg": "linear-gradient(rgba(247, 252, 253, 0.78), rgba(240, 246, 248, 0.42))",
+      "topBlur": "blur(10px) saturate(1.1)",
+      "fsteps": 0.64,
+      "fstepsBlur": "blur(10px) saturate(1.15)",
+      "row": 0.74,
+      "rail": 0.58,
+      "tools": 0.62,
+      "hint": 0.68,
+      "cam": 0.56,
+      "left": 0.64
+    },
+    "leftPaneTransparency": {
+      "pane": "tasks",
+      "leftBg": 0.64,
+      "cardBg": 0.6,
+      "leftBlur": "blur(10px) saturate(1.15)"
+    },
+    "demoStart": {
+      "demo": {
+        "taskId": "chem-halogen-displacement",
+        "i": 0,
+        "total": 7,
+        "playing": true,
+        "done": false,
+        "failed": null,
+        "text": "操作「氯水（浅黄绿色）」：滴入①号 KBr 溶液（2 滴）",
+        "recorded": false
+      },
+      "focus": true,
+      "view": {
+        "name": "front",
+        "yaw": -1.571,
+        "pitch": -0.4,
+        "zoom": 1,
+        "anim": true,
+        "presets": [
+          "front",
+          "top",
+          "left",
+          "right"
+        ],
+        "focus": true
+      },
+      "bar": {
+        "hidden": false,
+        "display": "block",
+        "x": 380,
+        "y": 58,
+        "right": 900,
+        "bottom": 155
+      },
+      "demoOn": true,
+      "pane": null
+    },
+    "demoMid": {
+      "i": 1,
+      "total": 7,
+      "playing": true,
+      "text": "操作「CCl₄（无色，有毒易挥发）」：滴入①号试管（萃取）",
+      "barText": "操作「CCl₄（无色，有毒易挥发）」：滴入①号试管（萃取）",
+      "prog": "第 2 / 7 步"
+    },
+    "demoPause": {
+      "pause1": {
+        "i": 2,
+        "playing": false,
+        "btn": "继续"
+      },
+      "pause2": {
+        "i": 2,
+        "playing": false
+      },
+      "resume": {
+        "playing": true,
+        "btn": "暂停"
+      }
+    },
+    "afterDemoExit": {
+      "steps": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "recorded": false,
+      "nb": 0,
+      "demo": null,
+      "barHidden": true,
+      "demoOn": false,
+      "lastReactionSame": true
+    },
+    "demoAll": {
+      "count": 45,
+      "pass": 45,
+      "fails": [],
+      "nbBefore45": 0,
+      "nbAfter45": 0
+    },
+    "flameDemoFinal": {
+      "done": true,
+      "failed": null,
+      "recorded": true,
+      "prog": "完成 · 30 步",
+      "text": "标准流程演示完成：焰色试验 · 钠、钾、钙、锶、钡、铜的焰色",
+      "pauseBtn": "已完成",
+      "result": "焰色试验 · 钠、钾、钙、锶、钡、铜的焰色",
+      "barRect": {
+        "x": 380,
+        "y": 58,
+        "w": 520,
+        "h": 97
+      }
+    },
+    "final": {
+      "demo": null,
+      "focus": true,
+      "view": {
+        "name": "front",
+        "yaw": -1.571,
+        "pitch": -0.4,
+        "zoom": 1,
+        "anim": false,
+        "presets": [
+          "front",
+          "top",
+          "left",
+          "right"
+        ],
+        "focus": true
+      },
+      "notebook": 0,
+      "pane": null
+    }
+  },
+  "errors": [],
+  "fail": [],
+  "pass": true,
+  "summary": {
+    "checks": 21,
+    "total": 21,
+    "jsErrors": 0
+  }
+}

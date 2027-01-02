@@ -1,5 +1,5 @@
 {
-  "time": "2027-01-02T09:59:47.115Z",
+  "time": "2027-01-02T10:51:09.515Z",
   "checks": {
     "页面启动并可进入全真实验室": {
       "pass": true,
@@ -47,7 +47,7 @@
     },
     "切换标准布局：三栏常显、舞台收窄到 700–900、抽屉与工具轨隐藏": {
       "pass": true,
-      "detail": "{\"focus\":false,\"pane\":null,\"stage\":{\"display\":\"block\",\"x\":280,\"y\":60,\"w\":704,\"h\":690,\"right\":984,\"bottom\":750},\"left\":{\"display\":\"flex\",\"x\":10,\"y\":60,\"w\":262,\"h\":690,\"right\":272,\"bottom\":750},\"right\":{\"display\":\"flex\",\"x\":992,\"y\":60,\"w\":278,\"h\":690,\"right\":1270,\"bottom\":750},\"steps\":{\"display\":\"none\",\"x\":0,\"y\":0,\"w\":0,\"h\":0,\"right\":0,\"bottom\":0},\"rail\":{\"display\":\"none\",\"x\":0,\"y\":0,\"w\":0,\"h\":0,\"right\":0,\"bottom\":0},\"tools\":{\"display\":\"none\",\"x\":0,\"y\":0,\"w\":0,\"h\":0,\"right\":0,\"bottom\":0},\"hint\":{\"display\":\"flex\",\"x\":291,\"y\":662,\"w\":682,\"h\":77,\"right\":973,\"bottom\":739},\"inset\":{\"display\":\"none\",\"x\":0,\"y\":0,\"w\":0,\"h\":0,\"right\":0,\"bottom\":0},\"top\":{\"display\":\"flex\",\"x\":0,\"y\":0,\"w\":1280,\"h\":52,\"right\":1280,\"bottom\":52},\"tasksBtn\":{\"display\":\"flex\",\"x\":570,\"y\":10,\"w\":128,\"h\":32,\"right\":698,\"bottom\":42}}"
+      "detail": "{\"focus\":false,\"pane\":null,\"stage\":{\"display\":\"block\",\"x\":280,\"y\":87,\"w\":704,\"h\":663,\"right\":984,\"bottom\":750},\"left\":{\"display\":\"flex\",\"x\":10,\"y\":87,\"w\":262,\"h\":663,\"right\":272,\"bottom\":750},\"right\":{\"display\":\"flex\",\"x\":992,\"y\":87,\"w\":278,\"h\":663,\"right\":1270,\"bottom\":750},\"steps\":{\"display\":\"none\",\"x\":0,\"y\":0,\"w\":0,\"h\":0,\"right\":0,\"bottom\":0},\"rail\":{\"display\":\"none\",\"x\":0,\"y\":0,\"w\":0,\"h\":0,\"right\":0,\"bottom\":0},\"tools\":{\"display\":\"none\",\"x\":0,\"y\":0,\"w\":0,\"h\":0,\"right\":0,\"bottom\":0},\"hint\":{\"display\":\"flex\",\"x\":291,\"y\":662,\"w\":682,\"h\":77,\"right\":973,\"bottom\":739},\"inset\":{\"display\":\"none\",\"x\":0,\"y\":0,\"w\":0,\"h\":0,\"right\":0,\"bottom\":0},\"top\":{\"display\":\"flex\",\"x\":0,\"y\":0,\"w\":1280,\"h\":79,\"right\":1280,\"bottom\":79},\"tasksBtn\":{\"display\":\"flex\",\"x\":234,\"y\":40,\"w\":128,\"h\":32,\"right\":361,\"bottom\":72}}"
     },
     "切回沉浸实验态：舞台恢复全宽且布局无溢出": {
       "pass": true,
@@ -212,27 +212,27 @@
       "stage": {
         "display": "block",
         "x": 280,
-        "y": 60,
+        "y": 87,
         "w": 704,
-        "h": 690,
+        "h": 663,
         "right": 984,
         "bottom": 750
       },
       "left": {
         "display": "flex",
         "x": 10,
-        "y": 60,
+        "y": 87,
         "w": 262,
-        "h": 690,
+        "h": 663,
         "right": 272,
         "bottom": 750
       },
       "right": {
         "display": "flex",
         "x": 992,
-        "y": 60,
+        "y": 87,
         "w": 278,
-        "h": 690,
+        "h": 663,
         "right": 1270,
         "bottom": 750
       },
@@ -286,18 +286,18 @@
         "x": 0,
         "y": 0,
         "w": 1280,
-        "h": 52,
+        "h": 79,
         "right": 1280,
-        "bottom": 52
+        "bottom": 79
       },
       "tasksBtn": {
         "display": "flex",
-        "x": 570,
-        "y": 10,
+        "x": 234,
+        "y": 40,
         "w": 128,
         "h": 32,
-        "right": 698,
-        "bottom": 42
+        "right": 361,
+        "bottom": 72
       }
     },
     "backToFocus": {

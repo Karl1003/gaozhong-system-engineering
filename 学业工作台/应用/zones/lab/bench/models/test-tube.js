@@ -20,6 +20,8 @@
   var SMIRBOT = C.sphere(0.0235, 14, 7), SMIRBASE = C.cylinder(0.0225, 0.0225, 0.0035, 12, true);
   var SMIRHI = C.box(0.006, 0.07, 0.0024), SSPARK = C.sphere(0.0026, 5, 3);
   var BRICK = C.cylinder(0.0225, 0.019, 0.02, 12, true), BRICKDOT = C.sphere(0.003, 6, 4);
+  var EX_BOT = C.sphere(0.0195, 12, 6), EX_MEN = C.cylinder(0.0192, 0.0192, 0.0014, 12, true), EX_DROP = C.sphere(0.0034, 6, 4);
+  var EX_CYL = [0.006, 0.011, 0.016].map(function (h) { return { h: h, mesh: C.cylinder(0.019, 0.019, h, 12, true) }; });
   M.add('testTube', '试管', '玻璃试管：用于少量试剂的反应与比色（如浓度对化学平衡的影响）。可放在试管架上；加热时须用试管夹并先均匀预热，管口不能对着人。', [0.075, 0.23, 0.075], function (d, t) {
     d = d || {};
     var out = [], glass = [196, 226, 236], tm = M.sec(t), lvl = Math.max(0, Math.min(1, M.ramp(d, t, 'level', 0.8)));
@@ -38,6 +40,28 @@
       for (var i = 0; i < SEGS.length; i++) if (Math.abs(SEGS[i].h - used) < Math.abs(pick.h - used)) pick = SEGS[i];
       out.push(it(LIQ_BOT, [0, 0.025, 0], liq, { alpha: 0.86 }));
       out.push(it(pick.mesh, [0, 0.026 + pick.h / 2, 0], liq, { alpha: 0.84 }));
+      if (d.extract) {
+        var ep = M.ease(M.prog(d, t, 'extract', 1.8));
+        if (ep > 0.02) {
+          var ecol = Array.isArray(d.extractColor) ? d.extractColor : [192, 70, 32];
+          var ehi = [Math.min(255, ecol[0] + 44), Math.min(255, ecol[1] + 46), Math.min(255, ecol[2] + 40)];
+          var eh = 0.004 + 0.013 * ep, em = EX_CYL[0];
+          for (var xi = 0; xi < EX_CYL.length; xi++) if (Math.abs(EX_CYL[xi].h - eh) < Math.abs(em.h - eh)) em = EX_CYL[xi];
+          out.push(it(EX_BOT, [0, 0.025, 0], ecol, { alpha: 0.94, spec: 0.55, decal: 3.06 }));
+          out.push(it(em.mesh, [0, 0.026 + em.h / 2, 0], ecol, { alpha: 0.92, spec: 0.5, decal: 3.06 }));
+          out.push(it(EX_MEN, [0, 0.026 + em.h, 0], ehi, { alpha: 0.7, spec: 0.85, decal: 3.07 }));
+          for (var xd = 0; xd < 5; xd++) {
+            var xa = xd * 1.31 + 0.35 + Math.sin(tm * 0.6 + xd) * 0.2, xr = 0.004 + (xd % 3) * 0.004;
+            out.push(it(DOT, [Math.cos(xa) * xr, 0.028 + (xd % 3) * 0.0038, Math.sin(xa) * xr * 0.85], ehi, { alpha: 0.52 * ep, scale: 0.72, decal: 3.08 }));
+          }
+          if (ep < 0.99) {
+            for (var ed = 0; ed < 5; ed++) {
+              var ef = (tm * 0.62 + ed * 0.21) % 1, ey = 0.026 + pick.h * 0.9 - ef * (pick.h * 0.9 - 0.034);
+              out.push(it(EX_DROP, [Math.cos(ed * 1.7 + tm) * 0.009, ey, Math.sin(ed * 1.7 + tm * 0.8) * 0.007], ecol, { alpha: 0.8 * (1 - ef * 0.35) * Math.sin(Math.PI * Math.min(1, ep + 0.15)), spec: 0.65, decal: 3.08 }));
+            }
+          }
+        }
+      }
       if (d.turbid) {
         var tt = tm;
         var tp = d.turbidAt != null ? Math.max(0, Math.min(1, (tt - d.turbidAt) / (d.turbidDur || 1.7))) : 1;

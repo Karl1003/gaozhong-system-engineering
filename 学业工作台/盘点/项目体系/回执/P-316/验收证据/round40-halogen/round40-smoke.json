@@ -1,0 +1,234 @@
+{
+  "time": "2027-01-02T09:41:58.174Z",
+  "checks": {
+    "试管 CCl₄ 萃取层预览渲染完成（水层橙黄、下层橙红、下层紫红×2）": {
+      "pass": true,
+      "detail": "READY-57-4"
+    },
+    "页面启动：71 模型 / 45 配方；HX-LAB-4.1 exact 且落在通风柜工位（7 步）": {
+      "pass": true,
+      "detail": "{\"ready\":true,\"models\":71,\"recipes\":45,\"card\":{\"id\":\"HX-LAB-4.1\",\"rel\":\"exact\",\"title\":\"卤素单质间的置换反应\"},\"station\":\"hood\",\"steps\":7,\"stats\":{\"cards\":103,\"mappedCards\":29,\"extensions\":10,\"demoDimension\":\"2D/2.5D\",\"bench3dDimension\":\"3D\"}}"
+    },
+    "打开 HX-LAB-4.1 通风柜台面：7 个物件、7 步全未完成、三管初始无色 2 mL": {
+      "pass": true,
+      "detail": "{\"opened\":true,\"task\":\"chem-halogen-displacement\",\"station\":\"hood\",\"steps\":[false,false,false,false,false,false,false],\"objs\":[\"rack\",\"t1\",\"t2\",\"t3\",\"b_cl2\",\"b_br2\",\"b_ccl4\"],\"t1\":[216,232,236],\"clLevel\":0.78,\"brLevel\":0.74,\"cclLevel\":0.72}"
+    },
+    "①号滴氯水：水层无色→橙黄 [232,160,58]，滴瓶液面下降且滴管滴落动画触发": {
+      "pass": true,
+      "detail": "{\"liq\":[232,160,58],\"swirlAt\":1798882923.955,\"clLevel\":0.745,\"dripAt\":1798882923.955,\"dripCount\":2,\"steps\":[true,false],\"ph\":[\"t1:①号水层由无色变橙黄（生成 Br₂）\"]}"
+    },
+    "①号加 CCl₄：下层橙红 [194,68,32] 萃取层生成、水层变浅 [236,236,220]、步骤 2 完成": {
+      "pass": true,
+      "detail": "{\"t1\":{\"level\":0.42,\"liq\":\"236,236,220\",\"extract\":true,\"ex\":\"194,68,32\",\"extractAt\":1798882926.728,\"swirlAt\":1798882926.728},\"cclLevel\":0.6799999999999999,\"steps\":[true,true,false],\"ph\":[\"t1:①号下层橙红、上层变浅（Br₂/CCl₄）\"],\"proj\":{\"x\":529.1680541023463,\"y\":385.4552809710386}}"
+    },
+    "②号 KI 滴氯水：水层无色→棕黄 [190,128,48]": {
+      "pass": true,
+      "detail": "{\"level\":0.42,\"liq\":\"190,128,48\",\"extract\":false,\"ex\":\"\",\"extractAt\":null,\"swirlAt\":1798882930.584}"
+    },
+    "②号加 CCl₄：下层紫红 [104,38,130]、水层变浅 [234,232,216]、步骤 4 完成": {
+      "pass": true,
+      "detail": "{\"t2\":{\"level\":0.42,\"liq\":\"234,232,216\",\"extract\":true,\"ex\":\"104,38,130\",\"extractAt\":1798882933.346,\"swirlAt\":1798882933.346},\"steps\":[true,true,true,true,false],\"ph\":[\"t1:①号下层橙红、上层变浅（Br₂/CCl₄）\",\"t2:②号下层紫红、上层变浅（I₂/CCl₄）\"]}"
+    },
+    "③号 KI 滴溴水：水层棕黄 [190,126,44]、溴水滴瓶液面下降": {
+      "pass": true,
+      "detail": "{\"liq\":[190,126,44],\"brLevel\":0.695,\"brDrip\":true,\"brCount\":2}"
+    },
+    "③号加 CCl₄：下层紫红 [104,40,134]；前 6 步完成、第 7 步待记录；结果卡 5 行含氧化性顺序与两层颜色": {
+      "pass": true,
+      "detail": "{\"t3\":{\"level\":0.42,\"liq\":\"234,232,216\",\"extract\":true,\"ex\":\"104,40,134\",\"extractAt\":1798882939.285,\"swirlAt\":1798882939.285},\"steps\":[true,true,true,true,true,true,false],\"recorded\":false,\"ph\":[\"t1:①号下层橙红、上层变浅（Br₂/CCl₄）\",\"t2:②号下层紫红、上层变浅（I₂/CCl₄）\",\"t3:③号下层紫红、上层变浅（I₂/CCl₄）\",\"rack:三组置换完成：氧化性 Cl₂ ＞ Br₂ ＞ I₂\"],\"result\":{\"ok\":true,\"title\":\"卤素单质间的置换反应 · 三组置换与 CCl₄ 萃取\",\"lines\":5,\"sum\":\"①KBr 溶液滴氯水变橙黄（Cl₂+2Br⁻=2Cl⁻+Br₂），加 CCl₄ 后下层橙红；②KI 溶液滴氯水变棕黄（Cl₂+2I⁻=2Cl⁻+I₂），加 CCl₄ 后下层紫红；③KI 溶液滴溴水变棕黄（Br₂+2I⁻=2Br⁻+I₂），加 CCl₄ 后下层紫红；氧化性 Cl₂＞Br₂＞I₂。CCl₄ 密度比水大，有机层在下层；CCl₄ 有毒易挥发，废液倒入有机废液桶，含氯水相废液倒入含氯·含氰废液桶。\"}}"
+    },
+    "记录本：写入卤素置换结论、关联 HX-LAB-4.1 exact、第 7 步与 recorded 置真": {
+      "pass": true,
+      "detail": "{\"count\":1,\"title\":\"卤素单质间的置换反应 · 三组置换与 CCl₄ 萃取\",\"lines\":0,\"catalog\":{\"id\":\"HX-LAB-4.1\",\"relation\":\"exact\"},\"conclusion\":\"卤素单质间的置换反应 · 三组置换与 CCl₄ 萃取\",\"recorded\":true,\"lastStep\":true}"
+    },
+    "学生端实验目录弹窗：HX-LAB-4.1 渲染安全提示（通风柜 / 有机废液桶 / 含氯·含氰废液桶 / 护目镜）": {
+      "pass": true,
+      "detail": "卤素单质间的置换反应\n化学  必修第一册 · 第四章 物质结构 元素周期律 · 第一节 原子结构与元素周期表 · 实验4-1 · 必做 · HX-LAB-4.1 · 置换反应 · 氧化还原  看分步演示 →  打开教材核心实验台 · 卤素单质间的置换反应 →  回解行相应看实验卡 →\n关闭\n原理\n装置\n操作\n现象\n结论\n易错\n卡片七要素完整\n分步演示入口\n交互/模型直达\n信息模块未接入\n科学依据未接入\n相关实验室入口（联动）\n元素周期表"
+    }
+  },
+  "states": {
+    "boot": {
+      "ready": true,
+      "models": 71,
+      "recipes": 45,
+      "card": {
+        "id": "HX-LAB-4.1",
+        "rel": "exact",
+        "title": "卤素单质间的置换反应"
+      },
+      "station": "hood",
+      "steps": 7,
+      "stats": {
+        "cards": 103,
+        "mappedCards": 29,
+        "extensions": 10,
+        "demoDimension": "2D/2.5D",
+        "bench3dDimension": "3D"
+      }
+    },
+    "init": {
+      "opened": true,
+      "task": "chem-halogen-displacement",
+      "station": "hood",
+      "steps": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "objs": [
+        "rack",
+        "t1",
+        "t2",
+        "t3",
+        "b_cl2",
+        "b_br2",
+        "b_ccl4"
+      ],
+      "t1": [
+        216,
+        232,
+        236
+      ],
+      "clLevel": 0.78,
+      "brLevel": 0.74,
+      "cclLevel": 0.72
+    },
+    "s1": {
+      "liq": [
+        232,
+        160,
+        58
+      ],
+      "swirlAt": 1798882923.955,
+      "clLevel": 0.745,
+      "dripAt": 1798882923.955,
+      "dripCount": 2,
+      "steps": [
+        true,
+        false
+      ],
+      "ph": [
+        "t1:①号水层由无色变橙黄（生成 Br₂）"
+      ]
+    },
+    "s2": {
+      "t1": {
+        "level": 0.42,
+        "liq": "236,236,220",
+        "extract": true,
+        "ex": "194,68,32",
+        "extractAt": 1798882926.728,
+        "swirlAt": 1798882926.728
+      },
+      "cclLevel": 0.6799999999999999,
+      "steps": [
+        true,
+        true,
+        false
+      ],
+      "ph": [
+        "t1:①号下层橙红、上层变浅（Br₂/CCl₄）"
+      ],
+      "proj": {
+        "x": 529.1680541023463,
+        "y": 385.4552809710386
+      }
+    },
+    "s3": {
+      "level": 0.42,
+      "liq": "190,128,48",
+      "extract": false,
+      "ex": "",
+      "extractAt": null,
+      "swirlAt": 1798882930.584
+    },
+    "s4": {
+      "t2": {
+        "level": 0.42,
+        "liq": "234,232,216",
+        "extract": true,
+        "ex": "104,38,130",
+        "extractAt": 1798882933.346,
+        "swirlAt": 1798882933.346
+      },
+      "steps": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "ph": [
+        "t1:①号下层橙红、上层变浅（Br₂/CCl₄）",
+        "t2:②号下层紫红、上层变浅（I₂/CCl₄）"
+      ]
+    },
+    "s5": {
+      "liq": [
+        190,
+        126,
+        44
+      ],
+      "brLevel": 0.695,
+      "brDrip": true,
+      "brCount": 2
+    },
+    "s6": {
+      "t3": {
+        "level": 0.42,
+        "liq": "234,232,216",
+        "extract": true,
+        "ex": "104,40,134",
+        "extractAt": 1798882939.285,
+        "swirlAt": 1798882939.285
+      },
+      "steps": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "recorded": false,
+      "ph": [
+        "t1:①号下层橙红、上层变浅（Br₂/CCl₄）",
+        "t2:②号下层紫红、上层变浅（I₂/CCl₄）",
+        "t3:③号下层紫红、上层变浅（I₂/CCl₄）",
+        "rack:三组置换完成：氧化性 Cl₂ ＞ Br₂ ＞ I₂"
+      ],
+      "result": {
+        "ok": true,
+        "title": "卤素单质间的置换反应 · 三组置换与 CCl₄ 萃取",
+        "lines": 5,
+        "sum": "①KBr 溶液滴氯水变橙黄（Cl₂+2Br⁻=2Cl⁻+Br₂），加 CCl₄ 后下层橙红；②KI 溶液滴氯水变棕黄（Cl₂+2I⁻=2Cl⁻+I₂），加 CCl₄ 后下层紫红；③KI 溶液滴溴水变棕黄（Br₂+2I⁻=2Br⁻+I₂），加 CCl₄ 后下层紫红；氧化性 Cl₂＞Br₂＞I₂。CCl₄ 密度比水大，有机层在下层；CCl₄ 有毒易挥发，废液倒入有机废液桶，含氯水相废液倒入含氯·含氰废液桶。"
+      }
+    },
+    "notebook": {
+      "count": 1,
+      "title": "卤素单质间的置换反应 · 三组置换与 CCl₄ 萃取",
+      "lines": 0,
+      "catalog": {
+        "id": "HX-LAB-4.1",
+        "relation": "exact"
+      },
+      "conclusion": "卤素单质间的置换反应 · 三组置换与 CCl₄ 萃取",
+      "recorded": true,
+      "lastStep": true,
+      "scrollTop": 645
+    }
+  },
+  "errors": [],
+  "fail": [],
+  "pass": true,
+  "summary": {
+    "checks": 11,
+    "total": 11,
+    "jsErrors": 0
+  }
+}

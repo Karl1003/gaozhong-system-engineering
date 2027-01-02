@@ -1,0 +1,280 @@
+[
+  {
+    "n": 1,
+    "kind": "choice",
+    "type": "单选题",
+    "score": 4,
+    "answer": "D",
+    "answerLen": 1,
+    "solutionLen": 268,
+    "hasAnswer": true,
+    "hasSolution": true,
+    "figures": [],
+    "mdAnswer": "L257「1．D」；详解 L259–271：a=89、b=0，X 为中子，故选 D。",
+    "mdMatch": true,
+    "page": "原卷 p.1",
+    "knowledge": "原子核/核反应方程的配平（中子俘获）",
+    "kindRaw": "choice"
+  },
+  {
+    "n": 2,
+    "kind": "choice",
+    "type": "单选题",
+    "score": 4,
+    "answer": "C",
+    "answerLen": 1,
+    "solutionLen": 194,
+    "hasAnswer": true,
+    "hasSolution": true,
+    "figures": [],
+    "mdAnswer": "L273「2．C」；详解 L275–285：多云白天仍有满足频率的光可发电，故选 C。",
+    "mdMatch": true,
+    "page": "原卷 p.1",
+    "knowledge": "光电效应/太阳能电池的发电条件与功率",
+    "kindRaw": "choice"
+  },
+  {
+    "n": 3,
+    "kind": "choice",
+    "type": "单选题",
+    "score": 4,
+    "answer": "B",
+    "answerLen": 1,
+    "solutionLen": 353,
+    "hasAnswer": true,
+    "hasSolution": true,
+    "figures": [],
+    "mdAnswer": "L287「3．B」；详解 L289–301：末态 T=1.5T1，平均动能更大，故选 B。",
+    "mdMatch": true,
+    "page": "原卷 p.1",
+    "knowledge": "理想气体状态方程/温度与分子平均动能、碰撞频率",
+    "kindRaw": "choice"
+  },
+  {
+    "n": 4,
+    "kind": "choice",
+    "type": "单选题",
+    "score": 4,
+    "answer": "C",
+    "answerLen": 1,
+    "solutionLen": 437,
+    "hasAnswer": true,
+    "hasSolution": true,
+    "figures": [
+      "doc-0004.png"
+    ],
+    "mdAnswer": "L303「4．C」；详解 L305–341：a、c 动能相等，电势能相等，故选 C。",
+    "mdMatch": true,
+    "page": "原卷 p.2",
+    "knowledge": "电场/由 v-t 图像分析场强与电势、电势能",
+    "kindRaw": "choice"
+  },
+  {
+    "n": 5,
+    "kind": "choice",
+    "type": "单选题",
+    "score": 4,
+    "answer": "C",
+    "answerLen": 1,
+    "solutionLen": 530,
+    "hasAnswer": true,
+    "hasSolution": true,
+    "figures": [
+      "doc-0011.png"
+    ],
+    "mdAnswer": "L343「5．C」；详解 L345–359：弹簧压缩、F=mg，k=√3mg/(3R)，故选 C。",
+    "mdMatch": true,
+    "page": "原卷 p.2",
+    "knowledge": "共点力平衡/弹簧弹力与几何关系（圆环上套球）",
+    "kindRaw": "choice"
+  },
+  {
+    "n": 6,
+    "kind": "choice",
+    "type": "单选题",
+    "score": 4,
+    "answer": "B",
+    "answerLen": 1,
+    "solutionLen": 340,
+    "hasAnswer": true,
+    "hasSolution": true,
+    "figures": [],
+    "mdAnswer": "L361「6．B」；详解 L363–377：r1=2R、r2=4R、a=3R，T=6π√(3R/g)，故选 B。",
+    "mdMatch": true,
+    "page": "原卷 p.2",
+    "knowledge": "万有引力/椭圆轨道半长轴与周期（开普勒第三定律）",
+    "kindRaw": "choice"
+  },
+  {
+    "n": 7,
+    "kind": "choice",
+    "type": "单选题",
+    "score": 4,
+    "answer": "B",
+    "answerLen": 1,
+    "solutionLen": 406,
+    "hasAnswer": true,
+    "hasSolution": true,
+    "figures": [
+      "doc-0032.png"
+    ],
+    "mdAnswer": "L379「7．B」；详解 L381–387：动量定理联立得 x=10L，故选 B。",
+    "mdMatch": true,
+    "page": "原卷 p.2",
+    "knowledge": "电磁感应/导体棒切割磁感线（动量定理求位移）",
+    "kindRaw": "choice"
+  },
+  {
+    "n": 8,
+    "kind": "choice",
+    "type": "多选题",
+    "score": 4,
+    "answer": "AC",
+    "answerLen": 2,
+    "solutionLen": 458,
+    "hasAnswer": true,
+    "hasSolution": true,
+    "figures": [
+      "doc-0042.png"
+    ],
+    "mdAnswer": "L389「8．AC」、L407「故选AC」；详解 L391–405：n1=50、P=11W；f=50Hz，Imax=0.11√2A。",
+    "mdMatch": true,
+    "page": "原卷 p.3",
+    "knowledge": "理想变压器/多副线圈、功率与电流有效值最大值",
+    "kindRaw": "multi"
+  },
+  {
+    "n": 9,
+    "kind": "choice",
+    "type": "多选题",
+    "score": 4,
+    "answer": "BD",
+    "answerLen": 2,
+    "solutionLen": 556,
+    "hasAnswer": true,
+    "hasSolution": true,
+    "figures": [
+      "doc-0047.png"
+    ],
+    "mdAnswer": "L409「9．BD」、L429「故选BD」；详解 L411–427：乙初速 √(6gR)，周期相等，D 正确。",
+    "mdMatch": true,
+    "page": "原卷 p.3",
+    "knowledge": "竖直圆环内圆周运动/机械能与对称性、向心力与支持力",
+    "kindRaw": "multi"
+  },
+  {
+    "n": 10,
+    "kind": "choice",
+    "type": "多选题",
+    "score": 4,
+    "answer": "AD",
+    "answerLen": 2,
+    "solutionLen": 955,
+    "hasAnswer": true,
+    "hasSolution": true,
+    "figures": [
+      "doc-0051.png"
+    ],
+    "mdAnswer": "L431「10．AD」、L451「故选AD」；详解 L433–449：切点落点，t=√(2R/g)，vmin=√(6gR)/2。",
+    "mdMatch": true,
+    "page": "原卷 p.3",
+    "knowledge": "平抛/斜抛运动的包络（安全抛物线）与落到圆弧的最小速率",
+    "kindRaw": "multi"
+  },
+  {
+    "n": 11,
+    "kind": "subjective",
+    "type": "实验题",
+    "score": 8,
+    "answer": "（1）0.500（2）$\\rho=\\dfrac{\\pi Ud^2}{4IL}$（3）$6.4\\times10^{-6}$（4）无",
+    "answerLen": 64,
+    "solutionLen": 718,
+    "hasAnswer": true,
+    "hasSolution": true,
+    "figures": [
+      "doc-0061.png",
+      "doc-0073.png"
+    ],
+    "mdAnswer": "L453–459：(1)0.500；(2)doc-0192=πUd²/(4IL)；(3)doc-0193=6.4×10⁻⁶；(4)无。",
+    "mdMatch": true,
+    "page": "原卷 p.4",
+    "knowledge": "实验：测量铅笔芯电阻率（螺旋测微器读数、ρ 表达式、图像求值、误差分析）",
+    "kindRaw": "subjective"
+  },
+  {
+    "n": 12,
+    "kind": "subjective",
+    "type": "实验题",
+    "score": 9,
+    "answer": "（1）平衡摩擦力（补偿阻力，使小车沿导轨下滑时合外力为零）（2）$a=\\dfrac{2nm_0g}{m+20m_0}$（3）$a=\\dfrac{d^2}{2s}\\left(\\dfrac{1}{t_2^2}-\\dfrac{1}{t_1^2}\\right)$（4）正比（5）B",
+    "answerLen": 136,
+    "solutionLen": 689,
+    "hasAnswer": true,
+    "hasSolution": true,
+    "figures": [
+      "doc-0076.png"
+    ],
+    "mdAnswer": "L475–483：(1)平衡摩擦力；(2)doc-0202=2nm0g/(m+20m0)；(3)doc-0203=d²/(2s)(1/t2²−1/t1²)；(4)正比；(5)B。",
+    "mdMatch": true,
+    "page": "原卷 p.5",
+    "knowledge": "实验：验证牛顿第二定律（光电门测加速度、平衡摩擦、图像分析）",
+    "kindRaw": "subjective"
+  },
+  {
+    "n": 13,
+    "kind": "subjective",
+    "type": "计算题",
+    "score": 9,
+    "answer": "（1）沿 $x$ 轴负方向传播，$\\lambda=12\\,\\mathrm{m}$，$T=6\\,\\mathrm{s}$（2）4 s",
+    "answerLen": 64,
+    "solutionLen": 667,
+    "hasAnswer": true,
+    "hasSolution": true,
+    "figures": [
+      "doc-0089.png"
+    ],
+    "mdAnswer": "L509–511：(1)沿 x 负方向，doc-0211 λ=12m、doc-0212 T=6s；(2)doc-0213=4s。",
+    "mdMatch": true,
+    "page": "原卷 p.6",
+    "knowledge": "机械波/波形图判断传播方向、波长周期与质点振动时间",
+    "kindRaw": "subjective"
+  },
+  {
+    "n": 14,
+    "kind": "subjective",
+    "type": "计算题",
+    "score": 16,
+    "answer": "（1）$\\sqrt{\\dfrac{25Eqr}{6m}}$（2）$\\sqrt{\\dfrac{8Em}{3qr}}$（3）$(0,-r)$",
+    "answerLen": 68,
+    "solutionLen": 641,
+    "hasAnswer": true,
+    "hasSolution": true,
+    "figures": [
+      "doc-0101.png"
+    ],
+    "mdAnswer": "L521–525：(1)doc-0219=√(25Eqr/6m)；(2)doc-0220=√(8Em/3qr)；(3)doc-0221=(0,−r)。",
+    "mdMatch": true,
+    "page": "原卷 p.7",
+    "knowledge": "带电粒子在电场中的加速与有界磁场中的圆周运动/几何关系",
+    "kindRaw": "subjective"
+  },
+  {
+    "n": 15,
+    "kind": "subjective",
+    "type": "计算题",
+    "score": 18,
+    "answer": "（1）$\\sqrt{2gh}$（2）$I=\\dfrac{2km\\sqrt{2gh}}{1+k}$，方向水平向右（与甲碰前速度同向）（3）当 $0<k\\le1$ 时 $k^3+3k^2+35k-31>0$；当 $1<k<3$ 时 $3k^3+k^2+25k-37<0$；当 $k>3$ 时 $k^3-21k^2+19k-23>0$",
+    "answerLen": 164,
+    "solutionLen": 1015,
+    "hasAnswer": true,
+    "hasSolution": true,
+    "figures": [
+      "doc-0104.png"
+    ],
+    "mdAnswer": "L577–581：(1)doc-0248=√(2gh)；(2)doc-0249=2km√(2gh)/(1+k)；(3)doc-0250「0.81≤k≤1.2」或 doc-0251「k≥20.1」（数值区间，非题库三段多项式）。",
+    "mdMatch": false,
+    "page": "原卷 p.8",
+    "knowledge": "机械能与动量/弹性正碰、斜面往返与多次碰撞的条件分析",
+    "kindRaw": "subjective"
+  }
+]

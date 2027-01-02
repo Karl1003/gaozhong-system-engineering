@@ -1,0 +1,208 @@
+{
+  "ok": true,
+  "tool": "p209-v43-wuli-exam-build",
+  "version": "v43-wuli2026-exam-v1",
+  "builtAt": "2027-01-02",
+  "inputs": {
+    "bank": {
+      "path": "学业工作台/content/quiz/banks/gk2026-hb-WL.json",
+      "bytes": 41033,
+      "sha256": "53ef3eb00ce2727644d21c9751a73bee563d34bbc886af7af5b0d0d1b5ad0903"
+    },
+    "md": {
+      "path": "数据收集/题库与真题/真题Markdown库-2026-12-20/papers/HB/HB-005_2026年高考湖北卷物理高考真题试卷含详解.md",
+      "bytes": 34517,
+      "sha256": "1d594311748dda8c2db402f5f52cf494d50a4d662dee6aa5d1031fe118a7889b"
+    },
+    "katex": {
+      "path": "学业工作台/应用/vendor/katex/katex.min.js",
+      "bytes": 275414,
+      "sha256": "e6bfe5deebd4c7ccd272055bab63bd3ab2c73b907b6e6a22d352740a81381fd4",
+      "cssPath": "学业工作台/应用/vendor/katex/katex.min.css",
+      "cssBytes": 23335,
+      "cssSha256": "717bc9ae7853b61f0f76455dddf0ecd4f527a783f42de2ac24684899c1c46258",
+      "woff2Count": 20,
+      "woff2BytesTotal": 259792
+    }
+  },
+  "outputs": {
+    "model": {
+      "path": "data/exam-model-v1.json",
+      "bytes": 66152,
+      "sha256": "95a7d18806688a6235d796d058f066b9fdf7548e008049616d3b5ed7359088eb"
+    },
+    "html": {
+      "path": "index.html",
+      "bytes": 1060385,
+      "sha256": "2916b8327996492e9aacb8fbc4f7a0dae0a413a0442f3f5888c7a6f686694b8d"
+    },
+    "assets": {
+      "count": 12,
+      "bytesTotal": 1580275,
+      "files": [
+        {
+          "file": "doc-0004.png",
+          "bytes": 22050,
+          "sha256": "dd66cc5b925887408ce25b1cdc296400a40254b62c1be5d6cc84afc35204c5ba",
+          "question": 4
+        },
+        {
+          "file": "doc-0011.png",
+          "bytes": 69500,
+          "sha256": "0380d6f36e77baa267dd1a5d667f1091c20a6a2c7bed54a3184aaa64fb1895f7",
+          "question": 5
+        },
+        {
+          "file": "doc-0032.png",
+          "bytes": 15565,
+          "sha256": "87a55fed524713df37145501b3a2bf45f8ef3a156438fb8ee32d514a132463e5",
+          "question": 7
+        },
+        {
+          "file": "doc-0042.png",
+          "bytes": 23468,
+          "sha256": "26c035661fb2540c2b4a1c4e960853829dd4b06a42a0dd03c3284607a88d0b89",
+          "question": 8
+        },
+        {
+          "file": "doc-0047.png",
+          "bytes": 100130,
+          "sha256": "de0d8764b3ccab2d51b8c44213be6f032615196908897d79c8ca7015c3e490d5",
+          "question": 9
+        },
+        {
+          "file": "doc-0051.png",
+          "bytes": 48609,
+          "sha256": "d418171508dbded57d8aa3b8a15ff46845b38f9cca392d5c33894a9b20dea8ed",
+          "question": 10
+        },
+        {
+          "file": "doc-0061.png",
+          "bytes": 259753,
+          "sha256": "f31e1dac98a032d39e7628f5b2584e62d95e43ef70a199acbcc5ceefa4626c7c",
+          "question": 11
+        },
+        {
+          "file": "doc-0073.png",
+          "bytes": 530275,
+          "sha256": "fd3c719cf04bdfb57db9bedb189dbec43b5e5bfffda3bf412785e8653108f425",
+          "question": 11
+        },
+        {
+          "file": "doc-0076.png",
+          "bytes": 147794,
+          "sha256": "334586d19aeb6bf020c366f0e0b8ad7501894e36421af1bec40c1a0a842e30db",
+          "question": 12
+        },
+        {
+          "file": "doc-0089.png",
+          "bytes": 200807,
+          "sha256": "5e1f3d38a2b841b2ae7652c5b75f0b0f79bdd9d6aec68027cd8905e41ca6ecbf",
+          "question": 13
+        },
+        {
+          "file": "doc-0101.png",
+          "bytes": 132317,
+          "sha256": "ec83a76f67f77ee18d9fca4345010b366390e85ba3290b8cd11f6e27dc0fb853",
+          "question": 14
+        },
+        {
+          "file": "doc-0104.png",
+          "bytes": 30007,
+          "sha256": "df70b56f6aafb2b61d611e3a74acf0dfd884b3a3d9a24679c619fc3893873683",
+          "question": 15
+        }
+      ]
+    }
+  },
+  "counts": {
+    "questions": 15,
+    "single": 7,
+    "multi": 3,
+    "freeResponse": 5,
+    "scoreTotal": 100,
+    "objectiveScore": 40,
+    "subjectiveScore": 60,
+    "durationMinutes": 75,
+    "figures": 12,
+    "figureFiles": 12,
+    "figureQuestions": 11,
+    "fignotes": 9,
+    "katexRendered": 387
+  },
+  "answerKey": "D,C,B,C,C,B,B | AC,BD,AD",
+  "assertions": [
+    "题库 gk2026-hb-WL.json 字节/sha256 与 SPEC §1 一致",
+    "HB-005 源 MD 字节/sha256 与 SPEC §1 一致",
+    "KaTeX js/css 字节与 SPEC §6 一致（275414/23335）",
+    "题库 schema/source/subject/count=15",
+    "题号 n=1..15 不重不漏",
+    "题库 id/source/subject 一致",
+    "分值序列 [4×10,8,9,9,16,18] 与 SPEC §2 一致：4,4,4,4,4,4,4,4,4,4,8,9,9,16,18",
+    "分值合计 100",
+    "§5 映射表共 12 条图引用（11 道有图题，Q11 两条）",
+    "§5 映射表含 12 个唯一 png 文件（SPEC 文字“11 个文件”与表/字节总数矛盾，以表+磁盘为准）",
+    "12 张图字节合计 1,580,275 与 SPEC §5 总数一致",
+    "题型计数 7 单选 / 3 多选 / 5 非选择",
+    "单选答案序列 D,C,B,C,C,B,B",
+    "多选答案序列 AC,BD,AD",
+    "answerKey 字符串与 SPEC §1/§7 一致：D,C,B,C,C,B,B | AC,BD,AD",
+    "分值口径 40 客观（28 单选+12 多选）/ 60 主观 / 100 总",
+    "单选 7×4=28、多选 3×4=12",
+    "15/15 hasAnswer/hasSolution 且 answer/solution 非空",
+    "15/15 quality=真题原卷解析版、ocr=false",
+    "「（见图：…）」图注块 9 条（实际 9）",
+    "question.figures 引用合计 12（实际 12）",
+    "Q1/Q2/Q3/Q6 无图",
+    "KaTeX 20 个 woff2 全部 base64 内嵌",
+    "KaTeX 20 个 woff2 合计 259,792 B（主对话勘误实测），实际 259792 B",
+    "KaTeX 渲染公式段数 ≥30（实际 387）",
+    "HTML 含 15 张作答卡",
+    "HTML 含 15 张结果卡",
+    "HTML 含 15 个导航按钮",
+    "HTML 含 28 个单选 radio",
+    "HTML 含 12 个多选 checkbox",
+    "HTML 含 5 个 textarea",
+    "HTML 含 5 个 self-score",
+    "HTML 含 10 个 reason-select",
+    "HTML 含 12 个 figure.fig（映射表 12 条引用）",
+    "HTML 含 12 个 img.fig-img",
+    "HTML p.fignote 数=9",
+    "HTML 含 ≥30 处 katex 片段",
+    "HTML 无外部 script/link",
+    "HTML 无 http(s) 外链 src/href",
+    "HTML 无 fetch(/XMLHttpRequest",
+    "HTML 全文无 http(s) 字面量（SVG xmlns 已移除、内嵌 JSON 不含外链）",
+    "HTML 不含旧口径残留串：2026 湖北生物",
+    "HTML 不含旧口径残留串：v41-",
+    "HTML 不含旧口径残留串：HB-006",
+    "HTML 不含旧口径残留串：HB-002",
+    "HTML 不含旧口径残留串：v42-",
+    "HTML 不含旧口径残留串：150 分钟",
+    "HTML 不含旧口径残留串：C,D,A,D,C,A,D,D,B",
+    "HTML 不含旧口径残留串：文语文",
+    "标题/页脚含 v43、第77棒、隔离样板",
+    "入口声明含规定句：7 单选 + 3 多选 + 5 非选",
+    "入口声明含规定句：10 道选择题（7 单选 28 分 ",
+    "入口声明含规定句：100 分 / 75 分钟",
+    "入口声明含规定句：单选 4 分自动判分；多选全对 4 ",
+    "入口声明含规定句：非选择题整题自评 0—题分",
+    "入口声明含规定句：只写本地，不写 P-204",
+    "入口声明含规定句：不等同官方掌握结论",
+    "入口声明含规定句：错题可重做原题并提交复测，非选择题不",
+    "入口可见文本不得残留勘误前的“9 单选”"
+  ],
+  "assumptions": [
+    "【SPEC 勘误 2027-01-02 主对话确认】图计数以勘误为准：有图题=11 题（Q4/5/7/8/9/10/11/12/13/14/15），文件=12 个（Q11 含 doc-0061、doc-0073）、figure 引用=12 条、assets=12 个 png、总字节 1,580,275；页面 figure.fig/img.fig-img 各 12，counts.figures=12、figureFiles=12、figureQuestions=11。SPEC 旧文“11 个文件/11 个 figure”按“12 文件/11 题”理解。入口第四格大数字按 SPEC §4 运行态样例显示 11（道题配图），副文案注明 12 张图片。",
+    "【SPEC 勘误 2027-01-02 主对话确认】题库 kind 实测为 choice×7（单选）、multi×3（Q8—Q10 多选）、subjective×5；构建把 kind===\"multi\"（并以 q.type 含“多选”兜底断言）归一为 answerKind=\"multi-choice\"。SPEC §2 旧述“Q8—Q10 kind=choice”作废；答案 AC/BD/AD 与分值不变。",
+    "KaTeX vendor 实测 20 个 woff2 合计 259,792 B（SPEC §6“480,xxx B”经主对话勘误确认为笔误，以实测为准）；katex.min.js 275,414 B、katex.min.css 23,335 B 与 SPEC 一致。",
+    "题库无 passage 字段，已删除 v42 的阅读材料折叠块（details.material）及相关逻辑。",
+    "详解区 3 张解答配图 doc-0131.png/doc-0228.png/doc-0247.png 与卷头 doc-0001.png 按 SPEC §5 不取。",
+    "非选择题题干开头“（N 分）”标记已去除后存入 stemBlocks；选择题题干本无“n．”前缀，stripNo 仅作兼容。",
+    "多选部分分规则不在题库内，原文引自 HB-005 源 MD L33，写入 exam.scoringNote；时长原文引自 L31，写入 exam.durationNote。",
+    "构建期无 Date.now()/随机数，builtAt 固定 BASE_DATE=2027-01-02；运行时计时与交卷时间戳仅存在于浏览器 localStorage，不影响产物哈希。",
+    "#exam-data 内嵌 JSON 对 $、反斜杠、<>& 做 Unicode 转义（JSON.parse 可完整还原，构建期已深等校验），避免裸 $/\\dfrac 与 </script> 出现在 HTML 源码文本中。",
+    "图位统一规则（主对话 2027-01-02 补充、四核组目检确认）：figures[0] 插在该题第一个 p.fignote 之后；无 fignote 的 Q5/Q8/Q9/Q10 追加到题干最后一段之后；若有第二个 figure（仅 Q11），插在最后一个 fignote 之后。实证 Q11：doc-0061（图a 电路+图b 螺旋测微器合图）落在第 1 条图注 p2 之后，doc-0073（图c U–IL）落在末条图注 p7 之后，与题干段序一致；p.fignote 原文不改字。",
+    "回炉记录字段为 review[q]={reason,attempts:[{picked,score,passed}],passed}；多选部分分（2 分）attempt.passed=false，复测全对才置 passed=true。"
+  ]
+}

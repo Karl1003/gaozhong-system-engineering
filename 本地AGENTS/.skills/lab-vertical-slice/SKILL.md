@@ -1,12 +1,12 @@
 ---
 name: lab-vertical-slice
-version: 0.17.0
+version: 0.18.0
 maturity: 可交接
 status: installed-可交接
 description: 在实验室统一内核（lab-kernel v1）上新增/改造一条可计算、可操作、可观测、可恢复、只发 B 类仿真证据的实验垂直切片，也覆盖数理深潜/数理进阶等跨页支持模块。覆盖契约要点、GLM-5.4 七步流水线、页面挂载与三层验证、坑清单。适用于新增物理/化学等实验切片、接实验室宿主、复制到新学科。触发词：垂直切片、实验切片、lab-kernel、切片、力学实验、WL、数理深潜、数理进阶。
 ---
 
-# LAB 垂直切片（v0.17.0 · 内核 v1 + GLM-5.4 工作法 · 可交接）
+# LAB 垂直切片（v0.18.0 · 内核 v1 + GLM-5.4 工作法 · 可交接）
 
 ## 何时使用
 
@@ -92,6 +92,8 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 28. **牛顿管落体样板（WL-26 PhyNewtonTube v1.0.0，2027-01-02 接力 39，`check-phy-newton-tube.cjs` 13 项守）**：四件套 `phy-newton-tube.js`（207 行模型）+ `phy-newton-tube-view.js`（568 行视图）+ `phy-newton-tube.css`（45 行）+ 物理页 `#newton-tube`（子标签位于 `newton3` 后）。模型 G=9.8、H=1.20 m、RHO0=1.2 kg/m³、P0=101.3 kPa；状态 `evac 0..100`、`paperMode 'sheet'|'ball'`；四物体（金属片 20 g/0.0004 m²/Cd1.10、羽毛 0.5 g/0.003 m²/Cd1.40、平展纸片 4 g/0.02 m²/Cd1.30、纸团 4 g/0.0012 m²/Cd0.60），均有 `name` 与 `short`；有阻力按解析积分 `x=v_t²/g·ln cosh(gt/v_t)`、`v=v_t tanh(gt/v_t)`、`v_t=√(2mg/(ρCdA))`，真空闭式 `t=√(2H/g)`；落地时间二分 80 次；`ρ=1.2(1−evac/100)`、`p=101.3(1−evac/100)`；默认空气金属 0.50 s/纸片 0.87 s/羽毛 0.96 s、Δt=0.463 s，纸团 0.506 s；50% Δt=0.252 s，90% Δt=0.051 s，100% 三物体 t=0.495 s、v=4.85 m/s、Δt=0；`simultaneous = spread<=0.02`（98% 同时、95% 尚不同时）；分档 evac≥95「接近真空」、0「空气中」、其余「部分抽气」。要点：① 窄屏面板 `drawPanel` 用 `o.short`，新增物体必须同时给 `name` 与 `short`，否则 390 宽面板显示 `undefined`（本轮实际踩中并补断言）；② 流程高亮 `LabTools.setFlow(id,active,doneCount)` 是 0-based 索引，且 `.flow-step` 文案会被 `lab-coach.js syncFlowSteps()` 用 `lab-procedures-phy.js` 的 `proc.steps[i].t` 覆写——改流程条文案必须同时改 procedures 的 `t` 与 HTML 静态文案，5 步在 1440 单行、390 可折行；③ `updateFlow` 顺序：记录数 `n>=1` → 4；否则动画中 `evac>0?3:(paperMode==='ball'?2:1)`；否则 `evac>0→3`、`paperMode==='ball'→2`、默认 0，并传 `active=doneCount` 防未完成步显绿；④ 同时落地时 `trialOf().first` 与保存摘要都必须写「几乎同时」而不是数组首项「金属片」，CSV 第 9 列与记录本/数据桥摘要同口径，冒烟同时断言 CSV 与保存摘要；⑤ 别名承接 B6 W1 卡片：`#phy-exam@wl26`→newton-tube、`@wl28`→friction、`@wl29`→newton3、`@wl25`→phy-exam 并延迟 `PhyExam.setMode('wl01',false)`（`phy-exam.js` 晚于 `phy-basics.js` 加载，用 30 ms 轮询最多 25 次）；⑥ 复用 WorkBuddy L3-030：`lab-app.js` 键盘守卫 `/BUTTON|A/` 改 `/^(BUTTON|A)$/`（保留 HEAD 的 2248 行棘轮），探针用 `模型演示.html?theme=day#h2o`（`#kit` 是粒子积木 tab 会隐藏 `#modelView`，勿用它验 `viewDisp`）；⑦ 共享脏文件本轮 6 份（`lab-data-bridge.js`、`lab-units.js`、`lab-units-view.js`、`phy-basics.js`、`lab-app.js`、`contracts/lab-modules.json`）走 clean blob；RHO0/P0 公式、`evacFromX/evacFromStageX` 拖动反算与 `layoutFor(760,390)/(358,520)` 同测。验收：`check-phy-newton-tube.cjs` 13/13、`check-lab-a11y.cjs` 16 项、`check-lab-data-bridge.cjs` 33 项、`check-lab-units.cjs` 85 项（52 单位/22 配方）、隔离树 47 套件全 exit 0、契约 PASS（modules 106 / support 93 / pages 19 / runtime 234 / legacy 5）、`smoke-r39.mjs` 工作树与隔离树 `pass:true` 三空（6 图，便签 body 级 fixed 89×30，390 画布 308×520）。
 
 29. **WorkBuddy 三线收口样板（L3-032/031/023/033，2027-01-02 接力 40）**：① 对比度修复用局部作用域，不动全局基底 token：`html[data-base="coldlight"] .math-formula-card .formula{color:var(--sci-ink)}` 让 `#funcEqVertex/#funcEqStd` 从 1.02 升到 12.15；`html[data-base="soviet"] .basis-grid b,html[data-base="soviet"] .basis-src>b{color:#9c2f21}` 让模型页 3 处 4.33~4.37 升到 5.38~5.43，同时保留 `--acc:#b23a2b` 等原始基底 token。② 三个考试页 canvas 补 `role="img"` + `aria-label`（`#phyExamCanvas/#chemExamCanvas/#bioExamCanvas`）；静态信息 canvas 不加 `tabindex`（无键盘 handler 不进 tab 序）。③ `lab-sound.js` 的 `watchLearningOutcomes` 监听 `.pred-result/.ls-pred/.fs-pred/.exam-result`，按元素 tone 用 `WeakMap` 去重（防考试页拖滑块刷新数值反复 alert），180ms 节流；五页 HTML 不直接引 `lab-sound.js`，真实宿主由 `src/modules/sound.js` 动态注入 iframe，独立页静默，冒烟必须先仿宿主注入再测消息 `alert/complete`。④ 8 个实验 `ensureLoop()`/rAF 加 `prefers-reduced-motion: reduce` 门控，reduce 下 300ms `raf=0`、CSS 动画 0、画布首帧墨迹保留。⑤ `experiments-data.js` 的 `L3-019` safety 18 条属 P-316 底账，本线只读不执行 `apply-safety-18.mjs`。验收：47 个 `check-*.cjs` 全 exit 0、`check-bases/contrast/sound/motion/hygiene/modules` PASS、契约 106/93/19/234/5、`smoke-r40.mjs` 48 项 `pass:true` 三空（4 图）。
+
+30. **分步演示拓展卡样板（WL-27 光杠杆 v1.2.0，2027-01-02 接力 41，`check-demo-mirror.cjs` 7 组守）**：P-316 底账 `experiments-data.js` 仍只读；新建独立主页拓展层 `demo-extra-labs.js`（`window.DemoExtraLabs` / `DEMO_EXTRA_LABS`，WL-27 卡 `pendingCatalog:true`），`分步演示.html` 在 `experiments-data.js` 后、`demo-stage.js` 前加载，`demo-player.js` 将 `LAB_CATALOG.labs` 与 `DEMO_EXTRA_LABS` 合并；`lab-v2.js` 的 `enhancePageStrip('demo')` 按合并后的实验动态算分步演示/场景/细节/学科条（实验卡仍 103，分步演示 104、场景 56、细节放大 56 处、物理 25/化学 40/生物 39）。场景：`demo-stage.js` 增 `mirror` DETAILS 与 `map('WL-27','mirror')`；`demo-interact.js` v1.2.0 增 `MIRROR_FMAX=20`、`mirrorForce/mirrorVals` 与 mirror 手柄（y=486，x 170→420，0.5 N 吸附，手动拖动 `k.user=true` 优先于自动步）；`demo-scenes-interactive.js` v1.2.0 增 `mirrorPath(f)` 真实二维反射光路（两镜向中间倾斜、桌面下陷 10 px 视觉放大、墙上光斑 y≈241.6→368.3，下移 126.6 px）与 `drawMirror`；轨迹导出供单测，`override('mirror')` 接管绘制。读数：F 先量化 0.1 N → δ=0.6F μm（满量程 12.0）、α≈0.000229183·F°（20 N 时 0.0046°）、Δy=0.048F mm（20 N 时 0.96 mm，公式 Δ=4αL，L=3.0 m，B=0.15 m 教学模型）；实时便签六行（F/δ/α/Δy/光斑状态/控制方式）+ Δ–F 曲线；自动第 2 步按压 0→20 N、第 3 步松手 20→0 N；契约 support 增 `demo-extra-labs` 且 `demo-extra-labs/demo-interact/demo-scenes-interactive` 共用 `lab-demo-mirror` suite。要点：① `E.fromNumber` 只接受精确小数，`10.68` 会返回 null → 先把 F 量化到 0.1 N 再转 exact，并统一从量化值 `Fq` 推 α/δ/Δ，禁止 F 与 α 各算一套导致「F=0.0 但 α≠0」的读数分裂；② `handles()` 的自动步读数依赖 `env`，`hit()` 与 `drawHandles()` 两处都必须传 `env`，漏传会出现画布 F=16.4 而手柄仍 0.0 N（截图才暴露）；③ 桌面标注不要压在光路上，改画在桌板下方居中空白（如 405,402）；④ 顶部统计条不会自动计入拓展层，必须在 `lab-v2.js` 读 `DEMO_EXTRA_LABS` 并用 `DemoStage.sceneOf` 去重算场景数；⑤ 冒烟注意：`jump(step,keepPlay)` 同 step 且 keepPlay 会直接 return，需先跳别步再跳回才能重置 phase；同一 profile 的 localStorage 会恢复上次步骤，测手柄前要 `DemoPlayer.reset()` + pause；`goHash` 带自增 `_=`；结束后直接 `ws.close(); edge.kill(); server.close(); process.exit()`，不要 `await send('Browser.close')`（会挂起）。验收：`check-demo-mirror.cjs` 7 组 PASS、`smoke-r41.mjs` 17/17 `pass:true` 三空（6 图，1440 双基底 + 390 + reduce）、48 个 `check-*.cjs` 全 exit 0、契约 PASS（modules 106 / support 94 / pages 19 / runtime 235 / legacy 5）。
 
 ## 悬浮实验便签与按课本选实验规范（2026-12-31 用户定，所有交互实验共用）
 
@@ -195,6 +197,7 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 - 基底对比度问题优先用局部作用域覆盖（限定 `html[data-base="…"]` 加目标类），不要改全局 `--acc/--teal/--amber/--red`；验收用真实 Edge 读取元素 computed color 并沿祖先找到最近不透明背景计算对比度，不要凭 token 手算。
 - `lab-sound.js` 只由宿主 `src/modules/sound.js` 动态注入 iframe，五页 HTML 本身不引它；独立页声音测试必然为空。声音语义观察器要按元素/状态去重（`WeakMap` 记 tone），只在状态切换时发 `alert`/`complete`，不能每次 innerHTML 刷新都响。
 - WorkBuddy 台账 `进度.json` 的 `contractCounts` 是批次快照，可能落后当前主线（本轮旧值 106/87/19/225/5，现行 106/93/19/234/5）；收口一律以当前 `check-lab-contract` 实跑为准，`sz-lab-wb-intake` 与 `lab-wb-intake.mjs --brief` 是每轮对账入口。
+- 分步演示拓展卡不写 `experiments-data.js`：独立 `demo-extra-labs.js` 拓展层 + 播放器合并 + `lab-v2.js` 统计条动态计入拓展卡；`E.fromNumber` 只接受能精确表示的有限小数（如 10.68 会得 null），先按显示精度量化再算所有派生读数；自动步手柄在 `handles(lab,k,env)`、`hit`、`drawHandles` 三处都要传 `env`，否则画布与手柄读数分裂。分步演示 smoke 结束不要 `await send('Browser.close')`，直接关 ws／杀 Edge／关 server／exit。
 
 ## 硬验收（可机检）
 
@@ -212,4 +215,4 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 
 ## 交付
 
-切片源文件 + app 挂载 + 测试与套件入口 + `lab-modules.json` 登记 + 冒烟 JSON/截图 + 回执（含耗时与卡点）；契约机检现为 modules 106 / support 93 / pages 19 / runtime 234 / legacy 5（以 `check-lab-contract` 干净树实跑为准）。流程详版见 `references/workflow.md`，Flash 交接字段见 `references/FL-LAB-01.md`。
+切片源文件 + app 挂载 + 测试与套件入口 + `lab-modules.json` 登记 + 冒烟 JSON/截图 + 回执（含耗时与卡点）；契约机检现为 modules 106 / support 94 / pages 19 / runtime 235 / legacy 5（以 `check-lab-contract` 干净树实跑为准）。流程详版见 `references/workflow.md`，Flash 交接字段见 `references/FL-LAB-01.md`。

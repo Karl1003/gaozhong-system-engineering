@@ -199,6 +199,63 @@ function drawTitration(c,l,e){
   tx(c,'c(待测) = c(标准)·V(标准) / V(待测) = 0.100 mol·L⁻¹（1/10）',480,110,11,p.muted,'center');
   tx(c,'拖动曲线上的金色手柄改变滴入体积 V',480,478,11,p.amber,'center',600);
 }
+function mirrorPath(f){
+  var a=2*RAD*f,y0=350,dip=10*f,h=110;
+  function cl(v,a0,b0){return v<a0?a0:(v>b0?b0:v)}
+  function sag(x){var u=cl((x-110)/600,0,1);return dip*Math.sin(Math.PI*u)}
+  function vec(v){var L=Math.hypot(v[0],v[1])||1;return [v[0]/L,v[1]/L]}
+  function refl(d,n){var s=d[0]*n[0]+d[1]*n[1];return [d[0]-2*s*n[0],d[1]-2*s*n[1]]}
+  var bN=[250,y0+sag(250)],bM=[540,y0+sag(540)];
+  var tN=[bN[0]+Math.sin(a)*h,bN[1]-Math.cos(a)*h],tM=[bM[0]-Math.sin(a)*h,bM[1]-Math.cos(a)*h];
+  var PM=[bM[0]+(tM[0]-bM[0])*0.45,bM[1]+(tM[1]-bM[1])*0.45],L=[96,330];
+  var d0=vec([PM[0]-L[0],PM[1]-L[1]]),nM=[-Math.cos(-a),-Math.sin(-a)],d1=refl(d0,nM);
+  var ex=tN[0]-bN[0],ey=tN[1]-bN[1],den=d1[0]*ey-d1[1]*ex,t=((bN[0]-PM[0])*ey-(bN[1]-PM[1])*ex)/den;
+  var PN=[PM[0]+d1[0]*t,PM[1]+d1[1]*t],nN=[Math.cos(a),Math.sin(a)],d2=refl(d1,nN),tw=(846-PN[0])/d2[0];
+  return {a:a,f:f,L:L,bN:bN,bM:bM,tN:tN,tM:tM,PM:PM,PN:PN,spot:[846,PN[1]+d2[1]*tw],sag:sag,dip:dip};
+}
+function drawMirror(c,l,e){
+  var p=pal(e),k=fallbackKnobs(l,e),mv=I.mirrorVals(k,e),f=mv.F/I.MIRROR_FMAX,g=mirrorPath(f),g0=mirrorPath(0),y0=350;
+  function beam(A,B,col,w){
+    ln(c,A[0],A[1],B[0],B[1],col,w+5);ln(c,A[0],A[1],B[0],B[1],col,w);
+    var mx=A[0]+(B[0]-A[0])*0.56,my=A[1]+(B[1]-A[1])*0.56,ang=Math.atan2(B[1]-A[1],B[0]-A[0]),h=8;
+    c.save();c.fillStyle=col;c.beginPath();c.moveTo(mx+h*Math.cos(ang),my+h*Math.sin(ang));c.lineTo(mx-6*Math.cos(ang-0.44),my-6*Math.sin(ang-0.44));c.lineTo(mx-6*Math.cos(ang+0.44),my-6*Math.sin(ang+0.44));c.closePath();c.fill();c.restore();
+  }
+  ln(c,160,y0+34,160,462,p.line,5);ln(c,650,y0+34,650,462,p.line,5);ln(c,160,436,650,436,p.line,2);
+  c.save();c.beginPath();for(var i=0;i<=30;i++){var x=110+i*20,y=y0+g.sag(x);if(i)c.lineTo(x,y);else c.moveTo(x,y)}
+  for(var j=30;j>=0;j--){var x2=110+j*20;c.lineTo(x2,y0+g.sag(x2)+16)}
+  c.closePath();c.fillStyle=p.panel2;c.fill();c.strokeStyle=p.line;c.lineWidth=2;c.stroke();c.restore();
+  ln(c,52,340,52,462,p.muted,2.4);ln(c,30,462,74,462,p.muted,3);rr(c,40,318,54,22,5,p.panel2,p.line,2);
+  tx(c,'激光笔（固定）',66,304,10,p.muted,'center');
+  rr(c,838,96,94,344,6,p.panel2,p.line,2);
+  tx(c,'墙 · 刻度尺',885,116,11,p.muted,'center',600);
+  for(var r=0;r<15;r++){var ty=150+r*18;ln(c,838,ty,838+(r%2===0?14:8),ty,p.line,r%2===0?1.6:1)}
+  function plate(b,t,label,side){
+    c.save();c.translate(b[0],b[1]);c.rotate(Math.atan2(t[0]-b[0],b[1]-t[1]));
+    rr(c,-7,-110,14,110,4,'rgba(180,205,220,.55)',p.line,2.2);
+    ln(c,side==='right'?5:-5,-102,side==='right'?5:-5,-8,p.acc,3);c.restore();
+    rr(c,b[0]-18,b[1]-4,36,10,3,p.line,p.line,1);
+    tx(c,label,t[0]+(label==='N'?-18:18),t[1]+6,15,p.text,label==='N'?'right':'left',700);
+  }
+  plate(g.bN,g.tN,'N','right');plate(g.bM,g.tM,'M','left');
+  ln(c,g0.L[0],g0.L[1],g0.PM[0],g0.PM[1],p.muted,1.3,[5,5]);ln(c,g0.PM[0],g0.PM[1],g0.PN[0],g0.PN[1],p.muted,1.3,[5,5]);ln(c,g0.PN[0],g0.PN[1],g0.spot[0],g0.spot[1],p.muted,1.3,[5,5]);
+  beam(g.L,g.PM,p.red,2.3);beam(g.PM,g.PN,p.red,2.3);beam(g.PN,g.spot,p.red,2.3);
+  ln(c,44,122,86,122,p.muted,1.5,[5,5]);tx(c,'未按压光路',94,122,10,p.muted,'left');
+  ln(c,44,144,86,144,p.red,2.4);tx(c,'当前光路',94,144,10,p.text,'left');
+  var mx=395,surf=y0+g.sag(mx);
+  if(f>0.01){arw(c,mx,160,mx,surf-10,p.red,3.6,14);tx(c,'F = '+mv.FStr+' N',mx+14,176,12,p.red,'left',700)}
+  else{tx(c,'两镜之间 · 未按压',mx,260,10,p.muted,'center')}
+  tx(c,'桌面（形变示意放大）',405,402,10,p.muted,'center');
+  tx(c,'δ = '+mv.deltaStr+' μm',696,336,10,p.amber,'right',600);
+  var by=g0.spot[1],cy=g.spot[1];
+  ln(c,826,by,914,by,p.muted,1,[4,4]);dot(c,866,by,4,null,p.muted,1.6);
+  if(f>0.02){dot(c,866,cy,9,'rgba(220,80,70,.20)');arw(c,900,by,900,cy,p.red,2,8);tx(c,'Δy = '+mv.dispStr+' mm',896,(by+cy)/2,10,p.red,'right',700)}
+  dot(c,866,cy,6,p.red,p.panel,2);
+  var stTxt=f>0.05?(mv.user?'手动按压：光斑下移':'按压中：光斑下移'):(e.step===3&&e.p>0.02?'松手：光斑回原位':'未按压：光斑在基准位');
+  chip(c,stTxt,300,128,f>0.05?p.red:p.green,p.panel2,f>0.05?p.red:p.green);
+  tx(c,'光杠杆：两次平面镜反射放大桌面微小形变',480,66,15,p.text,'center',700);
+  tx(c,'按压力度越大 → 两镜向中间倾斜 → 墙上光斑向下移动；松手回原位（示意图转角与形变已放大）',480,90,11,p.muted,'center');
+  tx(c,'拖动手柄或播放自动演示；拖回 0 N 或点重置恢复自动',690,486,10,p.amber,'center',600);
+}
 window.DemoStage.override('incline',drawIncline);
 window.DemoStage.override('projectile',drawProjectile);
 window.DemoStage.override('spring',drawSpring);
@@ -206,5 +263,6 @@ window.DemoStage.override('forces',drawForces);
 window.DemoStage.override('gas',drawGas);
 window.DemoStage.override('oilfilm',drawOilfilm);
 window.DemoStage.override('titration',drawTitration);
-window.DemoScenesInteractive={version:'1.1.0',scenes:['incline','projectile','spring','forces','gas','oilfilm','titration']};
+window.DemoStage.override('mirror',drawMirror);
+window.DemoScenesInteractive={version:'1.2.0',scenes:['incline','projectile','spring','forces','gas','oilfilm','titration','mirror'],mirrorPath:mirrorPath};
 })();

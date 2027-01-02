@@ -54,7 +54,8 @@
     "lab-phy-particle-link": "scripts/check-lab-particle-link.cjs",
     "lab-phy-friction": "scripts/check-phy-friction.cjs",
     "lab-phy-newton3": "scripts/check-phy-newton3.cjs",
-    "lab-phy-newton-tube": "scripts/check-phy-newton-tube.cjs"
+    "lab-phy-newton-tube": "scripts/check-phy-newton-tube.cjs",
+    "lab-demo-mirror": "scripts/check-demo-mirror.cjs"
   },
   "tokenSources": [
     "lab-bases.css",
@@ -1993,7 +1994,21 @@
       "data": "lab-method-data.js",
       "pages": [
         "分步演示.html"
-      ]
+      ],
+      "suite": "lab-demo-mirror"
+    },
+    {
+      "id": "demo-extra-labs",
+      "title": "分步演示拓展实验卡（主线示范，待 P-316 合入底账）",
+      "api": "DemoExtraLabs",
+      "kind": "support",
+      "source": "demo-extra-labs.js",
+      "style": "demo-player.css",
+      "data": "experiments-data.js",
+      "pages": [
+        "分步演示.html"
+      ],
+      "suite": "lab-demo-mirror"
     },
     {
       "id": "demo-scenes-interactive",
@@ -2004,7 +2019,8 @@
       "data": "demo-interact.js",
       "pages": [
         "分步演示.html"
-      ]
+      ],
+      "suite": "lab-demo-mirror"
     },
     {
       "id": "lab-exact",

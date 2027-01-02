@@ -357,9 +357,14 @@
       html='<span class="v2-tag">V2</span><div class="v2-page-strip-text"><b>结构 · 场 · 反应一体化模型页</b><span>模型 '+c.models+' · 反应组合 '+c.reactions+' · 元素周期表 '+c.elements+' 元素 · 化学 / 生物 / 物理同页</span></div>'+
         '<div class="v2-page-strip-chips"><span>化学 '+(c.modelGroups.chem||0)+'</span><span>生物 '+(c.modelGroups.bio||0)+'</span><span>物理 '+(c.modelGroups.phys||0)+'</span></div>';
     }else if(kind==='demo'){
-      var dc=c.demo||{};
-      html='<span class="v2-tag">V2</span><div class="v2-page-strip-text"><b>全量分步演示播放器</b><span>实验卡 '+c.experiments+' · 分步演示 '+(dc.labs||c.experiments)+' · 场景 '+(dc.scenes||0)+' · 细节放大 '+(dc.details||0)+' 处 · 专属交互 '+c.interactiveLabs+'</span></div>'+
-        '<div class="v2-page-strip-chips"><span>物理 '+(c.bySubject.WL||0)+'</span><span>化学 '+(c.bySubject.HX||0)+'</span><span>生物 '+(c.bySubject.SW||0)+'</span></div>';
+      var dc=c.demo||{},ex=window.DEMO_EXTRA_LABS||[],dLabs=(dc.labs||c.experiments)+(ex.length||0),dScenes=dc.scenes||0,dDetails=dc.details||0,dSub=c.bySubject||{};
+      if(ex.length){
+        var subs={WL:0,HX:0,SW:0},names={},all=(((window.LAB_CATALOG&&window.LAB_CATALOG.labs)||[]).slice()).concat(ex);
+        all.forEach(function(l){ if(subs[l.s]!==undefined)subs[l.s]++; try{names[window.DemoStage.sceneOf(l).name]=1}catch(e){} });
+        dSub=subs; if(Object.keys(names).length){dDetails=dDetails+Math.max(0,Object.keys(names).length-dScenes);dScenes=Object.keys(names).length}
+      }
+      html='<span class="v2-tag">V2</span><div class="v2-page-strip-text"><b>全量分步演示播放器</b><span>实验卡 '+c.experiments+' · 分步演示 '+dLabs+' · 场景 '+dScenes+' · 细节放大 '+dDetails+' 处 · 专属交互 '+c.interactiveLabs+'</span></div>'+
+        '<div class="v2-page-strip-chips"><span>物理 '+(dSub.WL||0)+'</span><span>化学 '+(dSub.HX||0)+'</span><span>生物 '+(dSub.SW||0)+'</span></div>';
     }else if(kind==='math'){
       var n=c.mathModules||0;
       var sciV=(window.LabSci&&window.LabSci.version)?String(window.LabSci.version).split('.').slice(0,2).join('.'):'—';

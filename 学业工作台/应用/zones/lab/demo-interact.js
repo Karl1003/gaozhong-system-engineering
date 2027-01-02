@@ -19,7 +19,7 @@ function trigTerm(coef,deg,name){
 }
 function supports(lab){
   var s=sceneOf(lab);
-  if(s==='incline'||s==='projectile'||s==='spring'||s==='gas'||s==='oilfilm'||s==='titration')return true;
+  if(s==='incline'||s==='projectile'||s==='spring'||s==='gas'||s==='oilfilm'||s==='titration'||s==='mirror')return true;
   if(s==='forces'&&lab&&lab.id==='WL-06')return true;
   return false;
 }
@@ -32,6 +32,7 @@ function defaults(lab){
   if(s==='gas')return {v:10};
   if(s==='oilfilm')return {area:0.04};
   if(s==='titration')return {v:12.5};
+  if(s==='mirror')return {force:0,user:false};
   return {};
 }
 function init(lab){return supports(lab)?defaults(lab):{}}
@@ -50,6 +51,22 @@ function forceVec(f1,f2,ang2){
 }
 function gasPistonY(v){return 160+(1-(v-4)/16)*190}
 function oilRx(area){return 120+(area/0.08)*180}
+var MIRROR_FMAX=20;
+function ease01(t){t=clamp(t,0,1);return t*t*(3-2*t)}
+function mirrorForce(k,env){
+  k=k||{};
+  if(k.user)return clamp(Number(k.force)||0,0,MIRROR_FMAX);
+  var e=env||{},p=ease01(typeof e.p==='number'?e.p:0);
+  if(e.step===2)return MIRROR_FMAX*p;
+  if(e.step===3)return MIRROR_FMAX*(1-p);
+  return 0;
+}
+function mirrorVals(k,env){
+  var F=mirrorForce(k,env),Fq=Math.round(F*10)/10,Fex=E.fromNumber(Fq,20)||E.rat(0,1);
+  var deltaEx=E.mul(E.rat(3,5),Fex),dispEx=E.mul(E.rat(6,125),Fex);
+  var alphaDeg=Fq*0.000229183;
+  return {F:F,Fq:Fq,FStr:Fq.toFixed(1),deltaEx:deltaEx,deltaStr:E.toNumber(deltaEx).toFixed(1),alphaMilliDeg:alphaDeg*1000,alphaDegStr:alphaDeg.toFixed(4),dispEx:dispEx,dispStr:E.toNumber(dispEx).toFixed(2),dispNum:Fq*0.048,user:!!k.user};
+}
 function curvePtX(v){return 600+230*(v/25)}
 function curvePtY(ph){return 150+200*(1-clamp(ph/14,0,1))}
 function inclineVals(k){
@@ -80,7 +97,7 @@ function inclineVals(k){
   }
   return {th:th,mu:mu,G:G,sin:sin,cos:cos,N:N,f:f,a:a,aStr:aStr,state:state,zero:zero,NStr:NStr,fStr:fStr};
 }
-function handles(lab,k){
+function handles(lab,k,env){
   var s=sceneOf(lab),out=[];
   if(s==='incline'){
     var g=inclineGeom(k.theta);
@@ -102,11 +119,14 @@ function handles(lab,k){
   }else if(s==='titration'){
     var ph=phAt(k.v);
     out.push({key:'v',x:curvePtX(k.v),y:curvePtY(ph),r:15,label:'滴入体积 V',value:k.v.toFixed(2)+' mL'});
+  }else if(s==='mirror'){
+    var mf=mirrorForce(k,env);
+    out.push({key:'force',x:170+(mf/MIRROR_FMAX)*250,y:486,r:14,label:'按压力度 F',value:mf.toFixed(1)+' N'});
   }
   return out;
 }
-function hit(lab,k,x,y){
-  var hs=handles(lab,k||{});
+function hit(lab,k,x,y,env){
+  var hs=handles(lab,k||{},env);
   for(var i=0;i<hs.length;i++){
     var h=hs[i],dx=x-h.x,dy=y-h.y;
     if(dx*dx+dy*dy<=(h.r+8)*(h.r+8))return h.key;
@@ -133,6 +153,8 @@ function apply(lab,kOf,key,x,y){
     if(key==='area')k.area=snap(clamp(((x-400-120)/180)*0.08,0.01,0.08),0.005);
   }else if(s==='titration'){
     if(key==='v')k.v=Math.round(clamp(((x-600)/230)*25,0,25)*10)/10;
+  }else if(s==='mirror'){
+    if(key==='force'){k.force=snap(clamp(((x-170)/250)*MIRROR_FMAX,0,MIRROR_FMAX),0.5);k.user=true}
   }
   return k;
 }
@@ -264,12 +286,26 @@ function live(lab,k,env){
       curve:{fn:function(u){return phAt(u*25)},u:vol/25,label:'pH–V 滴定曲线',unit:''}
     };
   }
+  if(s==='mirror'){
+    var mv=mirrorVals(k,env),moving=mv.F>0.05;
+    return {
+      rows:[
+        {k:'按压力度 F',v:mv.FStr+' N'},
+        {k:'桌面形变 δ',v:mv.deltaStr+' μm（示意放大）'},
+        {k:'镜面转角 α',v:mv.alphaDegStr+'°（示意放大）'},
+        {k:'墙上光斑位移 Δy',v:mv.dispStr+' mm',tone:moving?'warn':'ok'},
+        {k:'光斑状态',v:moving?'向下移动':'在基准位（松手回原位）',tone:moving?'warn':'ok'},
+        {k:'控制方式',v:mv.user?'手动：拖回 0 N 或点重置恢复自动':'自动演示：第 2 步按压、第 3 步松手'}
+      ],
+      curve:{fn:function(u){return 0.048*(u*20)},u:mv.F/20,label:'光斑位移 Δ–F',unit:'',fmt:function(){return 'Δ = '+mv.dispStr+' mm'}}
+    };
+  }
   return null;
 }
 function drawHandles(ctx,lab,k,env){
   if(!supports(lab))return;
   var p=(env&&env.pal)||{amber:'#e69f00',bg:'#ffffff',text:'#15212b',acc:'#0072b2'};
-  var hs=handles(lab,k||{});
+  var hs=handles(lab,k||{},env);
   ctx.save();
   if(sceneOf(lab)==='incline'){
     ctx.strokeStyle=p.text;ctx.globalAlpha=.35;ctx.lineWidth=3;
@@ -282,6 +318,12 @@ function drawHandles(ctx,lab,k,env){
     ctx.beginPath();ctx.moveTo(640,482);ctx.lineTo(840,482);ctx.stroke();ctx.globalAlpha=1;
     ctx.font='11px "Microsoft YaHei",sans-serif';ctx.fillStyle=p.text;
     ctx.fillText('g 6',614,501);ctx.fillText('12 m·s⁻²',810,501);
+  }
+  if(sceneOf(lab)==='mirror'){
+    ctx.strokeStyle=p.text;ctx.globalAlpha=.35;ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(170,486);ctx.lineTo(420,486);ctx.stroke();ctx.globalAlpha=1;
+    ctx.font='11px "Microsoft YaHei",sans-serif';ctx.fillStyle=p.text;
+    ctx.fillText('0 N',154,510);ctx.fillText('20 N',404,510);
   }
   for(var i=0;i<hs.length;i++){
     var h=hs[i];
@@ -299,7 +341,7 @@ function drawHandles(ctx,lab,k,env){
   ctx.restore();
 }
 window.DemoInteract={
-  version:'1.1.0',
+  version:'1.2.0',
   supports:supports,
   defaults:defaults,
   init:init,
@@ -314,6 +356,9 @@ window.DemoInteract={
   forceVals:forceVals,
   gasVals:gasVals,
   oilVals:oilVals,
+  MIRROR_FMAX:MIRROR_FMAX,
+  mirrorForce:mirrorForce,
+  mirrorVals:mirrorVals,
   sceneOf:sceneOf,
   clamp:clamp,
   snap:snap,

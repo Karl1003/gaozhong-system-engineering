@@ -3,7 +3,14 @@
   var root = window, C = root.FullLab3DCore, M = root.LabBenchModels, K = root.LabBenchRecipes;
   if (!C || !M || !K || !root.document) return;
   var TABLE_Y = 0.85;
-  var DEF_VIEW = { yaw: -Math.PI / 2 + 0.36, pitch: -0.52, zoom: 1 };
+  var VIEW_STD = { yaw: -Math.PI / 2 + 0.36, pitch: -0.52, zoom: 1, label: '默认视角' };
+  var VIEW_FOCUS = { yaw: -Math.PI / 2, pitch: -0.40, zoom: 1, label: '正对实验台' };
+  var VIEW_PRESETS = {
+    front: { yaw: -Math.PI / 2, pitch: -0.40, zoom: 1, label: '正对实验台' },
+    top: { yaw: -Math.PI / 2, pitch: -1.0, zoom: 0.92, label: '俯视台面' },
+    left: { yaw: -Math.PI / 2 + 0.62, pitch: -0.44, zoom: 1.03, label: '左侧视角' },
+    right: { yaw: -Math.PI / 2 - 0.62, pitch: -0.44, zoom: 1.03, label: '右侧视角' }
+  };
   var SHADOW_MESH = C.cylinder(1, 1, 0.002, 22, true);
   var LIGHTS = {
     ambient: 0.54,
@@ -14,10 +21,13 @@
   var V = {
     open: false, mainOn: false, station: null, api: null, tasks: [], task: null, S: null,
     env: [], envKey: null, scene: null, items: [], objs: [], labelEls: {}, sel: null, dropHover: null, hover: null,
-    cam: null, cssW: 960, cssH: 560, dpr: 1, yaw: DEF_VIEW.yaw, pitch: DEF_VIEW.pitch, zoom: 1, fit: 1.54,
+    cam: null, cssW: 960, cssH: 560, dpr: 1, yaw: VIEW_STD.yaw, pitch: VIEW_STD.pitch, zoom: 1, fit: 1.54,
+    curYaw: VIEW_STD.yaw, curPitch: VIEW_STD.pitch, curZoom: 1, viewName: 'std', viewAnim: null,
     press: null, drag: null, orbit: null, dirty: true, raf: 0, lastDraw: 0, toastTimer: 0, pose: null,
     pulse: null, phens: [], phenEls: {}, nbHost: null, resSeen: '', el: null, canvas: null, ctx: null, ro: null, keysBound: false,
-    refsOpen: false, refsTab: 'auto', refsQuery: '', focus: true, pane: null
+    refsOpen: false, refsTab: 'auto', refsQuery: '', focus: true, pane: null,
+    drawerDefs: [], drawerStyle: null, drawerCur: { left: 0, mid: 0, right: 0 }, drawerTarget: { left: 0, mid: 0, right: 0 }, hoverDrawer: null,
+    demo: null, demoPrevReaction: null
   };
   function $(id) { return root.document.getElementById(id); }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -123,6 +133,7 @@
         '<div class="lbw-title"><span class="lbw-badge" id="lbwModeBadge">台面操作模式</span><b class="lbw-station" id="lbwStation"></b><span class="lbw-sub" id="lbwSub"></span></div>' +
         '<div class="lbw-top-actions">' +
           '<button type="button" class="lbw-tbtn lbw-focusbtn" id="lbwFocusBtn" data-lbw="focus">沉浸实验态</button>' +
+          '<button type="button" class="lbw-tbtn lbw-demobtn" data-lbw="demo">▶ 标准流程演示</button>' +
           '<button type="button" class="lbw-tbtn lbw-nbbtn" data-lbw="notebook">✎ 实验记录本 <i id="lbwNbCount">0</i></button>' +
           '<button type="button" class="lbw-tbtn lbw-refbtn" data-lbw="refs">▤ 真实资料库</button>' +
           '<button type="button" class="lbw-tbtn lbw-sfxbtn" id="lbwSfxBtn" data-lbw="sfx">🔊 音效</button>' +
@@ -145,6 +156,7 @@
             '<div class="lbw-labels" id="lbwLabels"></div>' +
             '<div class="lbw-toast" id="lbwToast"></div>' +
             '<div class="lbw-drophint" id="lbwDropHint"></div>' +
+            '<div class="lbw-drawerhint" id="lbwDrawerHint"></div>' +
             '<div class="lbw-inset" id="lbwInset"><h5>目镜视野 <span id="lbwInsetSub"></span></h5><canvas id="lbwInsetCv" width="320" height="210"></canvas></div>' +
             '<div class="lbw-hint"><div class="lbw-hint-l"><span class="num" id="lbwStepNum"></span><span class="dots" id="lbwDots"></span></div><div class="txt"><b id="lbwStepText"></b><span id="lbwStepHint"></span><span class="last" id="lbwLast"></span></div></div>' +
           '</div>' +
@@ -154,6 +166,26 @@
             '<button type="button" data-lbw="pane" data-pane="obj"><i>物</i><span>物件</span></button>' +
             '<button type="button" data-lbw="refs"><i>知</i><span>知识</span></button>' +
             '<button type="button" data-lbw="notebook"><i>记</i><span>记录</span></button>' +
+          '</div>' +
+          '<div class="lbw-cam" id="lbwCam" aria-label="视角控制">' +
+            '<span class="lbw-cam-label" id="lbwViewLabel">正对实验台</span>' +
+            '<div class="lbw-cam-row">' +
+              '<button type="button" data-lbw="view" data-view="front" class="on">正对</button>' +
+              '<button type="button" data-lbw="view" data-view="top">俯视</button>' +
+              '<button type="button" data-lbw="view" data-view="left">左视</button>' +
+              '<button type="button" data-lbw="view" data-view="right">右视</button>' +
+              '<span class="sep"></span>' +
+              '<button type="button" data-lbw="view" data-view="in" aria-label="放大">＋</button>' +
+              '<button type="button" data-lbw="view" data-view="out" aria-label="缩小">－</button>' +
+              '<span class="sep"></span>' +
+              '<button type="button" class="lbw-cam-demo" data-lbw="demo">▶ 演示</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="lbw-demo" id="lbwDemo" hidden>' +
+            '<div class="lbw-demo-h"><b>▶ 标准流程演示</b><span id="lbwDemoProg"></span></div>' +
+            '<div class="lbw-demo-now" id="lbwDemoNow"></div>' +
+            '<div class="lbw-demo-prog"><i id="lbwDemoFill"></i></div>' +
+            '<div class="lbw-demo-btns"><button type="button" id="lbwDemoPause" data-lbw="demo-pause">暂停</button><button type="button" data-lbw="demo-exit">退出演示</button></div>' +
           '</div>' +
           '<div class="lbw-ftools" id="lbwFTools">' +
             '<button type="button" data-lbw="focus-redo">↺ 重新开始</button>' +
@@ -166,12 +198,14 @@
           '<div class="lbw-modal" id="lbwHelp"><div class="lbw-modal-card">' +
             '<h3>台面操作说明</h3><ul>' +
               '<li><b>选实验：</b>左栏「实验卡」切换本工位承接的不同实验，每个实验独立保存进度。</li>' +
-              '<li><b>沉浸实验态：</b>进入实验台默认全屏展开 3D 台面；右侧工具条按需展开「实验 / 步骤 / 物件」，点「知识」看真实资料，点「记录」写记录本。底部工具条可重新开始、回到最佳视角、全屏、归位物件与退出；顶部「标准布局」可切回三栏常显布局。</li>' +
+              '<li><b>沉浸实验态：</b>进入实验台默认全屏展开 3D 台面并正对实验台；右侧工具条按需展开「实验 / 步骤 / 物件」，点「知识」看真实资料，点「记录」写记录本。抽屉与浮层为半透明玻璃样式，透出台面与背景。顶部「标准布局」可切回三栏常显布局。</li>' +
+              '<li><b>标准流程演示：</b>点「▶ 标准流程演示」或实验卡每条实验右侧的 ▶，系统会在独立演示台面上从头播放本实验的标准操作、现象与结论，不覆盖你自己的进度；演示条可暂停、继续或退出，退出后回到你自己的台面继续做。</li>' +
+              '<li><b>视角：</b>沉浸态左上角「视角控制」可一键正对、俯视、左视、右视与放大缩小，切换带平滑过渡；空白处拖动可自由旋转，滚轮缩放，双击空白处或「最佳视角」回到正对实验台。</li>' +
+              '<li><b>台柜抽屉：</b>台面下方的三只抽屉是真实可开合的储物抽屉（不再是假面板）：鼠标悬浮会提示抽屉名称与内置物品，点击抽屉面板滑出，再点推回；抽屉里放有试管、玻璃棒、烧杯、滴管、滤纸、药匙、砝码、导线、载玻片等实物模型。</li>' +
               '<li><b>直接拖：</b>按住台面上可移动的物件拖动摆放；拖到另一件上方时目标亮起暖金命中环、源物件倾斜并显示“松手·动作”，松手即执行操作（试剂瓶→烧杯/试管、玻璃棒→烧杯、电极→烧杯、装片→显微镜、吸水纸→显微镜、称量纸→烧杯、钩码→弹簧架、培养皿→培养箱/灭菌锅、烧杯→量热器、锥形瓶→滴定台、滴瓶→锥形瓶/试管/研钵、玻璃棒→研钵/滤纸条、滤纸条→烧杯、试管→水浴锅）。拖错目标物件会弹回原位，拖到空白桌面可重新摆放。</li>' +
               '<li><b>反馈不丢：</b>每次操作的结果会留在底部步骤栏「最近操作」一行，直到你切换实验或重做；台面会亮起现象标签（如“暗红色加深”“产生气泡”“生成沉淀”）并闪一圈光，右栏「读数与现象」同步列出；道具放乱可点顶部「物件归位」。</li>' +
               '<li><b>点选操作：</b>在台面上单击物件，右栏显示名称、用途与当前可执行的动作；点动作按钮即可调节参数或执行一步操作。固定仪器（导轨、电源、开关、激光器、动镜等）也能点选。</li>' +
               '<li><b>看结果：</b>右栏「读数与现象」实时刷新；完成步骤后出现实验结论，点「记入记录本」会写进本子并自动翻开新的一页，在「我的记录」里可以补写反思与疑问，自动保存在本机，也可导出 Markdown/CSV。</li>' +
-              '<li><b>视角：</b>在空白处拖动旋转视角，滚轮缩放，双击空白处或点「复位视角」还原。</li>' +
               '<li><b>生物显微镜：</b>装片、对光后，右下角出现「目镜视野」，旋转准焦螺旋时清晰度实时变化。</li>' +
               '<li><b>离开：</b>按 Esc 或「离开实验台」返回 3D 漫游；台面操作期间不响应 WASD 行走。</li>' +
             '</ul><button type="button" data-lbw="close-help">知道了</button>' +
@@ -199,7 +233,11 @@
     o.addEventListener('click', onClick);
     var rs = $('lbwRefsSearch'); if (rs) rs.addEventListener('input', function () { V.refsQuery = rs.value || ''; renderRefs(); });
     V.canvas.addEventListener('pointerdown', onDown);
-    V.canvas.addEventListener('wheel', function (e) { if (!V.open) return; e.preventDefault(); V.zoom = clamp(V.zoom * Math.exp(e.deltaY * 0.0011), 0.55, 1.8); V.dirty = true; }, { passive: false });
+    V.canvas.addEventListener('wheel', function (e) {
+      if (!V.open) return; e.preventDefault();
+      if (V.viewAnim) { V.yaw = V.curYaw; V.pitch = V.curPitch; V.zoom = V.curZoom; V.viewAnim = null; }
+      V.zoom = clamp(V.zoom * Math.exp(e.deltaY * 0.0011), 0.55, 1.8); V.viewName = '自定义'; syncViewUi(); V.dirty = true;
+    }, { passive: false });
     V.canvas.addEventListener('dblclick', function (e) { if (!V.open) return; resetView(); });
     V.canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     root.addEventListener('pointermove', onMove);
@@ -213,11 +251,12 @@
 
   function onClick(e) {
     if (!V.open) return;
-    var b = e.target.closest ? e.target.closest('[data-lbw],[data-task],[data-act],[data-tag]') : null;
+    var b = e.target.closest ? e.target.closest('[data-lbw],[data-task],[data-task-demo],[data-act],[data-tag]') : null;
     if (!b) { if (e.target && e.target.id === 'lbwRefs') closeRefs(); return; }
+    if (b.hasAttribute('data-task-demo')) { startDemo(b.getAttribute('data-task-demo')); return; }
     if (b.hasAttribute('data-task')) { var d = K.get(b.getAttribute('data-task')); if (d) selectTask(d); return; }
     if (b.hasAttribute('data-act')) { doAction(b.getAttribute('data-act')); return; }
-    if (b.hasAttribute('data-tag')) { select(b.getAttribute('data-tag')); if (V.focus) setPane('obj'); return; }
+    if (b.hasAttribute('data-tag')) { if (V.demo) stopDemo(true); select(b.getAttribute('data-tag')); if (V.focus) setPane('obj'); return; }
     var cmd = b.getAttribute('data-lbw');
     if (cmd === 'focus') toggleFocus();
     else if (cmd === 'pane') { var pn = b.getAttribute('data-pane'); setPane(V.pane === pn ? null : pn); }
@@ -226,6 +265,10 @@
     else if (cmd === 'focus-full') toggleFullscreen();
     else if (cmd === 'notebook') showNotebook();
     else if (cmd === 'cam-reset') resetView();
+    else if (cmd === 'demo') startDemo(V.task);
+    else if (cmd === 'demo-pause') toggleDemoPause();
+    else if (cmd === 'demo-exit') stopDemo();
+    else if (cmd === 'view') handleViewCommand(b.getAttribute('data-view'));
     else if (cmd === 'tidy') tidyBench();
     else if (cmd === 'home') { var hu = b.getAttribute('data-uid'), ho = hu ? findObj(V.S, hu) : null; if (ho && !ho.fixed) { K.home(ho); toast('已把「' + (ho.label || ho.model) + '」放回原位。', ''); postChange(); } }
     else if (cmd === 'help') $('lbwHelp').classList.add('on');
@@ -261,12 +304,13 @@
     if (V.envKey === key && V.env && V.env.length) return;
     var E = root.LabBenchEnv, r = null;
     if (E && typeof E.build === 'function') r = call(E.build, E, [sub, sid], null);
+    V.drawerCur = { left: 0, mid: 0, right: 0 }; V.drawerTarget = { left: 0, mid: 0, right: 0 }; V.hoverDrawer = null;
     if (r && r.items && r.items.length) {
-      V.env = r.items; V.envKey = key;
+      V.env = r.items; V.envKey = key; V.drawerStyle = r.drawerStyle || null; V.drawerDefs = r.drawers || [];
       V.scene = { bg: r.bg || '#dde6ea', fog: r.fog || FOG, lights: r.lights || LIGHTS };
       return;
     }
-    V.env = []; V.envKey = key; V.scene = { bg: '#dde6ea', fog: FOG, lights: LIGHTS };
+    V.env = []; V.envKey = key; V.scene = { bg: '#dde6ea', fog: FOG, lights: LIGHTS }; V.drawerStyle = null; V.drawerDefs = [];
   }
 
   var TILT_SRC = { reagentBottle: 1, dropperBottle: 1, washBottle: 1, beaker: 1, testTube: 1, volumetricFlask: 1 };
@@ -285,6 +329,11 @@
     var S = V.S, def = V.task, t = Date.now() / 1000, dragUid = V.drag ? V.drag.uid : null;
     ensureEnv();
     var items = V.env.slice(), objs = [], poseNow = null;
+    var EN = root.LabBenchEnv;
+    if (EN && typeof EN.drawerItems === 'function' && V.drawerDefs.length) {
+      var dItems = call(EN.drawerItems, EN, [V.drawerStyle, V.api ? V.api.subject : 'chem', V.station ? V.station.id : '', V.drawerCur, t], []) || [];
+      for (var di0 = 0; di0 < dItems.length; di0++) items.push(dItems[di0]);
+    }
     for (var i = 0; i < S.objs.length; i++) {
       var o = S.objs[i]; if (o.hidden) continue;
       var md = M.get(o.model); if (!md) continue;
@@ -338,12 +387,54 @@
   }
 
   function updateCam() {
+    var yaw = V.yaw, pitch = V.pitch, zoom = V.zoom;
+    if (V.viewAnim) {
+      var p = clamp((Date.now() - V.viewAnim.at) / V.viewAnim.dur, 0, 1), e = p * p * (3 - 2 * p), a = V.viewAnim.from, b = V.viewAnim.to;
+      yaw = a.yaw + (b.yaw - a.yaw) * e; pitch = a.pitch + (b.pitch - a.pitch) * e; zoom = a.zoom + (b.zoom - a.zoom) * e;
+      if (p >= 1) { V.yaw = b.yaw; V.pitch = b.pitch; V.zoom = b.zoom; V.viewAnim = null; V.dirty = true; }
+    }
+    V.curYaw = yaw; V.curPitch = pitch; V.curZoom = zoom;
     var aspect = V.cssW / Math.max(1, V.cssH);
     var tan = Math.tan(19 * Math.PI / 180);
-    V.fit = Math.max(1.56, 1.02 / (tan * Math.max(0.55, aspect)));
-    var dist = V.fit * V.zoom, tgt = [-0.07, 0.98, 0.0], cp = Math.cos(V.pitch);
-    var fx = cp * Math.cos(V.yaw), fy = Math.sin(V.pitch), fz = cp * Math.sin(V.yaw);
-    V.cam = C.makeCamera({ x: tgt[0] - fx * dist, y: tgt[1] - fy * dist, z: tgt[2] - fz * dist, yaw: V.yaw, pitch: V.pitch, fov: 38, w: V.cssW, h: V.cssH, near: 0.05, far: 40 });
+    V.fit = V.focus ? Math.max(2.05, 1.34 / (tan * Math.max(0.55, aspect))) : Math.max(1.56, 1.06 / (tan * Math.max(0.55, aspect)));
+    var dist = V.fit * zoom, tgt = [-0.04, V.focus ? 0.76 : 0.84, 0.0], cp = Math.cos(pitch);
+    var fx = cp * Math.cos(yaw), fy = Math.sin(pitch), fz = cp * Math.sin(yaw);
+    V.cam = C.makeCamera({ x: tgt[0] - fx * dist, y: tgt[1] - fy * dist, z: tgt[2] - fz * dist, yaw: yaw, pitch: pitch, fov: 38, w: V.cssW, h: V.cssH, near: 0.05, far: 40 });
+  }
+  function applyViewPose(to, name, label, instant) {
+    if (!to) return;
+    var dst = { yaw: to.yaw, pitch: to.pitch, zoom: clamp(to.zoom, 0.55, 1.8) };
+    V.viewName = name || '自定义';
+    if (instant) {
+      V.viewAnim = null; V.yaw = dst.yaw; V.pitch = dst.pitch; V.zoom = dst.zoom;
+    } else {
+      V.viewAnim = { from: { yaw: V.curYaw, pitch: V.curPitch, zoom: V.curZoom }, to: dst, at: Date.now(), dur: 480 };
+    }
+    V.dirty = true; syncViewUi(typeof label === 'string' ? label : '');
+  }
+  function applyPreset(name, instant) {
+    var v = VIEW_PRESETS[name]; if (!v) return;
+    applyViewPose(v, name, v.label, instant);
+  }
+  function zoomView(f) {
+    var base = V.viewAnim ? V.viewAnim.to : { yaw: V.curYaw, pitch: V.curPitch, zoom: V.curZoom };
+    applyViewPose({ yaw: base.yaw, pitch: base.pitch, zoom: clamp(base.zoom * f, 0.55, 1.8) }, '自定义', '自定义视角', false);
+  }
+  function handleViewCommand(v) {
+    if (v === 'in') zoomView(0.86); else if (v === 'out') zoomView(1.16); else applyPreset(v);
+  }
+  function syncViewUi(label) {
+    if (!V.el) return;
+    var lb = $('lbwViewLabel');
+    if (lb) {
+      var preset = VIEW_PRESETS[V.viewName];
+      lb.textContent = typeof label === 'string' && label ? label : (V.viewName === 'std' ? '默认视角' : (preset ? preset.label : '自由视角'));
+    }
+    var btns = V.el.querySelectorAll('.lbw-cam [data-view]');
+    for (var i = 0; i < btns.length; i++) {
+      var k = btns[i].getAttribute('data-view');
+      btns[i].classList.toggle('on', k === V.viewName);
+    }
   }
 
   function resize() {
@@ -365,6 +456,61 @@
     var t = (TABLE_Y + 0.035 - eye[1]) / d[1]; if (t <= 0) return null;
     return { x: eye[0] + d[0] * t, z: eye[2] + d[2] * t };
   }
+  function drawerById(id) { for (var i = 0; i < V.drawerDefs.length; i++) if (V.drawerDefs[i].id === id) return V.drawerDefs[i]; return null; }
+  function pickDrawer(cx, cy) {
+    if (!V.cam || !V.canvas || !V.drawerDefs.length) return null;
+    var r = V.canvas.getBoundingClientRect(); if (!r.width || !r.height) return null;
+    var sx = (cx - r.left) / r.width * V.cam.w, sy = (cy - r.top) / r.height * V.cam.h;
+    var d = C.rayFromScreen(V.cam, sx, sy), eye = [V.cam.x, V.cam.y, V.cam.z], tTop = null;
+    if (d[1] < -1e-4) {
+      var tt = (0.85 - eye[1]) / d[1];
+      if (tt > 0) {
+        var tx = eye[0] + d[0] * tt, tz = eye[2] + d[2] * tt;
+        if (Math.abs(tx) <= 1.11 && tz >= -0.465 && tz <= 0.49) tTop = tt;
+      }
+    }
+    var best = null, bt = 1e9;
+    for (var i = 0; i < V.drawerDefs.length; i++) {
+      var def = V.drawerDefs[i], off = (V.drawerCur[def.id] || 0) * def.pull;
+      var t = C.rayAABB(eye, d, { min: [def.x - def.w / 2 - 0.01, 0.64, 0.43], max: [def.x + def.w / 2 + 0.01, 0.795, 0.50 + off] });
+      if (t < 0) continue;
+      if (tTop != null && t > tTop + 0.002) continue;
+      if (t < bt) { bt = t; best = def.id; }
+    }
+    return best;
+  }
+  function toggleDrawer(id) {
+    var def = drawerById(id); if (!def) return false;
+    var on = !(V.drawerTarget[id] > 0.5);
+    V.drawerTarget[id] = on ? 1 : 0;
+    if (V.drawerCur[id] == null) V.drawerCur[id] = 0;
+    V.dirty = true;
+    toast(on ? ('已拉开抽屉「' + def.label + '」：内置 ' + def.contents.join('、') + '。再点面板可推回。') : ('已推回抽屉「' + def.label + '」。'), '', false);
+    return on;
+  }
+  function stepDrawers() {
+    var ids = ['left', 'mid', 'right'], moving = false;
+    for (var i = 0; i < ids.length; i++) {
+      var id = ids[i], cur = V.drawerCur[id] || 0, tgt = V.drawerTarget[id] || 0;
+      if (Math.abs(tgt - cur) > 0.004) {
+        cur += (tgt - cur) * 0.24;
+        if (Math.abs(tgt - cur) <= 0.004) cur = tgt;
+        V.drawerCur[id] = cur; moving = true;
+      } else if (cur !== tgt) { V.drawerCur[id] = tgt; moving = true; }
+    }
+    return moving;
+  }
+  function showDrawerHint(cx, cy, id) {
+    var h = $('lbwDrawerHint'), wrap = $('lbwWrap'), def = drawerById(id);
+    if (!h || !wrap || !def) { hideDrawerHint(); return; }
+    var open = (V.drawerTarget[id] || 0) > 0.5;
+    h.textContent = '抽屉 · ' + def.label + '（' + (open ? '点击推回' : '点击拉开') + '） · 内置：' + def.contents.join('、');
+    h.classList.add('on');
+    var r = wrap.getBoundingClientRect();
+    var x = clamp(cx - r.left + 16, 8, Math.max(8, r.width - h.offsetWidth - 8)), y = clamp(cy - r.top + 18, 8, Math.max(8, r.height - h.offsetHeight - 8));
+    h.style.left = x + 'px'; h.style.top = y + 'px';
+  }
+  function hideDrawerHint() { var h = $('lbwDrawerHint'); if (h) h.classList.remove('on'); }
   function pickAt(cx, cy, excludeUid) {
     if (!V.cam || !V.canvas) return null;
     var r = V.canvas.getBoundingClientRect(); if (!r.width || !r.height) return null;
@@ -387,10 +533,20 @@
     if (!V.open || !V.mainOn) return;
     if (e.target && e.target.closest && e.target.closest('.lbw-tag')) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (V.demo) stopDemo(true);
+    hideDrawerHint();
     var uid = pickAt(e.clientX, e.clientY);
+    if (!uid) {
+      var did = pickDrawer(e.clientX, e.clientY);
+      if (did) { toggleDrawer(did); e.preventDefault(); return; }
+    }
     try { V.canvas.setPointerCapture(e.pointerId); } catch (err) { }
     if (uid) { V.press = { uid: uid, sx: e.clientX, sy: e.clientY, g: groundAt(e.clientX, e.clientY) }; }
-    else { V.orbit = { sx: e.clientX, sy: e.clientY, yaw: V.yaw, pitch: V.pitch }; V.canvas.classList.add('grabbing'); }
+    else {
+      if (V.viewAnim) { V.yaw = V.curYaw; V.pitch = V.curPitch; V.zoom = V.curZoom; V.viewAnim = null; }
+      V.viewName = '自定义'; syncViewUi();
+      V.orbit = { sx: e.clientX, sy: e.clientY, yaw: V.yaw, pitch: V.pitch }; V.canvas.classList.add('grabbing');
+    }
     e.preventDefault();
   }
   function onMove(e) {
@@ -398,7 +554,8 @@
     if (V.drag) {
       var g = groundAt(e.clientX, e.clientY); if (!g) return;
       var o = findObj(V.S, V.drag.uid); if (!o) return;
-      o.x = clamp(g.x + V.drag.ox, -0.88, 0.88); o.z = clamp(g.z + V.drag.oz, -0.30, 0.36);
+      var md0 = M.get(o.model), hx0 = md0 && md0.hit ? md0.hit[0] : 0.12, hz0 = md0 && md0.hit ? md0.hit[2] : 0.12;
+      o.x = clamp(g.x + V.drag.ox, -1.06 + hx0, 1.06 - hx0); o.z = clamp(g.z + V.drag.oz, -0.44 + hz0, 0.45 - hz0);
       var tgt = findDropTarget(o, e.clientX, e.clientY);
       V.dropHover = tgt ? tgt.o.uid : null;
       buildItems(); positionLabels(); V.dirty = true;
@@ -415,7 +572,11 @@
         if (V.sel !== po.uid) { V.sel = po.uid; renderSel(); updateLabelDom(); }
         buildItems();
         showDropHint(e.clientX, e.clientY, po, findDropTarget(po, e.clientX, e.clientY) ? findDropTarget(po, e.clientX, e.clientY).o : null);
-      } else { V.orbit = { sx: p.sx, sy: p.sy, yaw: V.yaw, pitch: V.pitch }; V.canvas.classList.add('grabbing'); }
+      } else {
+        if (V.viewAnim) { V.yaw = V.curYaw; V.pitch = V.curPitch; V.zoom = V.curZoom; V.viewAnim = null; }
+        V.viewName = '自定义'; syncViewUi();
+        V.orbit = { sx: p.sx, sy: p.sy, yaw: V.yaw, pitch: V.pitch }; V.canvas.classList.add('grabbing');
+      }
     }
     if (V.orbit) {
       var ddx = e.clientX - V.orbit.sx, ddy = e.clientY - V.orbit.sy;
@@ -423,9 +584,14 @@
       V.pitch = clamp(V.orbit.pitch - ddy * 0.004, -1.08, -0.12);
       V.dirty = true; return;
     }
-    var hoverUid = e.target === V.canvas && V.cam ? (pickAt(e.clientX, e.clientY) || null) : null;
-    if (hoverUid !== V.hover) { V.hover = hoverUid; V.dirty = true; positionLabels(); }
-    if (!V.press && !V.drag && V.cam) V.canvas.classList.toggle('pointing', !!hoverUid);
+    var hoverUid = null, hoverDrawer = null;
+    if (e.target === V.canvas && V.cam) {
+      hoverUid = pickAt(e.clientX, e.clientY) || null;
+      if (!hoverUid) hoverDrawer = pickDrawer(e.clientX, e.clientY);
+    }
+    if (hoverUid !== V.hover || hoverDrawer !== V.hoverDrawer) { V.hover = hoverUid; V.hoverDrawer = hoverDrawer; V.dirty = true; positionLabels(); }
+    if (hoverDrawer) showDrawerHint(e.clientX, e.clientY, hoverDrawer); else hideDrawerHint();
+    if (!V.press && !V.drag && V.cam) V.canvas.classList.toggle('pointing', !!hoverUid || !!hoverDrawer);
   }
   function onUp(e) {
     if (!V.open) return;
@@ -544,7 +710,7 @@
     toast(n ? ('已将 ' + n + ' 件移位的物件放回原位，化学/生物/物理状态保持不变。') : '台面物件都在原位，无需归位。', '');
     postChange();
   }
-  function resetView() { V.yaw = DEF_VIEW.yaw; V.pitch = DEF_VIEW.pitch; V.zoom = DEF_VIEW.zoom; V.dirty = true; }
+  function resetView() { if (V.focus) applyPreset('front', false); else applyViewPose(VIEW_STD, 'std', VIEW_STD.label, false); }
   function fullscreenEl() { return root.document.fullscreenElement || root.document.webkitFullscreenElement || null; }
   function syncFullBtn() {
     var b = $('lbwFullBtn'); if (!b) return;
@@ -563,7 +729,7 @@
       var pn = railBtns[i].getAttribute('data-pane');
       railBtns[i].classList.toggle('on', !!(V.focus && V.pane === pn));
     }
-    syncFullBtn();
+    syncFullBtn(); syncViewUi();
   }
   function scheduleResize() {
     if (!V.open) return;
@@ -580,8 +746,8 @@
     V.focus = !V.focus;
     V.pane = null;
     if (V.api && V.api.memory) V.api.memory.labBenchFocus = V.focus;
-    syncFocusUi(); scheduleResize();
-    toast(V.focus ? '已切到沉浸实验态：3D 台面全屏显示，右侧工具条按需展开。' : '已切到标准布局：左实验卡、右读数栏常显。', '', false);
+    syncFocusUi(); scheduleResize(); resetView();
+    toast(V.focus ? '已切到沉浸实验态：3D 台面全屏显示并正对实验台，右侧工具条按需展开。' : '已切到标准布局：左实验卡、右读数栏常显。', '', false);
   }
   function toggleFullscreen() {
     var d = root.document, el = V.el;
@@ -605,6 +771,7 @@
   }
   function doAction(id) {
     if (!V.task || !V.S || !V.sel) return;
+    if (V.demo) stopDemo(true);
     var o = findObj(V.S, V.sel); if (!o) return;
     var res = call(V.task.act, V.task, [V.S, o, id, Date.now()], null);
     finish(res, o.uid);
@@ -637,6 +804,7 @@
   }
   function redoTask() {
     if (!V.task || !V.api || !V.api.memory) return;
+    if (V.demo) stopDemo(true);
     if (!V.api.memory.labBench) V.api.memory.labBench = {};
     delete V.api.memory.labBench[keyFor(V.task)];
     V.sel = null; V.press = null; V.drag = null; V.orbit = null;
@@ -647,6 +815,7 @@
 
   function selectTask(def, silent) {
     if (!def) return;
+    if (V.demo) stopDemo(true);
     closeHelp();
     V.task = def; V.S = stateFor(def);
     var tgt = call(def.target, def, [V.S], null);
@@ -821,7 +990,7 @@
     var mem = V.api.memory.labBench || {}, html = '';
     V.tasks.forEach(function (def) {
       var on = V.task && def.id === V.task.id, rec = !!(mem[keyFor(def)] && mem[keyFor(def)].recorded);
-      html += '<button type="button" class="lbw-task' + (on ? ' on' : '') + (rec ? ' done' : '') + '" data-task="' + esc(def.id) + '"><span>' + esc(def.title) + '</span><span class="tb">' + (rec ? '已完成' : (on ? '进行中' : '待做')) + '</span></button>';
+      html += '<div class="lbw-task-row"><button type="button" class="lbw-task' + (on ? ' on' : '') + (rec ? ' done' : '') + '" data-task="' + esc(def.id) + '"><span>' + esc(def.title) + '</span><span class="tb">' + (rec ? '已完成' : (on ? '进行中' : '待做')) + '</span></button><button type="button" class="lbw-task-demo" data-task-demo="' + esc(def.id) + '" title="播放标准流程演示" aria-label="播放标准流程演示">▶</button></div>';
     });
     $('lbwTasks').innerHTML = html; $('lbwTaskCount').textContent = '本工位 ' + V.tasks.length + ' 项';
   }
@@ -1125,6 +1294,162 @@
     }
     if (panels.length) drawScreenLoupe(ctx, panels, dpr);
   }
+  function freshState(def) {
+    var S = { objs: [], flags: {}, recorded: false, seq: 0 };
+    try { Object.defineProperty(S, 'api', { value: V.api, enumerable: false, writable: true, configurable: true }); } catch (e) { S.api = V.api; }
+    call(def.setup, def, [S]);
+    return S;
+  }
+  function demoPlanFor(id) { var P = root.LabBenchDemoPlans; return P && P[id] ? P[id] : null; }
+  function demoActionLabel(uid, id) {
+    var o = findObj(V.S, uid); if (!o) return id;
+    var acts = call(V.task.actions, V.task, [V.S, o], []) || [];
+    for (var i = 0; i < acts.length; i++) if (acts[i] && acts[i].id === id) return acts[i].label || id;
+    return id;
+  }
+  function demoObjectLabel(uid) { var o = findObj(V.S, uid); return o ? (o.label || o.model) : uid; }
+  function demoResOk(res) { if (!res) return false; if (res.handled === false) return false; if (res.tone === 'warn' || res.tone === 'bad') return false; return true; }
+  function demoPlayingNow() { return !!(V.demo && V.demo.playing && !V.demo.done && !V.demo.failed); }
+  function syncDemoUi() {
+    var el = $('lbwDemo'); if (!el) return;
+    if (!V.demo) { el.hidden = true; el.classList.remove('on'); return; }
+    var D = V.demo, total = 0, done = 0;
+    for (var i = 0; i < D.plan.length; i++) { if (D.plan[i].k === 'wait') continue; total++; if (i < D.i) done++; }
+    if (done > total) done = total;
+    el.hidden = false; el.classList.add('on');
+    var prog = $('lbwDemoProg'), now = $('lbwDemoNow'), fill = $('lbwDemoFill'), pb = $('lbwDemoPause');
+    if (prog) prog.textContent = D.done ? ('完成 · ' + total + ' 步') : (D.failed ? '已中止' : ('第 ' + Math.min(total, done + 1) + ' / ' + total + ' 步'));
+    if (now) now.textContent = D.lastText || '';
+    if (fill) fill.style.width = (total ? Math.round((D.done ? total : done) / total * 100) : 0) + '%';
+    if (pb) { pb.textContent = D.done ? '已完成' : (D.playing ? '暂停' : '继续'); pb.disabled = !!(D.done || D.failed); }
+  }
+  function demoPrepareStep(extraDelay) {
+    var D = V.demo; if (!D) return;
+    if (D.i >= D.plan.length) { D.phase = 99; return; }
+    var op = D.plan[D.i], now = Date.now(), extra = extraDelay || 0;
+    D.phase = 0;
+    if (op.k === 'wait') {
+      D.lastText = '等待反应 / 读数稳定…';
+      D.nextAt = now + extra + Math.max(80, Math.round((op.ms || 0) * (D.waitScale || 1)));
+      syncDemoUi(); return;
+    }
+    if (op.k === 'act') {
+      select(op.uid);
+      D.lastText = '操作「' + demoObjectLabel(op.uid) + '」：' + demoActionLabel(op.uid, op.id);
+      D.nextAt = now + extra + Math.round(D.gap * 0.75);
+    } else if (op.k === 'drop') {
+      select(op.src);
+      var so = findObj(V.S, op.src), dobj = findObj(V.S, op.dst), verb = so && dobj ? dropVerb(so, dobj) : '拖放';
+      D.lastText = '拖放：' + demoObjectLabel(op.src) + ' → ' + demoObjectLabel(op.dst) + '（' + verb + '）';
+      D.nextAt = now + extra + Math.round(D.gap * 0.85);
+    } else if (op.k === 'record') {
+      D.lastText = '核对现象与读数，生成实验结论…';
+      D.nextAt = now + extra + Math.round(D.gap * 0.8);
+    }
+    syncDemoUi();
+  }
+  function demoFail(msg) {
+    var D = V.demo; if (!D) return;
+    D.failed = msg || '操作未生效'; D.playing = false;
+    D.lastText = '演示中止：' + D.failed;
+    syncDemoUi();
+    toast('标准流程演示中止：' + D.failed + '。可退出演示后自己操作。', 'warn');
+  }
+  function demoFinish() {
+    var D = V.demo; if (!D || D.done) return;
+    D.done = true; D.playing = false;
+    var r = D.recorded;
+    D.lastText = '标准流程演示完成：' + (r ? (r.title || r.exp || '实验结论已生成') : '全部标准步骤已走完');
+    syncDemoUi();
+    toast('标准流程演示完成，可点「退出演示」回到你自己的台面继续做。', 'ok', false);
+  }
+  function demoExec(op) {
+    var D = V.demo, def = V.task; if (!D || !def) return false;
+    if (op.k === 'act') {
+      var o = findObj(V.S, op.uid); if (!o) { demoFail('找不到物件「' + op.uid + '」'); return false; }
+      var r1 = call(def.act, def, [V.S, o, op.id, Date.now()], null);
+      if (!demoResOk(r1)) { demoFail(r1 && r1.msg ? r1.msg : '动作未生效'); return false; }
+      finish(r1, o.uid);
+      if (V.demo) V.demo.lastText = r1 && r1.msg ? r1.msg : V.demo.lastText;
+      return true;
+    }
+    if (op.k === 'drop') {
+      var src = findObj(V.S, op.src), dst = findObj(V.S, op.dst);
+      if (!src || !dst) { demoFail('找不到拖放物件'); return false; }
+      var r2 = call(def.drop, def, [V.S, src, dst, Date.now()], null);
+      if (!demoResOk(r2)) { demoFail(r2 && r2.msg ? r2.msg : '拖放未生效'); return false; }
+      select(dst.uid);
+      finish(r2, dst.uid);
+      if (V.demo) V.demo.lastText = r2 && r2.msg ? r2.msg : V.demo.lastText;
+      return true;
+    }
+    if (op.k === 'record') {
+      var r = call(def.result, def, [V.S], null);
+      if (!r) { demoFail('实验结论尚未生成'); return false; }
+      V.S.recorded = true; D.recorded = r;
+      logOp(V.S, '演示记录：' + (r.title || r.exp || ''), 'ok');
+      postChange();
+      D.lastText = '生成实验结论：' + (r.title || r.exp || '已生成');
+      toast(D.lastText, 'ok', false);
+      return true;
+    }
+    return true;
+  }
+  function demoTick() {
+    var D = V.demo; if (!D || !D.playing || D.done || D.failed) return;
+    var now = Date.now(); if (now < D.nextAt) return;
+    if (D.i >= D.plan.length) { demoFinish(); return; }
+    var op = D.plan[D.i];
+    if (op.k === 'wait') { D.i++; demoPrepareStep(); return; }
+    if (D.phase === 0) {
+      if (!demoExec(op)) return;
+      if (!V.demo || V.demo.failed) return;
+      D.phase = 1; D.nextAt = Date.now() + Math.round(D.gap * 0.5);
+      syncDemoUi();
+      return;
+    }
+    D.i++; demoPrepareStep();
+  }
+  function toggleDemoPause() {
+    var D = V.demo; if (!D || D.done || D.failed) return;
+    D.playing = !D.playing;
+    if (D.playing) D.nextAt = Date.now() + 120;
+    syncDemoUi();
+  }
+  function stopDemo(silent) {
+    var was = !!V.demo;
+    V.demo = null;
+    if (V.el) V.el.classList.remove('demo-on');
+    var el = $('lbwDemo'); if (el) { el.hidden = true; el.classList.remove('on'); }
+    if (V.api && V.api.memory) {
+      if (V.demoPrevReaction === undefined) { try { delete V.api.memory.lastReaction; } catch (e0) { } }
+      else if (V.demoPrevReaction !== null) V.api.memory.lastReaction = V.demoPrevReaction;
+    }
+    V.demoPrevReaction = null;
+    if (!was) return;
+    V.pulse = null; V.phens = []; V.sel = null; setLast('', '');
+    if (V.task && V.S) { V.S = stateFor(V.task); postChange(); }
+    if (!silent) toast('已退出标准流程演示，回到你自己的台面继续。', '', false);
+  }
+  function startDemo(taskOrId, opts) {
+    var def = typeof taskOrId === 'string' ? K.get(taskOrId) : (taskOrId || V.task);
+    if (!def) return false;
+    if (V.tasks.indexOf(def) < 0) { toast('这个实验不在当前工位。', 'warn'); return false; }
+    var plan = demoPlanFor(def.id);
+    if (!plan || !plan.length) { toast('这个实验暂未生成标准流程演示脚本。', 'warn'); return false; }
+    if (V.demo) stopDemo(true);
+    closeNotebook(); closeHelp(); closeRefs();
+    V.demoPrevReaction = V.api && V.api.memory ? V.api.memory.lastReaction : null;
+    selectTask(def, true);
+    if (V.focus) { V.pane = null; syncFocusUi(); applyPreset('front', false); }
+    V.S = freshState(def);
+    V.sel = null; V.pulse = null; V.phens = []; V.resSeen = ''; setLast('', '');
+    V.demo = { taskId: def.id, plan: plan, i: 0, phase: 0, gap: opts && opts.gap != null ? Math.max(10, opts.gap) : 650, waitScale: opts && opts.waitScale > 0 ? opts.waitScale : 1, playing: true, nextAt: 0, done: false, failed: null, recorded: null, lastText: '标准实验流程演示准备中…' };
+    if (V.el) V.el.classList.add('demo-on');
+    postChange();
+    demoPrepareStep(700);
+    return true;
+  }
   function needsAnim() {
     if (V.pulse) return true;
     if (V.S && V.S.flags && V.S.flags.running) return true;
@@ -1153,11 +1478,15 @@
   function loop(ts) {
     if (!V.open || !V.mainOn) { V.raf = 0; return; }
     V.raf = root.requestAnimationFrame(loop);
+    if (V.demo) demoTick();
     if (V.task && typeof V.task.tick === 'function') {
       var r = call(V.task.tick, V.task, [V.S, Date.now()], null);
       if (r) finish(r, r.fxUid || null);
     }
-    var anim = needsAnim();
+    var dMove = stepDrawers();
+    if (V.viewAnim) V.dirty = true;
+    if (dMove) V.dirty = true;
+    var anim = needsAnim() || !!V.viewAnim || dMove || demoPlayingNow();
     if (!V.dirty && !(anim && ts - V.lastDraw >= 32)) return;
     if (anim) buildItems();
     V.lastDraw = ts; V.dirty = false;
@@ -1194,7 +1523,7 @@
     if (tag === 'TEXTAREA' || tag === 'INPUT') return;
     if (e.code === 'Escape') {
       e.preventDefault(); e.stopImmediatePropagation();
-      if (V.refsOpen) closeRefs(); else if ($('lbwHelp') && $('lbwHelp').classList.contains('on')) closeHelp(); else if (fullscreenEl()) {
+      if (V.refsOpen) closeRefs(); else if ($('lbwHelp') && $('lbwHelp').classList.contains('on')) closeHelp(); else if (V.demo) stopDemo(false); else if (fullscreenEl()) {
         var ex = root.document.exitFullscreen || root.document.webkitExitFullscreen;
         if (ex) { try { var pe = ex.call(root.document); if (pe && pe.catch) pe.catch(function () {}); } catch (e1) { } }
       } else leave();
@@ -1235,10 +1564,11 @@
     if (V.open) close();
     V.station = st; V.api = api; V.tasks = K.byStation(st.id);
     V.open = true; V.mainOn = false; V.task = null; V.S = null; V.sel = null; V.hover = null; V.press = null; V.drag = null; V.orbit = null; V.env = []; V.envKey = null; V.scene = null; V.objs = []; V.items = []; V.dropHover = null; V.pulse = null; V.resSeen = ''; V.sfxLast = null; V.sfxCount = 0; sfxSync();
-    resetView();
+    V.drawerCur = {}; V.drawerTarget = {}; V.hoverDrawer = null; V.viewAnim = null;
     var mem0 = api.memory || {};
     V.focus = mem0.labBenchFocus !== false;
     V.pane = null;
+    applyViewPose(V.focus ? VIEW_FOCUS : VIEW_STD, V.focus ? 'front' : 'std', V.focus ? VIEW_FOCUS.label : (VIEW_STD.label || 'standard'), true);
     syncFocusUi();
     $('lbwStation').textContent = st.fpName || st.name || '实验台';
     $('lbwSub').textContent = (typeof api.subjectName === 'function' ? call(api.subjectName, api, [], '') : '') + ' · 台面操作模式 · 本工位 ' + V.tasks.length + ' 项实验';
@@ -1250,7 +1580,9 @@
   }
   function close() {
     if (!V.open) return;
+    if (V.demo) stopDemo(true);
     V.open = false; V.mainOn = false; V.pane = null;
+    hideDrawerHint(); V.hoverDrawer = null; V.viewAnim = null;
     if (fullscreenEl()) {
       var ex = root.document.exitFullscreen || root.document.webkitExitFullscreen;
       if (ex) { try { var pf = ex.call(root.document); if (pf && pf.catch) pf.catch(function () {}); } catch (e0) { } }
@@ -1277,10 +1609,21 @@
   }
 
   root.LabBenchWork = {
-    version: '1.0.0', handles: handles, open: open, close: close, leave: leave, isOpen: function () { return V.open; },
+    version: '1.1.0', handles: handles, open: open, close: close, leave: leave, isOpen: function () { return V.open; },
     select: select, act: function (uid, id) { select(uid); doAction(id); }, record: recordResult, redo: redoTask, openRefs: openRefs, closeRefs: closeRefs, objData: function (uid) { var e = entry(uid); return e && e.o ? e.o.data : null; }, resize: function () { if (V.open && V.mainOn) { resize(); updateCam(); V.dirty = true; } },
     setFocus: function (on) { if (typeof on === 'boolean' && on !== V.focus) toggleFocus(); return V.focus; },
     setPane: function (p) { setPane(p || null); return V.pane; },
+    startDemo: startDemo, stopDemo: function () { stopDemo(false); }, toggleDemoPause: toggleDemoPause,
+    applyPreset: function (name, instant) { return applyPreset(name, instant !== false); },
+    setView: function (name) { return applyPreset(name, false); },
+    zoomView: function (d) { zoomView(d); }, toggleDrawer: toggleDrawer,
+    drawerPoint: function (id) {
+      if (!V.cam) return null; var def = drawerById(id); if (!def) return null;
+      var off = (V.drawerCur[id] || 0) * def.pull, B = C.cameraBasis(V.cam);
+      var p = C.projectPoint(B, V.cam, [def.x, def.y, def.faceZ + off + 0.01]); if (!p) return null;
+      var r = V.canvas.getBoundingClientRect();
+      return { x: r.left + p.x / V.cam.w * r.width, y: r.top + p.y / V.cam.h * r.height };
+    },
     state: function () {
       return {
         open: V.open, mainOn: V.mainOn, station: V.station ? V.station.id : null, subject: V.api ? V.api.subject : null,
@@ -1290,6 +1633,10 @@
         objects: V.objs.map(function (e) { return { uid: e.o.uid, model: e.o.model, label: e.o.label, x: +e.o.x.toFixed(3), z: +e.o.z.toFixed(3), fixed: !!e.o.fixed }; }),
         steps: V.task && V.S ? V.task.steps.map(function (st, i) { return { i: i, done: !!call(st.done, null, [V.S], false), text: st.text }; }) : [],
         result: V.task && V.S ? call(V.task.result, V.task, [V.S], null) : null,
+        drawers: V.drawerDefs ? V.drawerDefs.map(function (d) { return { id: d.id, label: d.label, contents: d.contents.slice(), open: (V.drawerTarget[d.id] || 0) > 0.5, cur: +(V.drawerCur[d.id] || 0).toFixed(3) }; }) : [],
+        hoverDrawer: V.hoverDrawer || null,
+        demo: V.demo ? { taskId: V.demo.taskId, i: V.demo.i, total: V.demo.plan.length, playing: V.demo.playing, done: V.demo.done, failed: V.demo.failed, text: V.demo.lastText, recorded: !!V.demo.recorded } : null,
+        view: { name: V.viewName, yaw: +V.yaw.toFixed(3), pitch: +V.pitch.toFixed(3), zoom: +V.zoom.toFixed(3), anim: !!V.viewAnim, presets: Object.keys(VIEW_PRESETS), focus: !!V.focus },
         geom: { w: V.cssW, h: V.cssH, cam: V.cam ? { x: +V.cam.x.toFixed(3), y: +V.cam.y.toFixed(3), z: +V.cam.z.toFixed(3) } : null, items: V.items.length, subjects: V.envKey || V.envSub, envKey: V.envKey, envItems: V.env.length, bg: V.scene ? V.scene.bg : null, pose: V.pose ? { src: V.pose.src, dst: V.pose.dst, verb: V.pose.verb, deg: V.pose.deg, rx: +V.pose.rx.toFixed(1), rz: +V.pose.rz.toFixed(1) } : null, phenomena: V.phens.map(function (p) { return p.uid + ':' + p.text; }), pulse: V.pulse && (Date.now() - V.pulse.t0 < 800) ? V.pulse.uid : null },
         lastReaction: V.api && V.api.memory ? V.api.memory.lastReaction || null : null,
         notebook: { count: nb() ? nb().count() : 0, open: !!(nbv() && nbv().isOpen()), page: nbv() ? nbv().currentId() : null },

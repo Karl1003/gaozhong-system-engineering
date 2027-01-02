@@ -111,7 +111,7 @@ const boot = await evaluate(`(function(){
     meter0:m0.length, meter32:m32.length, meterDiff:JSON.stringify(m0)!==JSON.stringify(m32)};
 })()`);
 report.states.boot = boot;
-check('页面启动：70 模型 / 43 配方；HX-LAB-15 映射 exact', boot.ready && boot.models === 70 && boot.recipes === 43 && boot.info && boot.info.card && boot.info.card.id === 'HX-LAB-15' && boot.info.relation === 'exact', JSON.stringify({ models: boot.models, recipes: boot.recipes, relation: boot.info && boot.info.relation }));
+check('页面启动：71 模型 / 45 配方；HX-LAB-15 映射 exact', boot.ready && boot.models === 71 && boot.recipes === 45 && boot.info && boot.info.card && boot.info.card.id === 'HX-LAB-15' && boot.info.relation === 'exact', JSON.stringify({ models: boot.models, recipes: boot.recipes, relation: boot.info && boot.info.relation }));
 check('目录卡 HX-LAB-15 safety 已从配方回填（重金属废液 / NaOH / 通风）且 note 含电流表与断电观察', /重金属废液/.test(boot.cardSafety) && /NaOH/.test(boot.cardSafety) && /通风/.test(boot.cardSafety) && /电流表/.test(boot.cardNote) && /断开电源/.test(boot.cardNote), JSON.stringify({ safety: boot.cardSafety.slice(0, 60), note: boot.cardNote.slice(0, 80) }));
 check('电流表模型 meterBox 可构建，0° 与 0.32 A 指针位不同', boot.meter0 > 0 && boot.meter32 > 0 && boot.meterDiff, JSON.stringify({ m0: boot.meter0, m32: boot.meter32, diff: boot.meterDiff }));
 

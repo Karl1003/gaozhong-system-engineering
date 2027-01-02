@@ -432,3 +432,63 @@ html.lbw-lock, html.lbw-lock body { overflow: hidden !important; }
   .lbw-ref-sounds, .lbw-ref-vessels, .lbw-ref-exps { grid-template-columns: 1fr; }
   .lbw-refs-head h3 { font-size: 15px; }
 }
+
+.lbw-task-row { display: flex; align-items: stretch; gap: 5px; margin-top: 6px; }
+.lbw-task-row .lbw-task { flex: 1 1 auto; min-width: 0; margin-top: 0; }
+.lbw-task-demo { flex: 0 0 auto; width: 32px; border: 1px solid #8fc0ce; border-radius: 4px; background: #eaf6f9; color: #0a6078; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.lbw-task-demo:hover { background: #0e7490; border-color: #0e7490; color: #fff; }
+.lbw-drawerhint { position: absolute; left: 0; top: 0; display: none; z-index: 8; max-width: 320px; padding: 6px 10px; border: 1px solid rgba(190, 220, 230, .55); border-radius: 8px; background: rgba(12, 30, 40, .78); color: #eaf6fa; font-size: 11.8px; font-weight: 600; line-height: 1.45; box-shadow: 0 3px 12px rgba(4, 14, 20, .3); backdrop-filter: blur(6px); pointer-events: none; }
+.lbw-drawerhint.on { display: block; }
+.lbw-cam { display: none; }
+.lbw.focus .lbw-cam { display: flex; position: absolute; left: 14px; top: 60px; z-index: 10; flex-direction: column; gap: 4px; padding: 6px 8px; border-radius: 12px; background: rgba(13, 30, 39, .56); border: 1px solid rgba(180, 210, 220, .3); box-shadow: 0 8px 22px rgba(4, 14, 20, .22); backdrop-filter: blur(8px); color: #e8f4f8; }
+.lbw-cam-label { padding: 0 2px; font-size: 11px; font-weight: 700; color: #cfe8f0; }
+.lbw-cam-row { display: flex; align-items: center; gap: 3px; }
+.lbw-cam-row button { height: 26px; padding: 0 7px; border: 0; border-radius: 8px; background: transparent; color: #d7e8ee; font-size: 11.5px; font-weight: 600; }
+.lbw-cam-row button:hover { background: rgba(93, 188, 220, .2); color: #fff; }
+.lbw-cam-row button.on { background: #f0b44c; color: #2b1c02; }
+.lbw-cam-row .sep { width: 1px; height: 16px; margin: 0 2px; background: rgba(190, 215, 225, .3); }
+.lbw-cam-row .lbw-cam-demo { padding: 0 9px; background: rgba(240, 180, 76, .2); color: #ffdf9e; }
+.lbw-cam-row .lbw-cam-demo:hover { background: rgba(240, 180, 76, .36); color: #fff; }
+.lbw-demo { display: none; }
+.lbw-demo[hidden] { display: none !important; }
+.lbw-demo.on { display: block; position: absolute; left: 50%; top: 12px; transform: translateX(-50%); z-index: 13; width: min(520px, calc(100% - 36px)); padding: 7px 10px 8px; border-radius: 12px; background: rgba(13, 30, 39, .82); border: 1px solid rgba(240, 180, 76, .42); color: #eef7fa; box-shadow: 0 10px 28px rgba(4, 14, 20, .3); backdrop-filter: blur(8px); }
+.lbw.focus .lbw-demo.on { top: 58px; background: rgba(13, 30, 39, .68); backdrop-filter: blur(10px); }
+.lbw-demo-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; }
+.lbw-demo-h b { font-size: 12.5px; color: #ffd98a; }
+.lbw-demo-h span { color: #bcd6df; font-variant-numeric: tabular-nums; }
+.lbw-demo-now { margin: 3px 0 5px; font-size: 12.3px; line-height: 1.45; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lbw-demo-prog { height: 4px; border-radius: 2px; background: rgba(200, 225, 235, .2); overflow: hidden; }
+.lbw-demo-prog i { display: block; height: 100%; width: 0; border-radius: 2px; background: linear-gradient(90deg, #f0b44c, #6ee7a8); transition: width .2s; }
+.lbw-demo-btns { display: flex; gap: 5px; margin-top: 6px; }
+.lbw-demo-btns button { height: 25px; padding: 0 9px; border: 1px solid rgba(190, 215, 225, .35); border-radius: 7px; background: rgba(255, 255, 255, .08); color: #e8f4f8; font-size: 11.5px; font-weight: 600; }
+.lbw-demo-btns button:hover:not(:disabled) { background: rgba(93, 188, 220, .28); color: #fff; }
+.lbw-demo-btns button:disabled { opacity: .4; }
+.lbw.demo-on .lbw-toast { top: 128px; }
+.lbw.focus.demo-on .lbw-toast { top: 168px; }
+
+.lbw.focus .lbw-top { background: linear-gradient(180deg, rgba(247, 252, 253, .78), rgba(240, 246, 248, .42)); backdrop-filter: blur(10px) saturate(1.1); }
+.lbw.focus .lbw-left, .lbw.focus .lbw-right, .lbw.focus .lbw-fsteps { background: rgba(246, 251, 252, .64); backdrop-filter: blur(10px) saturate(1.15); box-shadow: 0 18px 46px rgba(4, 16, 24, .24); }
+.lbw.focus .lbw-left .lbw-card, .lbw.focus .lbw-right .lbw-card { background: rgba(251, 253, 254, .6); box-shadow: none; }
+.lbw.focus .lbw-fsteps .lbw-step-row { background: rgba(255, 255, 255, .58); }
+.lbw.focus .lbw-fsteps .lbw-step-row.done { background: rgba(240, 250, 243, .62); }
+.lbw.focus .lbw-fsteps .lbw-step-row.cur { background: rgba(255, 247, 228, .74); }
+.lbw.focus .lbw-fgoal { background: rgba(232, 246, 250, .66); }
+.lbw.focus .lbw-frail { background: rgba(13, 30, 39, .58); backdrop-filter: blur(8px); }
+.lbw.focus .lbw-ftools { background: rgba(13, 30, 39, .62); backdrop-filter: blur(8px); }
+.lbw.focus .lbw-hint { background: rgba(12, 28, 37, .68); backdrop-filter: blur(8px); }
+.lbw.focus .lbw-pane-x { background: rgba(255, 255, 255, .72); }
+.lbw.focus .lbw-toast { background: rgba(16, 34, 44, .78); backdrop-filter: blur(8px); }
+.lbw.focus .lbw-toast.tone-ok { background: rgba(14, 94, 74, .82); }
+.lbw.focus .lbw-toast.tone-warn { background: rgba(146, 88, 12, .84); }
+.lbw.focus .lbw-toast.tone-bad { background: rgba(150, 32, 32, .84); }
+.lbw.focus .lbw-modal-card { background: rgba(250, 253, 254, .8); backdrop-filter: blur(10px); }
+.lbw.focus .lbw-refs-card { background: rgba(246, 243, 234, .88); backdrop-filter: blur(10px); }
+.lbw.focus .lbw-refs-body { background: rgba(250, 248, 241, .55); }
+.lbw.focus .lbw-nb { background: radial-gradient(circle at 50% 18%, rgba(78, 92, 80, .36), rgba(14, 22, 18, .62)); backdrop-filter: blur(2px); }
+.lbw.focus .lbw-nb-book { background: rgba(231, 222, 200, .88); }
+.lbw.focus .lbw-nb-paper { background-color: rgba(255, 253, 245, .86); }
+.lbw.focus .lbw-nb-index { background: linear-gradient(180deg, rgba(233, 223, 199, .9), rgba(221, 209, 180, .9)); }
+.lbw.focus .lbw-inset { background: rgba(8, 20, 27, .8); backdrop-filter: blur(8px); }
+@media (max-width: 1180px) {
+  .lbw.focus .lbw-demo.on { left: auto; right: 12px; transform: none; width: min(430px, calc(100% - 330px)); }
+}

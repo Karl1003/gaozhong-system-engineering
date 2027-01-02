@@ -1,0 +1,55 @@
+{
+  "stage": "接力 36 · L3 剩余可修项收口（L3-029 / L3-003 残留 / L3-028 / L3-022）+ L2 第二批机检补丁（P-AB-contract-cross / P-H5M3-bridge）",
+  "date": "2027-01-02",
+  "issues": {
+    "L3-029": "晶格叠加层与 ModelKit 常驻 rAF 门控：model-kit-lattice-overlay.js 增 reduceMq/isReduced/panelVisible/stop/wake，tick 不再无条件续帧、面板隐藏即 cancelAnimationFrame，reduce 下 setTimeout(0) 静态绘制一次；MutationObserver 监听 #modelKit/#view-model 的 style/hidden/class，另监听 click/keydown/resize/hashchange。model-kit.js 的 loop() 同因（L3 报告只点 overlay，实测另一处常驻 rAF 来自此处）新增 state.raf/reduced()/kitActive()/wakeKit()，activate() 调 wakeKit()。实测 #kit reduce 空闲 360ms rAF=0、晶胞后=0、离页后=0；no-preference 空闲=44、晶胞后=52、离页后=0。",
+    "L3-003": "残留 #modelCanvas tab=-1：模型演示.html 给 #modelCanvas 加 tabindex=\"0\"，#modelCanvasHint 文案增「聚焦画布后方向键旋转/平移 · 空格 自动旋转」，lab-shell.css 增 #modelCanvas:focus-visible 2px 焦点环。实测 tabIndex=0、focus=true、合成 ArrowRight 后画布像素 hash 3317047805→789652113 改变。",
+    "L3-028": "#oxReset 文案区分运动态/工况：化学演示.html 改 title=\"读数与运动状态回到初态，铜丝质量保留当前值\"，按钮文本「复位运动态（保留铜丝质量）」。实测 1440 文案与 title 一致；390 宽按钮 214×42、oxid/co2/planar 三页 scrollWidth=clientWidth=body.scrollWidth=380。",
+    "L3-022": "残留 #reaction-enzyme 只切 tab 未选 enzyme：model-reaction.js 新增 consumeRxHash()（匹配 /^#reaction-(.+)$/，按 key selectRx(i)），#rxChips 存在时立即调一次并监听 hashchange 延迟 20ms 再调，API 增 fromHash。实测 activeTab=modelTabReaction、chipOn=enzyme、#rxTitle=「酶催化分解底物」。",
+    "L2-P-AB-contract-cross": "check-lab-contract.mjs 新增 P-A 流程键↔LABS host 双登记交叉（LABS 键集 ⊆ procedures 键集，LABS 棘轮 ≥17）与 P-B 五页 349 个本地 href/src 引用存在性 404 机检；未登记引用仅观察（本轮观察值 0）。",
+    "L2-P-H5M3-bridge": "check-lab-data-bridge.cjs 两处硬编码「切片已做 N/25」改由 B.SLICES.length 派生；兜底扫描 seed 改由 Object.keys(B.SOURCE_LABELS) 派生。"
+  },
+  "files": {
+    "zones/lab/model-kit.js": { "cleanBlob": true, "blob": "db9bb347cf53695df2809e2cd70df9b80d0e185e", "lines": 791, "note": "reduce/可见性 rAF 门控（state.raf / reduced() / kitActive() / wakeKit()）；工作树同时含并行线去注释改动，提交用 clean blob cacheinfo" },
+    "zones/lab/model-kit-lattice-overlay.js": { "blob": "1bd8734f8f9ba48332a232bf65a609297690cfbd", "lines": 253, "note": "rAF 门控 + 可见性监听 + reduce 静态绘制" },
+    "zones/lab/model-reaction.js": { "blob": "9370f31344ab583d6f774c4620b041367a3f087b", "lines": 383, "note": "#reaction-<key> hash 消费与 enzyme 选中" },
+    "zones/lab/模型演示.html": { "blob": "c4e8cf4583a724ec11fdba2f2e4b5472b2905c92", "lines": 441, "note": "#modelCanvas tabindex=0 + 提示补方向键/空格" },
+    "zones/lab/化学演示.html": { "blob": "f43f47c93a2c107f59ac81cea8aefb79cd775c9c", "lines": 683, "note": "#oxReset 文案与 title 区分运动态/工况" },
+    "zones/lab/lab-shell.css": { "blob": "1a00c624e0295efe587b6ed09d0d26e78623be9f", "lines": 241, "note": "#modelCanvas:focus-visible 焦点环" },
+    "scripts/check-lab-contract.mjs": { "blob": "a12130722ac1b47f617aa272500b95fa3cb9b35e", "lines": 222, "note": "L2 第二批 P-AB 补丁：流程键↔LABS 交叉 + 本地引用存在性" },
+    "scripts/check-lab-data-bridge.cjs": { "blob": "ef36c3d2850c613d2fccd33c1493534a81fe1c41", "lines": 424, "note": "L2 第二批 P-H5M3 补丁：SLICES/SOURCE_LABELS 派生" },
+    "scripts/check-lab-a11y.cjs": { "blob": "452330e506c9acb01ee1f505ee2e6158fbe5afe7", "lines": 271, "cases": 16, "note": "新增 L3-029/028/003/022 静态断言（15→16 项）" }
+  },
+  "checks": {
+    "check-lab-contract": { "pass": true, "modules": 106, "support": 87, "pages": 19, "runtime": 225, "legacy": 5, "unregisteredRefsObserved": 0 },
+    "check-lab-a11y": { "pass": true, "cases": 16 },
+    "check-lab-data-bridge": { "pass": true, "cases": 33 },
+    "check-js-all-staged-tree": { "total": 44, "failed": 0 },
+    "stagedTree": "D:/Temp/r36/staged（HEAD 68e93407 + 9 份 clean blob，manifest 见 clean-blobs-manifest.json）"
+  },
+  "smoke": {
+    "script": "smoke-r36.mjs",
+    "worktree": { "result": "result/r36-smoke.json", "pass": true, "errors": { "exceptions": [], "consoleErrors": [], "logErrors": [] } },
+    "stagedTree": { "result": "staged-check/result/r36-smoke.json", "pass": true, "errors": { "exceptions": [], "consoleErrors": [], "logErrors": [] } },
+    "screenshots": ["r36-model-reaction-1440.png", "r36-oxid-soviet-1440.png", "r36-oxid-390.png", "r36-kit-crystal-1440.png"],
+    "note": "隔离树同 4 图在 staged-check/；headless Edge 下 Input.dispatchKeyEvent 对模型页 document 级 keydown 不触发旋转，改用聚焦后合成 KeyboardEvent 验证 document 处理器，像素 hash 变化已证"
+  },
+  "keyValues": {
+    "kit": {
+      "reduce": { "idleRafIn360": 0, "rafAfterCrystal": 0, "rafAfterLeave": 0, "overlayNon": 2975, "ratio": 0.0081, "legendShown": true },
+      "noPreference": { "idleRafIn360": 44, "rafAfterCrystal": 52, "rafAfterLeave": 0, "ratio": 0.008, "legendShown": true }
+    },
+    "reaction": { "activeTab": "modelTabReaction", "chipOn": "enzyme", "title": "酶催化分解底物" },
+    "canvas": { "tabIndex": 0, "focused": true, "hashBefore": 3317047805, "hashAfter": 789652113, "hintHasKeys": true },
+    "oxid": { "text": "复位运动态（保留铜丝质量）", "w390": 214, "h390": 42 },
+    "narrow390": { "oxid": "380/380/380", "co2": "380/380/380", "planar": "380/380/380" },
+    "contrast": { "soviet": { "eq": 11.89, "span": 12.0 }, "coldlight": { "eq": 11.95, "span": 11.95 } }
+  },
+  "cleanBlobs": {
+    "manifest": "clean-blobs-manifest.json",
+    "note": "9 个应用文件均以 clean blob 入隔离树；其中 model-kit.js 工作树含并行线去注释改动，提交时用 cacheinfo 入 index"
+  },
+  "packaged": false,
+  "deployed": false,
+  "overwrittenInstall": false
+}

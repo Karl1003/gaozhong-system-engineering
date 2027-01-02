@@ -248,4 +248,24 @@ test('L3-027/026/003 390 单列流式、氧化总反应式对比度、高频 can
   return '化学#co2/#planar 单列流式 · #oxEqTotal/总反应式 --text · 8 实验 canvas tabIndex=0 + 方向键';
 });
 
+test('L3-029/028/003/022 晶格 rAF 门控、氧化复位文案、模型画布键盘、反应 hash 选中', () => {
+  const overlay = read('model-kit-lattice-overlay.js');
+  assert(overlay.includes("prefers-reduced-motion: reduce"), 'overlay 缺 reduce 检测');
+  assert(overlay.includes('cancelAnimationFrame') && overlay.includes('MutationObserver'), 'overlay 缺取消 rAF 或可见性监听');
+  assert(!/function tick\(\) \{\s*raf = root\.requestAnimationFrame\(tick\);/.test(overlay), 'overlay tick 不得无条件续帧');
+  const kit = read('model-kit.js');
+  assert(kit.includes('function wakeKit()') && kit.includes("prefers-reduced-motion: reduce"), 'model-kit 缺 reduce 门控');
+  assert(kit.includes('cancelAnimationFrame(state.raf)'), 'model-kit 隐藏时应取消 rAF');
+  const chem = read('化学演示.html');
+  assert(chem.includes('id="oxReset" title="读数与运动状态回到初态，铜丝质量保留当前值">复位运动态（保留铜丝质量）</button>'), '#oxReset 文案未说明保留铜丝质量');
+  const modelHtml = read('模型演示.html');
+  assert(modelHtml.includes('<canvas id="modelCanvas" tabindex="0"'), '#modelCanvas 缺 tabindex=0');
+  assert(modelHtml.includes('聚焦画布后方向键旋转/平移'), '#modelCanvasHint 缺方向键说明');
+  assert(read('lab-shell.css').includes('#modelCanvas:focus-visible{outline:2px solid var(--acc);outline-offset:-3px}'), '#modelCanvas 缺焦点环');
+  const rx = read('model-reaction.js');
+  assert(rx.includes('function consumeRxHash()') && rx.includes('^#reaction-(.+)$') && rx.includes("addEventListener('hashchange'"), 'model-reaction 缺 hash 消费');
+  assert(rx.includes('fromHash:consumeRxHash'), 'ModelReaction 缺 fromHash API');
+  return 'overlay/kit reduce 门控 + 取消 rAF · #oxReset 文案 · #modelCanvas tabindex/提示/焦点环 · #reaction-<key> 选中';
+});
+
 console.log('\n' + (process.exitCode ? 'FAIL' : 'ALL PASS') + ' · ' + pass + ' 项');

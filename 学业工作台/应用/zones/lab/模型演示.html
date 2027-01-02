@@ -77,7 +77,7 @@
       <div class="card">
         <div class="model-bar" id="modelChips"></div>
         <div class="canvas-wrap">
-          <canvas id="modelCanvas" aria-label="分子、晶体、生物、2.5D 电场或气体分子动理论模型"></canvas>
+          <canvas id="modelCanvas" tabindex="0" aria-label="分子、晶体、生物、2.5D 电场或气体分子动理论模型"></canvas>
           <div class="legend" id="modelLegend"></div>
         </div>
         <div class="model-bar" id="modelZeroBar" style="margin-top:12px">
@@ -108,7 +108,7 @@
           <label class="note" style="display:flex;align-items:center;gap:7px">缩放
             <input type="range" id="modelZoom" min="0.55" max="1.9" value="1" step="0.01" aria-label="模型缩放比例" style="width:110px">
           </label>
-        <p class="note" id="modelCanvasHint" style="margin:8px 0 0">滚轮缩放 · 拖动旋转 · 双击复位 · 1–4 切 3D 表示法 · 5–7 切 2D（电子式 / 结构式 / 结构简式）</p>
+        <p class="note" id="modelCanvasHint" style="margin:8px 0 0">滚轮缩放 · 拖动旋转 · 双击复位 · 聚焦画布后方向键旋转/平移 · 空格 自动旋转 · 1–4 切 3D 表示法 · 5–7 切 2D（电子式 / 结构式 / 结构简式）</p>
         </div>
         <div class="model-bar scope-bar" id="modelScopeBar" hidden>
           <div class="rep-switch scope-switch" id="modelScopeSwitch" role="group" aria-label="细胞观察方式">

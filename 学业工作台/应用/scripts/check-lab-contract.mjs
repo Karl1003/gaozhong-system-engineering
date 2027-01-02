@@ -166,6 +166,33 @@ if (v2Seg) {
   need(!orphan.length, 'MODULE_DEFS 存在契约外模块', orphan.join(', '));
 }
 
+/* P-A：流程键与 LABS host 双登记交叉（人工易漏点机检化） */
+{
+  const procText = fs.readFileSync(path.join(LAB, 'lab-procedures.js'), 'utf8') + '\n' + fs.readFileSync(path.join(LAB, 'lab-procedures-phy.js'), 'utf8');
+  const procKeys = new Set([...procText.matchAll(/"((?:chem|bio|phy):[a-z0-9-]+)":\s*\{/g)].map((m) => m[1]));
+  const coachText = fs.readFileSync(path.join(LAB, 'lab-coach-data.js'), 'utf8');
+  const labKeys = [...coachText.matchAll(/'((?:chem|bio|phy):[a-z0-9-]+)':\{name:/g)].map((m) => m[1]);
+  const orphanLab = labKeys.filter((k) => !procKeys.has(k));
+  need(orphanLab.length === 0, 'LABS host 无对应流程键（双登记漏流程侧）', orphanLab.join(', '));
+  need(labKeys.length >= 17, 'LABS host 数棘轮', '当前 ' + labKeys.length + '，下限 17');
+}
+
+/* P-B：五页本地引用存在性（防 404 断链；引用未登记属方案 A 宿主页标注口径，仅观察不 FAIL） */
+{
+  let unregistered = 0;
+  for (const page of actualHtml) {
+    const html = fs.readFileSync(path.join(LAB, page), 'utf8');
+    const refs = [...html.matchAll(/(?:href|src)="([^"#]+)"/g)].map((m) => m[1]).filter((u) => !/^(https?:|data:|mailto:)/.test(u));
+    for (const u of refs) {
+      const f = u.split('?')[0];
+      if (!/\.(js|css|svg|png|jpg|jpeg|json|csv|md)$/.test(f)) continue;
+      need(exists(f), '页面引用断链（404）', page + ' → ' + u);
+      if (!registered.has(f) && f.indexOf('/') < 0) unregistered++;
+    }
+  }
+  console.log('check-lab-contract：观察（方案 A 口径，不 FAIL）：页面一层引用中未单列登记 ' + unregistered + ' 件（框架件由宿主页标注覆盖）');
+}
+
 const legacy = c.limits && c.limits.legacy && typeof c.limits.legacy === 'object' ? c.limits.legacy : {};
 const maxNew = Number(c.limits && c.limits.newFileMaxLines) || 800;
 for (const [f, cap] of Object.entries(legacy)) {

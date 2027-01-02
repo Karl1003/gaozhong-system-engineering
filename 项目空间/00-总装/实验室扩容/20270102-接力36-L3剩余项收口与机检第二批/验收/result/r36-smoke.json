@@ -1,0 +1,128 @@
+{
+  "suites": {
+    "contrast": {
+      "soviet": {
+        "eq": {
+          "fg": "rgb(36, 31, 26)",
+          "bg": "rgb(230, 219, 195)",
+          "cr": 11.89
+        },
+        "span": {
+          "fg": "rgb(36, 31, 26)",
+          "bg": "rgb(231, 220, 196)",
+          "cr": 12
+        }
+      },
+      "coldlight": {
+        "eq": {
+          "fg": "rgb(14, 36, 43)",
+          "bg": "rgb(213, 224, 227)",
+          "cr": 11.95
+        },
+        "span": {
+          "fg": "rgb(14, 36, 43)",
+          "bg": "rgb(213, 224, 227)",
+          "cr": 11.95
+        }
+      }
+    },
+    "kit": {
+      "reduce": {
+        "idleRafIn360": 0,
+        "rafAfterCrystal": 0,
+        "rafAfterLeave": 0,
+        "overlay": {
+          "w": 766,
+          "h": 479,
+          "non": 2975,
+          "ratio": 0.0081,
+          "legendShown": true,
+          "legendText": "NaCl 晶胞 · 图例面心立方（NaCl 型） · 配位数"
+        },
+        "assert": true
+      },
+      "no-preference": {
+        "idleRafIn360": 44,
+        "rafAfterCrystal": 52,
+        "rafAfterLeave": 0,
+        "overlay": {
+          "w": 766,
+          "h": 479,
+          "non": 2925,
+          "ratio": 0.008,
+          "legendShown": true,
+          "legendText": "NaCl 晶胞 · 图例面心立方（NaCl 型） · 配位数"
+        },
+        "assert": true
+      }
+    },
+    "narrow": {
+      "oxid": {
+        "clientWidth": 380,
+        "scrollWidth": 380,
+        "bodyScrollWidth": 380,
+        "oxReset": {
+          "w": 214,
+          "h": 42,
+          "text": "复位运动态（保留铜丝质量）"
+        }
+      },
+      "co2": {
+        "clientWidth": 380,
+        "scrollWidth": 380,
+        "bodyScrollWidth": 380,
+        "oxReset": {
+          "w": 0,
+          "h": 0,
+          "text": "复位运动态（保留铜丝质量）"
+        }
+      },
+      "planar": {
+        "clientWidth": 380,
+        "scrollWidth": 380,
+        "bodyScrollWidth": 380,
+        "oxReset": {
+          "w": 0,
+          "h": 0,
+          "text": "复位运动态（保留铜丝质量）"
+        }
+      }
+    },
+    "reaction": {
+      "state": {
+        "activeTab": "modelTabReaction",
+        "chipOn": "enzyme",
+        "title": "酶催化分解底物",
+        "hash": "#reaction-enzyme"
+      },
+      "assert": true
+    },
+    "canvas": {
+      "pre": {
+        "tabIndex": 0,
+        "focused": true,
+        "hint": "滚轮缩放 · 拖动旋转 · 双击复位 · 聚焦画布后方向键旋转/平移 · 空格 自动旋转 · 1–4 切 3D 表示法 · 5–7 切 2D（电子式 / 结构式 / 结构简式）",
+        "outline": "none"
+      },
+      "beforeHash": 3317047805,
+      "after": {
+        "focused": true
+      },
+      "afterHash": 789652113,
+      "assert": true
+    },
+    "oxid": {
+      "desktop": {
+        "text": "复位运动态（保留铜丝质量）",
+        "title": "读数与运动状态回到初态，铜丝质量保留当前值"
+      },
+      "assert": true
+    }
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pass": true
+}

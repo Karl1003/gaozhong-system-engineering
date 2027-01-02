@@ -357,7 +357,7 @@
     model:loadTemplate('h2o'),
     selected:null, bondMode:false, bondOrder:1, tplFilter:'all', supercell:false,
     yaw:0.55, pitch:-0.28, zoom:1, autoRotate:true, showLabels:true,
-    drag:null, hover:null, modeBound:false, loopStarted:false
+    drag:null, hover:null, modeBound:false, loopStarted:false, raf:0
   };
 
   function resize(){
@@ -584,13 +584,10 @@
     ctx.fillText(tip,14,size.h-14);
   }
 
-  function loop(){
-    if(panel && panel.style.display!=='none'){
-      if(state.autoRotate && !state.drag){ state.yaw+=0.0045; }
-      draw();
-    }
-    requestAnimationFrame(loop);
-  }
+  function reduced(){ return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  function kitActive(){ return !!(panel && !panel.hidden && panel.style.display!=='none' && (!panel.getClientRects || panel.getClientRects().length)); }
+  function loop(){ state.raf=0; if(!kitActive()) return; if(state.autoRotate && !state.drag && !reduced()) state.yaw+=0.0045; draw(); if(!reduced()) state.raf=requestAnimationFrame(loop); }
+  function wakeKit(){ if(!kitActive()){ if(state.raf){ cancelAnimationFrame(state.raf); state.raf=0; } return; } if(reduced()){ draw(); return; } if(!state.raf) state.raf=requestAnimationFrame(loop); }
 
   function posFromEvent(ev){
     var rect=cv.getBoundingClientRect();
@@ -754,7 +751,8 @@
 
   function activate(tplKey){
     if(tplKey && TEMPLATES[tplKey]) useTemplate(tplKey);
-    if(!state.loopStarted){ state.loopStarted=true; requestAnimationFrame(loop); }
+    if(!state.loopStarted){ state.loopStarted=true; }
+    wakeKit();
     setTimeout(function(){ resize(); refresh(); },0);
   }
   function fromHash(){

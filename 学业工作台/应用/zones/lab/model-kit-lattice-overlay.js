@@ -176,8 +176,15 @@
         });
       }
     }
-    function tick() {
-      raf = root.requestAnimationFrame(tick);
+    var reduceMq = root.matchMedia ? root.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    var timer = 0;
+    function isReduced() { return !!(reduceMq && reduceMq.matches); }
+    function panelVisible() {
+      if (panel.hidden || panel.style.display === 'none') return false;
+      if (panel.getClientRects && !panel.getClientRects().length) return false;
+      return true;
+    }
+    function drawOnce() {
       var state = mk.view && mk.view.state;
       if (!state || !state.model) return;
       var key = state.model.key;
@@ -187,10 +194,26 @@
         if (lastKey !== null) { clearOverlay(); lastKey = null; }
         return;
       }
-      if (panel.style.display === 'none') return;
       lastKey = key;
       syncLegend(key, !!state.model.supercell);
       drawCube(state, key);
+    }
+    function stop() {
+      if (raf) { root.cancelAnimationFrame(raf); raf = 0; }
+    }
+    function tick() {
+      raf = 0;
+      if (!panelVisible()) return;
+      drawOnce();
+      if (!isReduced()) raf = root.requestAnimationFrame(tick);
+    }
+    function wake() {
+      if (!panelVisible()) { stop(); return; }
+      if (isReduced()) {
+        if (!timer) timer = root.setTimeout(function () { timer = 0; if (panelVisible()) drawOnce(); }, 0);
+        return;
+      }
+      if (!raf) raf = root.requestAnimationFrame(tick);
     }
     legend.addEventListener('click', function (e) {
       var btn = e.target && e.target.closest ? e.target.closest('#mkLatticeBoxBtn') : null;
@@ -200,7 +223,17 @@
       var state = mk.view && mk.view.state;
       if (state && state.model) { syncLegend(state.model.key, !!state.model.supercell); drawCube(state, state.model.key); }
     });
-    if (!raf) raf = root.requestAnimationFrame(tick);
+    if (root.MutationObserver) {
+      var mo = new root.MutationObserver(function () { wake(); });
+      mo.observe(panel, { attributes: true, attributeFilter: ['style', 'hidden', 'class'] });
+      var view = doc.getElementById('view-model');
+      if (view && view !== panel) mo.observe(view, { attributes: true, attributeFilter: ['style', 'hidden', 'class'] });
+    }
+    doc.addEventListener('click', function () { if (panelVisible()) wake(); }, true);
+    doc.addEventListener('keydown', function () { if (panelVisible()) wake(); }, true);
+    root.addEventListener('resize', function () { wake(); });
+    root.addEventListener('hashchange', function () { wake(); });
+    wake();
   }
 
   return {

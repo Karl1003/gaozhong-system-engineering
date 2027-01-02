@@ -365,8 +365,19 @@
       drawRx();
     });
   }
+  function consumeRxHash(){
+    var m=(location.hash||'').match(/^#reaction-(.+)$/);
+    if(!m) return false;
+    var key=decodeURIComponent(m[1]);
+    for(var i=0;i<RX.length;i++) if(RX[i].key===key){ selectRx(i); return true; }
+    return false;
+  }
   window.ModelReaction={onShow:function(){ drawRx(); syncRxControls(); }, open:function(key){
     for(var i=0;i<RX.length;i++) if(RX[i].key===key){ selectRx(i); return true; }
     return false;
-  }};
+  }, fromHash:consumeRxHash};
+  if($('#rxChips')){
+    consumeRxHash();
+    window.addEventListener('hashchange',function(){ setTimeout(consumeRxHash,20); });
+  }
 })();

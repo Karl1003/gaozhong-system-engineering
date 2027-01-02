@@ -47,7 +47,7 @@ test('record3D 追加并持久化，可被 records3D 读回，超 200 条截断'
   assert.strictEqual(B.records3D(S).length, 200); return '1 → 200 截断';
 });
 test('barText 含已做/通过/观测/全真记录与最近全真记录', () => {
-  const t = B.barText(B.snapshot(S)); assert(t.includes('切片已做 3/25')); assert(t.includes('闭环通过 2')); assert(t.includes('累计观测 6')); assert(t.includes('全真 3D 实验记录 200 条')); assert(t.includes('最近全真记录')); return t.slice(0, 60);
+  const t = B.barText(B.snapshot(S)); assert(t.includes('切片已做 3/' + B.SLICES.length)); assert(t.includes('闭环通过 2')); assert(t.includes('累计观测 6')); assert(t.includes('全真 3D 实验记录 200 条')); assert(t.includes('最近全真记录')); return t.slice(0, 60);
 });
 test('record3D 空载荷安全返回', () => { assert.deepStrictEqual(B.record3D(null, S), []); const n = B.records3D(S).length; assert.strictEqual(n, 200); return 'null 安全'; });
 test('原生 envelope 与裸 session 两种形态均可读', () => {
@@ -160,7 +160,7 @@ test('v1.2 模型互鉴条：modelBarText/modelBarHtml 含模型记录、切片�
   B.record3D({ source: 'model-kit', subject: 'chem', stationId: 'bench', experiment: '粒子积木 · 苯 C₆H₆', summary: '12 个模块、12 条球棍' }, M);
   const sn = B.snapshot(M);
   const text = B.modelBarText(sn);
-  assert(text.includes('模型演示记录 1 条')); assert(text.includes('切片已做 1/25')); assert(text.includes('全真 3D 记录 1 条')); assert(text.includes('最近模型记录：粒子积木'));
+  assert(text.includes('模型演示记录 1 条')); assert(text.includes('切片已做 1/' + B.SLICES.length)); assert(text.includes('全真 3D 记录 1 条')); assert(text.includes('最近模型记录：粒子积木'));
   const html = B.modelBarHtml(M);
   assert(html.includes('data-ldb="model-bar"'));
   assert(html.includes('模型演示 ↔ 全真实验室 · 数据互鉴')); assert(html.includes('粒子积木 · 苯 C₆H₆'));
@@ -395,7 +395,7 @@ test('v1.17 阻抗与谐振记录：source=phy-resonance 有中文标签/配色/
 test('兜底扫描：记录载荷 source 均已登记标签/配色，桥表与契约/终端表对齐，phy 系带终端回跳', () => {
   const fs2 = require('fs');
   const dir = path.join(__dirname, '..', 'zones', 'lab');
-  const sources = new Set(['model-kit', 'model-builder', 'lab-units', 'shuli-lab', 'shuli-adv', 'chem-electrochem', 'full-lab-fp', 'fulllab', '3d-core']);
+  const sources = new Set(Object.keys(B.SOURCE_LABELS));
   for (const f of fs2.readdirSync(dir)) {
     if (!f.endsWith('.js') || f === 'lab-data-bridge.js') continue;
     const src = fs2.readFileSync(path.join(dir, f), 'utf8');

@@ -1,0 +1,408 @@
+{
+  "schema": "p209/entry-manifest/v1",
+  "version": "v46-liuke-entry-v1",
+  "builtAt": "2027-01-02",
+  "ruling": {
+    "date": "2027-01-02",
+    "route": "双形态过渡 + 化学样板先行 + 六科规则分层",
+    "items": [
+      "双形态过渡：隔离包继续作为可复跑样板与验收基线保留，同时抽取公共模板、统一报告 schema 与 token 规范；化学按 D4 路径在 v2-split 内推进，其余五科按 U-* 与 Q10 裁定分批 formalize。未核假设（数学 6k/n 折算、英语 100 分钟、生物 16 分均分、语文口径 A/B 落地等）不批量升正式、不固化进正式 schema，不接正式链路、不部署、不打包。",
+      "化学样板先行：化学 2024 HB-016 在 D4 并行窗 v44-化学2024正式化 保持 v2-split 正式样板（外部校验 0 错、v1 兼容自测 11/11、与 v39/v40 deep-equal 0 差异），先行验证正式化路径；该并行窗不计入本页六卡、不提供入口链接。本页化学隔离基线为 v40（前身 v39 87/87）。",
+      "六科规则分层：U-Time（数学 120 依据官方核定件只登记；英语 100 为练习默认、非官方）、U-Multi（数学 6k/n 为隔离练习假设、物理 4/2/0）、U-Bio16（生物 16 分/题显示假设）、U-Fill-Writing（填空/写作整题自评）、U-Vis（详解辅助图不取）、U-Listen（英语听力 30 分已裁不补）、YU-Q10（语文口径 A 冻结、口径 B 待正式落地）分层登记、分层处置；候选窗 v42-语文Q10口径对齐候选 108/108 单列，不计入六科统计。"
+    ]
+  },
+  "cards": [
+    {
+      "key": "chem",
+      "subject": "化学",
+      "title": "化学 · 2024 HB-016",
+      "examTitle": "2024 湖北化学 HB-016 · 限时模考 + 回炉复测",
+      "pkg": "v40-化学2024回炉复测闭环",
+      "examId": "HB-016-2024-chem",
+      "storageKey": "p209-v40-chem2024-exam-v1",
+      "href": "../v40-化学2024回炉复测闭环/index.html",
+      "indexBytes": 284510,
+      "indexSha256": "7392cc4cd94c13fb6a891e8f70d2490fe05b5171c39abd7f24d18a579969c9b5",
+      "questions": 19,
+      "totalScore": 100,
+      "durationMinutes": 75,
+      "durationMain": "75 分钟",
+      "durationDetail": "前序包口径，沿用 v39/v40 隔离样板；2024 卷独立官方时长来源待补，见六科总览矛盾登记。",
+      "durationNote": "75 分钟 前序包口径，沿用 v39/v40 隔离样板；2024 卷独立官方时长来源待补，见六科总览矛盾登记。",
+      "autoCount": 15,
+      "autoScore": 45,
+      "autoMain": "15 题 45 分",
+      "autoDetail": "15 道单选题，每题 3 分，自动判分。",
+      "selfCount": 4,
+      "selfScore": 55,
+      "selfMain": "4 题 55 分",
+      "selfDetail": "4 道简答（整题自评，不拆小问均分）。",
+      "reviewRule": "R2_RELEARN 本地回炉",
+      "reviewNote": "错题/未答单选可重做原题并记录每次选择与通过状态；只记本地，不写 P-204，不等于官方掌握。",
+      "status": "隔离基线（前身 v39 87/87）；HB-016 另保持 v2-split 正式样板（D4 并行窗，不计入本页六卡）",
+      "statusTag": "隔离基线（前身 v39 87/87）",
+      "parallelWindow": "v44-化学2024正式化（D4 并行窗，仅文字提及，不设入口链接）",
+      "assumptions": [
+        "无待核假设：题源为 2024 HB-016；正式样板在 prototype/v2-split，另行 D4 并行窗推进，不在本页六卡内。"
+      ],
+      "caveat": null,
+      "verify": {
+        "reportPath": "../v40-化学2024回炉复测闭环/reports/verify-report.json",
+        "schema": "p209/exam-runtime-report/v1",
+        "token": "report-sha256:35595e1b4897136e",
+        "pass": 109,
+        "total": 109,
+        "verdict": "PASS",
+        "createdAt": "2027-01-01"
+      }
+    },
+    {
+      "key": "bio",
+      "subject": "生物",
+      "title": "生物 · 2026 HB-006",
+      "examTitle": "2026 湖北生物 HB-006 · 限时模考 + 回炉复测",
+      "pkg": "v41-生物2026限时模考闭环",
+      "examId": "HB-006-2026-bio",
+      "storageKey": "p209-v41-bio2026-exam-v1",
+      "href": "../v41-生物2026限时模考闭环/index.html",
+      "indexBytes": 177715,
+      "indexSha256": "44b5792cac46d0b489ef1899ff89a78f6233f7458be53ce3a6db96bfc97118f2",
+      "questions": 22,
+      "totalScore": 100,
+      "durationMinutes": 75,
+      "durationMain": "75 分钟",
+      "durationDetail": "源文标注 75 分钟；与 2026 官方核定时间表一致。",
+      "durationNote": "75 分钟 源文标注 75 分钟；与 2026 官方核定时间表一致。",
+      "autoCount": 18,
+      "autoScore": 36,
+      "autoMain": "18 题 36 分",
+      "autoDetail": "18 道单选题，每题 2 分，自动判分。",
+      "selfCount": 4,
+      "selfScore": 64,
+      "selfMain": "4 题 64 分（16 分/题显示假设）",
+      "selfDetail": "4 道非选择题共 64 分，整题自评；源文未逐题标分，16 分/题为显示用均分假设（scoreNote，U-Bio16）。",
+      "reviewRule": "R2_RELEARN 本地回炉",
+      "reviewNote": "错题/未答单选可重做原题并记录每次选择与通过状态；非选择题只自评不进复测；只记本地，不写 P-204，不等于官方掌握。",
+      "status": "隔离可复跑基线（未升正式）",
+      "statusTag": "隔离可复跑基线（未升正式）",
+      "parallelWindow": null,
+      "assumptions": [
+        "非选择题 4 题共 64 分，源文未逐题标分；本包按每题 16 分均分用于整题自评显示（exam.scoreNote 明示为显示假设，不代表官方评分细则，U-Bio16）。"
+      ],
+      "caveat": null,
+      "verify": {
+        "reportPath": "../v41-生物2026限时模考闭环/reports/verify-report.json",
+        "schema": "p209/exam-runtime-report/v1",
+        "token": "report-sha256:0c84bcdcd297f823",
+        "pass": 102,
+        "total": 102,
+        "verdict": "PASS",
+        "createdAt": "2027-01-01"
+      }
+    },
+    {
+      "key": "yuwen",
+      "subject": "语文",
+      "title": "语文 · 2026 HB-002",
+      "examTitle": "2026 湖北语文 HB-002 · 限时模考 + 回炉复测",
+      "pkg": "v42-语文2026限时模考闭环",
+      "examId": "HB-002-2026-yuwen",
+      "storageKey": "p209-v42-yuwen2026-exam-v1",
+      "href": "../v42-语文2026限时模考闭环/index.html",
+      "indexBytes": 269541,
+      "indexSha256": "2ecbc40adcb33a72bec299927671c239d035d72bcb2761c4cc735885c4d39087",
+      "questions": 22,
+      "totalScore": 150,
+      "durationMinutes": 150,
+      "durationMain": "150 分钟",
+      "durationDetail": "源 MD 原句：满分 150 分，考试用时 150 分钟。",
+      "durationNote": "150 分钟 源 MD 原句：满分 150 分，考试用时 150 分钟。",
+      "autoCount": 9,
+      "autoScore": 27,
+      "autoMain": "9 题 27 分（口径 A，冻结）",
+      "autoDetail": "9 道单选题，每题 3 分共 27 分；口径 A 冻结，Q10 在本包归自评（口径 B 候选见状态与待核假设）。",
+      "selfCount": 13,
+      "selfScore": 123,
+      "selfMain": "13 题 123 分",
+      "selfDetail": "简答/默写 12 题 63 分 + 作文 60 分，整题自评。",
+      "reviewRule": "R2_RELEARN 本地回炉",
+      "reviewNote": "错题/未答的单选可重做原题并记录每次选择与通过状态；简答题、默写题、作文只自评不进复测；只记本地，不写 P-204，不等于官方掌握。",
+      "status": "隔离可复跑基线（未升正式）；口径 A 冻结。Q10 已由用户裁定口径 B（multi-exact 10 题 30 分 / 12 题 120 分），候选窗 v42-语文Q10口径对齐候选 108/108 单列，不计入六科统计、不设入口链接。",
+      "statusTag": "隔离可复跑基线（未升正式；口径 A 冻结）",
+      "parallelWindow": "v42-语文Q10口径对齐候选（口径 B 候选，108/108；单列不计入六卡）",
+      "assumptions": [
+        "Q10 口径 B（multi-exact 集合全等：自动 10 题 30 分 / 自评 12 题 120 分）已经用户裁定，待正式落地：只读题库 D2、v29 pack、v2-split 语文 pack 与验收基线同步；候选窗 v42-语文Q10口径对齐候选 108/108、parity 8/8，仅作工程样板。",
+        "作文 60 分整题自评（简答/默写 12 题 63 分同样整题自评），不自动给分、不代表官方评分细则。"
+      ],
+      "caveat": null,
+      "verify": {
+        "reportPath": "../v42-语文2026限时模考闭环/reports/verify-report.json",
+        "schema": "p209/exam-verify-report/v1",
+        "token": "report-sha256:9f7cbe854d01edac",
+        "pass": 103,
+        "total": 103,
+        "verdict": "PASS",
+        "createdAt": "2027-01-01T03:57:04.530Z"
+      }
+    },
+    {
+      "key": "wuli",
+      "subject": "物理",
+      "title": "物理 · 2026 HB-005",
+      "examTitle": "2026 湖北物理 · 限时模考（v43 · 隔离样板）",
+      "pkg": "v43-物理2026限时模考闭环",
+      "examId": "HB-005-2026-wuli",
+      "storageKey": "p209-v43-wuli2026-exam-v1",
+      "href": "../v43-物理2026限时模考闭环/index.html",
+      "indexBytes": 1058378,
+      "indexSha256": "2f8c2c3a1a38fdf2ae121e69660519bd660efc66d03c4f04def0170f51817bc8",
+      "questions": 15,
+      "totalScore": 100,
+      "durationMinutes": 75,
+      "durationMain": "75 分钟",
+      "durationDetail": "源卷卷头：本试卷满分 100 分，考试时间 75 分钟。",
+      "durationNote": "75 分钟 源卷卷头：本试卷满分 100 分，考试时间 75 分钟。",
+      "autoCount": 10,
+      "autoScore": 40,
+      "autoMain": "10 题 40 分（单选 7×4 + 多选 3×4 部分 2）",
+      "autoDetail": "单选 7 题×4 分；多选 3 题×4 分，全对 4 分、选对但不全 2 分、错选 0 分（4/2/0 为隔离评分假设，U-Multi）。",
+      "selfCount": 5,
+      "selfScore": 60,
+      "selfMain": "5 题 60 分",
+      "selfDetail": "5 道非选择题共 60 分（8/9/9/16/18），整题自评，不拆小问均分。",
+      "reviewRule": "R2_RELEARN 本地回炉",
+      "reviewNote": "客观题得分低于题分即进入待回炉（单选错/未答；多选 0 分或 2 分部分分）；非选择题只自评不进复测；只记本地，不写 P-204，不等于官方掌握。",
+      "status": "隔离可复跑基线（未升正式）",
+      "statusTag": "隔离可复跑基线（未升正式）",
+      "parallelWindow": null,
+      "assumptions": [
+        "多选题部分分固定为 4/2/0（全对 4、选对但不全 2、有错选 0）为隔离评分假设；源卷有「选对但不全得 2 分」表述，具体细则待官方复核（U-Multi）。",
+        "详解辅助图不取（U-Vis）；本入口页无图，样板包内题图保持原样、只读不改。"
+      ],
+      "caveat": null,
+      "verify": {
+        "reportPath": "../v43-物理2026限时模考闭环/reports/verify-report.json",
+        "schema": "p209/exam-verify-report/v1",
+        "token": "report-sha256:85a3bac0367053da",
+        "pass": 220,
+        "total": 220,
+        "verdict": "PASS",
+        "createdAt": "2027-01-02T09:34:08.916Z"
+      }
+    },
+    {
+      "key": "shuxue",
+      "subject": "数学",
+      "title": "数学 · 2026 HB-001",
+      "examTitle": "2026 湖北·数学 · 限时模考（v44 · 隔离样板）",
+      "pkg": "v44-数学2026限时模考闭环",
+      "examId": "HB-001-2026-shuxue",
+      "storageKey": "p209-v44-shuxue2026-exam-v1",
+      "href": "../v44-数学2026限时模考闭环/index.html",
+      "indexBytes": 2421212,
+      "indexSha256": "008e383a229bb17f97c3766b2047335a9bfc1b19351e41d8484464da2dd22c48",
+      "questions": 19,
+      "totalScore": 150,
+      "durationMinutes": 120,
+      "durationMain": "120 分钟（依据官方核定件，只登记）",
+      "durationDetail": "《20261231-湖北高考六科考试时长官方核定.md》2026-12-31 已核数学 120 分钟；v44 冻结包内「设定值/待核」旧标注不改，正式化时统一销项。",
+      "durationNote": "120 分钟（依据官方核定件，只登记） 《20261231-湖北高考六科考试时长官方核定.md》2026-12-31 已核数学 120 分钟；v44 冻结包内「设定值/待核」旧标注不改，正式化时统一销项。",
+      "autoCount": 11,
+      "autoScore": 58,
+      "autoMain": "11 题 58 分（单选 8×5 + 多选 3×6，部分分 6k/n 为隔离假设）",
+      "autoDetail": "单选 8 题×5=40 分 + 多选 3 题×6=18 分；多选部分分按 6k/n 折算（6×选对个数÷正确选项总数），为隔离练习假设（U-Multi）。",
+      "selfCount": 8,
+      "selfScore": 92,
+      "selfMain": "8 题 92 分",
+      "selfDetail": "填空 3 题 15 分 + 解答 5 题 77 分，共 8 题整题自评（U-Fill），不拆小问均分。",
+      "reviewRule": "R2_RELEARN 本地回炉",
+      "reviewNote": "客观题得分低于题分即进入待回炉（单选错/未答；多选 0 分或比例部分分均入）；复测须满分才通过：单选对得 5 分；多选全对得 6 分，部分分不算通过并记一次未通过 attempt；自评 8 题不进复测；只记本地，不写 P-204，不等于官方掌握。",
+      "status": "隔离可复跑基线（未升正式）",
+      "statusTag": "隔离可复跑基线（未升正式）",
+      "parallelWindow": null,
+      "assumptions": [
+        "多选部分分按 6k/n（6×选对个数÷正确选项总数；所选须为正确项非空真子集，含错选或空选得 0 分）折算，为隔离练习假设（U-Multi）；源卷仅载「部分选对的得部分分」，比例待官方评分细则。",
+        "填空 3 题与解答 5 题共 8 题 92 分整题自评（U-Fill）；参考答案含 LaTeX，不做文本等价比对，不拆小问均分。",
+        "详解辅助图不取（U-Vis）。"
+      ],
+      "caveat": null,
+      "verify": {
+        "reportPath": "../v44-数学2026限时模考闭环/reports/verify-report.json",
+        "schema": "p209/exam-verify-report/v1",
+        "token": "report-sha256:74905f1e171f58a6",
+        "pass": 218,
+        "total": 218,
+        "verdict": "PASS",
+        "createdAt": "2027-01-02T10:40:35.021Z"
+      }
+    },
+    {
+      "key": "yingyu",
+      "subject": "英语",
+      "title": "英语 · 2026 HB-003",
+      "examTitle": "2026 新高考Ⅰ卷英语（HB-003）非听力裁剪卷 · 限时模考（v45 隔离样板）",
+      "pkg": "v45-英语2026非听力限时模考闭环",
+      "examId": "HB-003-2026-yingyu",
+      "storageKey": "p209-v45-yingyu2026-exam-v1",
+      "href": "../v45-英语2026非听力限时模考闭环/index.html",
+      "indexBytes": 459532,
+      "indexSha256": "d96e1b0c69f79ffb0e7dfceab767537a8bd487ba9a26bf68745e6562089f14ac",
+      "questions": 47,
+      "totalScore": 120,
+      "durationMinutes": 100,
+      "durationMain": "100 分钟（练习默认、非官方）",
+      "durationDetail": "源 MD 未载考试时长，U-Time 派生设定（由全卷外语 120 分钟减听力约 20 分钟推导，非源文）；不得称为官方时长。",
+      "durationNote": "100 分钟（练习默认、非官方） 源 MD 未载考试时长，U-Time 派生设定（由全卷外语 120 分钟减听力约 20 分钟推导，非源文）；不得称为官方时长。",
+      "autoCount": 35,
+      "autoScore": 65,
+      "autoMain": "35 题 65 分",
+      "autoDetail": "阅读第一节 15×2.5 + 七选五 5×2.5 + 完形 15×1，全部单选自动判分。",
+      "selfCount": 12,
+      "selfScore": 55,
+      "selfMain": "12 题 55 分",
+      "selfDetail": "语法填空 10 题 15 分 + 写作 2 题 40 分（应用文 15 + 读后续写 25），整题自评（U-Fill / U-Writing）。",
+      "reviewRule": "R2_RELEARN 本地回炉",
+      "reviewNote": "客观题得分低于题分进入本地回炉复测；只记本机，不写 P-204，不等于官方掌握。",
+      "status": "隔离可复跑基线（未升正式）",
+      "statusTag": "隔离可复跑基线（未升正式）",
+      "parallelWindow": null,
+      "assumptions": [
+        "100 分钟为练习默认、非官方时长（源 MD 未载考试时长，U-Time 派生设定，待官方口径或用户确认）。",
+        "语法填空 10 题与写作 2 题整题自评（U-Fill / U-Writing）；语法填空 `##` 并列答案仅作参考、不自动判分。",
+        "无听力 30 分：原卷听力 1—20 题需音频，工程无音频，按用户 2027-01-02 口径整体裁掉，不补不造（U-Listen）。"
+      ],
+      "caveat": "四句口径：不含听力 30 分（原卷听力 1—20 题、共 30 分，无音频已整体裁剪，不补不造）；裁剪卷 120 分；共 47 题；题源为回忆版；非官方全卷，仅为非听力裁剪部分的隔离试跑样机。",
+      "verify": {
+        "reportPath": "../v45-英语2026非听力限时模考闭环/reports/verify-report.json",
+        "schema": "p209/exam-verify-report/v1",
+        "token": "P209_V45_YINGYU_EXAM_VERIFY",
+        "pass": 93,
+        "total": 93,
+        "verdict": "PASS",
+        "createdAt": "2027-01-02T11:23:14.941Z"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "U-Time-shuxue",
+      "name": "数学考试时长",
+      "status": "v44 冻结为 120 分钟，包内旧标注为「设定值/待核」；仓库《20261231-湖北高考六科考试时长官方核定.md》已据湖北省教育考试院 2026-05-22 时间表核数学 120 分钟。",
+      "handling": "依据官方核定件，只登记核定依据与文件路径，不改冻结 v44 包；正式化重打包时按核定件统一销项。"
+    },
+    {
+      "id": "U-Time-yingyu",
+      "name": "英语裁剪卷时长",
+      "status": "v45 非听力裁剪卷 100 分钟为练习默认、非官方（源 MD 未载时长；由全卷外语 120 分钟减听力约 20 分钟派生，属推导而非源文）。",
+      "handling": "页面与报告永久保留「练习默认、非官方」标识；待官方外语时长口径或用户确认，不得称为官方时长。"
+    },
+    {
+      "id": "U-Multi",
+      "name": "多选部分分规则",
+      "status": "数学 v44 按 6k/n（6×选对个数÷正确项数）折算，属隔离练习假设；物理 v43 固定 4/2/0（全对 4/部分 2/错选 0）有源卷「选对但不全得 2 分」表述支持。",
+      "handling": "隔离样板内保留并标待核；正式 schema 评审前须核官方评分细则，不把 6k/n 写死为通用规则；若官方为固定部分分，需改判分函数、文案与固定样例。"
+    },
+    {
+      "id": "U-Bio16",
+      "name": "生物非选择题均分",
+      "status": "v41 非选择 4 题共 64 分，源文未逐题标分；按 16 分/题均分仅用于整题自评显示（exam.scoreNote 明示为显示假设）。",
+      "handling": "学科负责人核到官方逐题分值前保留「显示用假设」标识；核定后改 model 分值序列与相关断言并重跑哈希。"
+    },
+    {
+      "id": "U-Fill-Writing",
+      "name": "填空与写作整题自评",
+      "status": "数学填空 3 题、英语语法填空 10 题与写作 2 题、语文作文 60 分等均整题自评；英语语法填空 `##` 并列答案仅作参考。",
+      "handling": "维持「参考答案 + 整题自评」兜底，自评不计掌握；若升级自动判分，须先做归一化（大小写/空白/标点/LaTeX/同义与并列拆分）与人工抽检，达 A 级客观证据标准后方可计客观分。"
+    },
+    {
+      "id": "U-Vis",
+      "name": "详解辅助图取舍",
+      "status": "数学 9 处详解辅助图（8 个唯一文件，doc-0617 两引）不取、物理详解图未取，解析文字保留；本统一入口页无图。",
+      "handling": "按「题干图必取、详解图按题补」分级；补图须逐张目检归属与图注后再挂载，不批量自动挂载，避免错挂图片比缺图更伤可信度。"
+    },
+    {
+      "id": "U-Listen",
+      "name": "英语听力缺口",
+      "status": "英语原卷听力 1—20 题共 30 分需音频，工程无音频；用户 2027-01-02 口径「无音频的听力内容不处理，听力素材不足的部分暂时不做太多」。",
+      "handling": "维持非听力裁剪形态（不含听力 30 分），不造音频、不编题、不编答案；音频+版权、答案时间轴、播放器降级、官方时长四前置齐备后另立项。"
+    },
+    {
+      "id": "YU-Q10",
+      "name": "语文 Q10 断句口径 A/B",
+      "status": "原 v42 包为口径 A（Q10 归自评，自动 9 题 27 分），已冻结、不作正式化依据；用户已裁定口径 B＝multi-exact 集合全等（自动 10 题 30 分 / 自评 12 题 120 分），候选窗 v42-语文Q10口径对齐候选 108/108、与正式判分器 parity 8/8。",
+      "handling": "候选窗单列、不计入本页六卡；正式化前改只读题库 D2（kind/scoringMode/acceptedLetters/options），同步 v29 pack、v2-split 语文 pack 与验收断言基线，8 个 parity 用例迁入正式验收。"
+    }
+  ],
+  "totals": {
+    "cards": 6,
+    "questions": 144,
+    "assertions": 845,
+    "assertionsWithV39": 932,
+    "screenshots": 43
+  },
+  "sevenGates": [
+    {
+      "id": "G1",
+      "title": "用户明确 D4 口令",
+      "detail": "上线包红线：未明确要求不得生成/重建网页上线包、zip 或发布产物，不部署；桌面安装包按用户既有偏好另规，本任务不涉及。"
+    },
+    {
+      "id": "G2",
+      "title": "外部校验逐科补跑",
+      "detail": "Ajv + Python jsonschema 元/实例 0 错、v1 兼容自测、与隔离旧包 deep-equal 0 差异；化学 HB-016 已在 D4 并行窗验证（v1 兼容 11/11、0 错、0 差异），其余五科 formalize 时逐科补跑。"
+    },
+    {
+      "id": "G3",
+      "title": "源瑕疵与 U-* 销项、Q10 落地",
+      "detail": "U-Time/U-Multi/U-Bio16/U-Fill-Writing/U-Vis/U-Listen 落规则件；语文 Q10 口径 B 完成题库 D2、v29 pack、v2-split 语文 pack 与验收基线同步；生物 16 分均分、物理逐题分值出处等待学科负责人核定。"
+    },
+    {
+      "id": "G4",
+      "title": "跨浏览器与设备",
+      "detail": "现仅 Edge 157 无头 1280×980（v39—v45 同环境）；正式化前补 Chrome/Firefox 与窄屏/触屏验证。"
+    },
+    {
+      "id": "G5",
+      "title": "验证≠确认（能用五步 + 周报四数）",
+      "detail": "闸门全绿只是验证；须由用户走「打开→看到今天 1—2 件→点进去做→做完→第二天看到变化」五步，并观察周报四数：到期复习完成率、回炉 3 天复错率、建议更换率、容量超支率。"
+    },
+    {
+      "id": "G6",
+      "title": "数据与资产策略",
+      "detail": "截图证据留存（报告 JSON 入 Git、截图归档数据区/对象存储），评估图片/字体许可与仓库体积；体积只作性能观察，不设网站式硬上限。"
+    },
+    {
+      "id": "G7",
+      "title": "边界与接入",
+      "detail": "正式契约发布前不写 P-204；隔离目录不被学业工作台/应用直接引用；正式接入走学业工作台唯一产品位与主线流程，不接正式链路、不部署、不打包。"
+    }
+  ],
+  "sources": {
+    "isolatedDir": "隔离试跑",
+    "v39Predecessor": {
+      "pkg": "v39-化学2024限时模考闭环",
+      "reportPath": "../v39-化学2024限时模考闭环/reports/verify-report.json",
+      "schema": "p209/exam-runtime-report/v1",
+      "token": "report-sha256:68250fd532cc9518",
+      "pass": 87,
+      "total": 87,
+      "verdict": "PASS"
+    },
+    "screenshotsByPkg": {
+      "v39-化学2024限时模考闭环": 5,
+      "v40-化学2024回炉复测闭环": 7,
+      "v41-生物2026限时模考闭环": 9,
+      "v42-语文2026限时模考闭环": 5,
+      "v43-物理2026限时模考闭环": 5,
+      "v44-数学2026限时模考闭环": 6,
+      "v45-英语2026非听力限时模考闭环": 6
+    },
+    "durationDoc": {
+      "path": "20261231-湖北高考六科考试时长官方核定.md",
+      "bytes": 1550,
+      "sha256": "a22f1f642fb1703f592d99e88f300938d609aa3833fd4d3e1d7643bfb82cc97d",
+      "mathDurationMinutes": 120,
+      "note": "仅作数学 120 分钟依据登记；不复制其外部 URL；冻结 v44 包不改。"
+    }
+  }
+}

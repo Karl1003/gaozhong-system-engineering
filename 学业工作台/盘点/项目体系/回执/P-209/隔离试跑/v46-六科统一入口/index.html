@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>六科限时模考统一入口 · v46 隔离样板索引（2027-01-02）</title>
+<style>
+:root{--bg:#07101f;--panel:#0e1a2e;--panel2:#111f36;--line:#22324e;--txt:#e8eefb;--dim:#93a7c4;--acc:#53d6ff;--ok:#5eead4;--warn:#ffd166;--bad:#ff7b8a;--radius:14px;}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{background:radial-gradient(1100px 620px at 15% -10%,#16325a 0%,var(--bg) 62%);color:var(--txt);font:14px/1.65 "Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif;padding:0 16px 60px;}
+code{font-family:ui-monospace,Consolas,"Cascadia Mono",monospace;color:var(--acc);font-size:.92em;}
+.top-banner{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#13294a,#0b1528f2);margin:0 -16px 14px;padding:12px 20px 10px;}
+.banner-kicker{color:var(--dim);font-size:12px;letter-spacing:.6px;margin-bottom:4px;}
+.top-banner h1{margin:0;font-size:20px;line-height:1.45;color:#f2f7ff;letter-spacing:.3px;}
+.banner-sub{margin:6px 0 0;color:var(--dim);font-size:12.5px;}
+#entry-app{max-width:1280px;margin:0 auto;}
+#ruling-block{border:1px solid #2c4a73;border-left:4px solid var(--acc);background:linear-gradient(180deg,#112441,#0c1830);border-radius:var(--radius);padding:12px 16px;margin-bottom:12px;}
+#ruling-block h2{margin:0 0 8px;font-size:15.5px;color:var(--acc);}
+.ruling-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.ruling-item{border:1px solid var(--line);background:#0a1729;border-radius:10px;padding:9px 12px;font-size:12.8px;line-height:1.65;color:#d6e2f5;}
+.ruling-item b{display:block;color:#fff;font-size:13.5px;margin-bottom:3px;}
+#total-block{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);padding:10px 16px;margin-bottom:14px;font-size:13.5px;}
+#total-block p{margin:0;}
+#total-block strong{color:var(--ok);font-size:16px;}
+.total-note{color:var(--dim);font-size:12.5px;flex-basis:100%;}
+#subject-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;}
+.subject-card{border:1px solid var(--line);background:linear-gradient(180deg,var(--panel2),var(--panel));border-radius:var(--radius);padding:14px 16px 14px;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.subject-card[data-subject="chem"]{border-top:3px solid #ff9f68;}
+.subject-card[data-subject="bio"]{border-top:3px solid #7be08a;}
+.subject-card[data-subject="yuwen"]{border-top:3px solid #ffd166;}
+.subject-card[data-subject="wuli"]{border-top:3px solid #53d6ff;}
+.subject-card[data-subject="shuxue"]{border-top:3px solid #b59cff;}
+.subject-card[data-subject="yingyu"]{border-top:3px solid #ff8fb3;}
+.card-title{margin:0;font-size:17px;color:#fff;letter-spacing:.4px;}
+.card-subtitle{margin:-2px 0 0;color:var(--dim);font-size:11.8px;line-height:1.5;word-break:break-all;}
+.card-facts{margin:0;display:grid;grid-template-columns:74px minmax(0,1fr);gap:5px 10px;font-size:12.8px;}
+.card-facts dt{color:var(--dim);}
+.card-facts dd{margin:0;min-width:0;}
+.fact-detail{color:var(--dim);font-size:11.8px;line-height:1.55;margin-top:1px;}
+.assumption-list{margin:3px 0 0;padding-left:17px;display:flex;flex-direction:column;gap:3px;}
+.assumption-list li{line-height:1.55;}
+.card-caveat{margin:0;border:1px dashed #6b5a22;background:#241f10;border-radius:9px;padding:8px 10px;color:#ffe6a3;font-size:12.3px;line-height:1.6;}
+.card-parallel{margin:0;color:var(--dim);font-size:11.6px;line-height:1.55;border-left:2px solid var(--line);padding-left:8px;}
+.card-verify{margin:2px 0 0;font-family:ui-monospace,Consolas,monospace;font-weight:700;color:var(--ok);font-size:13.5px;border:1px solid #246a63;background:#0b2a28;border-radius:9px;padding:7px 10px;text-align:center;}
+.enter-link{display:block;text-align:center;text-decoration:none;color:#04121d;font-weight:700;font-size:14.5px;border:1px solid #58e0ff;background:linear-gradient(180deg,#5fdcff,#2aa7d6);border-radius:10px;padding:10px 12px;min-height:42px;line-height:22px;}
+.enter-link:hover{filter:brightness(1.08);}
+.enter-link:focus-visible{outline:2px solid #fff;outline-offset:2px;}
+#rule-layer{margin-top:20px;border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);padding:14px 16px;}
+#rule-layer h2,#seven-gates-wrap h2{margin:0 0 10px;font-size:16px;color:var(--acc);}
+.rule-item{border-left:3px solid #33507c;background:#0a1729;border-radius:0 9px 9px 0;padding:8px 12px;margin-bottom:8px;font-size:12.8px;line-height:1.65;color:#d6e2f5;}
+.rule-item[data-rule="U-Time-yingyu"]{border-left-color:var(--warn);}
+.rule-item[data-rule="U-Multi"],.rule-item[data-rule="U-Bio16"]{border-left-color:var(--warn);}
+.rule-item[data-rule="YU-Q10"]{border-left-color:#b59cff;}
+#seven-gates-wrap{margin-top:16px;border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);padding:14px 16px;}
+#seven-gates{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.gate-item{border:1px solid var(--line);background:#0a1729;border-radius:10px;padding:9px 12px;font-size:12.6px;line-height:1.6;display:flex;flex-direction:column;gap:3px;}
+.gate-item strong{color:#fff;font-size:13px;}
+.gate-item span{color:var(--dim);}
+.page-footer{margin-top:18px;color:var(--dim);font-size:12px;line-height:1.7;border-top:1px solid var(--line);padding-top:12px;}
+@media (max-width:1080px){.ruling-grid{grid-template-columns:1fr;}#subject-grid{grid-template-columns:repeat(2,minmax(0,1fr));}#seven-gates{grid-template-columns:1fr;}}
+@media (max-width:720px){#subject-grid{grid-template-columns:1fr;}.top-banner h1{font-size:17px;}.card-facts{grid-template-columns:68px minmax(0,1fr);}}
+</style>
+</head>
+<body>
+<header class="top-banner">
+  <div class="banner-kicker">P-209 应试专项冲刺 · 第80棒 B 线 · v46-liuke-entry-v1 · 构建日期 2027-01-02（隔离样板索引，非验收报告）</div>
+  <h1>六科限时模考统一入口 · 双形态过渡 · 化学样板先行 · 六科规则分层（v46 · 隔离样板索引）</h1>
+  <p class="banner-sub">只读索引 v40—v45 六个隔离样板包（化学 v40 / 生物 v41 / 语文 v42 / 物理 v43 / 数学 v44 / 英语 v45）；未升正式、未接正式链路、未部署、未打包。点「进入模考」以相对路径在同标签页跳转对应样板的 index.html；本页离线单文件，无外链、无请求、无图。</p>
+</header>
+<main id="entry-app">
+  <section id="ruling-block" aria-label="2027-01-02 裁定">
+    <h2>2027-01-02 裁定（用户授权按系统工程五步三刀自行裁定；双形态过渡 + 化学样板先行 + 六科规则分层）</h2>
+    <div class="ruling-grid">
+      <div class="ruling-item"><b>双形态过渡</b>隔离包继续作为可复跑样板与验收基线保留，同时抽取公共模板、统一报告 schema 与 token 规范；化学按 D4 路径在 v2-split 内推进，其余五科按 U-* 与 Q10 裁定分批 formalize。未核假设（数学 6k/n 折算、英语 100 分钟、生物 16 分均分、语文口径 A/B 落地等）不批量升正式、不固化进正式 schema，不接正式链路、不部署、不打包。</div><div class="ruling-item"><b>化学样板先行</b>化学 2024 HB-016 在 D4 并行窗 v44-化学2024正式化 保持 v2-split 正式样板（外部校验 0 错、v1 兼容自测 11/11、与 v39/v40 deep-equal 0 差异），先行验证正式化路径；该并行窗不计入本页六卡、不提供入口链接。本页化学隔离基线为 v40（前身 v39 87/87）。</div><div class="ruling-item"><b>六科规则分层</b>U-Time（数学 120 依据官方核定件只登记；英语 100 为练习默认、非官方）、U-Multi（数学 6k/n 为隔离练习假设、物理 4/2/0）、U-Bio16（生物 16 分/题显示假设）、U-Fill-Writing（填空/写作整题自评）、U-Vis（详解辅助图不取）、U-Listen（英语听力 30 分已裁不补）、YU-Q10（语文口径 A 冻结、口径 B 待正式落地）分层登记、分层处置；候选窗 v42-语文Q10口径对齐候选 108/108 单列，不计入六科统计。</div>
+    </div>
+  </section>
+
+  <section id="total-block" aria-label="六卡合计">
+    <p class="total-questions">题量合计 <strong>144</strong> 题（19+22+22+15+19+47）</p>
+    <p class="total-assertions">verify 断言合计 <strong>845</strong> 条（109+102+103+220+218+93），六包均 PASS</p>
+    <p class="total-note">七包含 v39 前身 = 932 断言（v39 化学 87/87 + 六卡 845）；七包磁盘截图 43 张（v39—v45：5/7/9/5/5/6/6，仅证据留存）。两个并行/候选窗（v44-化学2024正式化、v42-语文Q10口径对齐候选）不计入六卡、不设入口链接。</p>
+  </section>
+
+  <section id="subject-grid" aria-label="六科样板卡片">
+    
+    <section class="subject-card" data-subject="chem" data-pkg="v40-化学2024回炉复测闭环" data-token="report-sha256:35595e1b4897136e" data-pass="109" data-total="109">
+      <h3 class="card-title">化学 · 2024 HB-016</h3>
+      <p class="card-subtitle">2024 湖北化学 HB-016 · 限时模考 + 回炉复测 ｜ <code>HB-016-2024-chem</code></p>
+      <dl class="card-facts">
+        <dt>题量</dt><dd><span class="fact-main">19 题</span></dd><dt>总分</dt><dd><span class="fact-main">100 分</span></dd><dt>时长</dt><dd><span class="fact-main">75 分钟</span><div class="fact-detail">前序包口径，沿用 v39/v40 隔离样板；2024 卷独立官方时长来源待补，见六科总览矛盾登记。</div></dd><dt>自动判分</dt><dd><span class="fact-main">15 题 45 分</span><div class="fact-detail">15 道单选题，每题 3 分，自动判分。</div></dd><dt>自评</dt><dd><span class="fact-main">4 题 55 分</span><div class="fact-detail">4 道简答（整题自评，不拆小问均分）。</div></dd><dt>回炉规则</dt><dd><span class="fact-main">R2_RELEARN 本地回炉</span><div class="fact-detail">错题/未答单选可重做原题并记录每次选择与通过状态；只记本地，不写 P-204，不等于官方掌握。</div></dd><dt>状态</dt><dd>隔离基线（前身 v39 87/87）；HB-016 另保持 v2-split 正式样板（D4 并行窗，不计入本页六卡）</dd>
+        <dt>待核假设</dt><dd><ul class="assumption-list"><li>无待核假设：题源为 2024 HB-016；正式样板在 prototype/v2-split，另行 D4 并行窗推进，不在本页六卡内。</li></ul></dd>
+      </dl>
+      
+      <p class="card-parallel">并行/候选窗（不计入六卡、无入口链接）：v44-化学2024正式化（D4 并行窗，仅文字提及，不设入口链接）</p>
+      <p class="card-verify">verify PASS 109/109</p>
+      <a class="enter-link" href="../v40-化学2024回炉复测闭环/index.html" data-pkg="v40-化学2024回炉复测闭环" data-subject="chem">进入模考 →</a>
+    </section>
+
+    <section class="subject-card" data-subject="bio" data-pkg="v41-生物2026限时模考闭环" data-token="report-sha256:0c84bcdcd297f823" data-pass="102" data-total="102">
+      <h3 class="card-title">生物 · 2026 HB-006</h3>
+      <p class="card-subtitle">2026 湖北生物 HB-006 · 限时模考 + 回炉复测 ｜ <code>HB-006-2026-bio</code></p>
+      <dl class="card-facts">
+        <dt>题量</dt><dd><span class="fact-main">22 题</span></dd><dt>总分</dt><dd><span class="fact-main">100 分</span></dd><dt>时长</dt><dd><span class="fact-main">75 分钟</span><div class="fact-detail">源文标注 75 分钟；与 2026 官方核定时间表一致。</div></dd><dt>自动判分</dt><dd><span class="fact-main">18 题 36 分</span><div class="fact-detail">18 道单选题，每题 2 分，自动判分。</div></dd><dt>自评</dt><dd><span class="fact-main">4 题 64 分（16 分/题显示假设）</span><div class="fact-detail">4 道非选择题共 64 分，整题自评；源文未逐题标分，16 分/题为显示用均分假设（scoreNote，U-Bio16）。</div></dd><dt>回炉规则</dt><dd><span class="fact-main">R2_RELEARN 本地回炉</span><div class="fact-detail">错题/未答单选可重做原题并记录每次选择与通过状态；非选择题只自评不进复测；只记本地，不写 P-204，不等于官方掌握。</div></dd><dt>状态</dt><dd>隔离可复跑基线（未升正式）</dd>
+        <dt>待核假设</dt><dd><ul class="assumption-list"><li>非选择题 4 题共 64 分，源文未逐题标分；本包按每题 16 分均分用于整题自评显示（exam.scoreNote 明示为显示假设，不代表官方评分细则，U-Bio16）。</li></ul></dd>
+      </dl>
+      
+      
+      <p class="card-verify">verify PASS 102/102</p>
+      <a class="enter-link" href="../v41-生物2026限时模考闭环/index.html" data-pkg="v41-生物2026限时模考闭环" data-subject="bio">进入模考 →</a>
+    </section>
+
+    <section class="subject-card" data-subject="yuwen" data-pkg="v42-语文2026限时模考闭环" data-token="report-sha256:9f7cbe854d01edac" data-pass="103" data-total="103">
+      <h3 class="card-title">语文 · 2026 HB-002</h3>
+      <p class="card-subtitle">2026 湖北语文 HB-002 · 限时模考 + 回炉复测 ｜ <code>HB-002-2026-yuwen</code></p>
+      <dl class="card-facts">
+        <dt>题量</dt><dd><span class="fact-main">22 题</span></dd><dt>总分</dt><dd><span class="fact-main">150 分</span></dd><dt>时长</dt><dd><span class="fact-main">150 分钟</span><div class="fact-detail">源 MD 原句：满分 150 分，考试用时 150 分钟。</div></dd><dt>自动判分</dt><dd><span class="fact-main">9 题 27 分（口径 A，冻结）</span><div class="fact-detail">9 道单选题，每题 3 分共 27 分；口径 A 冻结，Q10 在本包归自评（口径 B 候选见状态与待核假设）。</div></dd><dt>自评</dt><dd><span class="fact-main">13 题 123 分</span><div class="fact-detail">简答/默写 12 题 63 分 + 作文 60 分，整题自评。</div></dd><dt>回炉规则</dt><dd><span class="fact-main">R2_RELEARN 本地回炉</span><div class="fact-detail">错题/未答的单选可重做原题并记录每次选择与通过状态；简答题、默写题、作文只自评不进复测；只记本地，不写 P-204，不等于官方掌握。</div></dd><dt>状态</dt><dd>隔离可复跑基线（未升正式）；口径 A 冻结。Q10 已由用户裁定口径 B（multi-exact 10 题 30 分 / 12 题 120 分），候选窗 v42-语文Q10口径对齐候选 108/108 单列，不计入六科统计、不设入口链接。</dd>
+        <dt>待核假设</dt><dd><ul class="assumption-list"><li>Q10 口径 B（multi-exact 集合全等：自动 10 题 30 分 / 自评 12 题 120 分）已经用户裁定，待正式落地：只读题库 D2、v29 pack、v2-split 语文 pack 与验收基线同步；候选窗 v42-语文Q10口径对齐候选 108/108、parity 8/8，仅作工程样板。</li><li>作文 60 分整题自评（简答/默写 12 题 63 分同样整题自评），不自动给分、不代表官方评分细则。</li></ul></dd>
+      </dl>
+      
+      <p class="card-parallel">并行/候选窗（不计入六卡、无入口链接）：v42-语文Q10口径对齐候选（口径 B 候选，108/108；单列不计入六卡）</p>
+      <p class="card-verify">verify PASS 103/103</p>
+      <a class="enter-link" href="../v42-语文2026限时模考闭环/index.html" data-pkg="v42-语文2026限时模考闭环" data-subject="yuwen">进入模考 →</a>
+    </section>
+
+    <section class="subject-card" data-subject="wuli" data-pkg="v43-物理2026限时模考闭环" data-token="report-sha256:85a3bac0367053da" data-pass="220" data-total="220">
+      <h3 class="card-title">物理 · 2026 HB-005</h3>
+      <p class="card-subtitle">2026 湖北物理 · 限时模考（v43 · 隔离样板） ｜ <code>HB-005-2026-wuli</code></p>
+      <dl class="card-facts">
+        <dt>题量</dt><dd><span class="fact-main">15 题</span></dd><dt>总分</dt><dd><span class="fact-main">100 分</span></dd><dt>时长</dt><dd><span class="fact-main">75 分钟</span><div class="fact-detail">源卷卷头：本试卷满分 100 分，考试时间 75 分钟。</div></dd><dt>自动判分</dt><dd><span class="fact-main">10 题 40 分（单选 7×4 + 多选 3×4 部分 2）</span><div class="fact-detail">单选 7 题×4 分；多选 3 题×4 分，全对 4 分、选对但不全 2 分、错选 0 分（4/2/0 为隔离评分假设，U-Multi）。</div></dd><dt>自评</dt><dd><span class="fact-main">5 题 60 分</span><div class="fact-detail">5 道非选择题共 60 分（8/9/9/16/18），整题自评，不拆小问均分。</div></dd><dt>回炉规则</dt><dd><span class="fact-main">R2_RELEARN 本地回炉</span><div class="fact-detail">客观题得分低于题分即进入待回炉（单选错/未答；多选 0 分或 2 分部分分）；非选择题只自评不进复测；只记本地，不写 P-204，不等于官方掌握。</div></dd><dt>状态</dt><dd>隔离可复跑基线（未升正式）</dd>
+        <dt>待核假设</dt><dd><ul class="assumption-list"><li>多选题部分分固定为 4/2/0（全对 4、选对但不全 2、有错选 0）为隔离评分假设；源卷有「选对但不全得 2 分」表述，具体细则待官方复核（U-Multi）。</li><li>详解辅助图不取（U-Vis）；本入口页无图，样板包内题图保持原样、只读不改。</li></ul></dd>
+      </dl>
+      
+      
+      <p class="card-verify">verify PASS 220/220</p>
+      <a class="enter-link" href="../v43-物理2026限时模考闭环/index.html" data-pkg="v43-物理2026限时模考闭环" data-subject="wuli">进入模考 →</a>
+    </section>
+
+    <section class="subject-card" data-subject="shuxue" data-pkg="v44-数学2026限时模考闭环" data-token="report-sha256:74905f1e171f58a6" data-pass="218" data-total="218">
+      <h3 class="card-title">数学 · 2026 HB-001</h3>
+      <p class="card-subtitle">2026 湖北·数学 · 限时模考（v44 · 隔离样板） ｜ <code>HB-001-2026-shuxue</code></p>
+      <dl class="card-facts">
+        <dt>题量</dt><dd><span class="fact-main">19 题</span></dd><dt>总分</dt><dd><span class="fact-main">150 分</span></dd><dt>时长</dt><dd><span class="fact-main">120 分钟（依据官方核定件，只登记）</span><div class="fact-detail">《20261231-湖北高考六科考试时长官方核定.md》2026-12-31 已核数学 120 分钟；v44 冻结包内「设定值/待核」旧标注不改，正式化时统一销项。</div></dd><dt>自动判分</dt><dd><span class="fact-main">11 题 58 分（单选 8×5 + 多选 3×6，部分分 6k/n 为隔离假设）</span><div class="fact-detail">单选 8 题×5=40 分 + 多选 3 题×6=18 分；多选部分分按 6k/n 折算（6×选对个数÷正确选项总数），为隔离练习假设（U-Multi）。</div></dd><dt>自评</dt><dd><span class="fact-main">8 题 92 分</span><div class="fact-detail">填空 3 题 15 分 + 解答 5 题 77 分，共 8 题整题自评（U-Fill），不拆小问均分。</div></dd><dt>回炉规则</dt><dd><span class="fact-main">R2_RELEARN 本地回炉</span><div class="fact-detail">客观题得分低于题分即进入待回炉（单选错/未答；多选 0 分或比例部分分均入）；复测须满分才通过：单选对得 5 分；多选全对得 6 分，部分分不算通过并记一次未通过 attempt；自评 8 题不进复测；只记本地，不写 P-204，不等于官方掌握。</div></dd><dt>状态</dt><dd>隔离可复跑基线（未升正式）</dd>
+        <dt>待核假设</dt><dd><ul class="assumption-list"><li>多选部分分按 6k/n（6×选对个数÷正确选项总数；所选须为正确项非空真子集，含错选或空选得 0 分）折算，为隔离练习假设（U-Multi）；源卷仅载「部分选对的得部分分」，比例待官方评分细则。</li><li>填空 3 题与解答 5 题共 8 题 92 分整题自评（U-Fill）；参考答案含 LaTeX，不做文本等价比对，不拆小问均分。</li><li>详解辅助图不取（U-Vis）。</li></ul></dd>
+      </dl>
+      
+      
+      <p class="card-verify">verify PASS 218/218</p>
+      <a class="enter-link" href="../v44-数学2026限时模考闭环/index.html" data-pkg="v44-数学2026限时模考闭环" data-subject="shuxue">进入模考 →</a>
+    </section>
+
+    <section class="subject-card" data-subject="yingyu" data-pkg="v45-英语2026非听力限时模考闭环" data-token="P209_V45_YINGYU_EXAM_VERIFY" data-pass="93" data-total="93">
+      <h3 class="card-title">英语 · 2026 HB-003</h3>
+      <p class="card-subtitle">2026 新高考Ⅰ卷英语（HB-003）非听力裁剪卷 · 限时模考（v45 隔离样板） ｜ <code>HB-003-2026-yingyu</code></p>
+      <dl class="card-facts">
+        <dt>题量</dt><dd><span class="fact-main">47 题</span></dd><dt>总分</dt><dd><span class="fact-main">120 分</span></dd><dt>时长</dt><dd><span class="fact-main">100 分钟（练习默认、非官方）</span><div class="fact-detail">源 MD 未载考试时长，U-Time 派生设定（由全卷外语 120 分钟减听力约 20 分钟推导，非源文）；不得称为官方时长。</div></dd><dt>自动判分</dt><dd><span class="fact-main">35 题 65 分</span><div class="fact-detail">阅读第一节 15×2.5 + 七选五 5×2.5 + 完形 15×1，全部单选自动判分。</div></dd><dt>自评</dt><dd><span class="fact-main">12 题 55 分</span><div class="fact-detail">语法填空 10 题 15 分 + 写作 2 题 40 分（应用文 15 + 读后续写 25），整题自评（U-Fill / U-Writing）。</div></dd><dt>回炉规则</dt><dd><span class="fact-main">R2_RELEARN 本地回炉</span><div class="fact-detail">客观题得分低于题分进入本地回炉复测；只记本机，不写 P-204，不等于官方掌握。</div></dd><dt>状态</dt><dd>隔离可复跑基线（未升正式）</dd>
+        <dt>待核假设</dt><dd><ul class="assumption-list"><li>100 分钟为练习默认、非官方时长（源 MD 未载考试时长，U-Time 派生设定，待官方口径或用户确认）。</li><li>语法填空 10 题与写作 2 题整题自评（U-Fill / U-Writing）；语法填空 `##` 并列答案仅作参考、不自动判分。</li><li>无听力 30 分：原卷听力 1—20 题需音频，工程无音频，按用户 2027-01-02 口径整体裁掉，不补不造（U-Listen）。</li></ul></dd>
+      </dl>
+      <p class="card-caveat">四句口径：不含听力 30 分（原卷听力 1—20 题、共 30 分，无音频已整体裁剪，不补不造）；裁剪卷 120 分；共 47 题；题源为回忆版；非官方全卷，仅为非听力裁剪部分的隔离试跑样机。</p>
+      
+      <p class="card-verify">verify PASS 93/93</p>
+      <a class="enter-link" href="../v45-英语2026非听力限时模考闭环/index.html" data-pkg="v45-英语2026非听力限时模考闭环" data-subject="yingyu">进入模考 →</a>
+    </section>
+  </section>
+
+  <section id="rule-layer" aria-label="规则分层">
+    <h2>六科规则分层（规则名 ｜ 现状 ｜ 处置；未核假设不批量固化进正式 schema）</h2>
+    <div class="rule-item" data-rule="U-Time-shuxue">U-Time-shuxue 数学考试时长 ｜ 现状：v44 冻结为 120 分钟，包内旧标注为「设定值/待核」；仓库《20261231-湖北高考六科考试时长官方核定.md》已据湖北省教育考试院 2026-05-22 时间表核数学 120 分钟。 ｜ 处置：依据官方核定件，只登记核定依据与文件路径，不改冻结 v44 包；正式化重打包时按核定件统一销项。</div>
+    <div class="rule-item" data-rule="U-Time-yingyu">U-Time-yingyu 英语裁剪卷时长 ｜ 现状：v45 非听力裁剪卷 100 分钟为练习默认、非官方（源 MD 未载时长；由全卷外语 120 分钟减听力约 20 分钟派生，属推导而非源文）。 ｜ 处置：页面与报告永久保留「练习默认、非官方」标识；待官方外语时长口径或用户确认，不得称为官方时长。</div>
+    <div class="rule-item" data-rule="U-Multi">U-Multi 多选部分分规则 ｜ 现状：数学 v44 按 6k/n（6×选对个数÷正确项数）折算，属隔离练习假设；物理 v43 固定 4/2/0（全对 4/部分 2/错选 0）有源卷「选对但不全得 2 分」表述支持。 ｜ 处置：隔离样板内保留并标待核；正式 schema 评审前须核官方评分细则，不把 6k/n 写死为通用规则；若官方为固定部分分，需改判分函数、文案与固定样例。</div>
+    <div class="rule-item" data-rule="U-Bio16">U-Bio16 生物非选择题均分 ｜ 现状：v41 非选择 4 题共 64 分，源文未逐题标分；按 16 分/题均分仅用于整题自评显示（exam.scoreNote 明示为显示假设）。 ｜ 处置：学科负责人核到官方逐题分值前保留「显示用假设」标识；核定后改 model 分值序列与相关断言并重跑哈希。</div>
+    <div class="rule-item" data-rule="U-Fill-Writing">U-Fill-Writing 填空与写作整题自评 ｜ 现状：数学填空 3 题、英语语法填空 10 题与写作 2 题、语文作文 60 分等均整题自评；英语语法填空 `##` 并列答案仅作参考。 ｜ 处置：维持「参考答案 + 整题自评」兜底，自评不计掌握；若升级自动判分，须先做归一化（大小写/空白/标点/LaTeX/同义与并列拆分）与人工抽检，达 A 级客观证据标准后方可计客观分。</div>
+    <div class="rule-item" data-rule="U-Vis">U-Vis 详解辅助图取舍 ｜ 现状：数学 9 处详解辅助图（8 个唯一文件，doc-0617 两引）不取、物理详解图未取，解析文字保留；本统一入口页无图。 ｜ 处置：按「题干图必取、详解图按题补」分级；补图须逐张目检归属与图注后再挂载，不批量自动挂载，避免错挂图片比缺图更伤可信度。</div>
+    <div class="rule-item" data-rule="U-Listen">U-Listen 英语听力缺口 ｜ 现状：英语原卷听力 1—20 题共 30 分需音频，工程无音频；用户 2027-01-02 口径「无音频的听力内容不处理，听力素材不足的部分暂时不做太多」。 ｜ 处置：维持非听力裁剪形态（不含听力 30 分），不造音频、不编题、不编答案；音频+版权、答案时间轴、播放器降级、官方时长四前置齐备后另立项。</div>
+    <div class="rule-item" data-rule="YU-Q10">YU-Q10 语文 Q10 断句口径 A/B ｜ 现状：原 v42 包为口径 A（Q10 归自评，自动 9 题 27 分），已冻结、不作正式化依据；用户已裁定口径 B＝multi-exact 集合全等（自动 10 题 30 分 / 自评 12 题 120 分），候选窗 v42-语文Q10口径对齐候选 108/108、与正式判分器 parity 8/8。 ｜ 处置：候选窗单列、不计入本页六卡；正式化前改只读题库 D2（kind/scoringMode/acceptedLetters/options），同步 v29 pack、v2-split 语文 pack 与验收断言基线，8 个 parity 用例迁入正式验收。</div>
+  </section>
+
+  <section id="seven-gates-wrap" aria-label="正式化七闸门队列">
+    <h2>正式化七闸门队列（隔离索引；队列展示不代表已过闸，闸门全绿只是验证）</h2>
+    <ol id="seven-gates">
+      <li class="gate-item" data-gate="G1"><strong>G1 · 用户明确 D4 口令</strong><span>上线包红线：未明确要求不得生成/重建网页上线包、zip 或发布产物，不部署；桌面安装包按用户既有偏好另规，本任务不涉及。</span></li>
+      <li class="gate-item" data-gate="G2"><strong>G2 · 外部校验逐科补跑</strong><span>Ajv + Python jsonschema 元/实例 0 错、v1 兼容自测、与隔离旧包 deep-equal 0 差异；化学 HB-016 已在 D4 并行窗验证（v1 兼容 11/11、0 错、0 差异），其余五科 formalize 时逐科补跑。</span></li>
+      <li class="gate-item" data-gate="G3"><strong>G3 · 源瑕疵与 U-* 销项、Q10 落地</strong><span>U-Time/U-Multi/U-Bio16/U-Fill-Writing/U-Vis/U-Listen 落规则件；语文 Q10 口径 B 完成题库 D2、v29 pack、v2-split 语文 pack 与验收基线同步；生物 16 分均分、物理逐题分值出处等待学科负责人核定。</span></li>
+      <li class="gate-item" data-gate="G4"><strong>G4 · 跨浏览器与设备</strong><span>现仅 Edge 157 无头 1280×980（v39—v45 同环境）；正式化前补 Chrome/Firefox 与窄屏/触屏验证。</span></li>
+      <li class="gate-item" data-gate="G5"><strong>G5 · 验证≠确认（能用五步 + 周报四数）</strong><span>闸门全绿只是验证；须由用户走「打开→看到今天 1—2 件→点进去做→做完→第二天看到变化」五步，并观察周报四数：到期复习完成率、回炉 3 天复错率、建议更换率、容量超支率。</span></li>
+      <li class="gate-item" data-gate="G6"><strong>G6 · 数据与资产策略</strong><span>截图证据留存（报告 JSON 入 Git、截图归档数据区/对象存储），评估图片/字体许可与仓库体积；体积只作性能观察，不设网站式硬上限。</span></li>
+      <li class="gate-item" data-gate="G7"><strong>G7 · 边界与接入</strong><span>正式契约发布前不写 P-204；隔离目录不被学业工作台/应用直接引用；正式接入走学业工作台唯一产品位与主线流程，不接正式链路、不部署、不打包。</span></li>
+    </ol>
+  </section>
+
+  <footer class="page-footer">
+    数据来源（build 期只读读取，未手编数字）：各包 <code>data/exam-model-v1.json</code> 的 <code>exam</code> 字段与 <code>reports/verify-report.json</code>（兼容 p209/exam-runtime-report/v1 与 p209/exam-verify-report/v1 四代 schema）；目标 <code>index.html</code> 字节与 sha256 见 <code>data/entry-manifest-v1.json</code> 每卡 <code>indexBytes/indexSha256</code>。<br>
+    状态边界：化学为隔离基线（前身 v39 87/87），HB-016 另保持 v2-split 正式样板（D4 并行窗，不计入本页六卡）；其余五科为隔离可复跑基线（未升正式）。本页不写 P-204、不接正式应用链路、不部署、不打包；自评只作练习反馈，不计掌握。
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,1109 @@
+# collect-facts-v2.mjs 实跑输出（第80棒 A线；数字以 JSON 字段/磁盘文件为准）
+
+- 采集时间（脚本运行时）：2027-01-02T11:58:00.911Z
+- 采集根：`E:\高中系统工程\学业工作台\盘点\项目体系\回执\P-209\隔离试跑`
+- 口径：六科主卡＝v40/v41/v42/v43/v44/v45（化学取 v40）；v39 为化学前身，仅入七包合计；两个并行窗不计入。
+
+## 表 A · 六科主卡（每科一行）
+
+| 卡 | 学科 | 卷别 | 题量 | 总分 | 时长(分) | 自动(题/分) | 自评(题/分) | verify pass/total | schema | 步 | 截图(报告/磁盘) | page/console | 浏览器 | index.html B |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: | --- | --- | ---: |
+| v40 | 化学 | HB-016 · 2024 湖北化学 | 19 | 100 | 75 | 15/45 | 4/55 | 109/109 | p209/exam-runtime-report/v1 | 10 | 7/7 | 0/0 | Microsoft Edge 157.0.4341.42 | 284510 |
+| v41 | 生物 | HB-006 · 2026 湖北生物 | 22 | 100 | 75 | 18/36 | 4/64 | 102/102 | p209/exam-runtime-report/v1 | 10 | 9/9 | 0/0 | Microsoft Edge 157.0.4341.42 | 177715 |
+| v42 | 语文 | HB-002 · 2026 湖北语文（新高考 I 卷） | 22 | 150 | 150 | 9/27 | 13/123 | 103/103 | p209/exam-verify-report/v1 | 8 | 5/5 | 报告无独立错误字段 | — | 269541 |
+| v43 | 物理 | HB-005 · 2026 湖北物理 | 15 | 100 | 75 | 10/40 | 5/60 | 220/220 | p209/exam-verify-report/v1 | 8 | 5/5 | 报告无独立错误字段 | Edg/157.0.4341.42 | 1058378 |
+| v44 | 数学 | HB-001 · 2026 湖北数学（新高考 I 卷） | 19 | 150 | 120 | 11/58 | 8/92 | 218/218 | p209/exam-verify-report/v1 | 8 | 6/6 | 0/0 | Edg/157.0.4341.42 | 2421212 |
+| v45 | 英语 | HB-003 · 2026 新高考 I 卷英语（回忆版·非听力裁剪卷） | 47 | 120 | 100 | 35/65 | 12/55 | 93/93 | p209/exam-verify-report/v1 | 8 | 6/6 | 0/0 | Edg/157.0.4341.42 | 459532 |
+
+## 表 B · 化学前身 v39（不计入六卡题量；计入七包断言/截图合计）
+
+| 包 | 题量 | 总分 | 时长 | 自动 | 自评 | verify | 步 | 截图磁盘 | page/console | 浏览器 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| v39 | 19 | 100 | 75 | 15/45 | 4/55 | 87/87 | 7 | 5 | 0/0 | Microsoft Edge 157.0.4341.42 |
+
+## 表 C · 合计（脚本实算）
+
+| 口径 | 包数 | 题量 | 断言 total | 断言 passed | 截图 png（磁盘） |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **六科主卡** v40+v41+v42+v43+v44+v45 | 6 | **144** | **845** | 845 | **38** |
+| 七包合计（加化学前身 v39） | 7 | 不合计（v39 与 v40 为同一套 HB-016 卷的两个包，题量相加会重复计 19 题） | **932** | 932 | **43** |
+
+> 题量合计 144 只对六张主卡求和；v39 与 v40 是同一套 HB-016 卷的两个包（v40 为回炉增强），若把 v39 的 19 题再加会重复计数，故七包口径只合计断言与截图，不合计题量。
+
+## 表 D · 并行/候选窗（不计入六科统计）
+
+| 包 | 说明 | 结果 | 断言 | 步 | 截图磁盘 | 关键附加 |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| v44F `v44-化学2024正式化` | D4 正式化并行窗（v2-split 样板；overallPass=true），不计入六科统计 | true | — | — | 0 | gates=A_externalMetaAndInstances=true，B_v1CompatSelftest=true，C_hb016SampleIntegrity=true；v1Compat=11/11；external={"ajvV37Errors":0,"ajvV39Errors":0,"ajvV40Errors":0,"pythonErrors":0,"pinFailures":0,"deepequalMismatchesV39":0,"deepequalMismatchesV40":0,"omittedSubQuestionCountsV39":19,"omittedSubQuestionCountsV40":19} |
+| v42Q10 `v42-语文Q10口径对齐候选` | 语文 Q10 multi-exact 口径 B 候选（用户 2027-01-02 裁定），108/108；不计入六科统计 | PASS | 108/108 | 8 | 5 | parity=PASS（8 用例，totals={"objectiveCount":10,"objectiveMax":30,"subjectiveMax":120,"autoScoreAllCorrect":30,"correctCount":10}） |
+
+## 表 E · build-report 关键计数
+
+```json
+// v40 v40-化学2024回炉复测闭环
+{"questions":19,"singleChoice":15,"freeResponse":4,"subQuestions":19,"images":325,"totalScore":100,"durationMinutes":75,"answerKey":"C,D,B,B,A,B,A,B,D,C,C,D,C,B,B"}
+// assertionArrayLength=null assertionCountField=null katex=null figure=null fignote=null ok=null result=PASS
+// v41 v41-生物2026限时模考闭环
+{"questions":22,"singleChoice":18,"freeResponse":4,"subQuestions":18,"images":8,"tables":3,"totalScore":100,"durationMinutes":75,"answerKey":"A,C,A,A,D,B,D,B,B,D,A,C,D,C,D,C,C,B"}
+// assertionArrayLength=null assertionCountField=null katex=null figure=null fignote=null ok=null result=PASS
+// v42 v42-语文2026限时模考闭环
+{"questions":22,"singleChoice":9,"freeResponse":13,"essay":1,"fill":1,"passages":5,"sections":7,"totalScore":150,"objectiveScore":27,"subjectiveScore":123,"durationMinutes":150,"answerKey":"C,D,A,D,C,A,D,D,B"}
+// assertionArrayLength=null assertionCountField=null katex=null figure=null fignote=null ok=null result=PASS
+// v43 v43-物理2026限时模考闭环
+{"questions":15,"single":7,"multi":3,"freeResponse":5,"scoreTotal":100,"objectiveScore":40,"subjectiveScore":60,"durationMinutes":75,"figures":12,"figureFiles":12,"figureQuestions":11,"fignotes":9,"katexRendered":387}
+// assertionArrayLength=59 assertionCountField=null katex=387 figure=12 fignote=9 ok=true result=null
+// v44 v44-数学2026限时模考闭环
+{"questions":19,"single":8,"multi":3,"fill":3,"subjective":5,"choice":11,"selfScore":8,"scoreTotal":150,"objectiveScore":58,"subjectiveScore":92,"durationMinutes":120,"figures":1,"figureFiles":1,"figureQuestions":1,"fignotes":0,"katexRendered":1298,"katexErrors":0,"displayMath":0,"stemCharsMin":16,"stemCharsMax":406,"stemCharsMinQuestion":9,"stemCharsMaxQuestion":19}
+// assertionArrayLength=103 assertionCountField=103 katex=1298 figure=1 fignote=0 ok=true result=null
+// v45 v45-英语2026非听力限时模考闭环
+distribution={"totalQuestions":47,"objective":{"count":35,"score":65,"kinds":{"single-choice":30,"seven-choice":5}},"self":{"count":12,"score":55,"kinds":{"self-fill":10,"self-writing":2},"grammar":{"block":"F","count":10,"score":15,"questionIds":[56,57,58,59,60,61,62,63,64,65]},"writing":{"blocks":["W1","W2"],"count":2,"score":40,"questionIds":[66,67],"note":"W1 应用文 15 + W2 读后续写 25；结果页独立显示「写作小计 X/40」，随 Q66/Q67 自评实时更新"}},"scoreTotal":120}
+staticCounts={"examCards":47,"resultCards":47,"materials":90,"radios":155,"checkboxes":0,"textareas":12,"selfScores":12,"reasonSelects":35,"navItems":47,"figures":0,"fignotes":0,"pages":1,"entryView":1,"examView":1,"resultView":1,"retestModal":1}
+// assertionArrayLength=114 assertionCountField=null katex=0 figure=0 fignote=0 ok=true result=null
+// v39 v39-化学2024限时模考闭环
+{"questions":19,"singleChoice":15,"freeResponse":4,"subQuestions":19,"images":325,"totalScore":100,"durationMinutes":75,"answerKey":"C,D,B,B,A,B,A,B,D,C,C,D,C,B,B"}
+// assertionArrayLength=null assertionCountField=null katex=null figure=null fignote=null ok=null result=PASS
+```
+
+## 表 F · model.exam 关键字段（durationNote/scoreNote 截断 220 字）
+
+| 包 | version | exam.id | storageKey | 时长 | 总分 | 自动 | 自评(题/分) | review | 备注（截断） |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
+| v40 | v40-chem2024-exam-v1 | HB-016-2024-chem | p209-v40-chem2024-exam-v1 | 75 | 100 | 15/45 | 4/55 | R2_RELEARN |  |
+| v41 | v41-bio2026-exam-v1 | HB-006-2026-bio | p209-v41-bio2026-exam-v1 | 75 | 100 | 18/36 | 4/64 | R2_RELEARN | 非选择题 4 题共 64 分，源文未逐题标分；本页按各 16 分均分用于整题自评显示，仅隔离演练，不代表官方评分细则。 |
+| v42 | v42-yuwen2026-exam-v1 | HB-002-2026-yuwen | p209-v42-yuwen2026-exam-v1 | 150 | 150 | 9/27 | 13/123 | R2_RELEARN | 选择题 9 题 × 3 分 = 27 分自动判分；非选择题 13 题（简答/默写 12 题 63 分 + 作文 60 分）共 123 分只做整题自评，逐题分值取自源文每题标分，不自动给分、不代表官方评分细则。 |
+| v43 | v43-wuli2026-exam-v1 | HB-005-2026-wuli | p209-v43-wuli2026-exam-v1 | 75 | 100 | 10/40 | 5/60 | R2_RELEARN | 本试卷满分100分,考试时间75分钟。 |
+| v44 | v44-shuxue2026-exam-v1 | HB-001-2026-shuxue | p209-v44-shuxue2026-exam-v1 | 120 | 150 | 11/58 | 8/92 | R2_RELEARN | 源 MD 未载考试时长（全文“分钟”0 次）；按 2026 新课标Ⅰ卷数学科目 120 分钟设定（待核 U-Time，D 项），非源卷引文。 |
+| v45 | v45-yingyu2026-exam-v1 | HB-003-2026-yingyu | p209-v45-yingyu2026-exam-v1 | 100 | 120 | 35/65 | 12/55 | R2_RELEARN | 100 分钟为设定值 U-Time：源 MD 未载考试时长（“分钟”仅 1 处为解析引文 a few minutes），非官方时长，待核。 |
+| v39 | v39-chem2024-exam-v1 | HB-016-2024-chem | p209-v39-chem2024-exam-v1 | 75 | 100 | 15/45 | 4/55 | — |  |
+
+## 表 G · 截图文件清单（reports/*.png，磁盘实测）
+
+- **v40**（7）：`edge-entry.png`、`edge-exam-q1.png`、`edge-exam-q16.png`、`edge-result-reviewed.png`、`edge-result.png`、`edge-retest-q2-fail.png`、`edge-retest-q2-pass.png`
+- **v41**（9）：`edge-entry.png`、`edge-exam-q1.png`、`edge-exam-q15.png`、`edge-exam-q19.png`、`edge-exam-q7.png`、`edge-result-reviewed.png`、`edge-result.png`、`edge-retest-q2-fail.png`、`edge-retest-q2-pass.png`
+- **v42**（5）：`edge-entry.png`、`edge-exam-q1.png`、`edge-exam-q10.png`、`edge-result.png`、`edge-retest-pass.png`
+- **v43**（5）：`edge-entry.png`、`edge-exam-q1.png`、`edge-exam-q4.png`、`edge-result.png`、`edge-retest-pass.png`
+- **v44**（6）：`edge-entry.png`、`edge-exam-q1.png`、`edge-exam-q15.png`、`edge-result.png`、`edge-retest-partial.png`、`edge-retest-pass.png`
+- **v45**（6）：`edge-after-reset.png`、`edge-entry.png`、`edge-exam-q44.png`、`edge-result.png`、`edge-retest-partial.png`、`edge-selfscore.png`
+- **v39**（5）：`edge-entry.png`、`edge-exam-q1.png`、`edge-exam-q16.png`、`edge-result-scored.png`、`edge-result.png`
+- **v44F**（0）：（无）
+- **v42Q10**（5）：`edge-entry.png`、`edge-exam-q1.png`、`edge-exam-q10.png`、`edge-result.png`、`edge-retest-pass.png`
+
+
+```json
+{
+  "generatedAt": "2027-01-02T11:58:00.913Z",
+  "trialDir": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑",
+  "totals": {
+    "sixCards": {
+      "packages": 6,
+      "questions": 144,
+      "assertions": 845,
+      "assertionsPassed": 845,
+      "pngFiles": 38
+    },
+    "sevenPackagesInclV39": {
+      "packages": 7,
+      "assertions": 932,
+      "assertionsPassed": 932,
+      "pngFiles": 43
+    },
+    "predecessorV39": {
+      "assertions": 87,
+      "pngFiles": 5
+    },
+    "parallelExcluded": {
+      "v44F_overallPass": true,
+      "v42Q10_assertions": "108/108",
+      "v42Q10_png": 5
+    }
+  },
+  "cards": [
+    {
+      "key": "v40",
+      "subject": "化学",
+      "dir": "v40-化学2024回炉复测闭环",
+      "paper": "HB-016 · 2024 湖北化学",
+      "role": "整卷+R2 回炉复测（化学主卡；前身 v39 87/87）",
+      "dirAbs": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v40-化学2024回炉复测闭环",
+      "exists": true,
+      "indexHtml": {
+        "bytes": 284510,
+        "sha256": "7392cc4cd94c13fb6a891e8f70d2490fe05b5171c39abd7f24d18a579969c9b5"
+      },
+      "model": {
+        "modelVersion": "v40-chem2024-exam-v1",
+        "examId": "HB-016-2024-chem",
+        "storageKey": "p209-v40-chem2024-exam-v1",
+        "durationMinutes": 75,
+        "durationLabel": null,
+        "durationNote": null,
+        "totalScore": 100,
+        "objectiveScore": 45,
+        "subjectiveScore": 55,
+        "objectiveCount": 15,
+        "subjectiveCountField": 4,
+        "questionCountField": null,
+        "reviewRule": "R2_RELEARN",
+        "scoreNote": null,
+        "cutNote": null
+      },
+      "build": {
+        "ok": null,
+        "result": "PASS",
+        "assertionArrayLength": null,
+        "assertionCountField": null,
+        "counts": {
+          "questions": 19,
+          "singleChoice": 15,
+          "freeResponse": 4,
+          "subQuestions": 19,
+          "images": 325,
+          "totalScore": 100,
+          "durationMinutes": 75,
+          "answerKey": "C,D,B,B,A,B,A,B,D,C,C,D,C,B,B"
+        },
+        "distribution": null,
+        "staticCounts": null,
+        "katexRendered": null,
+        "figure": null,
+        "fignote": null,
+        "outputs": null
+      },
+      "verify": {
+        "schema": "p209/exam-runtime-report/v1",
+        "verdict": "PASS",
+        "ok": null,
+        "pass": 109,
+        "total": 109,
+        "steps": 10,
+        "screenshotsReported": 7,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "browser": "Microsoft Edge 157.0.4341.42",
+        "viewport": null,
+        "durationMs": 13669,
+        "checkedAt": null,
+        "token": null,
+        "topKeys": [
+          "schema",
+          "runDate",
+          "result",
+          "assertions",
+          "passed",
+          "edge",
+          "steps",
+          "screenshots",
+          "pageErrors",
+          "consoleErrors",
+          "assertionsDetail",
+          "durationMs"
+        ]
+      },
+      "pngFiles": 7,
+      "edgePngFiles": 7,
+      "pngNames": [
+        "edge-entry.png",
+        "edge-exam-q1.png",
+        "edge-exam-q16.png",
+        "edge-result-reviewed.png",
+        "edge-result.png",
+        "edge-retest-q2-fail.png",
+        "edge-retest-q2-pass.png"
+      ],
+      "derived": {
+        "questions": 19,
+        "selfCount": 4
+      }
+    },
+    {
+      "key": "v41",
+      "subject": "生物",
+      "dir": "v41-生物2026限时模考闭环",
+      "paper": "HB-006 · 2026 湖北生物",
+      "role": "整卷+回炉；非选 4×16 为显示假设",
+      "dirAbs": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v41-生物2026限时模考闭环",
+      "exists": true,
+      "indexHtml": {
+        "bytes": 177715,
+        "sha256": "44b5792cac46d0b489ef1899ff89a78f6233f7458be53ce3a6db96bfc97118f2"
+      },
+      "model": {
+        "modelVersion": "v41-bio2026-exam-v1",
+        "examId": "HB-006-2026-bio",
+        "storageKey": "p209-v41-bio2026-exam-v1",
+        "durationMinutes": 75,
+        "durationLabel": null,
+        "durationNote": null,
+        "totalScore": 100,
+        "objectiveScore": 36,
+        "subjectiveScore": 64,
+        "objectiveCount": 18,
+        "subjectiveCountField": 4,
+        "questionCountField": null,
+        "reviewRule": "R2_RELEARN",
+        "scoreNote": "非选择题 4 题共 64 分，源文未逐题标分；本页按各 16 分均分用于整题自评显示，仅隔离演练，不代表官方评分细则。",
+        "cutNote": null
+      },
+      "build": {
+        "ok": null,
+        "result": "PASS",
+        "assertionArrayLength": null,
+        "assertionCountField": null,
+        "counts": {
+          "questions": 22,
+          "singleChoice": 18,
+          "freeResponse": 4,
+          "subQuestions": 18,
+          "images": 8,
+          "tables": 3,
+          "totalScore": 100,
+          "durationMinutes": 75,
+          "answerKey": "A,C,A,A,D,B,D,B,B,D,A,C,D,C,D,C,C,B"
+        },
+        "distribution": null,
+        "staticCounts": null,
+        "katexRendered": null,
+        "figure": null,
+        "fignote": null,
+        "outputs": null
+      },
+      "verify": {
+        "schema": "p209/exam-runtime-report/v1",
+        "verdict": "PASS",
+        "ok": null,
+        "pass": 102,
+        "total": 102,
+        "steps": 10,
+        "screenshotsReported": 9,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "browser": "Microsoft Edge 157.0.4341.42",
+        "viewport": null,
+        "durationMs": 13777,
+        "checkedAt": null,
+        "token": null,
+        "topKeys": [
+          "schema",
+          "runDate",
+          "result",
+          "assertions",
+          "passed",
+          "edge",
+          "steps",
+          "screenshots",
+          "pageErrors",
+          "consoleErrors",
+          "assertionsDetail",
+          "durationMs"
+        ]
+      },
+      "pngFiles": 9,
+      "edgePngFiles": 9,
+      "pngNames": [
+        "edge-entry.png",
+        "edge-exam-q1.png",
+        "edge-exam-q15.png",
+        "edge-exam-q19.png",
+        "edge-exam-q7.png",
+        "edge-result-reviewed.png",
+        "edge-result.png",
+        "edge-retest-q2-fail.png",
+        "edge-retest-q2-pass.png"
+      ],
+      "derived": {
+        "questions": 22,
+        "selfCount": 4
+      }
+    },
+    {
+      "key": "v42",
+      "subject": "语文",
+      "dir": "v42-语文2026限时模考闭环",
+      "paper": "HB-002 · 2026 湖北语文（新高考 I 卷）",
+      "role": "口径 A 冻结包（9/27；13/123）；Q10 口径 B 在候选窗",
+      "dirAbs": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v42-语文2026限时模考闭环",
+      "exists": true,
+      "indexHtml": {
+        "bytes": 269541,
+        "sha256": "2ecbc40adcb33a72bec299927671c239d035d72bcb2761c4cc735885c4d39087"
+      },
+      "model": {
+        "modelVersion": "v42-yuwen2026-exam-v1",
+        "examId": "HB-002-2026-yuwen",
+        "storageKey": "p209-v42-yuwen2026-exam-v1",
+        "durationMinutes": 150,
+        "durationLabel": null,
+        "durationNote": null,
+        "totalScore": 150,
+        "objectiveScore": 27,
+        "subjectiveScore": 123,
+        "objectiveCount": 9,
+        "subjectiveCountField": 13,
+        "questionCountField": null,
+        "reviewRule": "R2_RELEARN",
+        "scoreNote": "选择题 9 题 × 3 分 = 27 分自动判分；非选择题 13 题（简答/默写 12 题 63 分 + 作文 60 分）共 123 分只做整题自评，逐题分值取自源文每题标分，不自动给分、不代表官方评分细则。",
+        "cutNote": null
+      },
+      "build": {
+        "ok": null,
+        "result": "PASS",
+        "assertionArrayLength": null,
+        "assertionCountField": null,
+        "counts": {
+          "questions": 22,
+          "singleChoice": 9,
+          "freeResponse": 13,
+          "essay": 1,
+          "fill": 1,
+          "passages": 5,
+          "sections": 7,
+          "totalScore": 150,
+          "objectiveScore": 27,
+          "subjectiveScore": 123,
+          "durationMinutes": 150,
+          "answerKey": "C,D,A,D,C,A,D,D,B"
+        },
+        "distribution": null,
+        "staticCounts": null,
+        "katexRendered": null,
+        "figure": null,
+        "fignote": null,
+        "outputs": null
+      },
+      "verify": {
+        "schema": "p209/exam-verify-report/v1",
+        "verdict": "PASS",
+        "ok": null,
+        "pass": 103,
+        "total": 103,
+        "steps": 8,
+        "screenshotsReported": 5,
+        "pageErrors": null,
+        "consoleErrors": null,
+        "browser": null,
+        "viewport": null,
+        "durationMs": 7996,
+        "checkedAt": "2027-01-01T03:57:04.530Z",
+        "token": null,
+        "topKeys": [
+          "schema",
+          "builtAt",
+          "result",
+          "version",
+          "storageKey",
+          "outputs",
+          "counts",
+          "assertions",
+          "assertionsPassed",
+          "runtime",
+          "checkedAt",
+          "items"
+        ]
+      },
+      "pngFiles": 5,
+      "edgePngFiles": 5,
+      "pngNames": [
+        "edge-entry.png",
+        "edge-exam-q1.png",
+        "edge-exam-q10.png",
+        "edge-result.png",
+        "edge-retest-pass.png"
+      ],
+      "derived": {
+        "questions": 22,
+        "selfCount": 13
+      }
+    },
+    {
+      "key": "v43",
+      "subject": "物理",
+      "dir": "v43-物理2026限时模考闭环",
+      "paper": "HB-005 · 2026 湖北物理",
+      "role": "多选 4/2/0 + 图 + KaTeX",
+      "dirAbs": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v43-物理2026限时模考闭环",
+      "exists": true,
+      "indexHtml": {
+        "bytes": 1058378,
+        "sha256": "2f8c2c3a1a38fdf2ae121e69660519bd660efc66d03c4f04def0170f51817bc8"
+      },
+      "model": {
+        "modelVersion": "v43-wuli2026-exam-v1",
+        "examId": "HB-005-2026-wuli",
+        "storageKey": "p209-v43-wuli2026-exam-v1",
+        "durationMinutes": 75,
+        "durationLabel": null,
+        "durationNote": "本试卷满分100分,考试时间75分钟。",
+        "totalScore": 100,
+        "objectiveScore": 40,
+        "subjectiveScore": 60,
+        "objectiveCount": 10,
+        "subjectiveCountField": 5,
+        "questionCountField": null,
+        "reviewRule": "R2_RELEARN",
+        "scoreNote": "选择题 10 题共 40 分：单选 7 题×4 分自动判分；多选 3 题×4 分，全对 4 分、选对但不全 2 分、有错选 0 分（自动判分）。非选择题 5 题共 60 分（Q11 8 / Q12 9 / Q13 9 / Q14 16 / Q15 18）整题自评，不拆小问均分，不代表官方评分细则。",
+        "cutNote": null
+      },
+      "build": {
+        "ok": true,
+        "result": null,
+        "assertionArrayLength": 59,
+        "assertionCountField": null,
+        "counts": {
+          "questions": 15,
+          "single": 7,
+          "multi": 3,
+          "freeResponse": 5,
+          "scoreTotal": 100,
+          "objectiveScore": 40,
+          "subjectiveScore": 60,
+          "durationMinutes": 75,
+          "figures": 12,
+          "figureFiles": 12,
+          "figureQuestions": 11,
+          "fignotes": 9,
+          "katexRendered": 387
+        },
+        "distribution": null,
+        "staticCounts": null,
+        "katexRendered": 387,
+        "figure": 12,
+        "fignote": 9,
+        "outputs": {
+          "model": {
+            "path": "data/exam-model-v1.json",
+            "bytes": 66152,
+            "sha256": "95a7d18806688a6235d796d058f066b9fdf7548e008049616d3b5ed7359088eb"
+          },
+          "html": {
+            "path": "index.html",
+            "bytes": 1058378,
+            "sha256": "2f8c2c3a1a38fdf2ae121e69660519bd660efc66d03c4f04def0170f51817bc8"
+          },
+          "assets": {
+            "count": 12,
+            "bytesTotal": 1580275,
+            "files": [
+              {
+                "file": "doc-0004.png",
+                "bytes": 22050,
+                "sha256": "dd66cc5b925887408ce25b1cdc296400a40254b62c1be5d6cc84afc35204c5ba",
+                "question": 4
+              },
+              {
+                "file": "doc-0011.png",
+                "bytes": 69500,
+                "sha256": "0380d6f36e77baa267dd1a5d667f1091c20a6a2c7bed54a3184aaa64fb1895f7",
+                "question": 5
+              },
+              {
+                "file": "doc-0032.png",
+                "bytes": 15565,
+                "sha256": "87a55fed524713df37145501b3a2bf45f8ef3a156438fb8ee32d514a132463e5",
+                "question": 7
+              },
+              {
+                "file": "doc-0042.png",
+                "bytes": 23468,
+                "sha256": "26c035661fb2540c2b4a1c4e960853829dd4b06a42a0dd03c3284607a88d0b89",
+                "question": 8
+              },
+              {
+                "file": "doc-0047.png",
+                "bytes": 100130,
+                "sha256": "de0d8764b3ccab2d51b8c44213be6f032615196908897d79c8ca7015c3e490d5",
+                "question": 9
+              },
+              {
+                "file": "doc-0051.png",
+                "bytes": 48609,
+                "sha256": "d418171508dbded57d8aa3b8a15ff46845b38f9cca392d5c33894a9b20dea8ed",
+                "question": 10
+              },
+              {
+                "file": "doc-0061.png",
+                "bytes": 259753,
+                "sha256": "f31e1dac98a032d39e7628f5b2584e62d95e43ef70a199acbcc5ceefa4626c7c",
+                "question": 11
+              },
+              {
+                "file": "doc-0073.png",
+                "bytes": 530275,
+                "sha256": "fd3c719cf04bdfb57db9bedb189dbec43b5e5bfffda3bf412785e8653108f425",
+                "question": 11
+              },
+              {
+                "file": "doc-0076.png",
+                "bytes": 147794,
+                "sha256": "334586d19aeb6bf020c366f0e0b8ad7501894e36421af1bec40c1a0a842e30db",
+                "question": 12
+              },
+              {
+                "file": "doc-0089.png",
+                "bytes": 200807,
+                "sha256": "5e1f3d38a2b841b2ae7652c5b75f0b0f79bdd9d6aec68027cd8905e41ca6ecbf",
+                "question": 13
+              },
+              {
+                "file": "doc-0101.png",
+                "bytes": 132317,
+                "sha256": "ec83a76f67f77ee18d9fca4345010b366390e85ba3290b8cd11f6e27dc0fb853",
+                "question": 14
+              },
+              {
+                "file": "doc-0104.png",
+                "bytes": 30007,
+                "sha256": "df70b56f6aafb2b61d611e3a74acf0dfd884b3a3d9a24679c619fc3893873683",
+                "question": 15
+              }
+            ]
+          }
+        }
+      },
+      "verify": {
+        "schema": "p209/exam-verify-report/v1",
+        "verdict": "PASS(ok=true)",
+        "ok": true,
+        "pass": 220,
+        "total": 220,
+        "steps": 8,
+        "screenshotsReported": 5,
+        "pageErrors": null,
+        "consoleErrors": null,
+        "browser": "Edg/157.0.4341.42",
+        "viewport": null,
+        "durationMs": 10008,
+        "checkedAt": "2027-01-02T09:34:08.916Z",
+        "token": null,
+        "topKeys": [
+          "schema",
+          "ok",
+          "tool",
+          "version",
+          "checkedAt",
+          "pkg",
+          "assertions",
+          "assertionsPassed",
+          "items",
+          "failed",
+          "static",
+          "runtime",
+          "reports"
+        ]
+      },
+      "pngFiles": 5,
+      "edgePngFiles": 5,
+      "pngNames": [
+        "edge-entry.png",
+        "edge-exam-q1.png",
+        "edge-exam-q4.png",
+        "edge-result.png",
+        "edge-retest-pass.png"
+      ],
+      "derived": {
+        "questions": 15,
+        "selfCount": 5
+      }
+    },
+    {
+      "key": "v44",
+      "subject": "数学",
+      "dir": "v44-数学2026限时模考闭环",
+      "paper": "HB-001 · 2026 湖北数学（新高考 I 卷）",
+      "role": "多选 6k/n 隔离假设 + 填空/解答自评 + KaTeX",
+      "dirAbs": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v44-数学2026限时模考闭环",
+      "exists": true,
+      "indexHtml": {
+        "bytes": 2421212,
+        "sha256": "008e383a229bb17f97c3766b2047335a9bfc1b19351e41d8484464da2dd22c48"
+      },
+      "model": {
+        "modelVersion": "v44-shuxue2026-exam-v1",
+        "examId": "HB-001-2026-shuxue",
+        "storageKey": "p209-v44-shuxue2026-exam-v1",
+        "durationMinutes": 120,
+        "durationLabel": null,
+        "durationNote": "源 MD 未载考试时长（全文“分钟”0 次）；按 2026 新课标Ⅰ卷数学科目 120 分钟设定（待核 U-Time，D 项），非源卷引文。",
+        "totalScore": 150,
+        "objectiveScore": 58,
+        "subjectiveScore": 92,
+        "objectiveCount": 11,
+        "subjectiveCountField": 5,
+        "questionCountField": null,
+        "reviewRule": "R2_RELEARN",
+        "scoreNote": "选择题 11 题共 58 分：单选 8 题×5 分自动判分（40 分）；多选 3 题×6 分，全对 6 分、部分选对按 6×选对个数÷正确项数 折算、有错选或不选 0 分（18 分，自动判分，比例细则待核 U-Multi）。填空 3 题×5 分（Q12—Q14，共 15 分）与解答 5 题（Q15 13 / Q16 15 / Q17 15 / Q18 17 / Q19 17，共 77 分）合计 8 题 92 分整题自评：参考答案含 LaTeX，不做文本等价比对，不拆小问均分，不代表官方评分细则；填空与解答不进回炉。",
+        "cutNote": null
+      },
+      "build": {
+        "ok": true,
+        "result": null,
+        "assertionArrayLength": 103,
+        "assertionCountField": 103,
+        "counts": {
+          "questions": 19,
+          "single": 8,
+          "multi": 3,
+          "fill": 3,
+          "subjective": 5,
+          "choice": 11,
+          "selfScore": 8,
+          "scoreTotal": 150,
+          "objectiveScore": 58,
+          "subjectiveScore": 92,
+          "durationMinutes": 120,
+          "figures": 1,
+          "figureFiles": 1,
+          "figureQuestions": 1,
+          "fignotes": 0,
+          "katexRendered": 1298,
+          "katexErrors": 0,
+          "displayMath": 0,
+          "stemCharsMin": 16,
+          "stemCharsMax": 406,
+          "stemCharsMinQuestion": 9,
+          "stemCharsMaxQuestion": 19
+        },
+        "distribution": null,
+        "staticCounts": null,
+        "katexRendered": 1298,
+        "figure": 1,
+        "fignote": 0,
+        "outputs": {
+          "model": {
+            "path": "data/exam-model-v1.json",
+            "bytes": 76623,
+            "sha256": "b6692c9fcbce90ae2e7d7160d5f87816df308170cade11686efbf40993272ff2"
+          },
+          "html": {
+            "path": "index.html",
+            "bytes": 2421212,
+            "sha256": "008e383a229bb17f97c3766b2047335a9bfc1b19351e41d8484464da2dd22c48"
+          },
+          "assets": {
+            "count": 1,
+            "bytesTotal": 98952,
+            "files": [
+              {
+                "file": "doc-0115.png",
+                "bytes": 98952,
+                "sha256": "13c4acaddbd21c1253e72357ab2b5ea1fd10ea6ab818e72296844350456315a5",
+                "question": 15
+              }
+            ]
+          }
+        }
+      },
+      "verify": {
+        "schema": "p209/exam-verify-report/v1",
+        "verdict": "PASS(ok=true)",
+        "ok": true,
+        "pass": 218,
+        "total": 218,
+        "steps": 8,
+        "screenshotsReported": 6,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "browser": "Edg/157.0.4341.42",
+        "viewport": null,
+        "durationMs": 13344,
+        "checkedAt": "2027-01-02T10:40:35.021Z",
+        "token": null,
+        "topKeys": [
+          "schema",
+          "ok",
+          "tool",
+          "version",
+          "checkedAt",
+          "pkg",
+          "assertions",
+          "assertionsPassed",
+          "failed",
+          "items",
+          "groups",
+          "static",
+          "runtime",
+          "reports"
+        ]
+      },
+      "pngFiles": 6,
+      "edgePngFiles": 6,
+      "pngNames": [
+        "edge-entry.png",
+        "edge-exam-q1.png",
+        "edge-exam-q15.png",
+        "edge-result.png",
+        "edge-retest-partial.png",
+        "edge-retest-pass.png"
+      ],
+      "derived": {
+        "questions": 19,
+        "selfCount": 8
+      }
+    },
+    {
+      "key": "v45",
+      "subject": "英语",
+      "dir": "v45-英语2026非听力限时模考闭环",
+      "paper": "HB-003 · 2026 新高考 I 卷英语（回忆版·非听力裁剪卷）",
+      "role": "47 题/120 分裁剪卷；不含听力 30 分",
+      "dirAbs": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v45-英语2026非听力限时模考闭环",
+      "exists": true,
+      "indexHtml": {
+        "bytes": 459532,
+        "sha256": "d96e1b0c69f79ffb0e7dfceab767537a8bd487ba9a26bf68745e6562089f14ac"
+      },
+      "model": {
+        "modelVersion": "v45-yingyu2026-exam-v1",
+        "examId": "HB-003-2026-yingyu",
+        "storageKey": "p209-v45-yingyu2026-exam-v1",
+        "durationMinutes": 100,
+        "durationLabel": "100:00",
+        "durationNote": "100 分钟为设定值 U-Time：源 MD 未载考试时长（“分钟”仅 1 处为解析引文 a few minutes），非官方时长，待核。",
+        "totalScore": 120,
+        "objectiveScore": 65,
+        "subjectiveScore": 55,
+        "objectiveCount": 35,
+        "subjectiveCountField": 12,
+        "questionCountField": 47,
+        "reviewRule": "R2_RELEARN",
+        "scoreNote": null,
+        "cutNote": {
+          "noListeningScore": 30,
+          "officialFullScore": 150,
+          "trimmedScore": 120,
+          "listeningRange": "原卷听力 1—20 题（每题 1.5 分，共 30 分）需音频，工程无音频、不处理、不伪造，整体裁掉",
+          "basis": "源 MD 标注「回忆版」（S5）；源 MD 无【答案】区，答案/解析来自题库 JSON（源自 HTML 打印版）；非官方发布全卷，仅为非听力裁剪部分的隔离试跑样机。"
+        }
+      },
+      "build": {
+        "ok": true,
+        "result": null,
+        "assertionArrayLength": 114,
+        "assertionCountField": null,
+        "counts": null,
+        "distribution": {
+          "totalQuestions": 47,
+          "objective": {
+            "count": 35,
+            "score": 65,
+            "kinds": {
+              "single-choice": 30,
+              "seven-choice": 5
+            }
+          },
+          "self": {
+            "count": 12,
+            "score": 55,
+            "kinds": {
+              "self-fill": 10,
+              "self-writing": 2
+            },
+            "grammar": {
+              "block": "F",
+              "count": 10,
+              "score": 15,
+              "questionIds": [
+                56,
+                57,
+                58,
+                59,
+                60,
+                61,
+                62,
+                63,
+                64,
+                65
+              ]
+            },
+            "writing": {
+              "blocks": [
+                "W1",
+                "W2"
+              ],
+              "count": 2,
+              "score": 40,
+              "questionIds": [
+                66,
+                67
+              ],
+              "note": "W1 应用文 15 + W2 读后续写 25；结果页独立显示「写作小计 X/40」，随 Q66/Q67 自评实时更新"
+            }
+          },
+          "scoreTotal": 120
+        },
+        "staticCounts": {
+          "examCards": 47,
+          "resultCards": 47,
+          "materials": 90,
+          "radios": 155,
+          "checkboxes": 0,
+          "textareas": 12,
+          "selfScores": 12,
+          "reasonSelects": 35,
+          "navItems": 47,
+          "figures": 0,
+          "fignotes": 0,
+          "pages": 1,
+          "entryView": 1,
+          "examView": 1,
+          "resultView": 1,
+          "retestModal": 1
+        },
+        "katexRendered": 0,
+        "figure": 0,
+        "fignote": 0,
+        "outputs": {
+          "html": {
+            "path": "index.html",
+            "bytes": 459532,
+            "sha256": "d96e1b0c69f79ffb0e7dfceab767537a8bd487ba9a26bf68745e6562089f14ac"
+          },
+          "model": {
+            "path": "data/exam-model-v1.json",
+            "bytes": 105453,
+            "sha256": "c4e352a54875416d9cb0667801662a4cbebce81d644927bf4e239e5a72994a59"
+          }
+        }
+      },
+      "verify": {
+        "schema": "p209/exam-verify-report/v1",
+        "verdict": "PASS",
+        "ok": null,
+        "pass": 93,
+        "total": 93,
+        "steps": 8,
+        "screenshotsReported": 6,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "browser": "Edg/157.0.4341.42",
+        "viewport": {
+          "width": 1280,
+          "height": 980
+        },
+        "durationMs": null,
+        "checkedAt": "2027-01-02T11:22:53.297Z",
+        "token": "P209_V45_YINGYU_EXAM_VERIFY",
+        "topKeys": [
+          "token",
+          "schema",
+          "version",
+          "verdict",
+          "pass",
+          "total",
+          "steps",
+          "screenshots",
+          "env",
+          "errors",
+          "startedAt",
+          "finishedAt",
+          "pkg",
+          "index",
+          "storageKey"
+        ]
+      },
+      "pngFiles": 6,
+      "edgePngFiles": 6,
+      "pngNames": [
+        "edge-after-reset.png",
+        "edge-entry.png",
+        "edge-exam-q44.png",
+        "edge-result.png",
+        "edge-retest-partial.png",
+        "edge-selfscore.png"
+      ],
+      "derived": {
+        "questions": 47,
+        "selfCount": 12
+      }
+    }
+  ],
+  "predecessors": [
+    {
+      "key": "v39",
+      "subject": "化学（前身）",
+      "dir": "v39-化学2024限时模考闭环",
+      "paper": "HB-016 · 2024 湖北化学",
+      "role": "v40 的整卷前身（手动回炉清单）",
+      "dirAbs": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v39-化学2024限时模考闭环",
+      "exists": true,
+      "indexHtml": {
+        "bytes": 276763,
+        "sha256": "5def166a1577e0e832704e7b8613511147c56d9606479945c89fbd461598e8cc"
+      },
+      "model": {
+        "modelVersion": "v39-chem2024-exam-v1",
+        "examId": "HB-016-2024-chem",
+        "storageKey": "p209-v39-chem2024-exam-v1",
+        "durationMinutes": 75,
+        "durationLabel": null,
+        "durationNote": null,
+        "totalScore": 100,
+        "objectiveScore": 45,
+        "subjectiveScore": 55,
+        "objectiveCount": 15,
+        "subjectiveCountField": 4,
+        "questionCountField": null,
+        "reviewRule": null,
+        "scoreNote": null,
+        "cutNote": null
+      },
+      "build": {
+        "ok": null,
+        "result": "PASS",
+        "assertionArrayLength": null,
+        "assertionCountField": null,
+        "counts": {
+          "questions": 19,
+          "singleChoice": 15,
+          "freeResponse": 4,
+          "subQuestions": 19,
+          "images": 325,
+          "totalScore": 100,
+          "durationMinutes": 75,
+          "answerKey": "C,D,B,B,A,B,A,B,D,C,C,D,C,B,B"
+        },
+        "distribution": null,
+        "staticCounts": null,
+        "katexRendered": null,
+        "figure": null,
+        "fignote": null,
+        "outputs": null
+      },
+      "verify": {
+        "schema": "p209/exam-runtime-report/v1",
+        "verdict": "PASS",
+        "ok": null,
+        "pass": 87,
+        "total": 87,
+        "steps": 7,
+        "screenshotsReported": 5,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "browser": "Microsoft Edge 157.0.4341.42",
+        "viewport": null,
+        "durationMs": 14861,
+        "checkedAt": null,
+        "token": null,
+        "topKeys": [
+          "schema",
+          "runDate",
+          "result",
+          "assertions",
+          "passed",
+          "edge",
+          "steps",
+          "screenshots",
+          "pageErrors",
+          "consoleErrors",
+          "assertionsDetail",
+          "durationMs"
+        ]
+      },
+      "pngFiles": 5,
+      "edgePngFiles": 5,
+      "pngNames": [
+        "edge-entry.png",
+        "edge-exam-q1.png",
+        "edge-exam-q16.png",
+        "edge-result-scored.png",
+        "edge-result.png"
+      ],
+      "derived": {
+        "questions": 19,
+        "selfCount": 4
+      }
+    }
+  ],
+  "parallel": [
+    {
+      "key": "v44F",
+      "dir": "v44-化学2024正式化",
+      "kind": "formalization",
+      "note": "D4 正式化并行窗（v2-split 样板；overallPass=true），不计入六科统计",
+      "exists": true,
+      "overallPass": true,
+      "gates": {
+        "A_externalMetaAndInstances": true,
+        "B_v1CompatSelftest": true,
+        "C_hb016SampleIntegrity": true
+      },
+      "result": null,
+      "schema": null,
+      "assertions": null,
+      "assertionsPassed": null,
+      "steps": null,
+      "screenshotsReported": null,
+      "pngFiles": 0,
+      "pngNames": [],
+      "durationMs": null,
+      "version": null,
+      "storageKey": null,
+      "v1Compat": {
+        "passed": 11,
+        "total": 11
+      },
+      "externalCounts": {
+        "ajvV37Errors": 0,
+        "ajvV39Errors": 0,
+        "ajvV40Errors": 0,
+        "pythonErrors": 0,
+        "pinFailures": 0,
+        "deepequalMismatchesV39": 0,
+        "deepequalMismatchesV40": 0,
+        "omittedSubQuestionCountsV39": 19,
+        "omittedSubQuestionCountsV40": 19
+      },
+      "parity": null,
+      "htmlBytes": null
+    },
+    {
+      "key": "v42Q10",
+      "dir": "v42-语文Q10口径对齐候选",
+      "kind": "candidate",
+      "note": "语文 Q10 multi-exact 口径 B 候选（用户 2027-01-02 裁定），108/108；不计入六科统计",
+      "exists": true,
+      "overallPass": null,
+      "gates": null,
+      "result": "PASS",
+      "schema": "p209/exam-verify-report/v1",
+      "assertions": 108,
+      "assertionsPassed": 108,
+      "steps": 8,
+      "screenshotsReported": 5,
+      "pngFiles": 5,
+      "pngNames": [
+        "edge-entry.png",
+        "edge-exam-q1.png",
+        "edge-exam-q10.png",
+        "edge-result.png",
+        "edge-retest-pass.png"
+      ],
+      "durationMs": 8453,
+      "version": "v42-yuwen2026-exam-v1-q10align-candidate",
+      "storageKey": "p209-v42-yuwen2026-exam-v1-q10align-candidate",
+      "v1Compat": null,
+      "externalCounts": null,
+      "parity": {
+        "result": "PASS",
+        "casesOk": true,
+        "casesTotal": 8,
+        "totals": {
+          "objectiveCount": 10,
+          "objectiveMax": 30,
+          "subjectiveMax": 120,
+          "autoScoreAllCorrect": 30,
+          "correctCount": 10
+        },
+        "model": {
+          "objectiveScore": 30,
+          "subjectiveScore": 120,
+          "objectiveCount": 10,
+          "subjectiveCount": 12
+        },
+        "formalGrader": "../../prototype/v2-split/源码/应试/判分.mjs",
+        "formalGraderSha256": "ee2e7c5ad6fbebc626f932425cd86bd120891f80920ce188f36e3b5cbddd90ab"
+      },
+      "htmlBytes": 279511
+    }
+  ]
+}
+```

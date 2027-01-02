@@ -1,0 +1,257 @@
+collect-verify-v2.mjs · P-209 第80棒 C 线只读复核
+BASE = E:/高中系统工程/学业工作台/盘点/项目体系/回执/P-209/隔离试跑
+生成时间(本机) = 2027-01-02T11:50:39.620Z（仅采集器运行时间，不写入任何被复核包）
+
+========================================================================================================
+■ v40-化学2024回炉复测闭环
+  -- 关键文件（字节 / sha256 前 16）--
+   index.html                         284510    B  7392cc4cd94c13fb    文档pin: sha✓ 字节✓
+   data/exam-model-v1.json            190043    B  ca3fff2442433c1b    文档pin: sha✓ 字节✓
+   scripts/build.mjs                  48992     B  dd45fab48cdbe16d  
+   scripts/verify.mjs                 45129     B  2a4bac74977ed031  
+   reports/build-report.json          1098      B  dce0ec1af1bbdf6a    文档pin: sha✓ 字节✓
+   reports/verify-report.json         25599     B  35595e1b4897136e    文档pin: sha✓ 字节✓
+   README.md                          21608     B  b4f0874deb9aacd5  
+   [MISS] SPEC.md
+  -- verify-report --
+   schema=p209/exam-runtime-report/v1
+   token=(无 token 字段)  verdict=PASS  pass/total=109/109
+   steps=10  报告内 screenshots=7  errors: page=0 console=0
+   time=2027-01-01
+   storageKey=(无)
+  -- reports/ 实测 PNG：7 张 (edge-entry.png, edge-exam-q1.png, edge-exam-q16.png, edge-result-reviewed.png, edge-result.png, edge-retest-q2-fail.png, edge-retest-q2-pass.png)
+  -- exam-model.exam --
+   id=HB-016-2024-chem  题量=19  总分=100  时长=75(durationMinutes)
+   客观=45分/15题  主观=55分/4题  自评题数selfScoreCount=(无)  storageKey=p209-v40-chem2024-exam-v1
+  -- build-report --  result=PASS builtAt=2027-01-01 assertions=? counts={"questions":19,"singleChoice":15,"freeResponse":4,"subQuestions":19,"images":325,"totalScore":100,"durationMinutes":75,"answerKey":"C,D,B,B,A,B,A,B,D,C,C,D,C,B,B"}
+  -- README 口径（首条引用块）--
+   H1: P-209 · v40 · 2024 湖北化学 HB-016 限时模考与回炉复测闭环（隔离样板）
+   口径: 第74棒（2027-01-01）· 只读消费 v37 冻结候选，在 v39 限时模考闭环之上补齐 **R2_RELEARN 回炉复测**：错题/未答单选可从结果页重做原题，逐次记录选择、正误与时间，答对记本地回炉通过，答错可继续复测；刷新后保持。**隔离样板，不升正式、不接正式链路、不部署、不打包。**
+  [OK] 题量/分值/时长/verify/截图 与任务期望全部一致
+
+========================================================================================================
+■ v41-生物2026限时模考闭环
+  -- 关键文件（字节 / sha256 前 16）--
+   index.html                         177715    B  44b5792cac46d0b4    文档pin: sha✓ 字节✓
+   data/exam-model-v1.json            77689     B  ffcf23918da0de20    文档pin: sha✓ 字节✓
+   scripts/build.mjs                  59838     B  872977a50667c759  
+   scripts/verify.mjs                 51964     B  cc09b043f4bda53f  
+   reports/build-report.json          1456      B  aea00ef9d6de98eb    文档pin: sha✓ 字节✓
+   reports/verify-report.json         28179     B  0c84bcdcd297f823    文档pin: sha✓ 字节✓
+   README.md                          24907     B  0fb89c5d0092ad32  
+   [MISS] SPEC.md
+  -- verify-report --
+   schema=p209/exam-runtime-report/v1
+   token=(无 token 字段)  verdict=PASS  pass/total=102/102
+   steps=10  报告内 screenshots=9  errors: page=0 console=0
+   time=2027-01-01
+   storageKey=(无)
+  -- reports/ 实测 PNG：9 张 (edge-entry.png, edge-exam-q1.png, edge-exam-q15.png, edge-exam-q19.png, edge-exam-q7.png, edge-result-reviewed.png, edge-result.png, edge-retest-q2-fail.png, edge-retest-q2-pass.png)
+  -- exam-model.exam --
+   id=HB-006-2026-bio  题量=22  总分=100  时长=75(durationMinutes)
+   客观=36分/18题  主观=64分/4题  自评题数selfScoreCount=(无)  storageKey=p209-v41-bio2026-exam-v1
+  -- build-report --  result=PASS builtAt=2027-01-01 assertions=? counts={"questions":22,"singleChoice":18,"freeResponse":4,"subQuestions":18,"images":8,"tables":3,"totalScore":100,"durationMinutes":75,"answerKey":"A,C,A,A,D,B,D,B,B,D,A,C,D,C,D,C,C,B"}
+  -- README 口径（首条引用块）--
+   H1: P-209 · v41 · 2026 湖北生物 HB-006 限时模考与回炉复测闭环（隔离样板）
+   口径: 第75棒（2027-01-01）· 以 `HB-006_2026年高考湖北卷生物真题试卷含详解.md` 为只读源文，把「限时模考 + 自动/自评判分 + 错因归档 + R2_RELEARN 回炉复测」推广到第二学科（生物）整卷：22 题（18 单选 + 4 非选择）、8 张原图、3 张 Markdown 表、75 分钟、100 分。**隔离样板，不升正式、不接正式链路、不部署、不打包。**
+  [OK] 题量/分值/时长/verify/截图 与任务期望全部一致
+
+========================================================================================================
+■ v42-语文2026限时模考闭环
+  -- 关键文件（字节 / sha256 前 16）--
+   index.html                         269541    B  2ecbc40adcb33a72    文档pin: sha— 字节—
+   data/exam-model-v1.json            90491     B  7ce42d68c42a4d8c    文档pin: sha— 字节—
+   scripts/build.mjs                  53239     B  e1765137cdc8176e  
+   scripts/verify.mjs                 45196     B  5182874ab39974dc  
+   reports/build-report.json          1793      B  b23add43b832b757    文档pin: sha— 字节—
+   reports/verify-report.json         23452     B  9f7cbe854d01edac    文档pin: sha— 字节—
+   README.md                          11957     B  c254e10d55608159  
+   [MISS] SPEC.md
+  -- verify-report --
+   schema=p209/exam-verify-report/v1
+   token=(无 token 字段)  verdict=PASS  pass/total=103/103
+   steps=8  报告内 screenshots=5  errors: 字段缺失（报告未记录 error 数组，不能视同 0）
+   time=2027-01-01T03:57:04.530Z
+   storageKey=p209-v42-yuwen2026-exam-v1
+  -- reports/ 实测 PNG：5 张 (edge-entry.png, edge-exam-q1.png, edge-exam-q10.png, edge-result.png, edge-retest-pass.png)
+  -- exam-model.exam --
+   id=HB-002-2026-yuwen  题量=22  总分=150  时长=150(durationMinutes)
+   客观=27分/9题  主观=123分/13题  自评题数selfScoreCount=(无)  storageKey=p209-v42-yuwen2026-exam-v1
+  -- build-report --  result=PASS builtAt=2027-01-01 assertions=? counts={"questions":22,"singleChoice":9,"freeResponse":13,"essay":1,"fill":1,"passages":5,"sections":7,"totalScore":150,"objectiveScore":27,"subjectiveScore":123,"durationMinutes":150,"answerKey":"C,D,A,D,C,A,D,D,B"}
+  -- README 口径（首条引用块）--
+   H1: P-209 · v42 语文 2026 限时模考与回炉复测闭环（隔离样板）
+   口径: 状态：隔离样板，**未升正式、未接正式链路、未部署、未打包**。唯一验收＝真实考试闭环：真实题源 → 限时作答 → 判分/自评 → 错因归档 → 回炉/次日变化。
+  [OK] 题量/分值/时长/verify/截图 与任务期望全部一致
+
+========================================================================================================
+■ v43-物理2026限时模考闭环
+  -- 关键文件（字节 / sha256 前 16）--
+   index.html                         1058378   B  2f8c2c3a1a38fdf2    文档pin: sha— 字节✓
+   data/exam-model-v1.json            66152     B  95a7d18806688a62    文档pin: sha— 字节✓
+   scripts/build.mjs                  77280     B  cd7e9b7ee8c85e8a  
+   scripts/verify.mjs                 89875     B  892bc1a1c74c042a  
+   reports/build-report.json          10026     B  b07731c9a0d928f9    文档pin: sha— 字节✓
+   reports/verify-report.json         81405     B  85a3bac0367053da    文档pin: sha— 字节✓
+   README.md                          17435     B  bc50de471635b760  
+   SPEC.md                            24781     B  f2430f6413f28593  
+  -- verify-report --
+   schema=p209/exam-verify-report/v1
+   token=(无 token 字段)  verdict=OK(true)  pass/total=220/220
+   steps=8  报告内 screenshots=5  errors: 字段缺失（报告未记录 error 数组，不能视同 0）
+   time=2027-01-02T09:34:08.916Z
+   storageKey=(无)
+  -- reports/ 实测 PNG：5 张 (edge-entry.png, edge-exam-q1.png, edge-exam-q4.png, edge-result.png, edge-retest-pass.png)
+  -- exam-model.exam --
+   id=HB-005-2026-wuli  题量=15  总分=100  时长=75(durationMinutes)
+   客观=40分/10题  主观=60分/5题  自评题数selfScoreCount=(无)  storageKey=p209-v43-wuli2026-exam-v1
+  -- build-report --  result=ok=true builtAt=2027-01-02 assertions=59 counts={"questions":15,"single":7,"multi":3,"freeResponse":5,"scoreTotal":100,"objectiveScore":40,"subjectiveScore":60,"durationMinutes":75,"figures":12,"figureFiles":12,"figureQuestions":11,"fignotes":9,"katexRendered":387}
+  -- README 口径（首条引用块）--
+   H1: v43 · 2026 湖北物理 HB-005 整卷限时模考 + 回炉复测闭环（P-209 第77棒 · 隔离样板）
+   口径: **验收只认真实考试闭环**：题源 → 限时作答 → 判分 / 自评 → 错因归档 → 回炉复测 → 次日变化。本包是本仓库第 3 个「整卷限时模考 + 回炉复测」闭环样板（v41 生物 → v42 语文 → v43 物理），也是第一个**选择题含多选部分分**、第一个**带图 + LaTeX 公式**、第一个**无阅读材料**的样板。
+  [OK] 题量/分值/时长/verify/截图 与任务期望全部一致
+
+========================================================================================================
+■ v44-数学2026限时模考闭环
+  -- 关键文件（字节 / sha256 前 16）--
+   index.html                         2421212   B  008e383a229bb17f    文档pin: sha✓ 字节✓
+   data/exam-model-v1.json            76623     B  b6692c9fcbce90ae    文档pin: sha✓ 字节✓
+   scripts/build.mjs                  89215     B  217f41aad3bdb412  
+   scripts/verify.mjs                 103259    B  08808707880fca72  
+   reports/build-report.json          13393     B  f00f6e9d6562d740    文档pin: sha✓ 字节✓
+   reports/verify-report.json         120543    B  74905f1e171f58a6    文档pin: sha✓ 字节✓
+   README.md                          14832     B  b9044894a28bbd17  
+   SPEC.md                            23160     B  f5a8e18121920258  
+  -- verify-report --
+   schema=p209/exam-verify-report/v1
+   token=(无 token 字段)  verdict=OK(true)  pass/total=218/218
+   steps=8  报告内 screenshots=6  errors: page=0 console=0
+   time=2027-01-02T10:40:35.021Z
+   storageKey=(无)
+  -- reports/ 实测 PNG：6 张 (edge-entry.png, edge-exam-q1.png, edge-exam-q15.png, edge-result.png, edge-retest-partial.png, edge-retest-pass.png)
+  -- exam-model.exam --
+   id=HB-001-2026-shuxue  题量=19  总分=150  时长=120(durationMinutes)
+   客观=58分/11题  主观=92分/5题  自评题数selfScoreCount=8  storageKey=p209-v44-shuxue2026-exam-v1
+  -- build-report --  result=ok=true builtAt=2027-01-02 assertions=103 counts={"questions":19,"single":8,"multi":3,"fill":3,"subjective":5,"choice":11,"selfScore":8,"scoreTotal":150,"objectiveScore":58,"subjectiveScore":92,"durationMinutes":120,"figures":1,"figureFiles":1,"figureQuestions":1,"fignotes":0,"katexRendered":1298,"katexErrors":0,"displayMath":0,"stemCharsMin":16,"stemCharsMax":406,"stemCharsMinQuestion":9,"stemCharsMaxQuestion":19}
+  -- README 口径（首条引用块）--
+   H1: v44 · 2026 湖北数学 HB-001 整卷限时模考 + 回炉复测闭环（P-209 第78棒 · 隔离样板）
+   口径: **一句话口径**：19 题 / **150 分** / **120 分钟**；8 单选 40 分 + 3 多选 18 分（全对 6、部分选对按 **6×选对个数÷正确项数**、错选 0）+ 3 填空 15 分 + 5 解答 77 分；**11 道选择题 58 分自动判分 + 8 道填空/解答 92 分整题自评**；回炉只收客观题（得分<题分），复测须满分。只写 `localStorage` 键 `p209-v44-shuxue2026-exam-v1`，不写 P-204。**隔离样板，未升正式、未接正式链路、未部署、未打包。**
+  [OK] 题量/分值/时长/verify/截图 与任务期望全部一致
+  [NOTE] subjectiveCount=5（解答题）；自评题数 selfScoreCount=8（3 填空+5 解答），任务口径 92(8)
+
+========================================================================================================
+■ v45-英语2026非听力限时模考闭环
+  -- 关键文件（字节 / sha256 前 16）--
+   index.html                         459532    B  d96e1b0c69f79ffb    文档pin: sha✓ 字节✓
+   data/exam-model-v1.json            105453    B  c4e352a54875416d    文档pin: sha✓ 字节✓
+   scripts/build.mjs                  80620     B  a482daabe93ce1b9  
+   scripts/verify.mjs                 69570     B  8666c42cafafa952  
+   reports/build-report.json          14832     B  11babb90bfbc1f30    文档pin: sha✓ 字节✓
+   reports/verify-report.json         9348      B  3a17df83af4fb389    文档pin: sha✓ 字节✓
+   README.md                          18376     B  bdf31e38a2ab60f7  
+   SPEC.md                            19417     B  2a5faef859fc19dd  
+  -- verify-report --
+   schema=p209/exam-verify-report/v1
+   token=P209_V45_YINGYU_EXAM_VERIFY  verdict=PASS  pass/total=93/93
+   steps=8  报告内 screenshots=6  errors: page=0 console=0
+   time=2027-01-02T11:22:53.297Z → 2027-01-02T11:23:14.941Z
+   storageKey=p209-v45-yingyu2026-exam-v1
+  -- reports/ 实测 PNG：6 张 (edge-after-reset.png, edge-entry.png, edge-exam-q44.png, edge-result.png, edge-retest-partial.png, edge-selfscore.png)
+  -- exam-model.exam --
+   id=HB-003-2026-yingyu  题量=47  总分=120  时长=100(durationMin)
+   客观=65分/35题  主观=55分/12题  自评题数selfScoreCount=(无)  storageKey=p209-v45-yingyu2026-exam-v1
+  -- build-report --  result=ok=true builtAt=2027-01-02 assertions=114 counts=
+  -- README 口径（首条引用块）--
+   H1: v45 · 2026 湖北英语 HB-003 非听力裁剪卷 限时模考 + 回炉复测闭环（P-209 第79棒 · 隔离样板）
+   口径: **一句话口径**：**非听力裁剪卷 · 不含听力 30 分 · 120 分 · 47 题 · 100 分钟（设定值 U-Time）· 回忆版 · 非官方全卷**。原卷 67 题 150 分里，听力 1—20 题（30 分）**无音频，整体裁掉（不造音频、不编题、不编答案）**；保留 **47 题 120 分**（题号沿用原卷 21—67）：阅读第一节 15×2.5=37.5 + 七选五 5×2.5=12.5 + 完形 15×1.0=15 + 语法填空 10×1.5=15 + 应用文 15 + 读后续写 25。**客观 35 题 65 分自动判分 + 主观 12 题 55 分整题自评**；回炉
+  [OK] 题量/分值/时长/verify/截图 与任务期望全部一致
+
+========================================================================================================
+■ v39-化学2024限时模考闭环  【前身（不计入六卡，计入七包 932/43）】
+  -- 关键文件（字节 / sha256 前 16）--
+   index.html                         276763    B  5def166a1577e0e8    文档pin: sha✓ 字节✓
+   data/exam-model-v1.json            189730    B  edd03083d3a9e453    文档pin: sha✓ 字节✓
+   scripts/build.mjs                  41167     B  b600d72bc59d8eda  
+   scripts/verify.mjs                 31449     B  684f3e342d421eba  
+   reports/build-report.json          1030      B  6634a93d018cff4f    文档pin: sha✓ 字节✓
+   reports/verify-report.json         16863     B  68250fd532cc9518    文档pin: sha✓ 字节✓
+   README.md                          18606     B  fd305da5c3e1739d  
+   [MISS] SPEC.md
+  -- verify-report --
+   schema=p209/exam-runtime-report/v1
+   token=(无 token 字段)  verdict=PASS  pass/total=87/87
+   steps=7  报告内 screenshots=5  errors: page=0 console=0
+   time=2027-01-01
+   storageKey=(无)
+  -- reports/ 实测 PNG：5 张 (edge-entry.png, edge-exam-q1.png, edge-exam-q16.png, edge-result-scored.png, edge-result.png)
+  -- exam-model.exam --
+   id=HB-016-2024-chem  题量=19  总分=100  时长=75(durationMinutes)
+   客观=45分/15题  主观=55分/4题  自评题数selfScoreCount=(无)  storageKey=p209-v39-chem2024-exam-v1
+  -- build-report --  result=PASS builtAt=2027-01-01 assertions=? counts={"questions":19,"singleChoice":15,"freeResponse":4,"subQuestions":19,"images":325,"totalScore":100,"durationMinutes":75,"answerKey":"C,D,B,B,A,B,A,B,D,C,C,D,C,B,B"}
+  -- README 口径（首条引用块）--
+   H1: P-209 · v39 · 2024 湖北化学 HB-016 限时模考闭环（隔离样板）
+   口径: 第73棒（2027-01-01）· 只读消费 v37 冻结候选，产出**可真实操作的离线限时模考闭环**：入口 → 75 分钟倒计时作答 → 交卷确认 → 单选自动判分 + 简答对照参考答案整题自评 → 错因归档 → 本地次日回炉清单（R2_RELEARN）→ 刷新恢复 → 重新作答。**隔离样板，不升正式、不接正式链路、不部署、不打包。**
+
+========================================================================================================
+■ v42-语文Q10口径对齐候选  【Q10 口径 B 候选（108/108，单列不计入）】
+  -- 关键文件（字节 / sha256 前 16）--
+   index.html                         279511    B  4b2243b97ef15c8e    文档pin: sha— 字节—
+   data/exam-model-v1.json            95014     B  8f0a8df694763ee5    文档pin: sha— 字节—
+   scripts/build.mjs                  62709     B  03dd8a56a0833d0e  
+   scripts/verify.mjs                 50716     B  b25adcea342e339b  
+   reports/build-report.json          3062      B  887c69af181f1118    文档pin: sha— 字节—
+   reports/verify-report.json         32487     B  2c81723a20ad346f    文档pin: sha— 字节—
+   README.md                          17861     B  ee5ba8255fc062f2  
+   [MISS] SPEC.md
+  -- verify-report --
+   schema=p209/exam-verify-report/v1
+   token=(无 token 字段)  verdict=PASS  pass/total=108/108
+   steps=8  报告内 screenshots=5  errors: 字段缺失（报告未记录 error 数组，不能视同 0）
+   time=2027-01-02T09:41:53.567Z
+   storageKey=p209-v42-yuwen2026-exam-v1-q10align-candidate
+  -- reports/ 实测 PNG：5 张 (edge-entry.png, edge-exam-q1.png, edge-exam-q10.png, edge-result.png, edge-retest-pass.png)
+  -- exam-model.exam --
+   id=HB-002-2026-yuwen  题量=22  总分=150  时长=150(durationMinutes)
+   客观=30分/10题  主观=120分/12题  自评题数selfScoreCount=(无)  storageKey=p209-v42-yuwen2026-exam-v1-q10align-candidate
+  -- build-report --  result=PASS builtAt=2027-01-01 assertions=? counts={"questions":22,"singleChoice":9,"multiExact":1,"objectiveAuto":10,"freeResponse":12,"essay":1,"fill":1,"passages":5,"sections":7,"totalScore":150,"objectiveScore":30,"subjectiveScore":120,"rawBankObjectiveScore":27,"rawBankSubjectiveScore":123,"durationMinutes":150,"answerKey":"C,D,A,D,C,A,D,D,B","multiAnswerKey":"BEH"}
+  -- README 口径（首条引用块）--
+   H1: P-209 · v42 语文 2026 限时模考与回炉复测闭环（隔离样板）
+   口径: 状态：隔离样板，**未升正式、未接正式链路、未部署、未打包**。唯一验收＝真实考试闭环：真实题源 → 限时作答 → 判分/自评 → 错因归档 → 回炉/次日变化。
+
+========================================================================================================
+■ v44-化学2024正式化  【正式样板 D4：不计入隔离六卡/七包合计】
+  suite=P209_V44_VERIFY  overallPass=true
+  gates={"A_externalMetaAndInstances":true,"B_v1CompatSelftest":true,"C_hb016SampleIntegrity":true}
+  external.overallPass=true  gates={"ajvMetaSchema":true,"ajvV37Instance":true,"ajvV39Instance":true,"ajvV40Instance":true,"pythonMetaAndInstances":true,"examDeepEqualV37":true,"artifactPins":true}
+  external.counts={"ajvV37Errors":0,"ajvV39Errors":0,"ajvV40Errors":0,"pythonErrors":0,"pinFailures":0,"deepequalMismatchesV39":0,"deepequalMismatchesV40":0,"omittedSubQuestionCountsV39":19,"omittedSubQuestionCountsV40":19}
+  v1CompatSelftest=11/11 failed=0
+  hb016Sample={"sampleDir":"samples/hb-016-2024-chem","manifestSha256":"5c6a2cce9a454c736541d0bf12c240a5dc455900e42e09cdb3fa4a1211432038","allArtifactsIntact":true,"artifactCount":6}
+  scope=仅候选目录 v44 与本报告；未改 v36/v37/v38/v39/v40 及任何正式源/状态/回执/缺口账/接力入口；无 git、无部署、无打包。
+  reports/ PNG=0（正式样板无截图要求；node_modules/vendor 不计入）
+  [存在] README.md (19349 B)
+  [存在] package.json (588 B)
+  [存在] schema/exam-model-v1.schema.json (10982 B)
+  [存在] schema/question-sample-v2.schema.json (21751 B)
+  [存在] reports/v1-compat-selftest.json (2439 B)
+  [存在] samples/hb-016-2024-chem/manifest.json (10011 B)
+
+========================================================================================================
+■ 合计核对
+  六科隔离卡（v40-v45）：题量 144（期望 144）；断言 845（期望 845）；reports PNG 38（期望 38 = 7+9+5+5+6+6）
+  七包（+v39 前身）：断言 932（期望 932 = 845+87）；截图 43（期望 43 = 38+5）
+  对照：旧 v45 总览「六主包 v39-v44」= 断言 839、截图 37（5+7+9+5+5+6），加英语 v45 后为 932/43；「六主包」是七包口径的旧命名，不等于六科卡 845/38。
+  注：Q10 候选 108/108 与正式样板均不计入上述合计；Q10 候选自带 5 张 PNG。
+
+========================================================================================================
+■ 关键路径状态（只读）
+  v46 目录存在；文件 1 个：
+    - SPEC.md (11899 B)
+  隔离盘点/ 顶层：
+    - [D] v45-六科整卷限时模考闭环总览-20270102
+  状态/P-209.json: updatedAt=2027-01-02T19:26:22+08:00
+    updatedBy=P-209 第79棒（2027-01-02 v45 英语 2026 HB-003 非听力裁剪卷限时模考闭环隔离样板 93/93 + 六科整卷闭环隔离总览；4 子智能体并行只写草案，主对话集成首跑即全绿）；上一：第78棒 v44 数学2026
+    lastReceipt=回执/P-209/20270102-应试专项冲刺-英语2026非听力限时模考闭环与六科总览.md
+    nextAction=【第79棒 v45 英语 2026 HB-003 非听力裁剪卷 已交付 2027-01-02（第六科隔离样板）+ 六科整卷闭环隔离总览】用户口径：无音频的听力内容不处理。英语：原卷 67 题 150 分裁听力 1—20 题 30 分（全库无 mp3，4 png 为二维码）→ 47 题 120 分（题号沿用 21—67）：阅读 15×2.5=37.5 + 七选五 5×2.5=12.5 + 完形 15×1.0=15（自动 35 题 65 分...
+  接力入口「本次下一棒」: 【第79棒 v45 英语 2026 HB-003 非听力裁剪卷 已交付 2027-01-02（第六科隔离样板）+ 六科整卷闭环隔离总览】用户口径：无音频的听力内容不处理。英语非听力裁剪卷 47 题 / 120 分 / 100 分钟（设定值 U-Time）：阅读 15×2.5 + 七选五 5×2.5 + 完形 15×1.0（自动 35 题 65 分）+ 语法填空 10×1.5 + 应用文 15 + 读后续写 25（自评 12 题 55 分）；不含听力 30 分、回忆版、非官方全卷、题号沿用 21—67；7 材料随题内...
+  缺口账「第X轮」标题匹配 43 个；末段：## 2027-01-02 后续接力更新（第五十四轮：2026 英语 HB-003 非听力裁剪卷限时模考闭环隔离样板 v45 93/93 + 六科整卷闭环总览；不回改上文）
+
+采集结束（只读，未复跑 verify/build，未修改任何文件）。

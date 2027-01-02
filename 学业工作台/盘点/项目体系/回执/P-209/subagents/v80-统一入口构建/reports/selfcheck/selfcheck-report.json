@@ -1,0 +1,231 @@
+{
+  "generatedBy": "scripts/edge-selfcheck.mjs",
+  "edgeVersion": "Edg/157.0.4341.42",
+  "viewport": {
+    "width": 1280,
+    "height": 980
+  },
+  "htmlPath": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\subagents\\v80-统一入口构建\\dist\\index.html",
+  "checks": {
+    "titleHasEntry": true,
+    "cardCount6": true,
+    "linkCount6": true,
+    "ruleCountAtLeast7": true,
+    "gateCountAtLeast7": true,
+    "allCardsVisible": true,
+    "allVerifyLines": true,
+    "dataAttrsConsistent": true,
+    "noForbiddenText": true,
+    "noImages": true,
+    "noFigures": true,
+    "noKatex": true,
+    "noExternalResources": true,
+    "noPageOrConsoleErrors": true,
+    "allRequiredSubstrings": true,
+    "allHrefTargetsMatchManifest": true
+  },
+  "missingSubstrings": [],
+  "forbidden": {
+    "http": false,
+    "undefined": false,
+    "NaN": false,
+    "objectObject": false
+  },
+  "counts": {
+    "cards": 6,
+    "links": 6,
+    "rules": 8,
+    "gates": 7,
+    "images": 0,
+    "figures": 0,
+    "katex": 0,
+    "externalResources": 0,
+    "resources": 0
+  },
+  "rules": [
+    "U-Time-shuxue",
+    "U-Time-yingyu",
+    "U-Multi",
+    "U-Bio16",
+    "U-Fill-Writing",
+    "U-Vis",
+    "U-Listen",
+    "YU-Q10"
+  ],
+  "cards": [
+    {
+      "subject": "chem",
+      "pkg": "v40-化学2024回炉复测闭环",
+      "token": "report-sha256:35595e1b4897136e",
+      "pass": "109",
+      "total": "109",
+      "visible": true,
+      "verify": "verify PASS 109/109",
+      "title": "化学 · 2024 HB-016",
+      "href": "../v40-化学2024回炉复测闭环/index.html"
+    },
+    {
+      "subject": "bio",
+      "pkg": "v41-生物2026限时模考闭环",
+      "token": "report-sha256:0c84bcdcd297f823",
+      "pass": "102",
+      "total": "102",
+      "visible": true,
+      "verify": "verify PASS 102/102",
+      "title": "生物 · 2026 HB-006",
+      "href": "../v41-生物2026限时模考闭环/index.html"
+    },
+    {
+      "subject": "yuwen",
+      "pkg": "v42-语文2026限时模考闭环",
+      "token": "report-sha256:9f7cbe854d01edac",
+      "pass": "103",
+      "total": "103",
+      "visible": true,
+      "verify": "verify PASS 103/103",
+      "title": "语文 · 2026 HB-002",
+      "href": "../v42-语文2026限时模考闭环/index.html"
+    },
+    {
+      "subject": "wuli",
+      "pkg": "v43-物理2026限时模考闭环",
+      "token": "report-sha256:85a3bac0367053da",
+      "pass": "220",
+      "total": "220",
+      "visible": true,
+      "verify": "verify PASS 220/220",
+      "title": "物理 · 2026 HB-005",
+      "href": "../v43-物理2026限时模考闭环/index.html"
+    },
+    {
+      "subject": "shuxue",
+      "pkg": "v44-数学2026限时模考闭环",
+      "token": "report-sha256:74905f1e171f58a6",
+      "pass": "218",
+      "total": "218",
+      "visible": true,
+      "verify": "verify PASS 218/218",
+      "title": "数学 · 2026 HB-001",
+      "href": "../v44-数学2026限时模考闭环/index.html"
+    },
+    {
+      "subject": "yingyu",
+      "pkg": "v45-英语2026非听力限时模考闭环",
+      "token": "P209_V45_YINGYU_EXAM_VERIFY",
+      "pass": "93",
+      "total": "93",
+      "visible": true,
+      "verify": "verify PASS 93/93",
+      "title": "英语 · 2026 HB-003",
+      "href": "../v45-英语2026非听力限时模考闭环/index.html"
+    }
+  ],
+  "links": [
+    {
+      "href": "../v40-化学2024回炉复测闭环/index.html",
+      "pkg": "v40-化学2024回炉复测闭环",
+      "subject": "chem",
+      "text": "进入模考 →"
+    },
+    {
+      "href": "../v41-生物2026限时模考闭环/index.html",
+      "pkg": "v41-生物2026限时模考闭环",
+      "subject": "bio",
+      "text": "进入模考 →"
+    },
+    {
+      "href": "../v42-语文2026限时模考闭环/index.html",
+      "pkg": "v42-语文2026限时模考闭环",
+      "subject": "yuwen",
+      "text": "进入模考 →"
+    },
+    {
+      "href": "../v43-物理2026限时模考闭环/index.html",
+      "pkg": "v43-物理2026限时模考闭环",
+      "subject": "wuli",
+      "text": "进入模考 →"
+    },
+    {
+      "href": "../v44-数学2026限时模考闭环/index.html",
+      "pkg": "v44-数学2026限时模考闭环",
+      "subject": "shuxue",
+      "text": "进入模考 →"
+    },
+    {
+      "href": "../v45-英语2026非听力限时模考闭环/index.html",
+      "pkg": "v45-英语2026非听力限时模考闭环",
+      "subject": "yingyu",
+      "text": "进入模考 →"
+    }
+  ],
+  "linkChecks": [
+    {
+      "key": "chem",
+      "href": "../v40-化学2024回炉复测闭环/index.html",
+      "resolved": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v40-化学2024回炉复测闭环\\index.html",
+      "exists": true,
+      "bytesMatch": true,
+      "shaMatch": true,
+      "manifestBytes": 284510,
+      "actualBytes": 284510
+    },
+    {
+      "key": "bio",
+      "href": "../v41-生物2026限时模考闭环/index.html",
+      "resolved": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v41-生物2026限时模考闭环\\index.html",
+      "exists": true,
+      "bytesMatch": true,
+      "shaMatch": true,
+      "manifestBytes": 177715,
+      "actualBytes": 177715
+    },
+    {
+      "key": "yuwen",
+      "href": "../v42-语文2026限时模考闭环/index.html",
+      "resolved": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v42-语文2026限时模考闭环\\index.html",
+      "exists": true,
+      "bytesMatch": true,
+      "shaMatch": true,
+      "manifestBytes": 269541,
+      "actualBytes": 269541
+    },
+    {
+      "key": "wuli",
+      "href": "../v43-物理2026限时模考闭环/index.html",
+      "resolved": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v43-物理2026限时模考闭环\\index.html",
+      "exists": true,
+      "bytesMatch": true,
+      "shaMatch": true,
+      "manifestBytes": 1058378,
+      "actualBytes": 1058378
+    },
+    {
+      "key": "shuxue",
+      "href": "../v44-数学2026限时模考闭环/index.html",
+      "resolved": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v44-数学2026限时模考闭环\\index.html",
+      "exists": true,
+      "bytesMatch": true,
+      "shaMatch": true,
+      "manifestBytes": 2421212,
+      "actualBytes": 2421212
+    },
+    {
+      "key": "yingyu",
+      "href": "../v45-英语2026非听力限时模考闭环/index.html",
+      "resolved": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v45-英语2026非听力限时模考闭环\\index.html",
+      "exists": true,
+      "bytesMatch": true,
+      "shaMatch": true,
+      "manifestBytes": 459532,
+      "actualBytes": 459532
+    }
+  ],
+  "pageErrors": [],
+  "faviconNoise": [],
+  "screenshots": [
+    "reports/selfcheck/edge-entry.png",
+    "reports/selfcheck/edge-entry-cards.png"
+  ],
+  "bodyTextLength": 7623,
+  "scrollHeight": 3430
+}

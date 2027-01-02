@@ -27,7 +27,7 @@
     pulse: null, phens: [], phenEls: {}, nbHost: null, resSeen: '', el: null, canvas: null, ctx: null, ro: null, keysBound: false,
     refsOpen: false, refsTab: 'auto', refsQuery: '', focus: true, pane: null,
     drawerDefs: [], drawerStyle: null, drawerCur: { left: 0, mid: 0, right: 0 }, drawerTarget: { left: 0, mid: 0, right: 0 }, hoverDrawer: null,
-    demo: null, demoPrevReaction: null
+    demo: null, demoPrevReaction: null, annOpen: true, annTab: 'step'
   };
   function $(id) { return root.document.getElementById(id); }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -185,7 +185,15 @@
             '<div class="lbw-demo-h"><b>▶ 标准流程演示</b><span id="lbwDemoProg"></span></div>' +
             '<div class="lbw-demo-now" id="lbwDemoNow"></div>' +
             '<div class="lbw-demo-prog"><i id="lbwDemoFill"></i></div>' +
-            '<div class="lbw-demo-btns"><button type="button" id="lbwDemoPause" data-lbw="demo-pause">暂停</button><button type="button" data-lbw="demo-exit">退出演示</button></div>' +
+            '<div class="lbw-demo-btns"><button type="button" id="lbwDemoPause" data-lbw="demo-pause">暂停</button><button type="button" id="lbwDemoAnn" data-lbw="ann-toggle">批注：开</button><button type="button" data-lbw="demo-exit">退出演示</button></div>' +
+          '</div>' +
+          '<div class="lbw-ann" id="lbwAnn" hidden>' +
+            '<div class="lbw-ann-h">' +
+              '<div class="lbw-ann-tabs"><button type="button" data-lbw="ann-tab" data-tab="step" class="on">本步批注</button><button type="button" data-lbw="ann-tab" data-tab="overview">实验总览</button></div>' +
+              '<span class="lbw-ann-prog" id="lbwAnnProg"></span>' +
+              '<button type="button" class="lbw-ann-fold" data-lbw="ann-toggle" aria-label="收起实验批注">收起</button>' +
+            '</div>' +
+            '<div class="lbw-ann-body" id="lbwAnnBody"></div>' +
           '</div>' +
           '<div class="lbw-ftools" id="lbwFTools">' +
             '<button type="button" data-lbw="focus-redo">↺ 重新开始</button>' +
@@ -200,6 +208,7 @@
               '<li><b>选实验：</b>左栏「实验卡」切换本工位承接的不同实验，每个实验独立保存进度。</li>' +
               '<li><b>沉浸实验态：</b>进入实验台默认全屏展开 3D 台面并正对实验台；右侧工具条按需展开「实验 / 步骤 / 物件」，点「知识」看真实资料，点「记录」写记录本。抽屉与浮层为半透明玻璃样式，透出台面与背景。顶部「标准布局」可切回三栏常显布局。</li>' +
               '<li><b>标准流程演示：</b>点「▶ 标准流程演示」或实验卡每条实验右侧的 ▶，系统会在独立演示台面上从头播放本实验的标准操作、现象与结论，不覆盖你自己的进度；演示条可暂停、继续或退出，退出后回到你自己的台面继续做。</li>' +
+              '<li><b>实验批注：</b>演示时右侧显示半透明实验批注卡，随演示步骤自动切换。每步列出「注意 / 考点 / 术语 / 规范答题 / 计算」，点「实验总览」看本实验高频考点、术语速查、计算公式和答题模板；演示条「批注：开」可随时收起或展开。批注只作演示讲解，不写入记录本。</li>' +
               '<li><b>视角：</b>沉浸态左上角「视角控制」可一键正对、俯视、左视、右视与放大缩小，切换带平滑过渡；空白处拖动可自由旋转，滚轮缩放，双击空白处或「最佳视角」回到正对实验台。</li>' +
               '<li><b>台柜抽屉：</b>台面下方的三只抽屉是真实可开合的储物抽屉（不再是假面板）：鼠标悬浮会提示抽屉名称与内置物品，点击抽屉面板滑出，再点推回；抽屉里放有试管、玻璃棒、烧杯、滴管、滤纸、药匙、砝码、导线、载玻片等实物模型。</li>' +
               '<li><b>直接拖：</b>按住台面上可移动的物件拖动摆放；拖到另一件上方时目标亮起暖金命中环、源物件倾斜并显示“松手·动作”，松手即执行操作（试剂瓶→烧杯/试管、玻璃棒→烧杯、电极→烧杯、装片→显微镜、吸水纸→显微镜、称量纸→烧杯、钩码→弹簧架、培养皿→培养箱/灭菌锅、烧杯→量热器、锥形瓶→滴定台、滴瓶→锥形瓶/试管/研钵、玻璃棒→研钵/滤纸条、滤纸条→烧杯、试管→水浴锅）。拖错目标物件会弹回原位，拖到空白桌面可重新摆放。</li>' +
@@ -268,6 +277,8 @@
     else if (cmd === 'demo') startDemo(V.task);
     else if (cmd === 'demo-pause') toggleDemoPause();
     else if (cmd === 'demo-exit') stopDemo();
+    else if (cmd === 'ann-toggle') { if (V.demo) { V.annOpen = !V.annOpen; syncDemoUi(); } }
+    else if (cmd === 'ann-tab') { if (V.demo) { V.annTab = b.getAttribute('data-tab') === 'overview' ? 'overview' : 'step'; syncAnnUi(); } }
     else if (cmd === 'view') handleViewCommand(b.getAttribute('data-view'));
     else if (cmd === 'tidy') tidyBench();
     else if (cmd === 'home') { var hu = b.getAttribute('data-uid'), ho = hu ? findObj(V.S, hu) : null; if (ho && !ho.fixed) { K.home(ho); toast('已把「' + (ho.label || ho.model) + '」放回原位。', ''); postChange(); } }
@@ -1111,7 +1122,7 @@
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
     try { ctx.save(); V.task.inset(ctx, cv.width, cv.height, V.S); ctx.restore(); } catch (e) { ctx.restore(); }
   }
-  function updateAll() { renderTasks(); renderNote(); renderHint(); renderSteps(); renderSel(); renderReads(); renderResult(); renderPhens(); updateInset(); updateNbCount(); }
+  function updateAll() { renderTasks(); renderNote(); renderHint(); renderSteps(); renderSel(); renderReads(); renderResult(); renderPhens(); updateInset(); updateNbCount(); syncAnnUi(); }
   function renderPhens() {
     var box = $('lbwPhen'); if (!box) { V.phens = phenomenonList(); return; }
     var list = phenomenonList(), keep = {};
@@ -1310,18 +1321,86 @@
   function demoObjectLabel(uid) { var o = findObj(V.S, uid); return o ? (o.label || o.model) : uid; }
   function demoResOk(res) { if (!res) return false; if (res.handled === false) return false; if (res.tone === 'warn' || res.tone === 'bad') return false; return true; }
   function demoPlayingNow() { return !!(V.demo && V.demo.playing && !V.demo.done && !V.demo.failed); }
+  function annApi() { return root.LabBenchAnnotations || null; }
+  function annStepIndex() {
+    if (!V.task || !V.S) return 0;
+    var steps = V.task.steps || [], i;
+    for (i = 0; i < steps.length; i++) { if (!call(steps[i].done, null, [V.S], false)) break; }
+    if (i >= steps.length) i = Math.max(0, steps.length - 1);
+    return i;
+  }
+  function annSec(k, v, tone) {
+    if (!v) return '';
+    return '<div class="lbw-ann-sec ' + (tone || '') + '"><div class="lbw-ann-k">' + k + '</div><div class="lbw-ann-v">' + v + '</div></div>';
+  }
+  function annList(arr) {
+    if (!arr || !arr.length) return '';
+    return '<ul class="lbw-ann-list">' + arr.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+  }
+  function annTerms(arr) {
+    if (!arr || !arr.length) return '';
+    return '<div class="lbw-ann-terms">' + arr.map(function (t) { return '<div><b>' + esc(t[0]) + '</b><span>' + esc(t[1]) + '</span></div>'; }).join('') + '</div>';
+  }
+  function syncAnnUi() {
+    var el = $('lbwAnn'); if (!el) return;
+    var btn = $('lbwDemoAnn');
+    if (btn) { btn.textContent = '批注：' + (V.annOpen ? '开' : '关'); btn.classList.toggle('on', !!V.annOpen); }
+    var on = !!(V.demo && V.annOpen);
+    el.hidden = !on; el.classList.toggle('on', on);
+    if (V.el) V.el.classList.toggle('ann-on', on);
+    if (!on) return;
+    var A = annApi(), id = V.task ? V.task.id : (V.demo ? V.demo.taskId : null);
+    var steps = (V.task && V.task.steps) || [], idx = annStepIndex(), tab = V.annTab === 'overview' ? 'overview' : 'step';
+    var prog = $('lbwAnnProg');
+    if (prog) prog.textContent = '第 ' + (idx + 1) + ' / ' + Math.max(1, steps.length) + ' 步';
+    var tabs = el.querySelectorAll('[data-lbw="ann-tab"]');
+    for (var t = 0; t < tabs.length; t++) tabs[t].classList.toggle('on', tabs[t].getAttribute('data-tab') === tab);
+    var body = $('lbwAnnBody'); if (!body) return;
+    var ov = A && A.overview ? A.overview(id) : null;
+    if (!ov) { body.innerHTML = '<div class="lbw-ann-empty">本实验暂无实验批注数据。</div>'; return; }
+    var h = '';
+    if (tab === 'step') {
+      var an = A.step ? A.step(id, idx) : null;
+      if (!an) { body.innerHTML = '<div class="lbw-ann-empty">本实验暂无实验批注数据。</div>'; return; }
+      var st = steps[idx];
+      h += '<div class="lbw-ann-step-t"><i>' + (idx + 1) + '</i><span>' + esc(st ? st.text : '') + '</span></div>';
+      h += annSec('注意', esc(an.notice), 'warn');
+      h += annSec('考点', esc(an.exam), 'exam');
+      h += annSec('术语', esc(an.term), 'term');
+      h += annSec('规范答题', esc(an.answer), 'ans');
+      h += annSec('计算', esc(an.calc), 'calc');
+      if (h.indexOf('lbw-ann-sec') < 0) h += '<div class="lbw-ann-empty">本步暂无批注。</div>';
+    } else {
+      h += '<div class="lbw-ann-core"><span class="lbw-ann-subj">' + esc(ov.subject) + '</span>' + esc(ov.core) + '</div>';
+      h += annSec('高频考点', annList(ov.examPoints), 'exam');
+      h += annSec('术语速查', annTerms(ov.terms), 'term');
+      h += annSec('计算与定量关系', annList(ov.calcs), 'calc');
+      h += annSec('规范答题表述', annList(ov.answers), 'ans');
+    }
+    body.innerHTML = h;
+    body.scrollTop = 0;
+  }
+  function annState() {
+    var A = annApi(), id = V.task ? V.task.id : null, steps = (V.task && V.task.steps) || [];
+    var idx = V.task && V.S ? annStepIndex() : 0;
+    var an = A && id ? A.step(id, idx) : null, ov = A && id ? A.overview(id) : null;
+    return { available: !!ov, open: !!V.annOpen, visible: !!(V.demo && V.annOpen), tab: V.annTab, step: idx + 1, total: steps.length, taskId: id, has: !!(an && an.has), subject: ov ? ov.subject : '' };
+  }
   function syncDemoUi() {
     var el = $('lbwDemo'); if (!el) return;
-    if (!V.demo) { el.hidden = true; el.classList.remove('on'); return; }
+    if (!V.demo) { el.hidden = true; el.classList.remove('on'); syncAnnUi(); return; }
     var D = V.demo, total = 0, done = 0;
     for (var i = 0; i < D.plan.length; i++) { if (D.plan[i].k === 'wait') continue; total++; if (i < D.i) done++; }
     if (done > total) done = total;
     el.hidden = false; el.classList.add('on');
     var prog = $('lbwDemoProg'), now = $('lbwDemoNow'), fill = $('lbwDemoFill'), pb = $('lbwDemoPause');
-    if (prog) prog.textContent = D.done ? ('完成 · ' + total + ' 步') : (D.failed ? '已中止' : ('第 ' + Math.min(total, done + 1) + ' / ' + total + ' 步'));
+    var stepTotal = (V.task && V.task.steps) ? V.task.steps.length : 0;
+    var stepCur = stepTotal ? Math.min(stepTotal, annStepIndex() + 1) : Math.min(total, done + 1);
+    if (prog) prog.textContent = D.done ? ('完成 · ' + (stepTotal || total) + ' 步') : (D.failed ? '已中止' : ('第 ' + stepCur + ' / ' + (stepTotal || total) + ' 步'));
     if (now) now.textContent = D.lastText || '';
     if (fill) fill.style.width = (total ? Math.round((D.done ? total : done) / total * 100) : 0) + '%';
     if (pb) { pb.textContent = D.done ? '已完成' : (D.playing ? '暂停' : '继续'); pb.disabled = !!(D.done || D.failed); }
+    syncAnnUi();
   }
   function demoPrepareStep(extraDelay) {
     var D = V.demo; if (!D) return;
@@ -1421,6 +1500,7 @@
     V.demo = null;
     if (V.el) V.el.classList.remove('demo-on');
     var el = $('lbwDemo'); if (el) { el.hidden = true; el.classList.remove('on'); }
+    syncAnnUi();
     if (V.api && V.api.memory) {
       if (V.demoPrevReaction === undefined) { try { delete V.api.memory.lastReaction; } catch (e0) { } }
       else if (V.demoPrevReaction !== null) V.api.memory.lastReaction = V.demoPrevReaction;
@@ -1444,6 +1524,7 @@
     if (V.focus) { V.pane = null; syncFocusUi(); applyPreset('front', false); }
     V.S = freshState(def);
     V.sel = null; V.pulse = null; V.phens = []; V.resSeen = ''; setLast('', '');
+    V.annOpen = true; V.annTab = 'step';
     V.demo = { taskId: def.id, plan: plan, i: 0, phase: 0, gap: opts && opts.gap != null ? Math.max(10, opts.gap) : 650, waitScale: opts && opts.waitScale > 0 ? opts.waitScale : 1, playing: true, nextAt: 0, done: false, failed: null, recorded: null, lastText: '标准实验流程演示准备中…' };
     if (V.el) V.el.classList.add('demo-on');
     postChange();
@@ -1635,7 +1716,8 @@
         result: V.task && V.S ? call(V.task.result, V.task, [V.S], null) : null,
         drawers: V.drawerDefs ? V.drawerDefs.map(function (d) { return { id: d.id, label: d.label, contents: d.contents.slice(), open: (V.drawerTarget[d.id] || 0) > 0.5, cur: +(V.drawerCur[d.id] || 0).toFixed(3) }; }) : [],
         hoverDrawer: V.hoverDrawer || null,
-        demo: V.demo ? { taskId: V.demo.taskId, i: V.demo.i, total: V.demo.plan.length, playing: V.demo.playing, done: V.demo.done, failed: V.demo.failed, text: V.demo.lastText, recorded: !!V.demo.recorded } : null,
+        demo: V.demo ? { taskId: V.demo.taskId, i: V.demo.i, total: V.demo.plan.length, playing: V.demo.playing, done: V.demo.done, failed: V.demo.failed, text: V.demo.lastText, recorded: !!V.demo.recorded, step: annStepIndex() + 1 } : null,
+        ann: annState(),
         view: { name: V.viewName, yaw: +V.yaw.toFixed(3), pitch: +V.pitch.toFixed(3), zoom: +V.zoom.toFixed(3), anim: !!V.viewAnim, presets: Object.keys(VIEW_PRESETS), focus: !!V.focus },
         geom: { w: V.cssW, h: V.cssH, cam: V.cam ? { x: +V.cam.x.toFixed(3), y: +V.cam.y.toFixed(3), z: +V.cam.z.toFixed(3) } : null, items: V.items.length, subjects: V.envKey || V.envSub, envKey: V.envKey, envItems: V.env.length, bg: V.scene ? V.scene.bg : null, pose: V.pose ? { src: V.pose.src, dst: V.pose.dst, verb: V.pose.verb, deg: V.pose.deg, rx: +V.pose.rx.toFixed(1), rz: +V.pose.rz.toFixed(1) } : null, phenomena: V.phens.map(function (p) { return p.uid + ':' + p.text; }), pulse: V.pulse && (Date.now() - V.pulse.t0 < 800) ? V.pulse.uid : null },
         lastReaction: V.api && V.api.memory ? V.api.memory.lastReaction || null : null,

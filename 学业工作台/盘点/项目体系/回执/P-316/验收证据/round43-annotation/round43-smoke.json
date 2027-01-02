@@ -1,0 +1,283 @@
+{
+  "time": "2027-01-02T12:05:24.335Z",
+  "checks": {
+    "页面启动并可进入全真实验室": {
+      "pass": true,
+      "detail": "true"
+    },
+    "批注数据层已在真实页面加载：45 配方 / 288 步 / 化学28·生物9·物理8": {
+      "pass": true,
+      "detail": "{\"ok\":true,\"version\":\"1.0.0\",\"ids\":45,\"steps\":288,\"subs\":{\"化学\":28,\"生物\":9,\"物理\":8}}"
+    },
+    "未开始演示：批注卡隐藏且不可见，批注开关按钮为“批注：开”": {
+      "pass": true,
+      "detail": "{\"ann\":{\"available\":true,\"open\":true,\"visible\":false,\"tab\":\"step\",\"step\":1,\"total\":7,\"taskId\":\"chem-halogen-displacement\",\"has\":true,\"subject\":\"化学\"},\"card\":{\"hidden\":true,\"on\":false,\"display\":\"none\",\"alpha\":0.68,\"blur\":\"blur(11px) saturate(1.15)\",\"rect\":{\"x\":0,\"y\":0,\"w\":0,\"h\":0,\"right\":0,\"bottom\":0}},\"btn\":{\"text\":\"批注：开\",\"on\":true},\"demo\":null}"
+    },
+    "点击标准流程演示：右侧出现半透明毛玻璃批注卡，位于视口内且不遮挡演示条/视角面板/工具轨/底部工具条": {
+      "pass": true,
+      "detail": "{\"card\":{\"hidden\":false,\"on\":true,\"display\":\"flex\",\"alpha\":0.68,\"blur\":\"blur(11px) saturate(1.15)\",\"rect\":{\"x\":858,\"y\":164,\"w\":330,\"h\":414,\"right\":1188,\"bottom\":578}},\"overlap\":{\"bar\":0,\"cam\":0,\"rail\":0,\"tools\":0,\"toast\":0},\"toastOn\":true,\"toastRect\":{\"x\":14,\"y\":168,\"w\":830,\"h\":55,\"right\":844,\"bottom\":223},\"annOn\":true}"
+    },
+    "本步批注默认展示五类信息：注意 / 考点 / 术语 / 规范答题 / 计算，且与本步步骤文字对应": {
+      "pass": true,
+      "detail": "{\"keys\":[\"注意\",\"考点\",\"术语\",\"规范答题\",\"计算\"],\"title\":\"向①号 KBr 溶液滴加氯水，振荡后观察水层颜色\",\"stepText\":\"向①号 KBr 溶液滴加氯水，振荡后观察水层颜色\",\"prog\":\"第 1 / 7 步\",\"tabs\":[{\"tab\":\"step\",\"on\":true,\"text\":\"本步批注\"},{\"tab\":\"overview\",\"on\":false,\"text\":\"实验总览\"}],\"len\":250}"
+    },
+    "退出演示后批注卡立即隐藏": {
+      "pass": true,
+      "detail": "{\"hidden\":true,\"display\":\"none\"}"
+    },
+    "随演示步骤推进：批注自动切换到当前步骤，步骤标题与五类批注内容同步变化": {
+      "pass": true,
+      "detail": "{\"from\":{\"step\":1,\"title\":\"向①号 KBr 溶液滴加氯水，振荡后观察水层颜色\",\"body\":\"1向①号 KBr 溶液滴加氯水，振荡后观察水层颜色注意氯水有刺激性和强氧化性，必须在通风柜中少量滴加；避免沾到皮肤，滴管不要混用。考点Cl₂ 将 Br⁻ 氧化为 Br₂，水层呈橙黄色；说明氧化性 Cl₂>Br₂，氯水少量即可，过量颜色更深。\"},\"to\":{\"step\":2,\"title\":\"向①号试管滴加 CCl₄，振荡后静置，观察下层有机层\",\"body\":\"2向①号试管滴加 CCl₄，振荡后静置，观察下层有机层注意CCl₄ 有毒且有挥发性，通风柜内操作；振荡后静置分层，废液倒入有机废液桶，不可倒入下水道。考点CCl₄ 萃取 Br₂：CCl₄ 密度大，在试管下层，呈橙红色；水层颜色变浅，说明 B\"},\"advanced\":true}"
+    },
+    "切到“实验总览”：展示学科徽标、核心原理、高频考点、术语速查、计算与定量关系、规范答题表述": {
+      "pass": true,
+      "detail": "{\"state\":{\"available\":true,\"open\":true,\"visible\":true,\"tab\":\"overview\",\"step\":2,\"total\":7,\"taskId\":\"chem-halogen-displacement\",\"has\":true,\"subject\":\"化学\"},\"keys\":[\"高频考点\",\"术语速查\",\"计算与定量关系\",\"规范答题表述\"],\"tabs\":[{\"tab\":\"step\",\"on\":false,\"text\":\"本步批注\"},{\"tab\":\"overview\",\"on\":true,\"text\":\"实验总览\"}],\"subj\":\"化学\",\"bodyLen\":770,\"overflow\":\"auto\",\"scrollH\":972,\"clientH\":472,\"bodySnippet\":\"化学Cl₂ 能从 KBr、KI 中置换 Br₂、I₂，Br₂ 能从 KI 中置换 I₂，说明氧化性 Cl₂>Br₂>I₂；CCl₄ 萃取使卤素单质在有机层显橙红或紫红色，便于观察。高频考点卤素单质氧化性顺序：Cl₂>Br₂>I₂；活泼性强的卤素单质能把较弱卤素从其盐溶液中置换出来。CCl₄ 萃取：卤素单质在 CCl₄ 中溶解度远大于水，且 CCl₄ 密度比水大、不溶于水，所以有色层在下层；Br₂ 的 CCl₄ 溶液呈橙红色，I₂ 呈紫红色。同主族元素从上到下氧化性逐渐减弱：F₂>Cl₂>Br₂>I₂；不能由卤素单质\"}"
+    },
+    "可从总览切回“本步批注”，仍对应暂停时步骤": {
+      "pass": true,
+      "detail": "{\"step\":2,\"title\":\"向①号试管滴加 CCl₄，振荡后静置，观察下层有机层\",\"keys\":[\"注意\",\"考点\",\"术语\",\"规范答题\",\"计算\"]}"
+    },
+    "演示条“批注：开”可收起批注：卡片隐藏、按钮变“批注：关”、演示仍保持暂停": {
+      "pass": true,
+      "detail": "{\"state\":{\"available\":true,\"open\":false,\"visible\":false,\"tab\":\"step\",\"step\":2,\"total\":7,\"taskId\":\"chem-halogen-displacement\",\"has\":true,\"subject\":\"化学\"},\"card\":{\"hidden\":true,\"on\":false,\"display\":\"none\",\"alpha\":0.68,\"blur\":\"blur(11px) saturate(1.15)\",\"rect\":{\"x\":0,\"y\":0,\"w\":0,\"h\":0,\"right\":0,\"bottom\":0}},\"btn\":{\"text\":\"批注：关\",\"on\":false}}"
+    },
+    "再次点击“批注：关”可展开批注：卡片恢复且按钮变回“批注：开”": {
+      "pass": true,
+      "detail": "{\"state\":{\"available\":true,\"open\":true,\"visible\":true,\"tab\":\"step\",\"step\":2,\"total\":7,\"taskId\":\"chem-halogen-displacement\",\"has\":true,\"subject\":\"化学\"},\"btn\":{\"text\":\"批注：开\",\"on\":true}}"
+    },
+    "生物实验批注：生物学科批注卡正常显示，总览含纸层析法术语、CaCO₃/SiO₂ 作用与色素带考点": {
+      "pass": true,
+      "detail": "{\"state\":{\"available\":true,\"open\":true,\"visible\":true,\"tab\":\"step\",\"step\":1,\"total\":8,\"taskId\":\"bio-prep-pigment\",\"has\":true,\"subject\":\"生物\"},\"keys\":[\"高频考点\",\"术语速查\",\"计算与定量关系\",\"规范答题表述\"],\"subj\":\"生物\",\"bodyLen\":683,\"snippet\":\"生物绿叶中色素的提取和分离：无水乙醇提取色素，CaCO₃ 防止叶绿素被破坏，SiO₂ 使研磨充分；纸层析法分离色素，滤液细线不能浸入层析液。高频考点提取试剂：无水乙醇（溶解色素）；CaCO₃ 中和有机酸、防止叶绿素被破坏；SiO₂ 使研磨充分。纸层析法：层析液在滤纸上扩散，溶解度高的色素扩散快；滤液细线不能浸入层析液，否则色素溶解在层析液中。四条色素带从上到下：胡萝卜素（橙黄色，最窄）、叶黄素（黄色）、叶绿素 a（蓝绿色，最宽）、叶绿素 b（黄绿色）；叶绿素 a 含量最多。术语速查纸层析法以滤纸为支持物，利用色素在\"}"
+    },
+    "物理实验批注：物理学科批注卡正常显示，总览含双缝干涉公式 λ=dΔy/L 与条纹间距考点": {
+      "pass": true,
+      "detail": "{\"state\":{\"available\":true,\"open\":true,\"visible\":true,\"tab\":\"step\",\"step\":1,\"total\":5,\"taskId\":\"phy-optics-double\",\"has\":true,\"subject\":\"物理\"},\"keys\":[\"高频考点\",\"术语速查\",\"计算与定量关系\",\"规范答题表述\"],\"subj\":\"物理\",\"bodyLen\":746,\"snippet\":\"物理双缝干涉测光的波长：激光经双缝在光屏上形成等间距干涉条纹；相邻亮纹间距 Δy=Lλ/d，所以 λ=dΔy/L；d 为双缝间距，L 为双缝到光屏距离。高频考点双缝干涉条件：相干光源（同频率、相位差恒定）；激光是相干光，单色性好，适合做双缝干涉实验。条纹特征：明暗相间、等间距；相邻亮（暗）纹间距 Δy=Lλ/d；波长越长（红光）、双缝间距越小、屏距越大，条纹间距越大。测量多条条纹总间距再除以间隔数可减小误差；公式 λ=dΔy/L，注意 d、L、Δy 单位统一为米。术语速查双缝干涉两列相干光在空间叠加，出现明暗相间、\"}"
+    },
+    "停止最后一个演示后：批注卡隐藏、无残留演示态": {
+      "pass": true,
+      "detail": "{\"demo\":null,\"card\":{\"hidden\":true,\"on\":false,\"display\":\"none\",\"alpha\":0.68,\"blur\":\"blur(11px) saturate(1.15)\",\"rect\":{\"x\":0,\"y\":0,\"w\":0,\"h\":0,\"right\":0,\"bottom\":0}}}"
+    }
+  },
+  "states": {
+    "data": {
+      "ok": true,
+      "version": "1.0.0",
+      "ids": 45,
+      "steps": 288,
+      "subs": {
+        "化学": 28,
+        "生物": 9,
+        "物理": 8
+      }
+    },
+    "pre": {
+      "ann": {
+        "available": true,
+        "open": true,
+        "visible": false,
+        "tab": "step",
+        "step": 1,
+        "total": 7,
+        "taskId": "chem-halogen-displacement",
+        "has": true,
+        "subject": "化学"
+      },
+      "card": {
+        "hidden": true,
+        "on": false,
+        "display": "none",
+        "alpha": 0.68,
+        "blur": "blur(11px) saturate(1.15)",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        }
+      },
+      "btn": {
+        "text": "批注：开",
+        "on": true
+      },
+      "demo": null
+    },
+    "stepOpen": {
+      "state": {
+        "available": true,
+        "open": true,
+        "visible": true,
+        "tab": "step",
+        "step": 1,
+        "total": 7,
+        "taskId": "chem-halogen-displacement",
+        "has": true,
+        "subject": "化学"
+      },
+      "card": {
+        "hidden": false,
+        "on": true,
+        "display": "flex",
+        "alpha": 0.68,
+        "blur": "blur(11px) saturate(1.15)",
+        "rect": {
+          "x": 858,
+          "y": 164,
+          "w": 330,
+          "h": 414,
+          "right": 1188,
+          "bottom": 578
+        }
+      },
+      "keys": [
+        "注意",
+        "考点",
+        "术语",
+        "规范答题",
+        "计算"
+      ],
+      "prog": "第 1 / 7 步",
+      "title": "向①号 KBr 溶液滴加氯水，振荡后观察水层颜色",
+      "stepText": "向①号 KBr 溶液滴加氯水，振荡后观察水层颜色",
+      "btn": {
+        "text": "批注：开",
+        "on": true
+      },
+      "tabs": [
+        {
+          "tab": "step",
+          "on": true,
+          "text": "本步批注"
+        },
+        {
+          "tab": "overview",
+          "on": false,
+          "text": "实验总览"
+        }
+      ],
+      "overlap": {
+        "bar": 0,
+        "cam": 0,
+        "rail": 0,
+        "tools": 0,
+        "toast": 0
+      },
+      "toastOn": true,
+      "toastRect": {
+        "x": 14,
+        "y": 168,
+        "w": 830,
+        "h": 55,
+        "right": 844,
+        "bottom": 223
+      },
+      "toastText": "向①号 KBr 溶液滴加 2 滴氯水并振荡：无色溶液变为橙黄色。Cl₂ 把 Br⁻ 氧化成 Br₂（Cl₂ + 2Br⁻ = 2Cl⁻ + Br₂），说明氧化性",
+      "annOn": true,
+      "bodyLen": 250,
+      "bodySnippet": "1向①号 KBr 溶液滴加氯水，振荡后观察水层颜色注意氯水有刺激性和强氧化性，必须在通风柜中少量滴加；避免沾到皮肤，滴管不要混用。考点Cl₂ 将 Br⁻ 氧化为 Br₂，水层呈橙黄色；说明氧化性 Cl₂>Br₂，氯水少量即可，过量颜色更深。术语氯水、置换反应、橙黄色、Br₂、氧化性比较。规范答题现象：向 KBr 溶液中滴加氯水，溶液变为橙黄色；结论：Cl₂ 把 Br⁻ 氧化为 Br₂，氧化性 Cl₂>Br₂。计算Cl₂+2Br⁻=2Cl⁻+Br₂；1 mol Cl₂ 可氧化 2 mol Br⁻。"
+    },
+    "stepSwitch": {
+      "from": {
+        "step": 1,
+        "title": "向①号 KBr 溶液滴加氯水，振荡后观察水层颜色",
+        "body": "1向①号 KBr 溶液滴加氯水，振荡后观察水层颜色注意氯水有刺激性和强氧化性，必须在通风柜中少量滴加；避免沾到皮肤，滴管不要混用。考点Cl₂ 将 Br⁻ 氧化为 Br₂，水层呈橙黄色；说明氧化性 Cl₂>Br₂，氯水少量即可，过量颜色更深。"
+      },
+      "to": {
+        "step": 2,
+        "title": "向①号试管滴加 CCl₄，振荡后静置，观察下层有机层",
+        "body": "2向①号试管滴加 CCl₄，振荡后静置，观察下层有机层注意CCl₄ 有毒且有挥发性，通风柜内操作；振荡后静置分层，废液倒入有机废液桶，不可倒入下水道。考点CCl₄ 萃取 Br₂：CCl₄ 密度大，在试管下层，呈橙红色；水层颜色变浅，说明 B"
+      },
+      "advanced": true
+    },
+    "overview": {
+      "state": {
+        "available": true,
+        "open": true,
+        "visible": true,
+        "tab": "overview",
+        "step": 2,
+        "total": 7,
+        "taskId": "chem-halogen-displacement",
+        "has": true,
+        "subject": "化学"
+      },
+      "keys": [
+        "高频考点",
+        "术语速查",
+        "计算与定量关系",
+        "规范答题表述"
+      ],
+      "tabs": [
+        {
+          "tab": "step",
+          "on": false,
+          "text": "本步批注"
+        },
+        {
+          "tab": "overview",
+          "on": true,
+          "text": "实验总览"
+        }
+      ],
+      "subj": "化学",
+      "bodyLen": 770,
+      "overflow": "auto",
+      "scrollH": 972,
+      "clientH": 472,
+      "bodySnippet": "化学Cl₂ 能从 KBr、KI 中置换 Br₂、I₂，Br₂ 能从 KI 中置换 I₂，说明氧化性 Cl₂>Br₂>I₂；CCl₄ 萃取使卤素单质在有机层显橙红或紫红色，便于观察。高频考点卤素单质氧化性顺序：Cl₂>Br₂>I₂；活泼性强的卤素单质能把较弱卤素从其盐溶液中置换出来。CCl₄ 萃取：卤素单质在 CCl₄ 中溶解度远大于水，且 CCl₄ 密度比水大、不溶于水，所以有色层在下层；Br₂ 的 CCl₄ 溶液呈橙红色，I₂ 呈紫红色。同主族元素从上到下氧化性逐渐减弱：F₂>Cl₂>Br₂>I₂；不能由卤素单质"
+    },
+    "bio": {
+      "state": {
+        "available": true,
+        "open": true,
+        "visible": true,
+        "tab": "step",
+        "step": 1,
+        "total": 8,
+        "taskId": "bio-prep-pigment",
+        "has": true,
+        "subject": "生物"
+      },
+      "keys": [
+        "高频考点",
+        "术语速查",
+        "计算与定量关系",
+        "规范答题表述"
+      ],
+      "subj": "生物",
+      "bodyLen": 683,
+      "snippet": "生物绿叶中色素的提取和分离：无水乙醇提取色素，CaCO₃ 防止叶绿素被破坏，SiO₂ 使研磨充分；纸层析法分离色素，滤液细线不能浸入层析液。高频考点提取试剂：无水乙醇（溶解色素）；CaCO₃ 中和有机酸、防止叶绿素被破坏；SiO₂ 使研磨充分。纸层析法：层析液在滤纸上扩散，溶解度高的色素扩散快；滤液细线不能浸入层析液，否则色素溶解在层析液中。四条色素带从上到下：胡萝卜素（橙黄色，最窄）、叶黄素（黄色）、叶绿素 a（蓝绿色，最宽）、叶绿素 b（黄绿色）；叶绿素 a 含量最多。术语速查纸层析法以滤纸为支持物，利用色素在"
+    },
+    "phy": {
+      "state": {
+        "available": true,
+        "open": true,
+        "visible": true,
+        "tab": "step",
+        "step": 1,
+        "total": 5,
+        "taskId": "phy-optics-double",
+        "has": true,
+        "subject": "物理"
+      },
+      "keys": [
+        "高频考点",
+        "术语速查",
+        "计算与定量关系",
+        "规范答题表述"
+      ],
+      "subj": "物理",
+      "bodyLen": 746,
+      "snippet": "物理双缝干涉测光的波长：激光经双缝在光屏上形成等间距干涉条纹；相邻亮纹间距 Δy=Lλ/d，所以 λ=dΔy/L；d 为双缝间距，L 为双缝到光屏距离。高频考点双缝干涉条件：相干光源（同频率、相位差恒定）；激光是相干光，单色性好，适合做双缝干涉实验。条纹特征：明暗相间、等间距；相邻亮（暗）纹间距 Δy=Lλ/d；波长越长（红光）、双缝间距越小、屏距越大，条纹间距越大。测量多条条纹总间距再除以间隔数可减小误差；公式 λ=dΔy/L，注意 d、L、Δy 单位统一为米。术语速查双缝干涉两列相干光在空间叠加，出现明暗相间、"
+    }
+  },
+  "errors": [],
+  "fail": [],
+  "pass": true,
+  "summary": {
+    "checks": 14,
+    "total": 14,
+    "jsErrors": 0
+  }
+}

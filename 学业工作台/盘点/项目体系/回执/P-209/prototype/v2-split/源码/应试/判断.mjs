@@ -3,15 +3,15 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 
 export const JUDGMENT_REL_PATH = '盘点/项目体系/回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json';
-export const EXPECTED_JUDGMENT_SHA256 = '79f313a8523937016eb5d8a958b782545910e295c83cc3e5f54c9821928f9737';
+export const EXPECTED_JUDGMENT_SHA256 = '61937bab4c7c12a6ad9c42332fb050aa41a7cb0166996ed35f7ab0d3716081e7';
 export const EXPECTED_JUDGMENT_SCHEMA = 'p209/exam-judgment-library/v2.1';
-export const EXPECTED_JUDGMENT_VERSION = 'v2.1.2';
+export const EXPECTED_JUDGMENT_VERSION = 'v2.1.3';
 export const PHYSICS_JUDGMENT_REL_PATH = '盘点/项目体系/回执/P-209/隔离试跑/物理15题判断卡-v1/data/物理15题判断卡-v1.json';
 export const EXPECTED_PHYSICS_JUDGMENT_SHA256 = '88f81e1875fb19ad0dd02f0bab40d6cd489d555de25d5b3ce501751acec5a537';
 export const EXPECTED_PHYSICS_JUDGMENT_SCHEMA = 'p209-physics-judgment-cards/v1';
 export const EXPECTED_PHYSICS_JUDGMENT_VERSION = 'v1.0.2';
 export const MODEL_REL_PATH = '盘点/项目体系/回执/P-209/隔离试跑/v26-统一题目模型层/data/unified-model-cards.json';
-export const EXPECTED_MODEL_SHA256 = 'f4742a02c74720816ad086c4ddc3f1a5016a8b7f6f1c5bdcc2c26a9c28f213d7';
+export const EXPECTED_MODEL_SHA256 = '02fd548dc28515465797c2ece8810dda1bbbdcdcefbc56ba2a669be5f33e557c';
 export const EXPECTED_MODEL_SCHEMA = 'p209/exam-model-card-layer/v2';
 export const EXPECTED_MODEL_VERSION = 'v2.0-unified-164';
 export const EXPECTED_MODEL_COUNT = 164;

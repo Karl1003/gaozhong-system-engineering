@@ -87,13 +87,13 @@ const html = fs.readFileSync(HTML_FILE, 'utf8');
 const lib = JSON.parse(fs.readFileSync(JSON_FILE, 'utf8'));
 assert('构建报告 ok=true 且 31 项检查全绿', report.ok === true && Object.values(report.checks).every(Boolean) && Object.keys(report.checks).length === 31, report.checks);
 assert('数据计数：825 考法 / 30 题型 / 51 复合 / 149 真题 / 15 物理索引', lib.stats.knowledgeCards === 825 && lib.stats.typeCards === 30 && lib.stats.compositeCards === 51 && lib.stats.questionCards === 149 && lib.stats.physicsIndexed === 15, lib.stats);
-assert('v2.1.2 判断链四层全覆盖：1055/1055 张三句判据 + 判定链', lib.stats.judgmentCoverage.totalCards === 1055 && lib.stats.judgmentCoverage.withSentenceParts === 1055 && lib.stats.judgmentCoverage.withLogic === 1055 && lib.stats.judgmentCoverage.layers.type.sentenceParts === 30 && lib.stats.judgmentCoverage.layers.knowledge.sentenceParts === 825 && lib.stats.judgmentCoverage.layers.composite.sentenceParts === 51 && lib.stats.judgmentCoverage.layers.question.sentenceParts === 149, lib.stats.judgmentCoverage);
+assert('v2.1.3 判断链四层全覆盖：1055/1055 张三句判据 + 判定链（audit-patch 996 条 = v32 924 + v33 72）', lib.version === 'v2.1.3' && report.auditPatch.edits === 996 && report.auditPatch.applied === 993 && report.auditPatch.alreadyApplied === 3 && lib.stats.judgmentCoverage.totalCards === 1055 && lib.stats.judgmentCoverage.withSentenceParts === 1055 && lib.stats.judgmentCoverage.withLogic === 1055 && lib.stats.judgmentCoverage.layers.type.sentenceParts === 30 && lib.stats.judgmentCoverage.layers.knowledge.sentenceParts === 825 && lib.stats.judgmentCoverage.layers.composite.sentenceParts === 51 && lib.stats.judgmentCoverage.layers.question.sentenceParts === 149, { ...lib.stats.judgmentCoverage, version: lib.version, auditPatch: report.auditPatch });
 assert('v2 判断链覆盖：825/825 有对比边界，149/149 有工具排除', lib.stats.knowledgeWithContrasts === 825 && lib.stats.knowledgeContrastPairs >= 825 && lib.stats.knowledgeContrastMulti === 110 && lib.stats.questionWithToolExclusions === 149 && lib.stats.questionToolChoiceTotal === 596, { kc: lib.stats.knowledgeWithContrasts, pairs: lib.stats.knowledgeContrastPairs, multi: lib.stats.knowledgeContrastMulti, qex: lib.stats.questionWithToolExclusions, qtc: lib.stats.questionToolChoiceTotal });
 assert('825 考法卡四要素齐全（看到/先想/依据/边界）', lib.knowledgeCards.every((c) => c.see.length && c.think && c.basis && c.boundary), lib.stats.knowledgeMissing);
 assert('825 考法卡三句判据与判定链齐全', lib.knowledgeCards.every((c) => c.sentenceParts.recognize && c.sentenceParts.judge && c.sentenceParts.exclude && c.logic.signal && c.logic.criterion && c.basisParts.contrasts.length > 0), lib.knowledgeCards.filter((c) => !(c.sentenceParts && c.logic && c.basisParts.contrasts.length)).map((c) => c.id).slice(0, 5));
 assert('149 题级卡四要素齐全（看到/先想/依据/作答形态）', lib.questionCards.every((q) => q.see.length && q.think && q.basis && q.answerForm), lib.questionCards.filter((q) => !(q.see.length && q.think && q.basis && q.answerForm)).map((q) => q.id));
 assert('149 题级卡四工具/三错项/三句判据齐全', lib.questionCards.every((q) => q.toolChoices.length === 4 && q.toolExclusions.length === 3 && q.sentenceParts.judge && q.sentenceParts.exclude), lib.questionCards.filter((q) => !(q.toolChoices.length === 4 && q.toolExclusions.length === 3)).map((q) => q.id));
-assert('复合卡覆盖 92/149 真题（引擎按题号映射）', lib.stats.compositeLinkedQuestions === 92 && lib.compositeCards.every((c) => c.questionIds.every((id) => lib.questionCards.some((q) => q.id === id))), lib.stats);
+assert('复合卡覆盖 91/149 真题（v2.1.3 起 CP-YW-04 收窄后语文 20 挂复合）', lib.stats.compositeLinkedQuestions === 91 && lib.compositeCards.every((c) => c.questionIds.every((id) => lib.questionCards.some((q) => q.id === id))), lib.stats);
 assert('离线约束：HTML 无 http(s):// / fetch( / XMLHttpRequest', !/https?:\/\//.test(html) && !/\bfetch\s*\(/.test(html) && !/XMLHttpRequest/.test(html));
 assert('单文件内联数据：含 window.__examLogic 与 DATA', html.includes('window.__examLogic') && html.includes('const DATA ='));
 assert('HTML 体积 > 4MB（数据内联）', Buffer.byteLength(html) > 4000000, { bytes: Buffer.byteLength(html) });
@@ -163,12 +163,12 @@ await sleep(250);
 
 // 1 总纲
 const guideInfo = await evalJS('({title: document.title, stats: window.__examLogic.data.stats, tabs: document.querySelectorAll("#tabs .tab").length, layers: document.querySelectorAll(".layer").length, tpls: document.querySelectorAll(".tpl").length, checks: document.querySelectorAll(".check").length, se: document.querySelectorAll(".se-row").length, usage: document.querySelectorAll(".usage .u").length, failures: document.querySelectorAll(".failure").length, guidePanel: document.querySelectorAll(".panel").length, bodyText: document.body.innerText.length})');
-assert('页面标题与数据同源（v2.1.2 / 825/30/51/149/15/92）', guideInfo.title.includes('v2.1.2') && guideInfo.stats.knowledgeCards === 825 && guideInfo.stats.typeCards === 30 && guideInfo.stats.compositeCards === 51 && guideInfo.stats.questionCards === 149 && guideInfo.stats.physicsIndexed === 15 && guideInfo.stats.compositeLinkedQuestions === 92, { title: guideInfo.title, stats: guideInfo.stats });
+assert('页面标题与数据同源（v2.1.3 / 825/30/51/149/15/91）', guideInfo.title.includes('v2.1.3') && guideInfo.stats.knowledgeCards === 825 && guideInfo.stats.typeCards === 30 && guideInfo.stats.compositeCards === 51 && guideInfo.stats.questionCards === 149 && guideInfo.stats.physicsIndexed === 15 && guideInfo.stats.compositeLinkedQuestions === 91, { title: guideInfo.title, stats: guideInfo.stats });
 assert('总纲页五页签 + 四层 + 四句模板 + 八环节 + 五步 + 四错因', guideInfo.tabs === 5 && guideInfo.layers === 4 && guideInfo.tpls === 4 && guideInfo.checks === 8 && guideInfo.se === 5 && guideInfo.usage === 4 && guideInfo.failures === 4 && guideInfo.guidePanel >= 6, guideInfo);
 const guideText = await evalJS('document.querySelector("#app").innerText');
-assert('总纲含关键口径：v2.1.2 四层 1055 张 / 识别句判定句排除句 / 判据失守 / 模型提出逻辑验收 / 优先队列', guideText.includes('v2.1.2') && guideText.includes('1055') && guideText.includes('识别句') && guideText.includes('判定句') && guideText.includes('排除句') && guideText.includes('判据失守') && guideText.includes('模型负责提出') && guideText.includes('优先队列'));
+assert('总纲含关键口径：v2.1.3 四层 1055 张 / 识别句判定句排除句 / 判据失守 / 模型提出逻辑验收 / 优先队列', guideText.includes('v2.1.3') && guideText.includes('v2.1.2') && guideText.includes('1055') && guideText.includes('识别句') && guideText.includes('判定句') && guideText.includes('排除句') && guideText.includes('判据失守') && guideText.includes('模型负责提出') && guideText.includes('优先队列'));
 const headerText = await evalJS('document.querySelector(".eyebrow").innerText');
-assert('页头标注 v19 / v2.1.2，不带旧版 v18 / v2.0', headerText.includes('v19') && headerText.includes('v2.1.2') && !headerText.includes('v18') && !headerText.includes('v2.0'), headerText);
+assert('页头标注 v19 / v2.1.3，不带旧版 v18 / v2.1.2 / v2.0', headerText.includes('v19') && headerText.includes('v2.1.3') && !headerText.includes('v18') && !headerText.includes('v2.1.2') && !headerText.includes('v2.0'), headerText);
 await screenshot('01-总纲.png');
 
 // 2 题型卡
@@ -258,7 +258,7 @@ assert('运行态零远程请求（全离线 file://）', remoteReqs.length === 
 
 // 证据落盘
 const evidence = {
-  schema: 'p209/exam-judgment-library/runtime-evidence/v2.1.2',
+  schema: 'p209/exam-judgment-library/runtime-evidence/v2.1.3',
   checkedAt: new Date().toISOString(),
   html: { path: 'index.html', bytes: fs.statSync(HTML_FILE).size, sha256: sha256(fs.readFileSync(HTML_FILE)) },
   data: { path: 'data/应试判断逻辑库.json', bytes: fs.statSync(JSON_FILE).size, sha256: sha256(fs.readFileSync(JSON_FILE)) },

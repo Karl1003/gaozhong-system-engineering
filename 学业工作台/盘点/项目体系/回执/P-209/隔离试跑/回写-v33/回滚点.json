@@ -1,0 +1,96 @@
+{
+  "schema": "p209/v33-writeback/rollback-point/v1",
+  "generatedAt": "2027-01-02T17:05:00+08:00",
+  "git": {
+    "head": "68e93407",
+    "branch": "main",
+    "originMain": "68e93407"
+  },
+  "note": "回滚：git checkout 68e93407 -- <对应路径>；只回滚本棒路径，勿动其他窗口改动。",
+  "baseline": {
+    "v19/data/应试判断逻辑库.json": {
+      "bytes": 6306155,
+      "sha256": "79f313a8523937016eb5d8a958b782545910e295c83cc3e5f54c9821928f9737"
+    },
+    "v19/index.html": {
+      "bytes": 5637798,
+      "sha256": "e614752489ff95e2e452bb149f99c8877c05555374f52a0097882a46331a41b6"
+    },
+    "v19/audit-patch.json": {
+      "bytes": 850671,
+      "sha256": "d9fd402574072b4cd8e86fe301ad150a170a25039fa36dabb2763dc553ffbb1f"
+    },
+    "v19/audit-patch.mjs": {
+      "bytes": 2358,
+      "sha256": "f5d1568a509993293476fef14a464da025a5d797b73da38e12b0fcf105253f17"
+    },
+    "v19/build.mjs": {
+      "bytes": 76613,
+      "sha256": "5b33ebbc637712dc5d9badfd211bfa6744419db24086ba8c7a85c15375ab6970"
+    },
+    "v19/verify.mjs": {
+      "bytes": 23450,
+      "sha256": "7df4b6fde18900da456fbd625c9ce4f9c400a4f7eedd4642d293c11f2b37cd11"
+    },
+    "v19/priority-patch.mjs": {
+      "bytes": 4874,
+      "sha256": "bf0512112a76e732d4067382677a4658bc7ff13dc18b11e9b92ef28affe91019"
+    },
+    "v19/README.md": {
+      "bytes": 6184,
+      "sha256": "9ccdd4e58fc86cd9d371e00c92738fc7313a384ec80b8b243023abb050344a55"
+    },
+    "v19/build-report.json": {
+      "bytes": 5391,
+      "sha256": "618ff2e8e10d52d1cf4c6aa1a65705ac9ae110bee8bf88817565707c4aca8524"
+    },
+    "v26/data/unified-model-cards.json": {
+      "bytes": 670751,
+      "sha256": "f4742a02c74720816ad086c4ddc3f1a5016a8b7f6f1c5bdcc2c26a9c28f213d7"
+    },
+    "v26/data/build-report.json": {
+      "bytes": 9841,
+      "sha256": "be987d465082c6ed1b09395e6f3d69a810dd9073e6073cd9ee66936526a7e31d"
+    },
+    "v26/data/verify-report.json": {
+      "bytes": 3665,
+      "sha256": "4f24574db2f15c46520d7f7ff7016357c5dda952901e049b991c139081f6e0a3"
+    },
+    "physics/data/物理15题判断卡-v1.json": {
+      "bytes": 109179,
+      "sha256": "88f81e1875fb19ad0dd02f0bab40d6cd489d555de25d5b3ce501751acec5a537"
+    },
+    "v2split/index.html": {
+      "bytes": 16504496,
+      "sha256": "4ebe39b1e3a4547b23861415e1621920118aaabc0df22b6f33264017bd09e34d"
+    },
+    "v2split/report.json": {
+      "bytes": 30700,
+      "sha256": "0f4afded1511fe1ffda2368be97b61368a585d4b2e0061ff949ce95285dcfc00"
+    },
+    "v2split/判断.mjs": {
+      "bytes": 16504,
+      "sha256": "6a2486c33d22a46e6364a58f955b0330835fdd88703fd10194b7ccb19eeb4e1b"
+    },
+    "v2split/数据.mjs": {
+      "bytes": 51418,
+      "sha256": "6bf0336febf7703d5c178ce47af787ce4a408b9d6275c6c2c8556730f832d2a5"
+    },
+    "v2split/界面.mjs": {
+      "bytes": 50945,
+      "sha256": "9be64750c5b3294b5b14accf56355ab95b052f43548c978b8a84658f715eded3"
+    },
+    "v2split/内部检查.mjs": {
+      "bytes": 36892,
+      "sha256": "0612ecd47e5e834d506613734d446d9c2a7ae27ea3c0afbc3fe0cabf7fd0b431"
+    },
+    "v2split/验收.mjs": {
+      "bytes": 250493,
+      "sha256": "7cfb3c5449906d3c9481b5303121e58bf60fa19600212ea760f5b49e90d8c1df"
+    },
+    "v2split/网关脚本.mjs": {
+      "bytes": 20933,
+      "sha256": "c28d7aca189d88f21fe40ae0aaf8b7a14487e6a48bbee2b63023a9c9e4c3cbb1"
+    }
+  }
+}

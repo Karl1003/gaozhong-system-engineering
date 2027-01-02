@@ -1,7 +1,7 @@
 {
   "schema": "p209/interop-v3/baseline-pins",
   "packageId": "p209-interop-v3",
-  "at": "2027-01-01T10:30:00+08:00",
+  "at": "2027-01-02T17:58:00+08:00",
   "note": "v3 基线 pins：v3 build 输入 + 4 通道 sources 并集（去重后逐文件现场 bytes+sha256）。verify 每次重算；任一漂移 FAIL。",
   "count": 82,
   "files": [
@@ -197,28 +197,28 @@
     },
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json",
-      "bytes": 3334267,
-      "sha256": "1ce7f00c3d85123fda8348abd589e322d5f4ba7c4c3c32e3f4e596448b4d041d"
+      "bytes": 3334629,
+      "sha256": "a93ca4451da7b70b04466a45f717888d51f646aa1139e2926f2c67dd7cadf77f"
     },
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json",
-      "bytes": 1504122,
-      "sha256": "69282bbcc8d06fdc3a5173ca7925e77505b20677da767cd88f74a515dbed907d"
+      "bytes": 1504079,
+      "sha256": "4ccf26f0e70a510d07084592fd68fbf5d5cc6a6afc3ac4a8d431c4aeea9f5b2f"
     },
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/channels/p200-p201/channel.json",
       "bytes": 69616,
-      "sha256": "e58b9328143ab828d383375d770a78651ec8304754ac9686f25190280696565b"
+      "sha256": "10e0200a1094b2e52150e8adb393a8d96af2c0fe64b6fa1175e666f47be5cd7f"
     },
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/channels/p204-relearn/channel.json",
       "bytes": 52003,
-      "sha256": "650de99c88acdddaa97caec6ca8fc121e609fe9620c6d3aa6984e4efbadb4b0d"
+      "sha256": "9bb2b46a8d9bae6b9bb8336b5a73c58dffd59f51c8f73980865acb5f94e21ea2"
     },
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/互通扩展索引-v2.json",
-      "bytes": 457803,
-      "sha256": "2e25b1f5245495cafbeacf72c0ae8359b96d4861983c01fa8b4de3d6155310e2"
+      "bytes": 457747,
+      "sha256": "85a238862b7397e7f4be579d0a41fd9f48e0cc2ded87c619d292415203877e35"
     },
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/接口契约-v2.json",

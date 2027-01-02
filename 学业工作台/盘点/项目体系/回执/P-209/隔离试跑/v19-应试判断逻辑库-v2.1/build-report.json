@@ -8,8 +8,8 @@
     "compositeCards": 51,
     "questionCards": 149,
     "physicsIndexed": 15,
-    "compositeLinkedQuestions": 92,
-    "compositeCoveragePct": 61.7,
+    "compositeLinkedQuestions": 91,
+    "compositeCoveragePct": 61.1,
     "typeQuestionCoveragePct": 100,
     "knowledgeWithContrasts": 825,
     "knowledgeContrastPairs": 935,
@@ -101,7 +101,7 @@
         "typeCards": 7,
         "compositeCards": 6,
         "questionCards": 22,
-        "compositeLinkedQuestions": 21,
+        "compositeLinkedQuestions": 20,
         "physicsIndexed": 0
       },
       "物理": {
@@ -162,30 +162,30 @@
     "keyStepRemaining": 0
   },
   "auditPatch": {
-    "edits": 924,
-    "applied": 921,
+    "edits": 996,
+    "applied": 993,
     "alreadyApplied": 3,
-    "cardsTouched": 196,
+    "cardsTouched": 197,
     "byKind": {
-      "硬伤修复": 651,
-      "表述修复": 270
+      "硬伤修复": 713,
+      "表述修复": 280
     },
     "byLayer": {
-      "knowledgeCards": 889,
-      "compositeCards": 4,
-      "questionCards": 28
+      "knowledgeCards": 952,
+      "compositeCards": 11,
+      "questionCards": 30
     }
   },
   "artifacts": {
     "json": {
       "path": "data/应试判断逻辑库.json",
-      "bytes": 6306155,
-      "sha256": "79f313a8523937016eb5d8a958b782545910e295c83cc3e5f54c9821928f9737"
+      "bytes": 6310677,
+      "sha256": "61937bab4c7c12a6ad9c42332fb050aa41a7cb0166996ed35f7ab0d3716081e7"
     },
     "html": {
       "path": "index.html",
-      "bytes": 5637798,
-      "sha256": "e614752489ff95e2e452bb149f99c8877c05555374f52a0097882a46331a41b6"
+      "bytes": 5642903,
+      "sha256": "0ce5426b7f5da9171d7b2b8f75cf0a296034635c2aa25a9c9b5df5121a8856e2"
     }
   },
   "sourceSha": {

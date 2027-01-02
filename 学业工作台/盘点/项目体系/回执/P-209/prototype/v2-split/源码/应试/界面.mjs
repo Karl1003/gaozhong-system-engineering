@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const temml = require('../../vendor/temml.cjs');
 
-export const EXAM_VERSION = 'v2split-exam-v1.15';
+export const EXAM_VERSION = 'v2split-exam-v1.16';
 
 function esc(value) {
   return String(value == null ? '' : value)

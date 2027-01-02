@@ -1,0 +1,16 @@
+UNIFIED_MODEL_LAYER_OK pass=29/29
+JUDGMENT_OFF_BASELINE_OK bytes=15589863 sha256=1dd7df8f7141d1ffad5345ace9933c1907e3bb8216da912a90ef8a1adbf15b0a
+file:///E:/%E9%AB%98%E4%B8%AD%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B/%E5%AD%A6%E4%B8%9A%E5%B7%A5%E4%BD%9C%E5%8F%B0/%E7%9B%98%E7%82%B9/%E9%A1%B9%E7%9B%AE%E4%BD%93%E7%B3%BB/%E5%9B%9E%E6%89%A7/P-209/prototype/v2-split/skill/p209-split-maintain/scripts/%E9%87%8D%E5%BB%BA%E5%B9%B6%E6%A0%A1%E9%AA%8C.mjs:130
+  throw new Error('应试模块验收未通过：exit=' + acceptance.status + '\n' + acceptance.out.slice(-2000));
+        ^
+
+Error: 应试模块验收未通过：exit=1
+026-YY-50","GK2026-YY-51","GK2026-YY-52","GK2026-YY-53","GK2026-YY-54","GK2026-YY-55","GK2026-YY-56","GK2026-YY-57","GK2026-YY-58","GK2026-YY-59","GK2026-YY-60","GK2026-YY-61","GK2026-YY-62","GK2026-YY-63","GK2026-YY-64","GK2026-YY-65","GK2026-YY-66","GK2026-YY-67"],"typeCount":7,"compositeCount":6,"linkedCompositeQuestions":39,"modelCount":67,"reviewStatus":"draft"}},{"id":"YW","subjectName":"语文","questionCount":22,"totalScore":150,"storageKey":"p209-v2split-exam-v1-YW","rootId":"p2-exam-root-YW","pack":{"paperId":"YW","subjectName":"语文","timeLimitSeconds":9000,"questionCount":22,"objectiveCount":10,"subjectiveCount":12,"objectiveScore":30,"subjectiveScore":120,"totalScore":150,"source":"盘点/项目体系/回执/P-209/隔离试跑/v29-语文22题整卷/data/chinese-exam-pack.json","questionsSha256":"4b9d1ea320756d4154dd2f0db9c14c686eb911c58ae9056ac0ae599eda46e209","sourceHashes":{"questionsSha256":"4b9d1ea320756d4154dd2f0db9c14c686eb911c58ae9056ac0ae599eda46e209","sourceHtmlSha256":"0d391224013f6860a4b6354ee0b02c4eda5f83fe7f5f0bf991ecf15d5dee156f","methodSha256":"58ca1d9c966846ed68e8a84981b8fc86208c3fea00f66808ce58fda878903416","judgmentSha256":"75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783","modelsSha256":"2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9"},"formulaCount":0,"formulaMissing":0,"examDate":"2027-01-25","methodCardCount":22,"methodSha256":"58ca1d9c966846ed68e8a84981b8fc86208c3fea00f66808ce58fda878903416","materialGroupCount":5,"storageKey":"p209-v2split-exam-v1-YW"},"judgment":{"count":22,"ids":["GK2026-YW-01","GK2026-YW-02","GK2026-YW-03","GK2026-YW-04","GK2026-YW-05","GK2026-YW-06","GK2026-YW-07","GK2026-YW-08","GK2026-YW-09","GK2026-YW-10","GK2026-YW-11","GK2026-YW-12","GK2026-YW-13","GK2026-YW-14","GK2026-YW-15","GK2026-YW-16","GK2026-YW-17","GK2026-YW-18","GK2026-YW-19","GK2026-YW-20","GK2026-YW-21","GK2026-YW-22"],"typeCount":7,"compositeCount":6,"linkedCompositeQuestions":20,"modelCount":22,"reviewStatus":"draft"}}]
+FAILED assertions=1 / 245
+
+    at file:///E:/%E9%AB%98%E4%B8%AD%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B/%E5%AD%A6%E4%B8%9A%E5%B7%A5%E4%BD%9C%E5%8F%B0/%E7%9B%98%E7%82%B9/%E9%A1%B9%E7%9B%AE%E4%BD%93%E7%B3%BB/%E5%9B%9E%E6%89%A7/P-209/prototype/v2-split/skill/p209-split-maintain/scripts/%E9%87%8D%E5%BB%BA%E5%B9%B6%E6%A0%A1%E9%AA%8C.mjs:130:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.2

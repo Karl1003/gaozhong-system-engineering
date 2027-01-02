@@ -103,14 +103,14 @@
     "pendingForTotal": "请总装在调度/解行相应-大项目.md 或接力入口插记；提案：项目体系/提案/P-209-20261231-P200停止重复P209与数据互通.md"
   },
   "baseline": {
-    "note": "基于正式 v19 应试判断逻辑库 v2.1.2（v2.1.2，1,055 卡）+ 正式物理 15 题判断卡 v1.0.2 + 正式 v32 物理 15 题方法卡 v1.0（规则草案）+ v26 统一模型层 + 六科 v1.13 整卷/题库 + P-206 v0.2 考法结构化只读汇总；未改任何源件。",
+    "note": "基于正式 v19 应试判断逻辑库 v2.1.3（v2.1.3，1,055 卡；含 v33 72 条修订与 CP-YW-04 收窄联动）+ 正式物理 15 题判断卡 v1.0.2 + 正式 v32 物理 15 题方法卡 v1.0（规则草案）+ v26 统一模型层（v33 6 条回写后）+ 六科 v1.13 整卷/题库 + P-206 v0.2 考法结构化只读汇总；未改任何源件。",
     "v32PhysicsMethodCardPack": "隔离试跑/v32-物理方法卡补齐/data/物理15题方法卡-v1.json（正式源；15 张 draft；15/15 与题库答案逐题一致）",
     "sourceFiles": [
       {
         "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
         "exists": true,
-        "bytes": 6306155,
-        "sha256": "79f313a8523937016eb5d8a958b782545910e295c83cc3e5f54c9821928f9737"
+        "bytes": 6310677,
+        "sha256": "61937bab4c7c12a6ad9c42332fb050aa41a7cb0166996ed35f7ab0d3716081e7"
       },
       {
         "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/物理15题判断卡-v1/data/物理15题判断卡-v1.json",
@@ -121,8 +121,8 @@
       {
         "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v26-统一题目模型层/data/unified-model-cards.json",
         "exists": true,
-        "bytes": 670751,
-        "sha256": "f4742a02c74720816ad086c4ddc3f1a5016a8b7f6f1c5bdcc2c26a9c28f213d7"
+        "bytes": 671111,
+        "sha256": "02fd548dc28515465797c2ece8810dda1bbbdcdcefbc56ba2a669be5f33e557c"
       },
       {
         "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v7-做题方法论/data/method-cards-math.json",
@@ -505,7 +505,7 @@
       "modelFamilyCount": 21,
       "methodCardCount": 22,
       "methodCardMissing": 0,
-      "compositeLinkedQuestions": 21
+      "compositeLinkedQuestions": 20
     }
   },
   "questions": [
@@ -5918,9 +5918,7 @@
         "methodCardId": "M-YW-15",
         "methodCardMissing": false,
         "typeCardId": "QT-YW-POETRY",
-        "compositeIds": [
-          "CP-YW-04"
-        ]
+        "compositeIds": []
       },
       "links": {
         "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-15",
@@ -16960,7 +16958,7 @@
       "boardId": "YY-B02",
       "boardName": "阅读理解",
       "name": "语境猜词四线索",
-      "howTested": "阅读理解与完形中遇到生词而题干不设下划线时靠上下文自猜，题干多为 what does the underlined word or phrase mean／what does the word refer to（如2026 HB卷第30题 oblivious to＝Unaware of），材料里的解释与举例句就是答案来源；题型为阅读理解与完形填空的通用底层动作",
+      "howTested": "阅读划线词/短语题或完形中遇到生词时，靠上下文线索推断，题干多为 what does the underlined word or phrase mean／what does the word refer to（如2026 HB卷第30题 oblivious to＝Unaware of），材料里的解释与举例句就是答案来源；题型为阅读理解与完形填空的通用底层动作",
       "reviewStatus": "待核",
       "p206": {
         "recordId": "P206-EXAM-0771",
@@ -28076,7 +28074,6 @@
       "subject": "语文",
       "name": "古代诗歌比较鉴赏 × 诗意理解/手法求同",
       "questionIds": [
-        "GK2026-YW-15",
         "GK2026-YW-16"
       ]
     },
@@ -39226,9 +39223,7 @@
           "methodCardId": "M-YW-15",
           "methodCardMissing": false,
           "typeCardId": "QT-YW-POETRY",
-          "compositeIds": [
-            "CP-YW-04"
-          ]
+          "compositeIds": []
         },
         "links": {
           "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-YW-15",
@@ -43080,7 +43075,6 @@
         "GK2026-YW-14"
       ],
       "CP-YW-04": [
-        "GK2026-YW-15",
         "GK2026-YW-16"
       ],
       "CP-YW-05": [

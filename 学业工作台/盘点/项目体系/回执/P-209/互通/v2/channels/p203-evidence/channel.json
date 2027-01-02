@@ -8,26 +8,26 @@
   "v1Baseline": {
     "数据互通索引": {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json",
-      "bytes": 1504122,
-      "sha256": "69282bbcc8d06fdc3a5173ca7925e77505b20677da767cd88f74a515dbed907d"
+      "bytes": 1504079,
+      "sha256": "4ccf26f0e70a510d07084592fd68fbf5d5cc6a6afc3ac4a8d431c4aeea9f5b2f"
     },
     "学习吸收层": {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json",
-      "bytes": 3334267,
-      "sha256": "1ce7f00c3d85123fda8348abd589e322d5f4ba7c4c3c32e3f4e596448b4d041d"
+      "bytes": 3334629,
+      "sha256": "a93ca4451da7b70b04466a45f717888d51f646aa1139e2926f2c67dd7cadf77f"
     }
   },
   "sources": [
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json",
-      "bytes": 1504122,
-      "sha256": "69282bbcc8d06fdc3a5173ca7925e77505b20677da767cd88f74a515dbed907d",
+      "bytes": 1504079,
+      "sha256": "4ccf26f0e70a510d07084592fd68fbf5d5cc6a6afc3ac4a8d431c4aeea9f5b2f",
       "role": "v1 数据互通索引（164 题/1234 卡/8 个 by* 索引）；题→模型/题型/复合归因与题→考点空链的事实源"
     },
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json",
-      "bytes": 3334267,
-      "sha256": "1ce7f00c3d85123fda8348abd589e322d5f4ba7c4c3c32e3f4e596448b4d041d",
+      "bytes": 3334629,
+      "sha256": "a93ca4451da7b70b04466a45f717888d51f646aa1139e2926f2c67dd7cadf77f",
       "role": "v1 学习吸收层（164 学习卡 + 1234 回忆单元正文唯一源；本通道只放指针不复制正文）"
     },
     {
@@ -124,8 +124,8 @@
     "modelCardLinks": 164,
     "modelUnitMissing": 0,
     "typeAttributionQuestions": 164,
-    "compositeAttributionQuestions": 99,
-    "compositeAttributionLinks": 99,
+    "compositeAttributionQuestions": 98,
+    "compositeAttributionLinks": 98,
     "knowledgeQuestionLinks": 0,
     "questionLearningCards": 164,
     "qlcModelCardMismatch": 0,
@@ -568,8 +568,8 @@
             "composite": {
               "via": "indexes.byQuestionId[q].source.compositeIds → CP-*；反向 indexes.byCompositeId[CP-*] = questionId[]（构建实测 99 题/99 条链、全部命中 CP 单元、反向一致；其余 65 题无复合归因）",
               "unitCount": 51,
-              "questionsAttributed": 99,
-              "linkCount": 99,
+              "questionsAttributed": 98,
+              "linkCount": 98,
               "promptKinds": [
                 "check",
                 "exclude",

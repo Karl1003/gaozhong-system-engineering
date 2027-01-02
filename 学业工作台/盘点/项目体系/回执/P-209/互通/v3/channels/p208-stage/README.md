@@ -37,7 +37,7 @@
 
 - entries=84（scopeUnit 3 / schemaField 77 / passLineRule 4）；sources=15；gaps=10；proposals=7。
 - summary 实算：requiredCount=13（含 schema 常量字段；业务必填 12）、propertyCount=16、scopeUnitCount=3、scopeUnitsInP401Sections=3、p209LiveActiveUnits=["SX-4-2","SX-5-4","SX-3-2"]、交集=[]、objectiveOnlyAllTrue=true、weekPlanWeeks=1。
-- 基线 pin 现场复算：全部一致（v1×2/v2×2/types.json）；sources 均为现场 bytes+sha256。
+- 基线 pin 现场复算：存在不一致，见 summary.baselinePins；sources 均为现场 bytes+sha256。
 - 复跑：`node build-channel.mjs` 两次生成 channel.json 逐字节一致（脚本无时间戳/随机量，generatedAt 固定）。
 - fixtureOnly=false：未构造演练输入；example v0.1 是 P-208 官方示例（examDate=estimating，nextUnit 标题含“待 P-402 内容确认”），不是正式落盘实例。
 - 边界：只写本目录 3 个文件；未改任何其他路径，未 git、未联网；P-204/P-208/P-401 等仅出 proposals。

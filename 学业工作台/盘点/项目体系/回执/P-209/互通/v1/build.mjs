@@ -489,7 +489,7 @@ const interopCatalog = {
   candidateBaseline: false,
   ownership: ownershipBoundary,
   baseline: {
-    note: '基于正式 v19 应试判断逻辑库 v2.1.2（v2.1.2，1,055 卡）+ 正式物理 15 题判断卡 v1.0.2 + 正式 v32 物理 15 题方法卡 v1.0（规则草案）+ v26 统一模型层 + 六科 v1.13 整卷/题库 + P-206 v0.2 考法结构化只读汇总；未改任何源件。',
+    note: '基于正式 v19 应试判断逻辑库 v2.1.3（v2.1.3，1,055 卡；含 v33 72 条修订与 CP-YW-04 收窄联动）+ 正式物理 15 题判断卡 v1.0.2 + 正式 v32 物理 15 题方法卡 v1.0（规则草案）+ v26 统一模型层（v33 6 条回写后）+ 六科 v1.13 整卷/题库 + P-206 v0.2 考法结构化只读汇总；未改任何源件。',
     v32PhysicsMethodCardPack: '隔离试跑/v32-物理方法卡补齐/data/物理15题方法卡-v1.json（正式源；15 张 draft；15/15 与题库答案逐题一致）',
     sourceFiles: sourceLedger,
   },
@@ -711,7 +711,7 @@ const learningAbsorption = {
   schema: 'p209/learning-absorption/v1',
   version: VERSION,
   generatedAt: GENERATED_AT,
-  sourceBaseline: 'v19 应试判断逻辑库 v2.1.2 正式 + 物理判断卡 v1.0.2 正式 + v32 物理方法卡 v1.0 正式源（15 张 draft） + v26 模型层 + 六科整卷（v1.13）',
+  sourceBaseline: 'v19 应试判断逻辑库 v2.1.3 正式 + 物理判断卡 v1.0.2 正式 + v32 物理方法卡 v1.0 正式源（15 张 draft） + v26 模型层（v33 回写后） + 六科整卷（v1.13）',
   design: {
     coreLoop: ['判读（识别信号）', '选路（工具与排除）', '执行（步骤）', '作答与检查', '回顾（错因→间隔→再测）'],
     principles: [

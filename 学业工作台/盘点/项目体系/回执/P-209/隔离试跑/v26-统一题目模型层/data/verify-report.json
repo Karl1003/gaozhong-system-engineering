@@ -4,7 +4,7 @@
   "passed": 29,
   "total": 29,
   "failed": 0,
-  "dataSha256": "f4742a02c74720816ad086c4ddc3f1a5016a8b7f6f1c5bdcc2c26a9c28f213d7",
+  "dataSha256": "02fd548dc28515465797c2ece8810dda1bbbdcdcefbc56ba2a669be5f33e557c",
   "checks": [
     {
       "name": "构建确定性：连续两次重建文本逐字节一致",
@@ -14,7 +14,7 @@
     {
       "name": "磁盘数据与当前源码重建一致",
       "ok": true,
-      "detail": "f4742a02c74720816ad086c4ddc3f1a5016a8b7f6f1c5bdcc2c26a9c28f213d7"
+      "detail": "02fd548dc28515465797c2ece8810dda1bbbdcdcefbc56ba2a669be5f33e557c"
     },
     {
       "name": "build-report 的 bytes/sha 与数据文件一致",

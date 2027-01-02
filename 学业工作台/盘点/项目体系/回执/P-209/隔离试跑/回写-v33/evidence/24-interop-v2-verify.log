@@ -1,0 +1,10 @@
+P209_INTEROP_V2_VERIFY FAIL 98/107
+  FAIL 0.2 v1 产出（3 份消费源；考标对齐审计非 v2 源、并行窗在改，不入 pins）未改 :: 学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json DRIFT; 学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json DRIFT
+  FAIL 1.p200-p201 v1Baseline 与 v1 实际哈希一致 :: {"数据互通索引":{"path":"学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json","bytes":1504122,"sha256":"69282bbcc8d06fdc3a5173ca7925e77505b20677da767cd88f74a515dbed907d","label":"v1 数据互通索引"},"学习吸收层":{"path":"学业工作
+  FAIL 1.p200-p201 sources 均存在且哈希与实况/基线一致 :: 学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json DRIFT vs recorded; 学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json DRIFT vs recorded
+  FAIL 1.p204-relearn v1Baseline 与 v1 实际哈希一致 :: {"数据互通索引":{"path":"学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json","bytes":1504122,"sha256":"69282bbcc8d06fdc3a5173ca7925e77505b20677da767cd88f74a515dbed907d"},"学习吸收层":{"path":"学业工作台/盘点/项目体系/回执/P-209/互
+  FAIL 1.p204-relearn sources 均存在且哈希与实况/基线一致 :: 学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json DRIFT vs recorded; 学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json DRIFT vs recorded
+  FAIL 1.p203-evidence v1Baseline 与 v1 实际哈希一致 :: {"数据互通索引":{"path":"学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json","bytes":1504122,"sha256":"69282bbcc8d06fdc3a5173ca7925e77505b20677da767cd88f74a515dbed907d"},"学习吸收层":{"path":"学业工作台/盘点/项目体系/回执/P-209/互
+  FAIL 1.p203-evidence sources 均存在且哈希与实况/基线一致 :: 学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json DRIFT vs recorded; 学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json DRIFT vs recorded
+  FAIL 1.p206-p401 v1Baseline 与 v1 实际哈希一致 :: {"数据互通索引":{"path":"学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json","bytes":1504122,"sha256":"69282bbcc8d06fdc3a5173ca7925e77505b20677da767cd88f74a515dbed907d","role":"v1"},"学习吸收层":{"path":"学业工作台/盘点/项目体
+  FAIL 1.p206-p401 sources 均存在且哈希与实况/基线一致 :: 学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json DRIFT vs recorded; 学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json DRIFT vs recorded

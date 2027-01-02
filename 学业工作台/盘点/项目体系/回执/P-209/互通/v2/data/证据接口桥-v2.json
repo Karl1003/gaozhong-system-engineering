@@ -446,8 +446,8 @@
             "composite": {
               "via": "indexes.byQuestionId[q].source.compositeIds → CP-*；反向 indexes.byCompositeId[CP-*] = questionId[]（构建实测 99 题/99 条链、全部命中 CP 单元、反向一致；其余 65 题无复合归因）",
               "unitCount": 51,
-              "questionsAttributed": 99,
-              "linkCount": 99,
+              "questionsAttributed": 98,
+              "linkCount": 98,
               "promptKinds": [
                 "check",
                 "exclude",
@@ -4943,9 +4943,7 @@
           "QT-YW-POETRY"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-04"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-15"
         ],

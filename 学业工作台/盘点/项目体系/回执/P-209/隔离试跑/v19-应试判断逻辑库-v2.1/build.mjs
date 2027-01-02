@@ -444,25 +444,27 @@ const physicsCompositeCards = (physicsJudgmentSource.compositeCards || []).map((
 }));
 const compositeCards = [...fiveSubjectCompositeCards, ...physicsCompositeCards];
 const compMap = new Map(compositeCards.map((c) => [c.id, c]));
+
+// 6.5 优先队列修订（v2.1.1：确认边界、keyStep 回填、绝对化措辞改写）
+const priorityPatchStats = applyPriorityPatch(knowledgeCards, knowledgeMissing);
+
+// 6.6 AI 审定修订回写（v2.1.2：v32 逐条审定 924 条；v2.1.3：v33 抽检遗留叶 72 条追加为 seq 925–996；按卡按路径顺序应用，before 必须与生成值逐字一致）
+const auditPatchStats = applyAuditPatch({ typeCards, knowledgeCards, compositeCards, questionCards });
+
+// 6.7 反向索引（复合卡 → 真题）：在 priority/audit 补丁之后派生，保证与补丁后的复合卡 questionIds 双向闭合（v2.1.3 起；修「先派生后补丁」导致真题 compositeIds 残留旧复合引用）
+for (const q of questionCards) q.compositeIds = [];
 for (const c of compositeCards) {
   const ids = [...c.questionIds, ...c.physicsRefs];
   if (!ids.length) throw new Error(`复合卡未挂题：${c.id}`);
   for (const id of c.questionIds) {
     if (!qMap.has(id)) throw new Error(`复合卡 ${c.id} 引用了不存在的真题 ${id}`);
-    const q = qMap.get(id);
-    q.compositeIds.push(c.id);
+    qMap.get(id).compositeIds.push(c.id);
   }
   for (const id of c.physicsRefs) {
     if (!physicsMap.has(id)) throw new Error(`复合卡 ${c.id} 引用了不存在的物理题 ${id}`);
   }
 }
 for (const q of questionCards) q.compositeIds = uniq(q.compositeIds);
-
-// 6.5 优先队列修订（v2.1.1：确认边界、keyStep 回填、绝对化措辞改写）
-const priorityPatchStats = applyPriorityPatch(knowledgeCards, knowledgeMissing);
-
-// 6.6 AI 审定修订回写（v2.1.2：v32 逐条审定 924 条字段级修订，按卡按路径应用；before 必须与生成值逐字一致）
-const auditPatchStats = applyAuditPatch({ typeCards, knowledgeCards, compositeCards, questionCards });
 
 // 7. 总纲 / 判据模板
 const PRINCIPLES = {
@@ -510,6 +512,7 @@ const PRINCIPLES = {
     { title: '建新卡时', steps: ['一卡一主考法，命名用“知识点 + 设问/动作”', '四句必须齐全：看到什么、先想什么、依据什么、边界/易错', '复合卡必须写接口与顺序，不能只把两个知识点并排', '标明来源、状态（草稿/试跑/待教师审定），不把草案冒充定稿'] }
   ],
   gaps: [
+    'v2.1.3 在 v2.1.2 基础上完成 v33 抽检遗留叶小补丁回写（修订候选 v33：判断库 72 条 / 模型层 6 条，D1=A）：判断库 72 条追加进构建链 audit-patch（seq 925–996，硬伤修复 62 / 表述修复 10，覆盖 17 张卡：考点 15 / 复合 1 / 真题 1；其中 26 条与 v32 同卡同叶形成先后链），把「单叶改对、同卡其他叶残留旧表述/旧互斥路由/叠句」逐叶补齐；CP-YW-04 复合卡按真题收窄为 GK2026-YW-16 单题内部真链（questionIds 只留 GK2026-YW-16，去掉独立选非题 GK2026-YW-15）；本库 1,055 张卡（30 题型 + 825 考点 + 51 复合 + 149 真题）不变。',
     'v2.1.2 在 v2.1.1 优先队列修订基础上完成 AI 逐条审定修订回写（审定 1,234 张：通过 850 / 需修改 384）：把修订候选 v32 的 924 条判断库字段级修订（硬伤修复 654 / 表述修复 270，覆盖 196 张卡：考点 889 / 复合 6 / 真题 29）原生并入构建链 audit-patch；物理 15 题判断卡同源升 v1.0.2（13 条修订，其中复合卡 2 / 题级卡 11）；本库 1,055 张卡（30 题型 + 825 考点 + 51 复合 + 149 真题）不变。',
     '四层句式由规则抽取与改写而来，语义仍需六科教师逐条审定，不能当定稿。',
     '825 条考法卡已从原卡 value 解析出对比例（825/825 有对比边界；其中 110 条有两组对比），并去掉生成时的截断省略号；原卡自身的「……」填空保留原样。',
@@ -681,7 +684,7 @@ function buildHtml(dataJson) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>应试判断逻辑库 v2.1.2 · P-209</title>
+<title>应试判断逻辑库 v2.1.3 · P-209</title>
 <style>
 :root{--paper:#f6f3ec;--card:#fffdf8;--ink:#1b2533;--muted:#596579;--line:#ded6c7;--accent:#0f766e;--accent2:#b45309;--shadow:0 8px 24px rgba(27,37,51,.08);--radius:14px}
 *{box-sizing:border-box}
@@ -803,7 +806,7 @@ mark{background:#fde68a;padding:0 2px;border-radius:2px}
 <body>
 <header class="hero">
   <div class="hero-inner">
-    <div class="eyebrow">守中致通 · P-209 应试专项 · 隔离试跑 v19 · 判断逻辑库 v2.1.2</div>
+    <div class="eyebrow">守中致通 · P-209 应试专项 · 隔离试跑 v19 · 判断逻辑库 v2.1.3</div>
     <h1>应试判断逻辑库</h1>
     <p>把每一种题型、每一个知识点考法、每一类多知识点复合考法写清：<b>怎么考 → 看到什么 → 先想什么 → 判定句 / 排除句 → 判断依据 → 怎么走</b>。看到信号只负责想到候选，判据和边界负责确认或排除；逻辑验收，系统工程拆清。</p>
     <div class="stats" id="heroStats"></div>
@@ -868,7 +871,7 @@ function renderChrome() {
   ].map(([n, l]) => '<div class="stat"><b>' + esc(n) + '</b><span>' + esc(l) + '</span></div>').join('');
   $('#filters').style.display = state.view === 'guide' ? 'none' : 'flex';
   $('#subjectChips').innerHTML = ['全部', ...SUBJECTS].map((s) => '<button class="chip ' + (state.subject === s ? 'active' : '') + '" data-subject="' + esc(s) + '">' + esc(s) + '</button>').join('');
-  $('#foot').textContent = '离线单文件 · v2.1.2 判断链全覆盖：四层 ' + DATA.stats.judgmentCoverage.totalCards.toLocaleString('en-US') + ' 张卡（' + DATA.stats.typeCards + ' 题型 + ' + DATA.stats.knowledgeCards + ' 考法 + ' + DATA.stats.compositeCards + ' 复合 + ' + DATA.stats.questionCards + ' 真题）均含三句判据与判定链 · 物理 15 题题级卡与方法卡见正式源 · 生成于 ' + DATA.generatedAt.replace('T', ' ').slice(0, 16);
+  $('#foot').textContent = '离线单文件 · v2.1.3 判断链全覆盖：四层 ' + DATA.stats.judgmentCoverage.totalCards.toLocaleString('en-US') + ' 张卡（' + DATA.stats.typeCards + ' 题型 + ' + DATA.stats.knowledgeCards + ' 考法 + ' + DATA.stats.compositeCards + ' 复合 + ' + DATA.stats.questionCards + ' 真题）均含三句判据与判定链 · 物理 15 题题级卡与方法卡见正式源 · 生成于 ' + DATA.generatedAt.replace('T', ' ').slice(0, 16);
 }
 function setView(v) { state.view = v; state.limitK = 48; state.limitQ = 36; renderChrome(); render(); window.scrollTo({top: 0, behavior:'smooth'}); }
 function setQuery(q) { state.q = q; state.limitK = 48; state.limitQ = 36; render(); }
@@ -889,6 +892,7 @@ function renderGuide() {
   $('#app').innerHTML = '<div class="guide">' +
     '<section class="panel"><h2>一句话总纲</h2><div class="one-line">' + esc(p.oneLine) + '</div>' +
     '<p style="margin-top:12px">“看到什么就想什么”不是背口诀，而是<b>可证伪的做题判断链</b>：信号触发候选，判据确认或排除，边界与反例防止用错，复合卡写清接口与先后顺序。</p>' +
+    '<p><b>v2.1.3 抽检遗留叶小补丁：</b>按修订候选 v33（D1=A）把 72 条判断库字段级修订追加进 audit-patch（seq 925–996，硬伤修复 62 / 表述修复 10，覆盖 17 张卡：考点 15 / 复合 1 / 真题 1），补齐 v32 抽检中「单叶改对、同卡其他叶残留旧表述/旧互斥路由/叠句」的遗留；其中 CP-YW-04 按真题收窄为 GK2026-YW-16 单题内部真链（questionIds 只留 GK2026-YW-16）。模型层 6 条修订同步落在 v26 统一题目模型层；物理 15 题判断卡 v1.0.2 不动。</p>' +
     '<p><b>v2.1.2 审定修订回写：</b>AI 逐条审定判断卡/模型卡 1,234 张（通过 850 / 需修改 384），本库按修订候选 v32 原生并入 924 条字段级修订（硬伤修复 654 / 表述修复 270，覆盖 196 张卡：考点 889 / 复合 6 / 真题 29）；物理 4 张题型卡与 7 张复合卡同源于正式「物理15题判断卡-v1」v1.0.2。</p>' +
     '<p><b>v2.1.1 深化：</b>三句判据（识别句 → 判定句 → 排除句）与判定链已覆盖四层 <b>' + DATA.stats.judgmentCoverage.totalCards + '</b> 张卡：30 张题型卡 + 825 张考点卡 + ' + DATA.stats.compositeCards + ' 张复合卡 + 149 张真题卡；题型卡与复合卡补齐“题型/接口边界”，并去掉生成时的截断省略号；v2.1.1 完成优先队列修订：13 张考点卡回填关键一步、18 张卡改写 153 处绝对化措辞。</p>' +
     '<p><b>v2.0 基础：</b>825 张考点卡解析出 ' + DATA.stats.knowledgeWithContrasts + ' 张卡的 ' + DATA.stats.knowledgeContrastPairs + ' 组对比边界；149 张真题卡补齐每题 4 个工具选项与 3 条错项排除。</p>' +

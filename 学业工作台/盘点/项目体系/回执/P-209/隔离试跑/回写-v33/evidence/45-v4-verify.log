@@ -1,0 +1,7 @@
+E_UNKNOWN_QUESTION: questionId not found in unified index: GK2026-SX-99
+E_USAGE: unknown command "nope"; usage: node lookup-v4.mjs stats | q <questionId> | u <unitId> | k <knowledgeId> | m <modelId> | adoption [--to X] [--status S] | drafts | proposals [--to X] | contract
+E_SHAPE: GARBAGE 形状不符合 question 命名空间（^GK2026-[A-Z]{2}-\d{2}$）
+E_KIND: kind 必须是 question | unit | knowledge | model
+E_UNKNOWN_QUESTION: question 不在 v4 统一索引：GK2026-SX-99
+E_USAGE: usage: node adapters/unified-resolver.mjs <question|unit|knowledge|model> <id>
+P209_INTEROP_V4_VERIFY PASS 97/97

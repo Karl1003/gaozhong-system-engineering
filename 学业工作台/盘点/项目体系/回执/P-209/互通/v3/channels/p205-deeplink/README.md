@@ -48,6 +48,6 @@ const wl = ch.entries.find(e => e.unitId === 'WL-3-4');
 ## 自检
 
 - 复现：`node build-channel.mjs`（只读源；产物为本目录 channel.json 与本 README）；连跑两遍 channel.json sha256 逐字节一致。
-- sources=10（主数据 4：map/links/types/考法桥；P-205 回执 3；v1/v2 基线另增 3——考法桥同时是主数据与 v2 基线，按 path 去重；均现场 sha256/bytes）；baselineDrift=0。
+- sources=10（主数据 4：map/links/types/考法桥；P-205 回执 3；v1/v2 基线另增 3——考法桥同时是主数据与 v2 基线，按 path 去重；均现场 sha256/bytes）；baselineDrift=3。
 - fixtureOnly=false；无演练数据；未改任何其他路径、未 git、未联网。
 - 完整 gaps=8 条、proposals=6 条见 channel.json。

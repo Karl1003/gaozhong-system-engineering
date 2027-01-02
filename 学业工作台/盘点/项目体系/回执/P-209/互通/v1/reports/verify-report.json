@@ -21,17 +21,17 @@
     {
       "name": "01 输出哈希一致:interop",
       "pass": true,
-      "detail": "69282bbcc8d06fdc3a5173ca7925e77505b20677da767cd88f74a515dbed907d"
+      "detail": "4ccf26f0e70a510d07084592fd68fbf5d5cc6a6afc3ac4a8d431c4aeea9f5b2f"
     },
     {
       "name": "01 输出哈希一致:learning",
       "pass": true,
-      "detail": "1ce7f00c3d85123fda8348abd589e322d5f4ba7c4c3c32e3f4e596448b4d041d"
+      "detail": "a93ca4451da7b70b04466a45f717888d51f646aa1139e2926f2c67dd7cadf77f"
     },
     {
       "name": "01 输出哈希一致:alignment",
       "pass": true,
-      "detail": "baae24897d4fcf2b7c14b3d5d5cd0b0dd69b7b880c3f255a1eb68cfe925bbcef"
+      "detail": "0cf3692eacfee230d0df8a4d2406fc3ed8fae942f591db153ecdedc95c75f21d"
     },
     {
       "name": "02 源文件台账全部存在且哈希一致",
@@ -305,15 +305,15 @@
       "bytes": 3532
     },
     "interop": {
-      "sha256": "69282bbcc8d06fdc3a5173ca7925e77505b20677da767cd88f74a515dbed907d",
-      "bytes": 1504122
+      "sha256": "4ccf26f0e70a510d07084592fd68fbf5d5cc6a6afc3ac4a8d431c4aeea9f5b2f",
+      "bytes": 1504079
     },
     "learning": {
-      "sha256": "1ce7f00c3d85123fda8348abd589e322d5f4ba7c4c3c32e3f4e596448b4d041d",
-      "bytes": 3334267
+      "sha256": "a93ca4451da7b70b04466a45f717888d51f646aa1139e2926f2c67dd7cadf77f",
+      "bytes": 3334629
     },
     "alignment": {
-      "sha256": "baae24897d4fcf2b7c14b3d5d5cd0b0dd69b7b880c3f255a1eb68cfe925bbcef",
+      "sha256": "0cf3692eacfee230d0df8a4d2406fc3ed8fae942f591db153ecdedc95c75f21d",
       "bytes": 52144
     }
   }

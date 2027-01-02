@@ -1,0 +1,53 @@
+{
+  "ok": true,
+  "summary": {
+    "subjects": 6,
+    "questions": 164,
+    "judgmentCards": 1070,
+    "modelCards": 164,
+    "totalCardsWithModels": 1234,
+    "typeCards": 30,
+    "knowledgeCards": 825,
+    "compositeCards": 51,
+    "questionJudgmentCards": 164,
+    "modelFamilies": 86,
+    "methodCards": 164,
+    "methodCardsMissing": 0,
+    "p206Records": 825,
+    "p206LinkedKnowledgeCards": 825,
+    "directQuestionKnowledgeLinks": 0,
+    "pendingP401": true,
+    "objectiveQuestions": 113,
+    "subjectiveQuestions": 51,
+    "reviewStatusCounts": {
+      "unknown": 81,
+      "待核": 825,
+      "draft": 328
+    },
+    "learningQuestionCards": 164,
+    "learningRecallUnits": 1234,
+    "interleavedSets": 35
+  },
+  "outputs": {
+    "ownership": {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/职责边界-v1.json",
+      "bytes": 3532,
+      "sha256": "2ad40088c634c657708ff8f8a31a9ff01f9e90d61d6768b82dec71a8b13db0ab"
+    },
+    "interop": {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json",
+      "bytes": 1504079,
+      "sha256": "4ccf26f0e70a510d07084592fd68fbf5d5cc6a6afc3ac4a8d431c4aeea9f5b2f"
+    },
+    "learning": {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json",
+      "bytes": 3334629,
+      "sha256": "a93ca4451da7b70b04466a45f717888d51f646aa1139e2926f2c67dd7cadf77f"
+    },
+    "alignment": {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/考标对齐审计.json",
+      "bytes": 52144,
+      "sha256": "0cf3692eacfee230d0df8a4d2406fc3ed8fae942f591db153ecdedc95c75f21d"
+    }
+  }
+}

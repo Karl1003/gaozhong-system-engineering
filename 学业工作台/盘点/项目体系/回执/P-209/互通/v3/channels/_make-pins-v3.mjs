@@ -42,7 +42,7 @@ for (const p of [...all].sort()) {
 const out = {
   schema: 'p209/interop-v3/baseline-pins',
   packageId: 'p209-interop-v3',
-  at: '2027-01-01T10:30:00+08:00',
+  at: '2027-01-02T17:58:00+08:00',
   note: 'v3 基线 pins：v3 build 输入 + 4 通道 sources 并集（去重后逐文件现场 bytes+sha256）。verify 每次重算；任一漂移 FAIL。',
   count: files.length,
   files

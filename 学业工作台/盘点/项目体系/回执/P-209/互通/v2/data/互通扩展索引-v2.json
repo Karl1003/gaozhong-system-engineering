@@ -15,14 +15,14 @@
     "v1": {
       "数据互通索引": {
         "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json",
-        "bytes": 1504122,
-        "sha256": "69282bbcc8d06fdc3a5173ca7925e77505b20677da767cd88f74a515dbed907d",
+        "bytes": 1504079,
+        "sha256": "4ccf26f0e70a510d07084592fd68fbf5d5cc6a6afc3ac4a8d431c4aeea9f5b2f",
         "role": "v1"
       },
       "学习吸收层": {
         "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json",
-        "bytes": 3334267,
-        "sha256": "1ce7f00c3d85123fda8348abd589e322d5f4ba7c4c3c32e3f4e596448b4d041d",
+        "bytes": 3334629,
+        "sha256": "a93ca4451da7b70b04466a45f717888d51f646aa1139e2926f2c67dd7cadf77f",
         "role": "v1"
       }
     },
@@ -31,7 +31,7 @@
         "channel": "p200-p201",
         "file": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/channels/p200-p201/channel.json",
         "bytes": 69616,
-        "sha256": "e58b9328143ab828d383375d770a78651ec8304754ac9686f25190280696565b",
+        "sha256": "10e0200a1094b2e52150e8adb393a8d96af2c0fe64b6fa1175e666f47be5cd7f",
         "title": "P-200 学习运行 / P-201 todayPlan 接口侧只读消费与对齐（ICD·路由·既有桥·今日计划字段级核对）",
         "entries": 7,
         "gaps": 8,
@@ -41,7 +41,7 @@
         "channel": "p204-relearn",
         "file": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/channels/p204-relearn/channel.json",
         "bytes": 52003,
-        "sha256": "650de99c88acdddaa97caec6ca8fc121e609fe9620c6d3aa6984e4efbadb4b0d",
+        "sha256": "9bb2b46a8d9bae6b9bb8336b5a73c58dffd59f51c8f73980865acb5f94e21ea2",
         "title": "P-204 回炉与次日变化接口侧只读消费：relearnTask / dueQueue / R1 复习任务形状与 R2→todayPlan 映射",
         "entries": 5,
         "gaps": 8,
@@ -51,7 +51,7 @@
         "channel": "p203-evidence",
         "file": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/channels/p203-evidence/channel.json",
         "bytes": 52902,
-        "sha256": "259549afb40295f2353c5dd233b2814011a8cb81fca73bc24f87898fd90afb0b",
+        "sha256": "794b12c6d9a7a8e89f2bab4e4dd80defb570aa72b067f4265582b795e585abb5",
         "title": "P-203 客观题与学习证据接口侧只读消费与锚定规则（quiz_attempt/G6 门槛/自评隔离/按题号内容锚）",
         "entries": 4,
         "gaps": 8,
@@ -61,7 +61,7 @@
         "channel": "p206-p401",
         "file": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/channels/p206-p401/channel.json",
         "bytes": 775345,
-        "sha256": "7112a393ffcb4308d407924378846a62eb1231ac4d73f1da9dd20e2c0af456f6",
+        "sha256": "6577a17d75ace84aad687dfc5d05e41e13123ee60f0a6b731630479c90b490a7",
         "title": "P-206 考法记录索引（825）× P-401 题关系就绪度（164）只读通道",
         "entries": 825,
         "gaps": 8,
@@ -102,7 +102,7 @@
       "model": 164
     },
     "questionsWithTypeUnit": 164,
-    "questionsWithCompositeUnit": 99,
+    "questionsWithCompositeUnit": 98,
     "questionsWithModelUnit": 164,
     "knowledgeLayerUnits": 0,
     "knowledgeLayerNote": "题→考点/知识层回忆单元无正式外键（v1 pending-official）；v2 不伪造，留空",
@@ -7006,18 +7006,14 @@
       "methodCardId": "M-YW-15",
       "methodCardMissing": false,
       "typeCardId": "QT-YW-POETRY",
-      "compositeIds": [
-        "CP-YW-04"
-      ],
+      "compositeIds": [],
       "modelCardId": "MD-YW-15",
       "recallUnitIds": {
         "type": [
           "QT-YW-POETRY"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-04"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-15"
         ],
@@ -15537,7 +15533,7 @@
       "channel": "p200-p201",
       "file": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/channels/p200-p201/channel.json",
       "bytes": 69616,
-      "sha256": "e58b9328143ab828d383375d770a78651ec8304754ac9686f25190280696565b",
+      "sha256": "10e0200a1094b2e52150e8adb393a8d96af2c0fe64b6fa1175e666f47be5cd7f",
       "title": "P-200 学习运行 / P-201 todayPlan 接口侧只读消费与对齐（ICD·路由·既有桥·今日计划字段级核对）",
       "entries": 7,
       "gaps": 8,
@@ -15547,7 +15543,7 @@
       "channel": "p204-relearn",
       "file": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/channels/p204-relearn/channel.json",
       "bytes": 52003,
-      "sha256": "650de99c88acdddaa97caec6ca8fc121e609fe9620c6d3aa6984e4efbadb4b0d",
+      "sha256": "9bb2b46a8d9bae6b9bb8336b5a73c58dffd59f51c8f73980865acb5f94e21ea2",
       "title": "P-204 回炉与次日变化接口侧只读消费：relearnTask / dueQueue / R1 复习任务形状与 R2→todayPlan 映射",
       "entries": 5,
       "gaps": 8,
@@ -15557,7 +15553,7 @@
       "channel": "p203-evidence",
       "file": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/channels/p203-evidence/channel.json",
       "bytes": 52902,
-      "sha256": "259549afb40295f2353c5dd233b2814011a8cb81fca73bc24f87898fd90afb0b",
+      "sha256": "794b12c6d9a7a8e89f2bab4e4dd80defb570aa72b067f4265582b795e585abb5",
       "title": "P-203 客观题与学习证据接口侧只读消费与锚定规则（quiz_attempt/G6 门槛/自评隔离/按题号内容锚）",
       "entries": 4,
       "gaps": 8,
@@ -15567,7 +15563,7 @@
       "channel": "p206-p401",
       "file": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/channels/p206-p401/channel.json",
       "bytes": 775345,
-      "sha256": "7112a393ffcb4308d407924378846a62eb1231ac4d73f1da9dd20e2c0af456f6",
+      "sha256": "6577a17d75ace84aad687dfc5d05e41e13123ee60f0a6b731630479c90b490a7",
       "title": "P-206 考法记录索引（825）× P-401 题关系就绪度（164）只读通道",
       "entries": 825,
       "gaps": 8,

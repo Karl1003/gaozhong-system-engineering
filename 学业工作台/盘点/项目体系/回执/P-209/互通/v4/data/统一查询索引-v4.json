@@ -1734,28 +1734,28 @@
   "sources": [
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json",
-      "bytes": 1504122,
-      "sha256": "69282bbcc8d06fdc3a5173ca7925e77505b20677da767cd88f74a515dbed907d"
+      "bytes": 1504079,
+      "sha256": "4ccf26f0e70a510d07084592fd68fbf5d5cc6a6afc3ac4a8d431c4aeea9f5b2f"
     },
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json",
-      "bytes": 3334267,
-      "sha256": "1ce7f00c3d85123fda8348abd589e322d5f4ba7c4c3c32e3f4e596448b4d041d"
+      "bytes": 3334629,
+      "sha256": "a93ca4451da7b70b04466a45f717888d51f646aa1139e2926f2c67dd7cadf77f"
     },
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/互通扩展索引-v2.json",
-      "bytes": 457803,
-      "sha256": "2e25b1f5245495cafbeacf72c0ae8359b96d4861983c01fa8b4de3d6155310e2"
+      "bytes": 457747,
+      "sha256": "85a238862b7397e7f4be579d0a41fd9f48e0cc2ded87c619d292415203877e35"
     },
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/回炉接口桥-v2.json",
-      "bytes": 207626,
-      "sha256": "9b32c6198e97940d271de98225ff6eebfc855d732d1d4c9272b1a0bff4b3114a"
+      "bytes": 207596,
+      "sha256": "41a647bcbbe47d34c7aae834cfdca66e1205e29d77c2fa57ccdf421958277580"
     },
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/证据接口桥-v2.json",
-      "bytes": 158464,
-      "sha256": "2342d1a5de20a4feae1ccf59b12ef1aaf4b3e8a13220269ab26db24898a72afe"
+      "bytes": 158434,
+      "sha256": "1241a46c297a60e149fea756ec32fc43986ab88f9e4818b1cce86bcc86b76cc6"
     },
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/考法接口桥-v2.json",
@@ -1765,12 +1765,12 @@
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json",
       "bytes": 126919,
-      "sha256": "9de24ef469d2fdc73cf91ba82dacb22b522c5aa9e473c25d7db1a282b3757a4c"
+      "sha256": "c43f4d00e5fc1172715b6ea9dad43d779ab59860a07218e29f399b02641b0145"
     },
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/深链接口桥-v3.json",
       "bytes": 32553,
-      "sha256": "88e65073b0d1a75c9723fca4d8edb84958a617a4b635f7347c17788477c2f39e"
+      "sha256": "15bb3812b18128b4ad0d62995793040cd96903b8aeb4591cc4a7e911da8ef307"
     },
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/阶段包接口桥-v3.json",
@@ -1785,7 +1785,7 @@
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/工具实验桥-v3.json",
       "bytes": 46001,
-      "sha256": "10e070a8f7d76380298d9ac06db94a7ad15e019cac876255f09a2f9b2bc9fe47"
+      "sha256": "6ded397827e14afb728e1285e8539da95cf784a475ee250c989b46f394c2484e"
     }
   ],
   "byQuestionId": {
@@ -29023,9 +29023,7 @@
         "methodCardId": "M-YW-15",
         "methodCardMissing": false,
         "typeCardId": "QT-YW-POETRY",
-        "compositeIds": [
-          "CP-YW-04"
-        ],
+        "compositeIds": [],
         "judgmentCardId": "GK2026-YW-15"
       },
       "bank": {
@@ -29049,9 +29047,7 @@
           "QT-YW-POETRY"
         ],
         "knowledge": [],
-        "composite": [
-          "CP-YW-04"
-        ],
+        "composite": [],
         "question": [
           "GK2026-YW-15"
         ],
@@ -29064,12 +29060,6 @@
           "layer": "type",
           "id": "QT-YW-POETRY",
           "pointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#judgmentRecallUnits[id=QT-YW-POETRY](type)",
-          "inLayer": true
-        },
-        {
-          "layer": "composite",
-          "id": "CP-YW-04",
-          "pointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#judgmentRecallUnits[id=CP-YW-04](composite)",
           "inLayer": true
         },
         {
@@ -29135,9 +29125,7 @@
             "QT-YW-POETRY"
           ],
           "knowledge": [],
-          "composite": [
-            "CP-YW-04"
-          ],
+          "composite": [],
           "question": [
             "GK2026-YW-15"
           ],
@@ -57042,7 +57030,7 @@
       "boardId": "YY-B02",
       "boardName": "阅读理解",
       "name": "语境猜词四线索",
-      "howTested": "阅读理解与完形中遇到生词而题干不设下划线时靠上下文自猜，题干多为 what does the underlined word or phrase mean／what does the word refer to（如2026 HB卷第30题 oblivious to＝Unaware of），材料里的解释与举例句就是答案来源；题型为阅读理解与完形填空的通用底层动作",
+      "howTested": "阅读划线词/短语题或完形中遇到生词时，靠上下文线索推断，题干多为 what does the underlined word or phrase mean／what does the word refer to（如2026 HB卷第30题 oblivious to＝Unaware of），材料里的解释与举例句就是答案来源；题型为阅读理解与完形填空的通用底层动作",
       "reviewStatus": "待核",
       "recallUnit": {
         "id": "P206-EXAM-0771",

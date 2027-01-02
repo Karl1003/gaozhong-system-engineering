@@ -5,13 +5,13 @@
   "inputs": [
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json",
-      "bytes": 1504122,
-      "sha256": "69282bbcc8d06fdc3a5173ca7925e77505b20677da767cd88f74a515dbed907d"
+      "bytes": 1504079,
+      "sha256": "4ccf26f0e70a510d07084592fd68fbf5d5cc6a6afc3ac4a8d431c4aeea9f5b2f"
     },
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/互通扩展索引-v2.json",
-      "bytes": 457803,
-      "sha256": "2e25b1f5245495cafbeacf72c0ae8359b96d4861983c01fa8b4de3d6155310e2"
+      "bytes": 457747,
+      "sha256": "85a238862b7397e7f4be579d0a41fd9f48e0cc2ded87c619d292415203877e35"
     },
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/考法接口桥-v2.json",
@@ -78,8 +78,8 @@
     {
       "id": "p205-deeplink",
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/channels/p205-deeplink/channel.json",
-      "bytes": 51354,
-      "sha256": "23bf9578b483e83dd185df2591c3d4463739e8e2e1cb49ba40494d076b438849",
+      "bytes": 52574,
+      "sha256": "5d36cc6620a6b725a6109a9f162e62b42f988166c26d88d5b5a126ac5e6e642b",
       "entries": 7,
       "gaps": 8,
       "proposals": 6
@@ -87,8 +87,8 @@
     {
       "id": "p208-stage",
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/channels/p208-stage/channel.json",
-      "bytes": 58217,
-      "sha256": "2b21984b8e0a6ead3b487c986270fd439ec88e1b06673dd212b838c5914d83b5",
+      "bytes": 58221,
+      "sha256": "0ea5d77901d0a7410af5b0d15fa4d6e43c7eea7135474df8d5e5905552b7e422",
       "entries": 84,
       "gaps": 10,
       "proposals": 7
@@ -96,8 +96,8 @@
     {
       "id": "p210-six-subject",
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/channels/p210-six-subject/channel.json",
-      "bytes": 45672,
-      "sha256": "efedf9c5ff82635c1e5d4be1789c1e6e6e8f2c515ff417e1658d5f06144a5840",
+      "bytes": 45679,
+      "sha256": "cdaa3e7708fdea41e29e80d3372355c2cf61a50bcd6be0abca9394e69cee12a5",
       "entries": 6,
       "gaps": 8,
       "proposals": 6
@@ -105,8 +105,8 @@
     {
       "id": "p300-tools-labs",
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/channels/p300-tools-labs/channel.json",
-      "bytes": 116565,
-      "sha256": "d05eedf8a8c2be0838637215e7a19154434900ddd93761f1eae3676bc0c5cd2b",
+      "bytes": 116571,
+      "sha256": "ade839ee41966e06dd70812109906283af123af76d81eea919614e08335429e5",
       "entries": 86,
       "gaps": 9,
       "proposals": 6
@@ -116,12 +116,12 @@
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json",
       "bytes": 126919,
-      "sha256": "9de24ef469d2fdc73cf91ba82dacb22b522c5aa9e473c25d7db1a282b3757a4c"
+      "sha256": "c43f4d00e5fc1172715b6ea9dad43d779ab59860a07218e29f399b02641b0145"
     },
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/深链接口桥-v3.json",
       "bytes": 32553,
-      "sha256": "88e65073b0d1a75c9723fca4d8edb84958a617a4b635f7347c17788477c2f39e"
+      "sha256": "15bb3812b18128b4ad0d62995793040cd96903b8aeb4591cc4a7e911da8ef307"
     },
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/阶段包接口桥-v3.json",
@@ -136,7 +136,7 @@
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/工具实验桥-v3.json",
       "bytes": 46001,
-      "sha256": "10e070a8f7d76380298d9ac06db94a7ad15e019cac876255f09a2f9b2bc9fe47"
+      "sha256": "6ded397827e14afb728e1285e8539da95cf784a475ee250c989b46f394c2484e"
     },
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/接口契约-v3.json",

@@ -806,8 +806,8 @@
     "questions": 164,
     "objectiveQuestions": 113,
     "subjectiveQuestions": 51,
-    "compositeLinkedQuestions": 99,
-    "compositeCoverageRatio": 0.604,
+    "compositeLinkedQuestions": 98,
+    "compositeCoverageRatio": 0.598,
     "methodCardsMissing": 0,
     "cardsTotal": 1234,
     "cardsNonReviewed": 1234,
@@ -1303,7 +1303,7 @@
       "typeCardCount": 0,
       "knowledgeCardCount": 46,
       "compositeCardCount": 0,
-      "compositeLinkedQuestions": 21,
+      "compositeLinkedQuestions": 20,
       "methodCardCount": 22,
       "methodCardMissing": 0,
       "competencies": [
@@ -1354,13 +1354,13 @@
       ],
       "fourWingsProxy": {
         "基础性": {
-          "proxyCount": 1,
-          "ratio": 0.045,
+          "proxyCount": 2,
+          "ratio": 0.091,
           "basis": "未挂复合卡的题（单点/基础练）"
         },
         "综合性": {
-          "proxyCount": 21,
-          "ratio": 0.955,
+          "proxyCount": 20,
+          "ratio": 0.909,
           "basis": "挂了复合卡的题（多重复合考法）"
         },
         "应用性": {
